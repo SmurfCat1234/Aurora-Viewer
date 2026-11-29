@@ -9534,6 +9534,8 @@ failure. Grid validation and any paid upload are performed by the human.
   that mix text and emoji at the text's size; in the Legacy lines every
   message at the text's size. Capture at frame 900.
 - **`AURORA_DEMO_CONV_PREVIEWS=music[:spotify|apple|youtube|suno|soundcloud]`**:
+  `music:spotify-track`, `music:spotify-album` and `music:spotify-playlist`
+  isolate each Spotify card in its own conversation.
   with `AURORA_DEMO_CONV=aurora:im` and `AURORA_DEMO_SOUND=1`, open the demo private conversation and click
   a music card's preview button. Spotify, YouTube Music collections and
   SoundCloud request playback when their players load. The provider's Play

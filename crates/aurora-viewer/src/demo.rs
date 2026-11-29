@@ -1803,9 +1803,9 @@ pub fn bubbles_lines(world: &mut crate::world::World, view: Bubbles) {
                 } else if let Some(only) = mode.strip_prefix("music") {
                     let only = only.trim_start_matches(':');
                     [
-                        ("spotify", "https://open.spotify.com/track/0F1G4ssr0RMdm9h0GEbt40"),
-                        ("spotify", "https://open.spotify.com/album/3mlVZ7OTZgKJJAr275tHZX"),
-                        ("spotify", "https://open.spotify.com/playlist/37i9dQZF1FbFyZZpzoqPTf"),
+                        ("spotify-track", "https://open.spotify.com/track/0F1G4ssr0RMdm9h0GEbt40"),
+                        ("spotify-album", "https://open.spotify.com/album/3mlVZ7OTZgKJJAr275tHZX"),
+                        ("spotify-playlist", "https://open.spotify.com/playlist/37i9dQZF1FbFyZZpzoqPTf"),
                         ("apple", "https://music.apple.com/us/album/dreams/594061854?i=594061856"),
                         ("apple", "https://music.apple.com/us/album/1989/1440935467"),
                         (
@@ -1820,7 +1820,7 @@ pub fn bubbles_lines(world: &mut crate::world::World, view: Bubbles) {
                         ("soundcloud", "https://soundcloud.com/erasedtapes/olafur-arnalds-poland"),
                     ]
                     .into_iter()
-                    .filter(|(provider, _)| only.is_empty() || *provider == only)
+                    .filter(|(sample, _)| only.is_empty() || *sample == only || (only == "spotify" && sample.starts_with("spotify-")))
                     .enumerate()
                     .map(|(i, (_, url))| line(ago(12 - i as u64), name, friend, ChatKind::Im, url))
                     .collect()
