@@ -1,4 +1,5 @@
 Area	Message ID	Matching preview locales	Locale count	English text to review
+Preferences	ui-options-dlss-dlaa	cs, da, fi, he, id, ms, nl, ro, sv, ta, ur, vi	12	DLAA (100%)
 Preferences	ui-options-customize-animation	da, fi, fil, id, ms, nl, ro, sv, vi	9	A-Pose
 Chat	ui-chat-emoji	da, fi, fil, id, ms, nl, ro, sv	8	Emoji
 Chat	ui-chat-key-ooc	cs, da, fi, id, ms, ro, vi	7	for ((OOC))
@@ -6,6 +7,7 @@ Preferences	ui-options-aurora-outfit-gallery-aurora	cs, da, fil, id, nl, ro, sv	
 Preferences	ui-options-proxy	cs, da, fil, id, nl, ro, sv	7	Proxy
 People	radar-col-range-short	cs, da, ms, nl, ro, sv	6	Dist.
 Preferences	ui-options-camera-joint-torso	da, fil, id, ms, nl, sv	6	Torso
+Preferences	ui-options-dlss-reflex	cs, fil, nl, ro, sv, vi	6	Reflex
 Preferences	ui-options-emitter	da, fil, id, ms, nl, sv	6	Emitter
 Preferences	ui-options-rigged-click-animesh	cs, da, fi, id, ms, nl	6	Animesh
 People	people-groups-info	cs, da, fi, nl, sv	5	Info
@@ -36,6 +38,7 @@ Preferences	ui-options-blend-order-fast	cs, da, sv	3	Fast
 Preferences	ui-options-build-flesh	cs, id, ms	3	Flesh
 Preferences	ui-options-build-material	id, ro, sv	3	Material
 Preferences	ui-options-camera-joint-pelvis	id, ms, ro	3	Pelvis
+Preferences	ui-options-dlss-model	cs, da, nl	3	DLSS model
 Preferences	ui-options-dof-focus	cs, nl, ro	3	Focus
 Preferences	ui-options-font	cs, fil, ro	3	Font
 Preferences	ui-options-gifs-rating-relaxed	cs, id, nl	3	Relaxed
@@ -82,11 +85,13 @@ Preferences	ui-options-crosshair-circle	fil, nl	2	Circle
 Preferences	ui-options-crosshair-dot	da, fil	2	Dot
 Preferences	ui-options-direct	nl, ro	2	Direct
 Preferences	ui-options-disk-cache	cs, fil	2	Disk cache
+Preferences	ui-options-dlss-rr-model-e	fil, ms	2	E (transformer)
 Preferences	ui-options-dof-focus-camera	nl, vi	2	Camera
 Preferences	ui-options-filter	id, nl	2	Filter
 Preferences	ui-options-floating-text-background-hovered	cs, nl	2	Hovered object
 Preferences	ui-options-font-style-italic	fil, ro	2	Italic
 Preferences	ui-options-freeze-culling	cs, id	2	Freeze culling
+Preferences	ui-options-fsr-fg	cs, fil	2	FSR Frame Generation
 Preferences	ui-options-gifs	he, ur	2	GIFs
 Preferences	ui-options-gifs-rating-strict	cs, ro	2	Strict
 Preferences	ui-options-interface-scale	cs, fil	2	Interface scale
@@ -102,6 +107,7 @@ Preferences	ui-options-night-sky-place-equator	fil, nl	2	Equator
 Preferences	ui-options-night-sky-place-rio	cs, id	2	Rio de Janeiro
 Preferences	ui-options-overlays	id, nl	2	Overlays
 Preferences	ui-options-plugins	da, nl	2	Plugins
+Preferences	ui-options-pointer-look	cs, da	2	Pointer look
 Preferences	ui-options-preset-custom	cs, fil	2	Custom
 Preferences	ui-options-render-scale	cs, fil	2	3D render scale
 Preferences	ui-options-reset-section-title	cs, id	2	Reset ?
@@ -192,6 +198,11 @@ Preferences	ui-options-default	fil	1	(default)
 Preferences	ui-options-disabled	cs	1	Disabled
 Preferences	ui-options-disabled-2	cs	1	Disabled
 Preferences	ui-options-disabled-3	cs	1	Disabled
+Preferences	ui-options-dlss-fg-unavailable-other	vi	1	DLSS frame generation is not available here: NVIDIA's library answered .
+Preferences	ui-options-dlss-install-later	nl	1	Later
+Preferences	ui-options-dlss-model-k	da	1	K (lighter)
+Preferences	ui-options-dlss-reflex-off	cs	1	Off
+Preferences	ui-options-dlss-rr	cs	1	Ray Reconstruction
 Preferences	ui-options-dof-aperture	fil	1	Aperture
 Preferences	ui-options-dof-focal-length	fil	1	Focal length
 Preferences	ui-options-edge-bottom	cs	1	Bottom
@@ -251,6 +262,7 @@ Preferences	ui-options-tab-spelling	nl	1	Spelling
 Preferences	ui-options-tab-startup	cs	1	Startup
 Preferences	ui-options-toggle	cs	1	Toggle
 Preferences	ui-options-tone-mapping	nl	1	Tone mapping
+Preferences	ui-options-touch-look	nl	1	Touch cursor look
 Preferences	ui-options-transparency	fil	1	Transparency
 Preferences	ui-options-url-path	fil	1	URL path
 Preferences	ui-options-web-browser	fil	1	Web browser
