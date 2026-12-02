@@ -15343,6 +15343,14 @@ impl App {
             crate::crash::demo_freeze();
             crate::crash::demo_thread_death();
         }
+        // Android: a first frame that did not present (a slow GPU, the
+        // emulator) asks for the next one itself. Without it the event loop
+        // goes idle and the startup overlay stays until the user touches the
+        // screen.
+        #[cfg(target_os = "android")]
+        if !gfx.shown {
+            gfx.window.request_redraw();
+        }
         if stats.presented && !self.update_acknowledged {
             self.update_acknowledged = true;
             aurora_updater::install::acknowledge_frame();

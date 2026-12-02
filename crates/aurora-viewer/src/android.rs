@@ -786,10 +786,46 @@ fn init_tls_platform_verifier(app: &AndroidApp) {
     }
 }
 
+/// Name of the optional file, in the app's private data folder, that holds
+/// `AURORA_*` variables for this launch (one `KEY=VALUE` per line, `#`
+/// comments). An APK has no shell to set them, so this is how a tester turns
+/// on the demo (`AURORA_DEMO=1`) or another test variable of
+/// docs/TESTING.md: `adb shell run-as <package> sh -c 'echo AURORA_DEMO=1 >
+/// files/aurora-env.txt'`. The folder is private to the app (only a
+/// debuggable build lets `run-as` write it).
+const ENV_FILE: &str = "aurora-env.txt";
+
+/// The `AURORA_*` pairs of an [`ENV_FILE`]: other names, blank lines and
+/// comments are skipped.
+fn parse_env_file(text: &str) -> Vec<(String, String)> {
+    text.lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .filter_map(|line| line.split_once('='))
+        .map(|(key, value)| (key.trim().to_owned(), value.trim().to_owned()))
+        .filter(|(key, _)| key.starts_with("AURORA_") && key.len() > "AURORA_".len())
+        .collect()
+}
+
+/// Applies the [`ENV_FILE`] of `dir`, if any. Runs first in `android_main`,
+/// before any thread of the viewer reads the environment.
+fn apply_env_file(dir: &std::path::Path) {
+    let Ok(text) = std::fs::read_to_string(dir.join(ENV_FILE)) else {
+        return;
+    };
+    for (key, value) in parse_env_file(&text) {
+        // SAFETY: called at the very start of `android_main`, before the viewer
+        // starts its threads; nothing else reads or writes the environment yet.
+        unsafe { std::env::set_var(&key, &value) };
+        eprintln!("{ENV_FILE}: {key}={value}");
+    }
+}
+
 #[unsafe(no_mangle)]
 pub fn android_main(app: AndroidApp) {
     if let Some(dir) = app.internal_data_path().or_else(|| app.external_data_path()) {
         let _ = std::fs::create_dir_all(&dir);
+        apply_env_file(&dir);
         let _ = DATA_DIR.set(dir);
     }
     let _ = ANDROID_APP.set(app.clone());
