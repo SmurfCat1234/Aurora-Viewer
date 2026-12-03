@@ -143,11 +143,9 @@ impl Making {
         flags: wgpu::AccelerationStructureFlags,
         sizes: wgpu::BlasGeometrySizeDescriptors,
     ) -> Option<wgpu::Blas> {
-        let desc = wgpu::CreateBlasDescriptor {
-            label: Some(label),
-            flags,
-            update_mode: wgpu::AccelerationStructureUpdateMode::Build,
-        };
+        // a level that may be updated from its last build (refit) has
+        // `ALLOW_UPDATE` in its flags
+        let desc = wgpu::CreateBlasDescriptor { label: Some(label), flags };
         self.make(label, Instant::now(), || crate::gpu_alloc::try_blas(device, &desc, sizes))
     }
 
@@ -157,7 +155,6 @@ impl Making {
             label: Some(label),
             max_instances,
             flags: wgpu::AccelerationStructureFlags::PREFER_FAST_TRACE,
-            update_mode: wgpu::AccelerationStructureUpdateMode::Build,
         };
         self.make(label, Instant::now(), || crate::gpu_alloc::try_tlas(device, &desc))
     }
@@ -200,7 +197,7 @@ pub(crate) fn level_bytes(
     device: &wgpu::Device,
     flags: wgpu::AccelerationStructureFlags,
     sizes: &[wgpu::BlasTriangleGeometrySizeDescriptor],
-) -> Option<(u64, u64)> {
+) -> Option<(u64, u64, u64)> {
     use wgpu::hal::Device as _;
     // SAFETY: the hal device is only borrowed for this size query, which
     // reads the descriptors and touches no GPU memory.
@@ -228,7 +225,7 @@ pub(crate) fn level_bytes(
             flags: flags - wgpu::AccelerationStructureFlags::USE_TRANSFORM,
         })
     };
-    Some((got.acceleration_structure_size, got.build_scratch_size))
+    Some((got.acceleration_structure_size, got.build_scratch_size, got.update_scratch_size))
 }
 
 /// [`level_bytes`]: Metal's sizes are not asked (no Vulkan on macOS).
@@ -237,7 +234,7 @@ pub(crate) fn level_bytes(
     _device: &wgpu::Device,
     _flags: wgpu::AccelerationStructureFlags,
     _sizes: &[wgpu::BlasTriangleGeometrySizeDescriptor],
-) -> Option<(u64, u64)> {
+) -> Option<(u64, u64, u64)> {
     None
 }
 

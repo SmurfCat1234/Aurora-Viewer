@@ -143,7 +143,6 @@ fn scene(device: &wgpu::Device, queue: &wgpu::Queue, instances: &[(bool, bool, w
             &wgpu::CreateBlasDescriptor {
                 label: Some(label),
                 flags: wgpu::AccelerationStructureFlags::PREFER_FAST_TRACE,
-                update_mode: wgpu::AccelerationStructureUpdateMode::Build,
             },
             wgpu::BlasGeometrySizeDescriptors::Triangles {
                 descriptors: vec![size.clone()],
@@ -156,7 +155,6 @@ fn scene(device: &wgpu::Device, queue: &wgpu::Queue, instances: &[(bool, bool, w
         label: Some("rt flags tlas"),
         max_instances: instances.len() as u32,
         flags: wgpu::AccelerationStructureFlags::PREFER_FAST_TRACE,
-        update_mode: wgpu::AccelerationStructureUpdateMode::Build,
     });
     for (i, &(non_opaque, mirrored, flags)) in instances.iter().enumerate() {
         let sx = if mirrored { -1.0 } else { 1.0 };
@@ -176,6 +174,7 @@ fn scene(device: &wgpu::Device, queue: &wgpu::Queue, instances: &[(bool, bool, w
             transform_buffer: None,
             transform_buffer_offset: None,
         }]),
+        mode: wgpu::AccelerationStructureBuildMode::Build,
     };
     let mut encoder = device.create_command_encoder(&Default::default());
     encoder.build_acceleration_structures([&entry(&opaque, &opaque_size), &entry(&masked, &masked_size)], [&tlas]);

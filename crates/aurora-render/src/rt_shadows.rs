@@ -2217,6 +2217,9 @@ struct Memory {
     scratch: u64,
     scratch_most: u64,
     frames: u64,
+    /// The levels built, and those of them updated ([`refit_run`]).
+    builds: u64,
+    refits: u64,
 }
 
 /// A skeleton's bottom level: a geometry per face, so a hit's geometry index
@@ -2228,9 +2231,13 @@ struct Level {
     records: Vec<u32>,
     sizes: Vec<wgpu::BlasTriangleGeometrySizeDescriptor>,
     used: u64,
-    /// Its bytes and the scratch of each build (`rt_levels::level_bytes`),
-    /// measured with `AURORA_PROFILE` only.
-    bytes: (u64, u64),
+    /// Its bytes and the scratch of a build and of an update
+    /// (`rt_levels::level_bytes`), measured with `AURORA_PROFILE` only.
+    bytes: (u64, u64, u64),
+    /// The updates since its last build ([`refit_run`]), `u32::MAX` before
+    /// its first, and whether this frame's build is one.
+    refits: u32,
+    update: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -3538,7 +3545,7 @@ impl Poser {
                     (m.made, m.made_bytes, m.largest) = (m.made + 1, m.made_bytes + bytes.0, m.largest.max(bytes.0));
                     bytes
                 }
-                None => (0, 0),
+                None => (0, 0, 0),
             };
             let before = self.levels.insert(
                 group.key,
@@ -3549,6 +3556,8 @@ impl Poser {
                     sizes,
                     used: frame,
                     bytes,
+                    refits: u32::MAX,
+                    update: false,
                 },
             );
             self.retired.extend(before.map(|l| (frame, l.blas)));
@@ -3639,6 +3648,18 @@ impl Poser {
                 };
             }
         }
+        // each level built this frame: an update while its run lasts, then a
+        // build anew ([`refit_run`]). Only when it is built (posed vertices
+        // to build from): wgpu refuses an update with no build before it.
+        let run = if self.vertices.is_some() { refit_run() } else { 0 };
+        let mut refits = 0;
+        for &(g, _) in self.offsets.iter().filter(|_| self.vertices.is_some()) {
+            if let Some(level) = self.levels.get_mut(&faces.groups[g].key) {
+                level.update = level.refits < run;
+                level.refits = if level.update { level.refits + 1 } else { 0 };
+                refits += u64::from(level.update);
+            }
+        }
         let entries: Vec<wgpu::BlasBuildEntry<'_>> = match self.vertices.as_ref() {
             Some(buffer) => self
                 .offsets
@@ -3667,6 +3688,11 @@ impl Poser {
                     Some(wgpu::BlasBuildEntry {
                         blas: &level.blas,
                         geometry: wgpu::BlasGeometries::TriangleGeometries(geometries),
+                        mode: if level.update {
+                            wgpu::AccelerationStructureBuildMode::Update
+                        } else {
+                            wgpu::AccelerationStructureBuildMode::Build
+                        },
                     })
                 })
                 .collect(),
@@ -3680,9 +3706,10 @@ impl Poser {
                 .offsets
                 .iter()
                 .filter_map(|&(g, _)| self.levels.get(&faces.groups[g].key))
-                .map(|l| l.bytes.1)
+                .map(|l| if l.update { l.bytes.2 } else { l.bytes.1 })
                 .sum();
             (m.scratch, m.scratch_most, m.frames) = (m.scratch + scratch, m.scratch_most.max(scratch), m.frames + 1);
+            (m.builds, m.refits) = (m.builds + built as u64, m.refits + refits);
         }
         self.placed = placed;
         self.movers = movers.len();
@@ -4204,13 +4231,15 @@ impl RtShadows {
                 if let Some(m) = self.poser.memory.as_mut().map(std::mem::take) {
                     const MB: f64 = (1 << 20) as f64;
                     log::info!(
-                        "rt shadows memory: {} skeletons' levels made ({:.0} MB, the largest {:.0} MB); their builds' scratch {:.0} MB in {} frames, {:.0} MB at most in one",
+                        "rt shadows memory: {} skeletons' levels made ({:.0} MB, the largest {:.0} MB); their builds' scratch {:.0} MB in {} frames, {:.0} MB at most in one; {} of their {} builds updates",
                         m.made,
                         m.made_bytes as f64 / MB,
                         m.largest as f64 / MB,
                         m.scratch as f64 / MB,
                         m.frames,
                         m.scratch_most as f64 / MB,
+                        m.refits,
+                        m.builds,
                     );
                 }
             }
@@ -4572,6 +4601,7 @@ impl RtShadows {
                     transform_buffer: None,
                     transform_buffer_offset: None,
                 }]),
+                mode: wgpu::AccelerationStructureBuildMode::Build,
             })
             .chain(baked.iter().filter_map(|(_, offset, sizes, blas)| {
                 let buffer = self.poser.vertices.as_ref()?;
@@ -4596,6 +4626,7 @@ impl RtShadows {
                 Some(wgpu::BlasBuildEntry {
                     blas,
                     geometry: wgpu::BlasGeometries::TriangleGeometries(geometries),
+                    mode: wgpu::AccelerationStructureBuildMode::Build,
                 })
             }))
             .collect();
@@ -5749,7 +5780,34 @@ pub(crate) fn forced_tuning(tuning: crate::RtTuning) -> crate::RtTuning {
 /// triangles either way: the picture does not change.
 fn posed_build_flags() -> wgpu::AccelerationStructureFlags {
     static FLAGS: OnceLock<wgpu::AccelerationStructureFlags> = OnceLock::new();
-    *FLAGS.get_or_init(|| posed_build_named(std::env::var("AURORA_RT_POSED_BUILD").ok().as_deref()))
+    *FLAGS.get_or_init(|| {
+        let flags = posed_build_named(std::env::var("AURORA_RT_POSED_BUILD").ok().as_deref());
+        if refit_run() > 0 {
+            flags | wgpu::AccelerationStructureFlags::ALLOW_UPDATE
+        } else {
+            flags
+        }
+    })
+}
+
+/// How many builds in a row a skeleton's level is updated from its last
+/// build (a refit: Vulkan's `MODE_UPDATE`, DX12's `PERFORM_UPDATE`) before it
+/// is built anew. An update moves the level's boxes with the posed vertices
+/// instead of sorting its triangles again: a fraction of a build's time, and
+/// a scratch a fraction of a build's. The boxes of a pose far from the one
+/// the level was built for overlap more, and the level traces more slowly:
+/// it is built anew after [`REFIT_RUN`] updates.
+const REFIT_RUN: u32 = 30;
+
+/// [`REFIT_RUN`], or `AURORA_RT_REFIT=<n>` (0: built anew every time).
+fn refit_run() -> u32 {
+    static RUN: OnceLock<u32> = OnceLock::new();
+    *RUN.get_or_init(|| {
+        std::env::var("AURORA_RT_REFIT")
+            .ok()
+            .and_then(|v| v.trim().parse().ok())
+            .unwrap_or(REFIT_RUN)
+    })
 }
 
 /// [`posed_build_flags`] from the variable's value: `trace` the fast
