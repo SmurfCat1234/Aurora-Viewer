@@ -1298,16 +1298,22 @@ struct Pipelines {
     /// `Exact`: every blended face once, lit and filed in the front of its
     /// pixels (`fs_blend_once`), into the targets of the haze.
     blend_once: SidedPipelines,
+    blend_once_old: Option<SidedPipelines>,
+    blend_once_bench: Vec<SidedPipelines>,
     /// `Exact`, between runs of blended faces: the cut of each pixel into
     /// the depth of the pass (`fs_blend_cut`).
     blend_cut: wgpu::RenderPipeline,
+    blend_cut_old: Option<wgpu::RenderPipeline>,
     /// `Exact`, over the screen: the light of the blended fragments over
     /// what is drawn (`fs_blend_over`), then their glow (`fs_blend_glow`).
     blend_over: wgpu::RenderPipeline,
+    blend_over_old: Option<wgpu::RenderPipeline>,
     blend_glow: wgpu::RenderPipeline,
+    blend_glow_old: Option<wgpu::RenderPipeline>,
     /// The two in one draw (`fs_blend_both`), where the device blends from
     /// two sources.
     blend_both: Option<wgpu::RenderPipeline>,
+    blend_both_old: Option<wgpu::RenderPipeline>,
     /// The blended faces under the water (`DrawLists::blend_under_water`):
     /// their colour, which writes no depth, then their depth into the
     /// single-sampled scene depth and, with MSAA, the multisampled one.
@@ -1519,6 +1525,8 @@ struct GpuTimer {
     /// so their timestamps alone cannot tell.
     slot_st: [std::cell::Cell<bool>; 3],
     compare: PrepassCompare,
+    slot_blend_variant: [std::cell::Cell<u8>; 3],
+    blend_compare: BlendCompare,
     /// DLSS frame generation's GPU work, after the frame's last timestamp
     /// (its copies, the generation, the interface mix and the copies for
     /// sl-ngx's presenter; on Windows what the viewer submits before
@@ -1578,6 +1586,39 @@ impl PrepassCompare {
             self.frames.clear();
             self.prepass = prepass;
             // the first frames after a switch are not at their steady cost
+            self.skip = 8;
+        }
+        if self.skip > 0 {
+            self.skip -= 1;
+        } else {
+            self.frames.push(times);
+        }
+    }
+}
+
+#[derive(Default)]
+struct BlendCompare {
+    variant: u8,
+    skip: u32,
+    frames: Vec<[f32; COMPARE_KEYS.len()]>,
+}
+
+impl BlendCompare {
+    fn add(&mut self, variant: u8, times: [f32; COMPARE_KEYS.len()]) {
+        if variant != self.variant {
+            let n = self.frames.len();
+            if n >= 12 {
+                let name = blend_variant_name(self.variant);
+                let mut line = format!("variant={name} frames={n}");
+                for (k, key) in COMPARE_KEYS.iter().enumerate() {
+                    let mut v: Vec<f32> = self.frames.iter().map(|f| f[k]).collect();
+                    v.sort_by(f32::total_cmp);
+                    line.push_str(&format!(" {key}={:.3}", v[n / 2]));
+                }
+                log::info!("blend compare: {line}");
+            }
+            self.frames.clear();
+            self.variant = variant;
             self.skip = 8;
         }
         if self.skip > 0 {
@@ -1830,6 +1871,8 @@ impl GpuTimer {
             last_weather: None,
             slot_prepass: Default::default(),
             compare: PrepassCompare::default(),
+            slot_blend_variant: Default::default(),
+            blend_compare: BlendCompare::default(),
             fg_query,
             fg_resolve,
             slot_fg: Default::default(),
@@ -1910,6 +1953,13 @@ impl GpuTimer {
                                 times[1..1 + e.len()].copy_from_slice(&e);
                                 times[1 + e.len()..].copy_from_slice(&d);
                                 self.compare.add(self.slot_prepass[slot].get(), times);
+                            }
+                            if blend_compare_active() {
+                                let mut times = [0.0; COMPARE_KEYS.len()];
+                                times[0] = ms(0, 1);
+                                times[1..1 + e.len()].copy_from_slice(&e);
+                                times[1 + e.len()..].copy_from_slice(&d);
+                                self.blend_compare.add(self.slot_blend_variant[slot].get(), times);
                             }
                         }
                     }
@@ -2013,6 +2063,40 @@ mod mask_depth_tests {
 fn reflect_late_mask() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var("AURORA_REFLECT_LATE_MASK").is_ok_and(|v| v.trim() == "1"))
+}
+
+fn blend_bench_mode() -> &'static str {
+    static MODE: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    MODE.get_or_init(|| std::env::var("AURORA_BLEND_BENCH").unwrap_or_default().trim().to_ascii_lowercase())
+        .as_str()
+}
+
+fn blend_compare_active() -> bool {
+    matches!(blend_bench_mode(), "cycle" | "alt")
+}
+
+fn blend_variant_now() -> u8 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    let start = *START.get_or_init(std::time::Instant::now);
+    match blend_bench_mode() {
+        "0" | "today" => 0,
+        "alt" => if (start.elapsed().as_millis() / 1500).is_multiple_of(3) { 0 } else { 7 },
+        "cycle" => ((start.elapsed().as_millis() / 2000) % 8) as u8,
+        _ => 7,
+    }
+}
+
+fn blend_variant_name(v: u8) -> &'static str {
+    match v {
+        0 => "today",
+        1 => "runs48",
+        2 => "fast_cut",
+        3 => "fast_compose",
+        4 => "early_alpha",
+        5 => "fast_shade",
+        6 => "fast_page",
+        _ => "all",
+    }
 }
 
 /// AURORA_MSAA_PREPASS: what the scene pass starts from with MSAA.
@@ -6677,35 +6761,60 @@ impl Backend {
             operation: wgpu::BlendOperation::Add,
         };
         let haze_blend = crate::blend_exact::once_blend();
-        let blend_once = order_sided(PipeDesc {
-            blend: Some(haze_blend),
-            write_mask: wgpu::ColorWrites::ALL,
-            format: Some(crate::blend_exact::HAZE_FORMAT),
-            range: Some((Some(crate::blend_exact::range_blend()), wgpu::ColorWrites::ALL)),
-            samples: 1,
-            depth_write: false,
-            depth_compare: static_compare,
-            constants: &[("WATER_CLIP", 1.0)],
-            ..base("blend once", "vs_main", "fs_blend_once")
-        });
-        let blend_cut = batch.add(
-            &module,
-            &vis_layout,
-            PipeDesc {
-                vb: Vb::None,
-                cull: None,
-                blend: None,
-                write_mask: wgpu::ColorWrites::empty(),
+        let make_once = |early: f64, shade: f64, page: f64| {
+            order_sided(PipeDesc {
+                blend: Some(haze_blend),
+                write_mask: wgpu::ColorWrites::ALL,
                 format: Some(crate::blend_exact::HAZE_FORMAT),
-                range: Some((None, wgpu::ColorWrites::empty())),
+                range: Some((Some(crate::blend_exact::range_blend()), wgpu::ColorWrites::ALL)),
                 samples: 1,
-                depth_write: true,
-                depth_compare: wgpu::CompareFunction::Greater,
-                ..base("blend cut", "vs_sky", "fs_blend_cut")
-            },
-        );
+                depth_write: false,
+                depth_compare: static_compare,
+                constants: &[
+                    ("WATER_CLIP", 1.0),
+                    ("BLEND_EARLY_ALPHA", early),
+                    ("BLEND_FAST_SHADE", shade),
+                    ("BLEND_FAST_PAGE", page),
+                ],
+                ..base("blend once", "vs_main", "fs_blend_once")
+            })
+        };
+        let need_old = !blend_bench_mode().is_empty();
+        let need_cycle = blend_bench_mode() == "cycle";
+        let blend_once = make_once(1.0, 1.0, 1.0);
+        let blend_once_old = need_old.then(|| make_once(0.0, 0.0, 0.0));
+        let blend_once_bench = if need_cycle {
+            vec![
+                make_once(1.0, 0.0, 0.0), // 4: early_alpha only
+                make_once(0.0, 1.0, 0.0), // 5: fast_shade only
+                make_once(0.0, 0.0, 1.0), // 6: fast_page only
+            ]
+        } else {
+            Vec::new()
+        };
+        let make_cut = |fast: f64| {
+            batch.add(
+                &module,
+                &vis_layout,
+                PipeDesc {
+                    vb: Vb::None,
+                    cull: None,
+                    blend: None,
+                    write_mask: wgpu::ColorWrites::empty(),
+                    format: Some(crate::blend_exact::HAZE_FORMAT),
+                    range: Some((None, wgpu::ColorWrites::empty())),
+                    samples: 1,
+                    depth_write: true,
+                    depth_compare: wgpu::CompareFunction::Greater,
+                    constants: &[("BLEND_FAST_CUT", fast)],
+                    ..base("blend cut", "vs_sky", "fs_blend_cut")
+                },
+            )
+        };
+        let blend_cut = make_cut(1.0);
+        let blend_cut_old = need_old.then(|| make_cut(0.0));
         // over the screen, whatever the depth
-        let screen = |label: &'static str, fs: &'static str, blend: wgpu::BlendState, write_mask: wgpu::ColorWrites| {
+        let screen = |label: &'static str, fs: &'static str, blend: wgpu::BlendState, write_mask: wgpu::ColorWrites, fast: f64| {
             batch.add(
                 &module,
                 &exact_layout,
@@ -6716,6 +6825,7 @@ impl Backend {
                     write_mask,
                     depth_write: false,
                     depth_compare: wgpu::CompareFunction::Always,
+                    constants: &[("BLEND_FAST_COMPOSE", fast)],
                     ..base(label, "vs_sky", fs)
                 },
             )
@@ -6734,15 +6844,28 @@ impl Backend {
                 operation: wgpu::BlendOperation::Add,
             },
         };
-        let blend_over = screen("blend over", "fs_blend_over", over, wgpu::ColorWrites::ALL);
+        let blend_over = screen("blend over", "fs_blend_over", over, wgpu::ColorWrites::ALL, 1.0);
+        let blend_over_old = need_old.then(|| screen("blend over old", "fs_blend_over", over, wgpu::ColorWrites::ALL, 0.0));
         let summed = wgpu::BlendState { color: add, alpha: add };
-        let blend_glow = screen("blend glow", "fs_blend_glow", summed, wgpu::ColorWrites::ALPHA);
-        let blend_both = device.features().contains(crate::blend_exact::TWO_SOURCES).then(|| {
+        let blend_glow = screen("blend glow", "fs_blend_glow", summed, wgpu::ColorWrites::ALPHA, 1.0);
+        let blend_glow_old = need_old.then(|| screen("blend glow old", "fs_blend_glow", summed, wgpu::ColorWrites::ALPHA, 0.0));
+        let has_two = device.features().contains(crate::blend_exact::TWO_SOURCES);
+        let blend_both = has_two.then(|| {
             screen(
                 "blend both",
                 "fs_blend_both",
                 crate::blend_exact::both_blend(),
                 wgpu::ColorWrites::ALL,
+                1.0,
+            )
+        });
+        let blend_both_old = (has_two && need_old).then(|| {
+            screen(
+                "blend both old",
+                "fs_blend_both",
+                crate::blend_exact::both_blend(),
+                wgpu::ColorWrites::ALL,
+                0.0,
             )
         });
         let particles = pipe(PipeDesc {
@@ -7642,10 +7765,16 @@ impl Backend {
             blend_depth_fringe: blend_depth_fringe.resolve(&mut done),
             blend_depth_fringe_depth: blend_depth_fringe_depth.resolve(&mut done),
             blend_once: blend_once.resolve(&mut done),
+            blend_once_old: blend_once_old.map(|p| p.resolve(&mut done)),
+            blend_once_bench: blend_once_bench.into_iter().map(|p| p.resolve(&mut done)).collect(),
             blend_cut: blend_cut.resolve(&mut done),
+            blend_cut_old: blend_cut_old.map(|p| p.resolve(&mut done)),
             blend_over: blend_over.resolve(&mut done),
+            blend_over_old: blend_over_old.map(|p| p.resolve(&mut done)),
             blend_glow: blend_glow.resolve(&mut done),
+            blend_glow_old: blend_glow_old.map(|p| p.resolve(&mut done)),
             blend_both: blend_both.resolve(&mut done),
+            blend_both_old: blend_both_old.map(|p| p.resolve(&mut done)),
             blend_under: blend_under.resolve(&mut done),
             blend_under_depth_ss: blend_under_depth_ss.resolve(&mut done),
             blend_under_depth_msaa: blend_under_depth_msaa.resolve(&mut done),
@@ -15911,6 +16040,10 @@ impl Backend {
         // `Exact`: every blended face once, lit and filed pixel by pixel,
         // into the targets of the haze, against the depth of the opaque
         // scene
+        let b_variant = blend_variant_now();
+        if let (Some(t), Some(slot)) = (&self.timer, timer_slot) {
+            t.slot_blend_variant[slot].set(b_variant);
+        }
         if let Some(order) = exact {
             let t = &self.targets;
             order.set_faint(&self.queue, lists.blend_precision.faint());
@@ -15953,16 +16086,35 @@ impl Backend {
                 // of each pixel goes into the depth, and what lies under it
                 // in the next runs is left out before its shader
                 let stride = std::mem::size_of::<DrawIndexedIndirect>() as u64;
+                let run_ends = if matches!(b_variant, 1 | 7) {
+                    crate::blend_exact::runs(bn)
+                } else {
+                    crate::blend_exact::runs_legacy(bn)
+                };
+                let cut_pipe = if matches!(b_variant, 2 | 7) {
+                    &self.pipelines.blend_cut
+                } else {
+                    self.pipelines.blend_cut_old.as_ref().unwrap_or(&self.pipelines.blend_cut)
+                };
+                let once_pipe = match b_variant {
+                    7 => &self.pipelines.blend_once,
+                    4..=6 => self
+                        .pipelines
+                        .blend_once_bench
+                        .get((b_variant - 4) as usize)
+                        .unwrap_or(&self.pipelines.blend_once),
+                    _ => self.pipelines.blend_once_old.as_ref().unwrap_or(&self.pipelines.blend_once),
+                };
                 let mut from = 0u32;
-                for to in crate::blend_exact::runs(bn) {
+                for to in run_ends {
                     if from > 0 {
-                        pass.set_pipeline(&self.pipelines.blend_cut);
+                        pass.set_pipeline(cut_pipe);
                         pass.draw(0..3, 0..1);
                         calls.set(calls.get() + 1);
                     }
                     draw_sided(
                         &mut pass,
-                        &self.pipelines.blend_once,
+                        once_pipe,
                         (b0 + u64::from(from) * stride, to - from),
                         from,
                     );
@@ -16104,16 +16256,32 @@ impl Backend {
             if let Some(order) = exact {
                 // the fronts sorted and laid over what is drawn
                 pass.set_bind_group(3, &order.read, &[]);
-                if let Some(both) = self.pipelines.blend_both.as_ref().filter(|_| exact_glow) {
+                let fast_comp = matches!(b_variant, 3 | 7);
+                let both_choice = if fast_comp {
+                    self.pipelines.blend_both.as_ref()
+                } else {
+                    self.pipelines.blend_both_old.as_ref().or(self.pipelines.blend_both.as_ref())
+                };
+                let over_choice = if fast_comp {
+                    &self.pipelines.blend_over
+                } else {
+                    self.pipelines.blend_over_old.as_ref().unwrap_or(&self.pipelines.blend_over)
+                };
+                let glow_choice = if fast_comp {
+                    &self.pipelines.blend_glow
+                } else {
+                    self.pipelines.blend_glow_old.as_ref().unwrap_or(&self.pipelines.blend_glow)
+                };
+                if let Some(both) = both_choice.filter(|_| exact_glow) {
                     pass.set_pipeline(both);
                     pass.draw(0..3, 0..1);
                     calls.set(calls.get() + 1);
                 } else {
-                    pass.set_pipeline(&self.pipelines.blend_over);
+                    pass.set_pipeline(over_choice);
                     pass.draw(0..3, 0..1);
                     calls.set(calls.get() + 1);
                     if exact_glow {
-                        pass.set_pipeline(&self.pipelines.blend_glow);
+                        pass.set_pipeline(glow_choice);
                         pass.draw(0..3, 0..1);
                         calls.set(calls.get() + 1);
                     }

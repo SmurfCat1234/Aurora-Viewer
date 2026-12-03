@@ -387,6 +387,7 @@ fn shader_source() -> String {
         "blend_word",
         "blend_kept",
         "blend_walk",
+        "blend_walk_own",
         "blend_compose",
         "fs_blend_over",
         "fs_blend_glow",
@@ -422,6 +423,21 @@ struct Surface {{alpha:f32,color:vec3<f32>}};
 fn portal_surface(r:DrawRecord,uv:vec2<f32>,aa:f32)->Surface {{return Surface(1.0,vec3<f32>(1.0));}}
 fn apply_fog(c:vec3<f32>,p:vec3<f32>)->vec3<f32> {{return c;}}
 fn eval_material(v:VsOut,front:bool)->Material {{return Material(records[v.record].base_color);}}
+fn eval_blend_material(v:VsOut,front:bool,rez:f32,head:u32,key:u32)->Material {{
+    let rec=records[v.record];
+    let raw_a=rec.base_color.a;
+    let masked=(rec.flags.x&FLAG_ALPHA_MASK)!=0u && raw_a<rec.params.w;
+    let may_glow=(rec.rez.y&0xffu)!=0u || (rec.emissive.w>0.0 && raw_a>=0.0);
+    let empty=masked || (raw_a*rez<0.004 && !may_glow && rec.params.y<=0.0);
+    var under_cut=false;
+    if (empty) {{ discard; }} else {{
+        under_cut=key<(atomicLoad(&blend_front[head+BLEND_HEAD_CUT])&0xffffff00u);
+        if (under_cut) {{ discard; }}
+    }}
+    var m=Material(rec.base_color);
+    if (empty || under_cut) {{ m.color.a=-1.0; }}
+    return m;
+}}
 fn legacy_may_glare(r:DrawRecord,m:Material,p:vec3<f32>,at:vec2<f32>)->bool {{return false;}}
 fn shade_material(v:VsOut,m:Material)->Shaded {{return Shaded(m.color);}}
 fn rez_alpha(r:DrawRecord,v:VsOut)->f32 {{return 1.0;}}

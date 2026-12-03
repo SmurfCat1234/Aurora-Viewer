@@ -2721,6 +2721,7 @@ fn mirror_tap(world_pos: vec3<f32>, r: vec3<f32>, gloss: f32) -> vec4<f32> {
 // projectors), for water_scene_lit. Returned aside rather than worked out
 // again: a second walk of the lights costs as much as the first.
 var<private> shade_pbr_local: vec3<f32> = vec3<f32>(0.0);
+var<private> fast_legacy_shade: bool = true;
 
 fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>,
              world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, legacy: bool) -> vec3<f32> {
@@ -2781,6 +2782,26 @@ fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: 
     let hemi = mix(mix(frame.ground_color.rgb, frame.sky_horizon.rgb, clamp(up * 2.0, 0.0, 1.0)),
                    frame.sky_zenith.rgb, clamp(up * 2.0 - 1.0, 0.0, 1.0));
     var amb = hemi;
+    if (legacy && fast_legacy_shade) {
+        if (probes_on()) {
+            let s = sample_probes_pair(
+                probe_point(world_pos, n),
+                frag,
+                ProbeLookup(n, 0.0, true),
+                ProbeLookup(n, 0.0, false),
+                false,
+                true,
+                hemi,
+            );
+            if (s.a.w > 0.0) {
+                amb = s.a.rgb * probe_pass_ambiance();
+            }
+        }
+        let sky = screen_sky(frag);
+        col += diffuse_color * amb * ao * mat_ao * sky;
+        col += diffuse_color * screen_indirect(frag) * mat_ao;
+        return col;
+    }
     let r = reflect(-v, n);
     var env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness);
     // with GTAO, the occlusion of the reflected ray instead of the ambient one

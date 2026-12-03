@@ -37,14 +37,16 @@ const TEX_STRING: Uuid = Uuid::from_u128(0xDE40_7E10_0000_0000_0000_0000_0000_00
 
 const TINTS: [[f32; 3]; 4] = [[1.0, 0.96, 0.9], [1.0, 0.82, 0.86], [0.84, 0.9, 1.0], [0.88, 1.0, 0.86]];
 
-/// Curtains and strings asked for, and the meters between two curtains.
-fn counts() -> Option<(u32, u32, f32)> {
+/// Curtains and strings asked for, the meters between two curtains, and an
+/// optional sheer alpha (1..=255) for see-through stacks (#5563).
+fn counts() -> Option<(u32, u32, f32, Option<u8>)> {
     let v = std::env::var("AURORA_DEMO_VEILS").ok()?;
     let mut parts = v.split(',').map(|p| p.trim().parse::<u32>().ok());
     let curtains = parts.next().flatten().unwrap_or(40).clamp(1, 400);
     let strings = parts.next().flatten().unwrap_or(curtains).min(2000);
     let gap = parts.next().flatten().unwrap_or(100).clamp(5, 1000) as f32 / 100.0;
-    Some((curtains, strings, gap))
+    let sheer = parts.next().flatten().map(|a| a.clamp(1, 255) as u8);
+    Some((curtains, strings, gap, sheer))
 }
 
 fn hung(id: u32, pos: Vec3, rot: Quat, scale: Vec3, texture: Uuid, color: [f32; 4], glow: f32) -> ObjectUpdate {
@@ -70,7 +72,7 @@ fn hung(id: u32, pos: Vec3, rot: Quat, scale: Vec3, texture: Uuid, color: [f32; 
 }
 
 pub fn events() -> Vec<NetEvent> {
-    let Some((curtains, strings, gap)) = counts() else {
+    let Some((curtains, strings, gap, sheer)) = counts() else {
         return Vec::new();
     };
     let look = Vec3::new(0.8, 0.4, 0.0).normalize();
@@ -87,6 +89,8 @@ pub fn events() -> Vec<NetEvent> {
         Vec3::new(p.x, p.y, ground + up)
     };
     let mut objects = Vec::new();
+    let curtain_tex = if sheer.is_some() { TEX_STRING } else { TEX_LACE };
+    let curtain_alpha = sheer.map_or(1.0, |a| f32::from(a) / 255.0);
     for k in 0..curtains {
         let ahead = 2.5 + k as f32 * gap;
         let tint = TINTS[k as usize % TINTS.len()];
@@ -102,8 +106,8 @@ pub fn events() -> Vec<NetEvent> {
             at(ahead, side, 4.0),
             Quat::from_rotation_z(yaw + turn),
             Vec3::new(0.02, 14.0, 8.0),
-            TEX_LACE,
-            [tint[0], tint[1], tint[2], 1.0],
+            curtain_tex,
+            [tint[0], tint[1], tint[2], curtain_alpha],
             0.0,
         ));
     }

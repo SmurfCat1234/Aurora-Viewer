@@ -57,6 +57,7 @@ override WORLD_LEFT_PICK: bool = false;
 // AURORA_REFLECT_LATE_MASK=1: fs_reflect lights a fragment before its
 // clip plane and alpha mask, as before (A/B only).
 override REFLECT_LATE_MASK: bool = false;
+override BLEND_FAST_SHADE: bool = true;
 
 // Evaluated after skinning/attachment placement, in every surface/depth pass.
 // Outside the actual ellipse, even geometry beyond the plane stays visible.
@@ -1192,8 +1193,12 @@ fn eval_material_base(in: VsOut, front: bool) -> Material {
     portal_clip(records[in.record], in.world_pos);
     rez_fw = fwidth(in.world_pos);
     let rec = records[in.record];
+    return eval_material_with_base(in, front, sample_tex(rec.tex.x, in.uv));
+}
+
+fn eval_material_with_base(in: VsOut, front: bool, base_s: vec4<f32>) -> Material {
+    let rec = records[in.record];
     var m: Material;
-    let base_s = sample_tex(rec.tex.x, in.uv);
     // each map with its own transform (legacy and PBR materials)
     let nrm_s = sample_tex(rec.tex.y, in.uv_n);
     let mr_s = sample_tex(rec.tex.z, in.uv_s);
@@ -1209,11 +1214,16 @@ fn eval_material_base(in: VsOut, front: bool) -> Material {
         m.color = vec4<f32>(srgb_to_linear(base_s.rgb * rec.base_color.rgb), base_s.a * rec.base_color.a);
     }
     m.geo_n = n;
-    m.n = perturb_normal(n, in.world_pos, in.uv_t, in.tangent, in.tangent_sign, front, nrm_s.xyz);
-    if (rec.tex.y == 1u) {
+    if (BLEND_FAST_SHADE && rec.tex.y == 1u) {
         m.n = n;
+        m.occlusion = 0.0;
+    } else {
+        m.n = perturb_normal(n, in.world_pos, in.uv_t, in.tangent, in.tangent_sign, front, nrm_s.xyz);
+        if (rec.tex.y == 1u) {
+            m.n = n;
+        }
+        m.occlusion = normal_map_occlusion(n, m.n, in.world_pos, 1.0 / in.clip.w);
     }
-    m.occlusion = normal_map_occlusion(n, m.n, in.world_pos, 1.0 / in.clip.w);
     // glTF: G = roughness, B = metallic
     m.metallic = clamp(rec.params.y * mr_s.b, 0.0, 1.0);
     m.roughness = clamp(rec.params.z * mr_s.g, 0.03, 1.0);
@@ -1791,6 +1801,7 @@ fn shade(in: VsOut, front: bool) -> Shaded {
 // may be discarded between `eval_material` and this (fs_blend).
 fn shade_material(in: VsOut, m: Material) -> Shaded {
     let rec = records[in.record];
+    fast_legacy_shade = BLEND_FAST_SHADE;
     legacy_glare = 0.0;
     legacy_nan = false;
     surface_occlusion = m.occlusion;
@@ -1878,13 +1889,20 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         hazed = classic;
     } else if (classic) {
         let v = normalize(frame.camera_pos.xyz - in.world_pos);
+        let legacy = (rec.flags.x & FLAG_PBR) == 0u;
+        let skip_sh = BLEND_FAST_SHADE && legacy && m.legacy_spec.a <= 0.0 && m.legacy_env <= 0.0
+            && (dot(m.n, frame.sun_dir.xyz) <= 0.0 || m.unlit >= 1.0);
         // softenLightF: scol = max(shadow, emissive)
-        let sh = max(sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy), m.unlit);
+        var sh = m.unlit;
+        sun_glass = vec3<f32>(1.0);
+        if (!skip_sh) {
+            sh = max(sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy), m.unlit);
+        }
         let a = ll_atmos(in.world_pos - frame.camera_pos.xyz);
         // softenLightF: (sun + sky + specular + environment + emissive) x
         // final_scale, then the local lights pass, then hazeF
         var local: vec3<f32>;
-        if ((rec.flags.x & FLAG_PBR) != 0u) {
+        if (!legacy) {
             col = ll_classic_pbr(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, a);
             local = ll_classic_pbr_local(m.color.rgb, m.metallic, m.roughness, m.n, v, in.world_pos, in.clip.xy);
         } else {
@@ -1900,10 +1918,16 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         hazed = true;
     } else {
         let v = normalize(frame.camera_pos.xyz - in.world_pos);
-        let sh = max(sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy), m.unlit);
         // a sky with a probe ambiance: softenLightF's non-classic branch, a
         // face without a PBR material lit as a legacy one
         let legacy = (rec.flags.x & FLAG_PBR) == 0u;
+        let skip_sh = BLEND_FAST_SHADE && legacy && m.legacy_spec.a <= 0.0 && m.legacy_env <= 0.0
+            && (dot(m.n, normalize(frame.sun_dir.xyz)) <= 0.0 || m.unlit >= 1.0);
+        var sh = m.unlit;
+        sun_glass = vec3<f32>(1.0);
+        if (!skip_sh) {
+            sh = max(sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy), m.unlit);
+        }
         col = shade_pbr(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, legacy) + m.emissive;
         own += shade_pbr_local;
         if (m.legacy_spec.a > 0.0 || m.legacy_env > 0.0 || m.unlit > 0.0) {
@@ -2542,6 +2566,10 @@ const BLEND_FAINT: u32 = 8u;
 // Nor does, alone, a glow of this byte or less (`blend_glow_pack`: under a
 // hundredth of a whole glow).
 const BLEND_FAINT_GLOW: u32 = 16u;
+override BLEND_EARLY_ALPHA: bool = true;
+override BLEND_FAST_CUT: bool = true;
+override BLEND_FAST_COMPOSE: bool = true;
+override BLEND_FAST_PAGE: bool = true;
 // What an opaque fragment stops, in nepers: it lets 1/4096 through, under
 // `BLEND_CULL`.
 const BLEND_OPAQUE: f32 = 8.3;
@@ -2607,7 +2635,7 @@ fn blend_page(head: u32, want: u32, opens: bool) -> u32 {
             }
             return page;
         }
-        if (spare == 0u && atomicLoad(&blend_front[blend_order.pool]) >= blend_order.pages) {
+        if (!BLEND_FAST_PAGE && spare == 0u && atomicLoad(&blend_front[blend_order.pool]) >= blend_order.pages) {
             return 0u;
         }
         if ((have < want || !opens) && waits < BLEND_PAGE_WAITS) {
@@ -2615,6 +2643,9 @@ fn blend_page(head: u32, want: u32, opens: bool) -> u32 {
             continue;
         }
         if (spare == 0u) {
+            if (BLEND_FAST_PAGE && atomicLoad(&blend_front[blend_order.pool]) >= blend_order.pages) {
+                return 0u;
+            }
             let got = atomicAdd(&blend_front[blend_order.pool], 1u) + 1u;
             if (got > blend_order.pages) {
                 return 0u;
@@ -2635,6 +2666,9 @@ fn blend_page(head: u32, want: u32, opens: bool) -> u32 {
         atomicStore(&blend_front[blend_page_at(spare) + BLEND_PAGE_NEXT], word);
         let added = atomicCompareExchangeWeak(&blend_front[head + BLEND_HEAD_PAGE], word, ((have + 1u) << BLEND_LINK_BITS) | spare);
         if (added.exchanged) {
+            if (BLEND_FAST_PAGE && have == want) {
+                return blend_page_at(spare);
+            }
             spare = 0u;
         }
     }
@@ -2758,6 +2792,31 @@ struct BlendOnce {
     @location(1) range: vec4<f32>,
 };
 
+fn eval_blend_material(in: VsOut, front: bool, rez: f32, head: u32, key: u32) -> Material {
+    let rec = records[in.record];
+    portal_clip(rec, in.world_pos);
+    let base_s = sample_tex(rec.tex.x, in.uv);
+    let raw_a = select(base_s.a * rec.base_color.a, rec.base_color.a, (rec.flags.x & FLAG_EMISSIVE_MASK) != 0u);
+    let masked = (rec.flags.x & FLAG_ALPHA_MASK) != 0u && raw_a < rec.params.w;
+    let may_glare = (rec.flags.x & FLAG_LEGACY_MAT) != 0u && (rec.legacy.z > 0.0 || rec.legacy.w > 0.0);
+    let may_glow = (rec.rez.y & 0xffu) != 0u || (rec.emissive.w > 0.0 && ((rec.flags.x & FLAG_PBR) != 0u || base_s.a > 0.0));
+    let empty = masked || (raw_a * rez < 0.004 && !may_glare && !may_glow);
+    var under_cut = false;
+    if (empty) {
+        discard;
+    } else {
+        under_cut = key < (atomicLoad(&blend_front[head + BLEND_HEAD_CUT]) & 0xffffff00u);
+        if (under_cut) {
+            discard;
+        }
+    }
+    var m = avatar_snow_on(eval_material_with_base(in, front, base_s), in);
+    if (empty || under_cut) {
+        m.color.a = -1.0;
+    }
+    return m;
+}
+
 // The one pass of the blended faces. The depth test comes first (`force`):
 // only what the opaque scene leaves visible is lit and filed.
 @fragment
@@ -2784,9 +2843,21 @@ fn fs_blend_once(in: VsOut, @builtin(front_facing) front: bool) -> BlendOnce {
     var a: f32;
     var glare = false;
     let rez = rez_alpha(rec, in);
+    let pixel = blend_pixel(in.clip);
+    let head = pixel * 4u;
+    let place = blend_place(rec, in.clip.z);
+    let key = place << 8u;
     if (portal) {
         let portal_aa = max(length(abs(dx) + abs(dy)) * 2.0 * PORTAL_SURFACE_SCALE, 0.001);
         a = portal_surface(rec, in.uv, portal_aa).alpha;
+    } else if (BLEND_EARLY_ALPHA) {
+        water_clip(in.world_pos);
+        m = eval_blend_material(in, front, rez, head, key);
+        if (m.color.a < 0.0) {
+            return out;
+        }
+        a = m.color.a * rez;
+        glare = m.color.a < 0.004 && legacy_may_glare(rec, m, in.world_pos, in.clip.xy);
     } else {
         water_clip(in.world_pos);
         m = eval_material(in, front);
@@ -2814,11 +2885,7 @@ fn fs_blend_once(in: VsOut, @builtin(front_facing) front: bool) -> BlendOnce {
         // (a glow alone: it stops nothing)
         a8 = 0u;
     }
-    let pixel = blend_pixel(in.clip);
-    let head = pixel * 4u;
-    let place = blend_place(rec, in.clip.z);
-    let key = place << 8u;
-    if (key < atomicLoad(&blend_front[head + BLEND_HEAD_CUT])) {
+    if ((!BLEND_EARLY_ALPHA || portal) && key < (atomicLoad(&blend_front[head + BLEND_HEAD_CUT]) & 0xffffff00u)) {
         // under the cut: nothing of it shows
         discard;
         return out;
@@ -2840,7 +2907,7 @@ fn fs_blend_once(in: VsOut, @builtin(front_facing) front: bool) -> BlendOnce {
     }
     light = blend_finite(light);
     let cover = f32(a8) / 255.0;
-    if (shows && 1.0 - cover < BLEND_CULL && atomicLoad(&blend_front[head + BLEND_HEAD_CUT]) < key) {
+    if (shows && 1.0 - cover < BLEND_CULL && (atomicLoad(&blend_front[head + BLEND_HEAD_CUT]) & 0xffffff00u) < key) {
         // opaque: it hides all that lies under it
         atomicMax(&blend_front[head + BLEND_HEAD_CUT], key);
     }
@@ -2895,9 +2962,81 @@ fn fs_blend_once(in: VsOut, @builtin(front_facing) front: bool) -> BlendOnce {
 
 // The cut of a pixel with pages, raised from `cut` to where its fragments
 // let nothing through (`fs_blend_cut`): those of its own slots and of its
-// newest pages. (Of a pixel with more pages than that, some of its
+// oldest (nearest) pages. (Of a pixel with more pages than that, some of its
 // fragments only: its cut is then no nearer than it should be.)
 fn blend_cut_deep(pixel: u32, head: u32, cut: u32) -> u32 {
+    if (BLEND_FAST_CUT) {
+        var through = 1.0;
+        for (var i = 0u; i < BLEND_SLOTS; i++) {
+            let e = atomicLoad(&blend_front[blend_slot(pixel, i)]);
+            if ((e & 0xffffff00u) > cut) {
+                through *= 1.0 - f32(e & 0xffu) / 255.0;
+            }
+        }
+        var word = atomicLoad(&blend_front[head + BLEND_HEAD_PAGE]);
+        let total = min(word >> BLEND_LINK_BITS, BLEND_CHAIN);
+        let have = min(total, BLEND_PAGES);
+        for (var s = have; s < total; s++) {
+            word = atomicLoad(&blend_front[blend_page_at(word & BLEND_LINK_MASK) + BLEND_PAGE_NEXT]);
+        }
+        let start_word = word;
+        if (through >= BLEND_CULL) {
+            for (var b = 0u; b < have; b++) {
+                let page = blend_page_at(word & BLEND_LINK_MASK);
+                for (var i = 0u; i < BLEND_SLOTS; i++) {
+                    let e = atomicLoad(&blend_front[page + i]);
+                    if ((e & 0xffffff00u) > cut) {
+                        through *= 1.0 - f32(e & 0xffu) / 255.0;
+                    }
+                }
+                if (through < BLEND_CULL) {
+                    break;
+                }
+                word = atomicLoad(&blend_front[page + BLEND_PAGE_NEXT]);
+            }
+        }
+        if (through >= BLEND_CULL) {
+            return cut;
+        }
+        var keys: array<u32, 42>;
+        var n = 0u;
+        for (var i = 0u; i < BLEND_SLOTS; i++) {
+            let e = atomicLoad(&blend_front[blend_slot(pixel, i)]);
+            if ((e & 0xffffff00u) > cut) {
+                keys[n] = e;
+                n++;
+            }
+        }
+        word = start_word;
+        for (var b = 0u; b < have; b++) {
+            let page = blend_page_at(word & BLEND_LINK_MASK);
+            for (var i = 0u; i < BLEND_SLOTS; i++) {
+                let e = atomicLoad(&blend_front[page + i]);
+                if ((e & 0xffffff00u) > cut) {
+                    keys[n] = e;
+                    n++;
+                }
+            }
+            word = atomicLoad(&blend_front[page + BLEND_PAGE_NEXT]);
+        }
+        var t = 1.0;
+        for (var step = 0u; step < n; step++) {
+            var best = 0u;
+            var at = 0u;
+            for (var i = 0u; i < n; i++) {
+                if (keys[i] > best) {
+                    best = keys[i];
+                    at = i;
+                }
+            }
+            keys[at] = 0u;
+            t *= 1.0 - f32(best & 0xffu) / 255.0;
+            if (t < BLEND_CULL) {
+                return max(cut, best & 0xffffff00u);
+            }
+        }
+        return cut;
+    }
     // the places of its fragments, and what they let through together
     var keys: array<u32, 42>;
     var n = 0u;
@@ -2956,9 +3095,67 @@ fn blend_cut_deep(pixel: u32, head: u32, cut: u32) -> u32 {
 fn fs_blend_cut(@builtin(position) clip: vec4<f32>) -> @builtin(frag_depth) f32 {
     let pixel = blend_pixel(clip);
     let head = pixel * 4u;
-    let was = atomicLoad(&blend_front[head + BLEND_HEAD_CUT]);
-    var cut = was;
+    let raw = atomicLoad(&blend_front[head + BLEND_HEAD_CUT]);
     let count = atomicLoad(&blend_front[head + BLEND_HEAD_COUNT]) & BLEND_COUNT_MASK;
+    if (BLEND_FAST_CUT) {
+        if (count == 0u && raw == 0u) {
+            discard;
+            return 0.0;
+        }
+        let stamp = min(count, 254u) + 1u;
+        if (count < 254u && (raw & 0xffu) == stamp) {
+            discard;
+            return 0.0;
+        }
+        let was = raw & 0xffffff00u;
+        var cut = was;
+        if (count > BLEND_SLOTS) {
+            cut = blend_cut_deep(pixel, head, cut);
+        } else if (count > 1u) {
+            var keys: array<u32, 6>;
+            var n = 0u;
+            var through = 1.0;
+            for (var i = 0u; i < count; i++) {
+                let e = atomicLoad(&blend_front[blend_slot(pixel, i)]);
+                if ((e & 0xffffff00u) > cut) {
+                    keys[n] = e;
+                    n++;
+                    through *= 1.0 - f32(e & 0xffu) / 255.0;
+                }
+            }
+            if (through < BLEND_CULL) {
+                var t = 1.0;
+                for (var step = 0u; step < n; step++) {
+                    var best = 0u;
+                    var at = 0u;
+                    for (var i = 0u; i < n; i++) {
+                        if (keys[i] > best) {
+                            best = keys[i];
+                            at = i;
+                        }
+                    }
+                    keys[at] = 0u;
+                    t *= 1.0 - f32(best & 0xffu) / 255.0;
+                    if (t < BLEND_CULL) {
+                        cut = max(cut, best & 0xffffff00u);
+                        break;
+                    }
+                }
+            }
+        }
+        let marked = cut | stamp;
+        if (marked != raw) {
+            atomicStore(&blend_front[head + BLEND_HEAD_CUT], marked);
+        }
+        if (cut == 0u || (cut == was && (raw & 0xffu) != 0u)) {
+            discard;
+            return 0.0;
+        }
+        cut = cut >> 8u;
+        return bitcast<f32>((((cut >> 19u) + 96u) << 23u) | (((cut >> 3u) & 0xffffu) << 7u));
+    }
+    let was = raw & 0xffffff00u;
+    var cut = was;
     if (count > BLEND_SLOTS) {
         cut = blend_cut_deep(pixel, head, cut);
     } else if (count > 1u) {
@@ -3094,21 +3291,37 @@ fn blend_walk(pixel: u32, head: vec4<u32>, mixed: vec4<f32>, range: vec4<f32>, l
     if (own > 4u) {
         more = blend_front_r[2u * pixels + pixel];
     }
-    // its own slots, then its pages from the newest
+    // its own slots, then its pages (oldest/nearest first when within 16 pages
+    // so nearest-first draws append in order without shifting `sorted`)
     var link = head.w;
     let have = link >> BLEND_LINK_BITS;
+    var rev_pages: array<u32, 16>;
+    let use_rev = BLEND_FAST_COMPOSE && have > 1u && have <= 16u;
+    if (use_rev) {
+        var cur = link;
+        for (var p = 0u; p < have; p++) {
+            let pg = blend_page_at(cur & BLEND_LINK_MASK);
+            rev_pages[p] = pg;
+            cur = blend_front_r[(pg >> 2u) + 3u].z;
+        }
+    }
     for (var g = 0u; g <= have; g++) {
         var keys = array<u32, 6>(k.x, k.y, k.z, k.w, more.x, more.y);
         var base = 0u;
         var slots = own;
         if (g != 0u) {
-            let page = blend_page_at(link & BLEND_LINK_MASK);
+            var page = 0u;
+            if (use_rev) {
+                page = rev_pages[have - g];
+            } else {
+                page = blend_page_at(link & BLEND_LINK_MASK);
+                link = blend_front_r[(page >> 2u) + 3u].z;
+            }
             let p0 = blend_front_r[page >> 2u];
             let p1 = blend_front_r[(page >> 2u) + 1u];
             keys = array<u32, 6>(p0.x, p0.y, p0.z, p0.w, p1.x, p1.y);
             base = page;
             slots = BLEND_SLOTS;
-            link = blend_front_r[(page >> 2u) + 3u].z;
         }
         for (var i = 0u; i < slots; i++) {
             let key = keys[i];
@@ -3254,6 +3467,113 @@ fn blend_walk(pixel: u32, head: vec4<u32>, mixed: vec4<f32>, range: vec4<f32>, l
     return out;
 }
 
+// Shallow composition for pixels whose strong fragments fit in their own
+// `BLEND_SLOTS` slots (no pool pages, no tail, no 42-slot scratch arrays).
+fn blend_walk_own(pixel: u32, head: vec4<u32>, mixed: vec4<f32>, range: vec4<f32>, lit: bool) -> BlendPixel {
+    let pixels = blend_order.width * blend_order.height;
+    let under = head.y >> 8u;
+    let own = min(head.x & BLEND_COUNT_MASK, BLEND_SLOTS);
+    let k = blend_front_r[pixels + pixel];
+    var l = vec4<u32>(0u);
+    if (lit) {
+        l = blend_front_r[3u * pixels + pixel];
+    }
+    var more = vec4<u32>(0u);
+    if (own > 4u) {
+        more = blend_front_r[2u * pixels + pixel];
+    }
+    let keys = array<u32, 6>(k.x, k.y, k.z, k.w, more.x, more.y);
+    var sorted: array<u32, 6>;
+    var n = 0u;
+    for (var i = 0u; i < own; i++) {
+        let key = keys[i];
+        let place = key >> 8u;
+        if (key == 0u || place < under) {
+            continue;
+        }
+        let word = (place << 3u) | i;
+        var at = n;
+        for (; at > 0u; at--) {
+            let above = sorted[at - 1u];
+            if (above >= word) {
+                break;
+            }
+            sorted[at] = above;
+        }
+        sorted[at] = word;
+        n++;
+    }
+    let stops = range.w;
+    let step = f32(1u << blend_order.shift);
+    let near = (range.x + 1.0) * step - 1.0;
+    let far = 16777216.0 - (range.y + 1.0) * step;
+    let width = max(near - far, 1.0);
+    var out: BlendPixel;
+    out.light = vec3<f32>(0.0);
+    out.glow = 0.0;
+    var t = 1.0;
+    var shown = 0.0;
+    var done = 0.0;
+    var place = 0xfffffffeu;
+    var tie_t = 1.0;
+    var tie_a = 0.0;
+    var sum = vec3<f32>(0.0);
+    var glow = 0.0;
+    for (var i = 0u; i <= n; i++) {
+        var word = 0u;
+        var here = 0xffffffffu;
+        if (i < n) {
+            word = sorted[i];
+            here = word >> 3u;
+        }
+        if (here != place) {
+            if (i != 0u) {
+                let upto = clamp((near - f32(place)) / width, 0.0, 1.0);
+                shown += t * blend_slab(stops, done, upto);
+                done = upto;
+                let before = t * exp(-stops * upto);
+                out.light += sum * (before * (1.0 - tie_t) / max(tie_a, 1.0e-6));
+                out.glow += glow * before;
+                t *= tie_t;
+                if (t < BLEND_CULL) {
+                    break;
+                }
+            }
+            if (here == 0xffffffffu) {
+                break;
+            }
+            place = here;
+            tie_t = 1.0;
+            tie_a = 0.0;
+            sum = vec3<f32>(0.0);
+            glow = 0.0;
+        }
+        let code = word & 7u;
+        var key = 0u;
+        var packed = 0u;
+        var glow8 = 0u;
+        if (code < 4u) {
+            key = k[code];
+            packed = l[code];
+            glow8 = head.z >> (code * 8u);
+        } else {
+            key = more[code - 4u];
+            packed = more[code - 2u];
+            glow8 = head.x >> (code * 8u - 16u);
+        }
+        let a = f32(key & 0xffu) / 255.0;
+        tie_t *= 1.0 - a;
+        tie_a += a;
+        sum += blend_unpack(packed);
+        glow += blend_glow_unpack(glow8);
+    }
+    shown += t * blend_slab(stops, done, 1.0);
+    out.light += mixed.rgb * shown;
+    out.glow += mixed.a * shown;
+    out.through = t * exp(-stops);
+    return out;
+}
+
 // The blended fragments of the pixel of `clip`, composed. `lit`: with their
 // light (their glow alone otherwise).
 fn blend_compose(clip: vec4<f32>, lit: bool) -> BlendPixel {
@@ -3277,6 +3597,19 @@ fn blend_compose(clip: vec4<f32>, lit: bool) -> BlendPixel {
         // (nothing of it glows)
         return out;
     }
+    if (BLEND_FAST_COMPOSE && count == 1u && !hazy) {
+        let pixels = blend_order.width * blend_order.height;
+        let key = blend_front_r[pixels + pixel].x;
+        if (key != 0u && (key >> 8u) >= (head.y >> 8u)) {
+            let a8 = key & 0xffu;
+            if (lit && a8 != 0u) {
+                out.light = blend_finite(blend_unpack(blend_front_r[3u * pixels + pixel].x));
+            }
+            out.glow = blend_finite1(blend_glow_unpack(head.z));
+            out.through = clamp(1.0 - f32(a8) / 255.0, 0.0, 1.0);
+        }
+        return out;
+    }
     // (the sums of many bright fragments may be more than their target
     // holds: infinite, which times nothing is not a number)
     var mixed = vec4<f32>(0.0);
@@ -3284,7 +3617,21 @@ fn blend_compose(clip: vec4<f32>, lit: bool) -> BlendPixel {
         let summed = textureLoad(blend_haze, vec2<i32>(clip.xy), 0);
         mixed = vec4<f32>(blend_finite(summed.rgb), blend_finite1(summed.a));
     }
-    out = blend_walk(pixel, head, mixed, vec4<f32>(range.xyz, blend_finite1(range.w)), lit);
+    let stops = blend_finite1(range.w);
+    if (BLEND_FAST_COMPOSE && count == 0u) {
+        let shown = blend_slab(stops, 0.0, 1.0);
+        out.light = blend_finite(mixed.rgb * shown);
+        out.glow = blend_finite1(mixed.a * shown);
+        let tr = exp(-stops);
+        out.through = select(clamp(tr, 0.0, 1.0), 1.0, blend_nan(tr));
+        return out;
+    }
+    let most = clamp(blend_order.most, 1u, BLEND_MOST);
+    if (BLEND_FAST_COMPOSE && (head.w >> BLEND_LINK_BITS) == 0u && count <= most) {
+        out = blend_walk_own(pixel, head, mixed, vec4<f32>(range.xyz, stops), lit);
+    } else {
+        out = blend_walk(pixel, head, mixed, vec4<f32>(range.xyz, stops), lit);
+    }
     out.light = blend_finite(out.light);
     out.glow = blend_finite1(out.glow);
     out.through = select(clamp(out.through, 0.0, 1.0), 1.0, blend_nan(out.through));

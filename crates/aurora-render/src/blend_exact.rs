@@ -255,15 +255,38 @@ pub(crate) fn fronts_size(pixels: u64, pages: u64, max_binding: u64) -> Option<u
 }
 
 /// Times the cut of the pixels goes into the depth of the pass of the
-/// blended faces. Each cut is a draw over the screen: three of them, each
-/// run twice the one before, leave out most of what is hidden (2.6 ms of
-/// 28 in a busy region) where a fourth gains nothing more.
+/// blended faces. Each cut is a draw over the screen: three of them leave out
+/// most of what is hidden without adding full-screen passes where nothing is
+/// hidden.
 const CUTS: u32 = 3;
 
+/// Largest first run before the first depth cut: dense foreground stacks
+/// (veils, curtains, fog sheets) establish their opaque cut within the first
+/// few dozen nearest draws instead of waiting until `n / 8` on busy views,
+/// while still keeping at most `CUTS` cuts spaced geometrically up to `n`.
+const FIRST_RUN_MAX: u32 = 48;
+
 /// Ends of the runs of `n` blended faces, nearest first, between which the
-/// cut of the pixels goes into the depth of the pass: each run twice the
-/// one before, the nearest faces being those that hide the most.
+/// cut of the pixels goes into the depth of the pass.
 pub(crate) fn runs(n: u32) -> Vec<u32> {
+    runs_with_first(n, FIRST_RUN_MAX)
+}
+
+pub(crate) fn runs_with_first(n: u32, first_max: u32) -> Vec<u32> {
+    if n <= first_max.saturating_mul(1 << CUTS) {
+        return runs_legacy(n);
+    }
+    let c1 = f64::from(first_max);
+    let r = (f64::from(n) / c1).cbrt();
+    let c2 = (c1 * r).round() as u32;
+    let c3 = (c1 * r * r).round() as u32;
+    let mut ends = vec![first_max, c2, c3, n];
+    ends.dedup();
+    ends
+}
+
+/// Previous `n/8, n/4, n/2, n` schedule (`AURORA_BLEND_EARLY_RUNS=0`).
+pub(crate) fn runs_legacy(n: u32) -> Vec<u32> {
     let mut ends: Vec<u32> = (1..=CUTS)
         .map(|k| n.checked_shr(CUTS + 1 - k).unwrap_or(0))
         .filter(|end| *end > 0 && *end < n)
