@@ -17,6 +17,8 @@ mod allocator;
 mod alt_codes;
 #[cfg(target_os = "android")]
 mod android;
+#[cfg(any(target_os = "android", test))]
+mod android_env;
 mod ao;
 mod app;
 mod atomic_file;

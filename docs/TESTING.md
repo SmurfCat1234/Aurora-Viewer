@@ -165,6 +165,36 @@ receiver, including titled test windows. Explicitly titled senders select
 only receivers with that title; offline demos never receive online links.
 Actual grid login and teleporting are performed by the human.
 
+## Android
+
+An APK has no shell to set environment variables. On Android the viewer
+reads them from `aurora-env.txt` in the app's private files folder, at the
+very start of `android_main`, before any of its threads starts
+(`org.auroraviewer.aurora` is the default package; a brand build uses its
+`android_package`):
+
+```sh
+adb shell run-as org.auroraviewer.aurora sh -c 'echo AURORA_DEMO=1 > files/aurora-env.txt'
+# several variables: one per line
+adb shell run-as org.auroraviewer.aurora sh -c 'printf "AURORA_DEMO=1\nAURORA_DEMO_MAP=1\n" > files/aurora-env.txt'
+# back to the normal login:
+adb shell run-as org.auroraviewer.aurora rm files/aurora-env.txt
+```
+
+- One `KEY=VALUE` per line; blank lines and `#` comments are ignored, CRLF
+  line ends and a UTF-8 byte order mark are accepted, spaces around the key
+  and the value are trimmed, one pair of matching quotes around the value is
+  removed and an `export ` prefix is allowed. A key given twice keeps its
+  last value.
+- Only `AURORA_*` names (upper-case letters, digits and `_`) are applied;
+  any other line is ignored.
+- Each variable applied, and each line ignored with its reason, is printed
+  to logcat (`aurora-env.txt: AURORA_DEMO=1`).
+- **Debuggable installs only.** A release (non-debuggable) install ignores
+  the file (logcat: `present but this install is not debuggable`); `run-as`
+  only works on a debuggable install anyway.
+- The file stays until it is removed: every later launch reads it again.
+
 ## General
 
 | Variable | Effect |

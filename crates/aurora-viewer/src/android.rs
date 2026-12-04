@@ -786,10 +786,98 @@ fn init_tls_platform_verifier(app: &AndroidApp) {
     }
 }
 
+/// Whether this install is debuggable (`ApplicationInfo.FLAG_DEBUGGABLE`):
+/// the only kind whose private files `adb shell run-as` can write. `false`
+/// when it cannot be read.
+fn app_is_debuggable(app: &AndroidApp) -> bool {
+    const FLAG_DEBUGGABLE: i32 = 0x2;
+    let vm_ptr = app.vm_as_ptr();
+    let activity = app.activity_as_ptr();
+    if vm_ptr.is_null() || activity.is_null() {
+        return false;
+    }
+    // SAFETY: `vm_ptr` is a valid `JavaVM*` supplied by `AndroidApp` for the
+    // lifetime of `android_main`.
+    let vm = unsafe { jni::JavaVM::from_raw(vm_ptr as *mut jni::sys::JavaVM) };
+    let res = vm.attach_current_thread(|env| -> jni::errors::Result<bool> {
+        // SAFETY: `activity` is a valid `jobject` (`android.app.Activity`, a `Context`)
+        // alive for the duration of `android_main`.
+        let context = unsafe { jni::objects::JObject::from_raw(env, activity as jni::sys::jobject) };
+        let read = |env: &mut jni::Env<'_>| -> jni::errors::Result<i32> {
+            let info = env
+                .call_method(
+                    &context,
+                    jni::jni_str!("getApplicationInfo"),
+                    jni::jni_sig!("()Landroid/content/pm/ApplicationInfo;"),
+                    &[],
+                )?
+                .l()?;
+            env.get_field(&info, jni::jni_str!("flags"), jni::jni_sig!("I"))?.i()
+        };
+        match read(env) {
+            Ok(flags) => Ok(flags & FLAG_DEBUGGABLE != 0),
+            Err(err) => {
+                env.exception_clear();
+                Err(err)
+            }
+        }
+    });
+    res.unwrap_or_else(|err| {
+        eprintln!(
+            "{}: cannot read FLAG_DEBUGGABLE ({err}); file ignored",
+            crate::android_env::ENV_FILE
+        );
+        false
+    })
+}
+
+/// Applies the `AURORA_*` variables of the test file of `dir`
+/// ([`crate::android_env`]), on a debuggable install only: a release install
+/// ignores the file, so nothing but a developer's `run-as` can set them.
+/// Called first in `android_main`, before `logging::init`, so it reports
+/// through stderr, which android-activity already forwards to logcat.
+fn apply_env_file(app: &AndroidApp, dir: &std::path::Path) {
+    use crate::android_env::{ENV_FILE, parse};
+    let path = dir.join(ENV_FILE);
+    let text = match std::fs::read(&path) {
+        Ok(bytes) => bytes,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return,
+        Err(err) => {
+            eprintln!("{ENV_FILE}: cannot read ({err}); ignored");
+            return;
+        }
+    };
+    if !app_is_debuggable(app) {
+        eprintln!("{ENV_FILE}: present but this install is not debuggable; ignored");
+        return;
+    }
+    let Ok(text) = String::from_utf8(text) else {
+        eprintln!("{ENV_FILE}: not UTF-8; ignored");
+        return;
+    };
+    let parsed = parse(&text);
+    for skipped in &parsed.skipped {
+        eprintln!("{ENV_FILE}: line {} ignored: {}", skipped.line, skipped.reason);
+    }
+    for (key, value) in parsed.vars {
+        // SAFETY: `set_var` must not race another thread reading or writing the
+        // environment. No thread of the viewer exists yet (logging, the splash,
+        // rayon, tokio and the renderer start later in `android_main`). The
+        // process does run threads that are not ours: the Java VM's, and
+        // android-activity's stdout/stderr-to-logcat thread, which only reads a
+        // pipe. Neither reads the C environment once the app is running, as far
+        // as we know; the remaining risk is limited to debuggable installs that
+        // hold this file.
+        unsafe { std::env::set_var(&key, &value) };
+        eprintln!("{ENV_FILE}: {key}={value}");
+    }
+}
+
 #[unsafe(no_mangle)]
 pub fn android_main(app: AndroidApp) {
     if let Some(dir) = app.internal_data_path().or_else(|| app.external_data_path()) {
         let _ = std::fs::create_dir_all(&dir);
+        apply_env_file(&app, &dir);
         let _ = DATA_DIR.set(dir);
     }
     let _ = ANDROID_APP.set(app.clone());
