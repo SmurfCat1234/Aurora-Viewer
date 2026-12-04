@@ -37,6 +37,7 @@ mod manager_drag;
 pub(crate) mod motion;
 pub mod photo_quality_notice;
 pub mod safe_graphics_notice;
+mod vulkan_fallback_notice;
 
 const REMEMBERED_PASSWORD_MASK: &str = "••••••••••••••••";
 
@@ -137,6 +138,9 @@ pub struct LoginForm {
     /// The camera's limits went back on with the settings' version 33
     /// (`Settings::camera_limits_restored`).
     pub camera_limits_restored: bool,
+    /// Android: the Vulkan renderer was switched off for OpenGL ES, and why
+    /// (`ui/mobile_prefs.rs`, `vulkan_fallback_notice.rs`).
+    pub vulkan_fallback: Option<crate::ui::mobile_prefs::VulkanFallback>,
 }
 
 impl LoginForm {
@@ -166,6 +170,8 @@ pub enum LoginAction {
     /// A button of the camera limits card: the camera preferences (true) or
     /// read.
     CameraLimits(bool),
+    /// The Vulkan fallback card was read.
+    DismissVulkanFallback,
     #[default]
     None,
     Login,

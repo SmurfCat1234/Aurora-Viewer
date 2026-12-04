@@ -121,7 +121,15 @@ impl App {
         crate::android::crashlytics_log("spawn_open_renderer: spawning background thread");
         let tx_bg = tx.clone();
         let spawn = std::thread::Builder::new().name("aurora-android-gpu-init".into()).spawn(move || {
-            let res = Renderer::new_send(window, size.width, size.height, vsync, &gpu, vr_set_up);
+            // The adapter's capabilities first, without the window: a driver
+            // that cannot run the renderer leaves it clean for OpenGL ES. A
+            // panic while Vulkan starts is a failed start too, which falls
+            // back to OpenGL ES instead of ending on an error.
+            let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                aurora_render::vulkan_probe()?;
+                Renderer::new_send(window, size.width, size.height, vsync, &gpu, vr_set_up)
+            }))
+            .unwrap_or_else(|_| Err(aurora_render::RenderError::Device("the Vulkan renderer panicked while it started".into())));
             match &res {
                 Ok(renderer) => {
                     crate::android::crashlytics_set_key("gpu_name", &renderer.info().name);

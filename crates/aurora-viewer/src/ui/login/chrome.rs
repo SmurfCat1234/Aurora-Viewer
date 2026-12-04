@@ -48,8 +48,18 @@ fn version(ui: &mut egui::Ui, p: &Palette) {
 pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sidebar_visible: bool, form: &mut LoginForm) -> LoginAction {
     let mut action = LoginAction::None;
     let screen = ctx.content_rect();
-    if form.safe_graphics.is_some() || form.photo_quality_off || form.camera_limits_restored || form.driver_notice.is_some() {
+    if form.safe_graphics.is_some()
+        || form.photo_quality_off
+        || form.camera_limits_restored
+        || form.driver_notice.is_some()
+        || form.vulkan_fallback.is_some()
+    {
         super::driver_notice::column(ctx, |ui, width| {
+            if let Some(why) = form.vulkan_fallback
+                && super::vulkan_fallback_notice::card(ui, p, icons, why, width)
+            {
+                action = LoginAction::DismissVulkanFallback;
+            }
             if let Some(state) = form.safe_graphics
                 && let Some(choice) = super::safe_graphics_notice::card(ui, p, icons, state, width)
             {

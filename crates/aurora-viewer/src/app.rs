@@ -624,6 +624,12 @@ fn login_portrait_is_full(width: u32, height: u32, target_w: u32, target_h: u32)
     width >= target_w && height >= target_h
 }
 
+/// Frames the Vulkan renderer draws on Android before its start counts as
+/// good: drivers that crash do it while compiling the pipelines or in the
+/// first frames that use them (2 s at 60 FPS).
+#[cfg(target_os = "android")]
+const VULKAN_STARTED_FRAMES: u64 = 120;
+
 #[cfg(target_os = "android")]
 struct PendingAndroidGfx {
     window: Arc<Window>,
@@ -720,6 +726,9 @@ pub struct App {
     ui_long_press: crate::touch::UiLongPress,
     #[cfg(target_os = "android")]
     pending_android_gfx: Option<PendingAndroidGfx>,
+    /// The frame at which a Vulkan start counts as good (`VULKAN_STARTED_FRAMES`).
+    #[cfg(target_os = "android")]
+    vulkan_started_at_frame: Option<u64>,
     touch_pad: ui::touch_pad::TouchPadState,
     mobile_hud: ui::mobile_hud::MobileHudState,
     vr_body_follow: crate::camera::vr::BodyFollow,
@@ -2297,6 +2306,8 @@ impl App {
             ui_long_press: Default::default(),
             #[cfg(target_os = "android")]
             pending_android_gfx: None,
+            #[cfg(target_os = "android")]
+            vulkan_started_at_frame: None,
             touch_pad: Default::default(),
             mobile_hud: Default::default(),
             egui_ctx,
@@ -15436,6 +15447,12 @@ impl App {
         let paced = self.frame_start.elapsed();
         self.frame_start = Instant::now();
         self.frame_count += 1;
+        #[cfg(target_os = "android")]
+        if self.vulkan_started_at_frame.is_some_and(|at| self.frame_count >= at) {
+            self.vulkan_started_at_frame = None;
+            crate::ui::mobile_prefs::vulkan_started();
+            log::info!("Android Vulkan renderer: first {VULKAN_STARTED_FRAMES} frames drawn, start confirmed");
+        }
         self.note_viewer_stats(paced, &gfx.renderer.info);
         if self.demo
             && self.frame_count == 1500
@@ -17838,6 +17855,7 @@ impl App {
             LoginAction::CopyVersion => self.copy_version(),
             LoginAction::SafeGraphics(choice) => self.safe_graphics_choice(choice),
             LoginAction::PhotoQualityOff(back_on) => self.photo_quality_off_answer(back_on),
+            LoginAction::DismissVulkanFallback => self.login_form.vulkan_fallback = None,
             LoginAction::CameraLimits(open) => {
                 self.login_form.camera_limits_restored = false;
                 if open {
@@ -23917,7 +23935,9 @@ impl App {
         sync_auto_render_scale(&mut self.settings, window.scale_factor());
         #[cfg(target_os = "android")]
         {
-            if crate::ui::mobile_prefs::current().graphics_backend != crate::ui::mobile_prefs::MobileBackend::Vulkan {
+            // (also where a Vulkan start the driver ended last time turns
+            // into OpenGL ES, mobile_prefs.rs `start_choice`)
+            if crate::ui::mobile_prefs::begin_start() == crate::ui::mobile_prefs::StartChoice::OpenGlEs {
                 crate::android::crashlytics_log("resume_startup: starting OpenGL ES renderer directly");
                 let size = window.inner_size();
                 if std::env::var_os("AURORA_NOVSYNC").is_some() {
@@ -24041,6 +24061,14 @@ impl App {
         }
         self.note_gpus(&renderer);
         self.login_form.driver_notice = self.driver_notice(&renderer.info);
+        #[cfg(target_os = "android")]
+        {
+            self.login_form.vulkan_fallback = crate::ui::mobile_prefs::take_vulkan_fallback();
+            // the guard of a Vulkan start comes off once frames are drawn
+            // (mobile_prefs.rs `vulkan_started`)
+            self.vulkan_started_at_frame = (renderer.info.active_backend == aurora_render::ActiveBackend::Vulkan)
+                .then_some(self.frame_count + VULKAN_STARTED_FRAMES);
+        }
         self.safe_graphics_at_start();
         self.photo_quality_at_start();
         // version 33 of the settings turned the camera's limits back on:
@@ -28294,15 +28322,29 @@ impl ApplicationHandler for App {
         #[cfg(target_os = "android")]
         if self.gfx.is_none() {
             if let Some(pending) = self.pending_android_gfx.take() {
-                match pending.rx.try_recv() {
-                    Ok(created) => {
+                let received = match pending.rx.try_recv() {
+                    Ok(created) => Some(created.map(aurora_render::SendRenderer::into_inner)),
+                    Err(crossbeam_channel::TryRecvError::Empty) => None,
+                    // (the init thread catches its panics: kept in case)
+                    Err(crossbeam_channel::TryRecvError::Disconnected) => Some(Err(aurora_render::RenderError::Device(
+                        "renderer init thread ended unexpectedly".into(),
+                    ))),
+                };
+                match received {
+                    Some(created) => {
                         if let Some(handle) = pending.handle {
                             let _ = handle.join();
                         }
                         let created = match created {
-                            Ok(renderer) => Ok(renderer.into_inner()),
+                            Ok(renderer) => Ok(renderer),
                             Err(vulkan_err) => {
-                                log::warn!("Android Vulkan init failed ({vulkan_err}); falling back to OpenGL ES compatibility renderer");
+                                // OpenGL ES from now on, this launch and the next ones,
+                                // and the login screen says why (mobile_prefs.rs)
+                                let why = crate::ui::mobile_prefs::VulkanFallback::of_start_error(&vulkan_err);
+                                crate::ui::mobile_prefs::vulkan_failed(why);
+                                log::warn!(
+                                    "Android Vulkan init failed ({vulkan_err}): {why:?}; falling back to the OpenGL ES renderer, saved for the next launches"
+                                );
                                 crate::android::crashlytics_log("about_to_wait: Vulkan failed, trying OpenGL ES fallback");
                                 let size = pending.window.inner_size();
                                 match Renderer::new_glow_fallback(pending.window.clone(), size.width, size.height, self.settings.vsync) {
@@ -28313,7 +28355,9 @@ impl ApplicationHandler for App {
                                         Ok(renderer)
                                     }
                                     Err(gl_err) => {
-                                        log::error!("Android OpenGL ES fallback also failed: {gl_err}");
+                                        // (a Vulkan surface left on the window keeps EGL out
+                                        // of it: the next launch starts on OpenGL ES)
+                                        log::error!("Android OpenGL ES fallback also failed: {gl_err}; the next launch starts on OpenGL ES");
                                         crate::android::crashlytics_record_error(&format!("OpenGL ES fallback failed: {gl_err}"));
                                         Err(vulkan_err)
                                     }
@@ -28323,18 +28367,11 @@ impl ApplicationHandler for App {
                         event_loop.set_control_flow(winit::event_loop::ControlFlow::Poll);
                         self.finish_renderer_startup(pending.window, created, pending.capture, event_loop);
                     }
-                    Err(crossbeam_channel::TryRecvError::Empty) => {
+                    None => {
                         self.pending_android_gfx = Some(pending);
                         event_loop.set_control_flow(winit::event_loop::ControlFlow::WaitUntil(
                             Instant::now() + Duration::from_millis(50),
                         ));
-                    }
-                    Err(crossbeam_channel::TryRecvError::Disconnected) => {
-                        if let Some(handle) = pending.handle {
-                            let _ = handle.join();
-                        }
-                        let err = aurora_render::RenderError::NoAdapter("renderer init thread ended unexpectedly".into());
-                        self.finish_renderer_startup(pending.window, Err(err), pending.capture, event_loop);
                     }
                 }
             } else if crate::android::waiting_for_permissions() {

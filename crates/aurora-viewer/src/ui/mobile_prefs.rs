@@ -26,6 +26,41 @@ pub enum MobileBackend {
     OpenGlEs,
 }
 
+/// Why the Vulkan renderer was switched off for OpenGL ES, said once on the
+/// login screen (`ui/login/vulkan_fallback_notice.rs`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum VulkanFallback {
+    /// The driver lacks a feature or a limit the renderer needs
+    /// (`aurora_render::backend_choice::vulkan_gaps`), or lists no adapter.
+    Unsupported,
+    /// The device or the renderer could not be made.
+    StartFailed,
+    /// The app ended while Vulkan was starting (a driver crash): found at
+    /// the next launch.
+    StartCrashed,
+    /// The GPU device was lost during the session.
+    DeviceLost,
+}
+
+#[cfg(any(target_os = "android", test))]
+impl VulkanFallback {
+    /// The reason of a renderer that failed to start on Vulkan.
+    pub fn of_start_error(e: &aurora_render::RenderError) -> Self {
+        match e {
+            aurora_render::RenderError::Unsupported(_) | aurora_render::RenderError::NoAdapter(_) => Self::Unsupported,
+            _ => Self::StartFailed,
+        }
+    }
+}
+
+/// Which renderer an Android launch starts.
+#[cfg(any(target_os = "android", test))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StartChoice {
+    OpenGlEs,
+    Vulkan,
+}
+
 /// User-configurable mobile/touch ergonomics.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -44,6 +79,12 @@ pub struct MobilePrefs {
     pub auto_run_enabled: bool,
     /// Preferred Android graphics backend (Auto / Vulkan / OpenGL ES).
     pub graphics_backend: MobileBackend,
+    /// Set (on disk) while the Vulkan renderer starts, cleared once it has
+    /// drawn its first frames: still set at the next launch, the app ended
+    /// in the driver while it started, and OpenGL ES is used instead.
+    pub vulkan_starting: bool,
+    /// Why Vulkan was switched off, until the login screen has said it.
+    pub vulkan_fallback: Option<VulkanFallback>,
 }
 
 impl Default for MobilePrefs {
@@ -56,11 +97,38 @@ impl Default for MobilePrefs {
             haptics_enabled: true,
             auto_run_enabled: true,
             graphics_backend: MobileBackend::OpenGlEs,
+            vulkan_starting: false,
+            vulkan_fallback: None,
         }
     }
 }
 
 impl MobilePrefs {
+    /// The renderer a launch starts with; `first_start`: the first start of
+    /// this process (a later one is a resume after Android took the window
+    /// away, which sets `vulkan_starting` again itself).
+    #[cfg(any(target_os = "android", test))]
+    pub fn start_choice(&mut self, first_start: bool) -> StartChoice {
+        if self.graphics_backend != MobileBackend::Vulkan {
+            return StartChoice::OpenGlEs;
+        }
+        if first_start && self.vulkan_starting {
+            self.fall_back(VulkanFallback::StartCrashed);
+            return StartChoice::OpenGlEs;
+        }
+        self.vulkan_starting = true;
+        StartChoice::Vulkan
+    }
+
+    /// Vulkan failed: OpenGL ES from now on (this launch when it can still
+    /// start, the next ones too), and the reason kept for the login screen.
+    /// The user can choose Vulkan again in Preferences.
+    pub fn fall_back(&mut self, why: VulkanFallback) {
+        self.graphics_backend = MobileBackend::OpenGlEs;
+        self.vulkan_starting = false;
+        self.vulkan_fallback = Some(why);
+    }
+
     pub fn pad_mode(self) -> TouchPadMode {
         if self.floating_pad {
             TouchPadMode::Floating
@@ -117,9 +185,51 @@ pub fn switch_to_opengl_es_on_device_lost() -> bool {
     if prefs.graphics_backend == MobileBackend::OpenGlEs {
         return false;
     }
-    prefs.graphics_backend = MobileBackend::OpenGlEs;
+    prefs.fall_back(VulkanFallback::DeviceLost);
     set(prefs);
     true
+}
+
+/// The renderer this start of the app uses (`MobilePrefs::start_choice`),
+/// with what it changed saved before Vulkan is touched: a driver that ends
+/// the process finds `vulkan_starting` on disk at the next launch.
+#[cfg(target_os = "android")]
+pub fn begin_start() -> StartChoice {
+    static STARTED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    let first = !STARTED.swap(true, std::sync::atomic::Ordering::Relaxed);
+    let mut prefs = current();
+    let choice = prefs.start_choice(first);
+    if prefs != current() {
+        set(prefs);
+    }
+    choice
+}
+
+/// Vulkan could not start (`VulkanFallback::of_start_error`): saved.
+#[cfg(target_os = "android")]
+pub fn vulkan_failed(why: VulkanFallback) {
+    let mut prefs = current();
+    prefs.fall_back(why);
+    set(prefs);
+}
+
+/// The Vulkan renderer has drawn its first frames: it starts on this device.
+#[cfg(target_os = "android")]
+pub fn vulkan_started() {
+    let mut prefs = current();
+    if prefs.vulkan_starting {
+        prefs.vulkan_starting = false;
+        set(prefs);
+    }
+}
+
+/// The reason Vulkan was switched off, once: the login screen shows it.
+#[cfg(target_os = "android")]
+pub fn take_vulkan_fallback() -> Option<VulkanFallback> {
+    let mut prefs = current();
+    let why = prefs.vulkan_fallback.take()?;
+    set(prefs);
+    Some(why)
 }
 
 /// Apply the aggressive mobile Vulkan Max-FPS graphics preset:
@@ -336,5 +446,65 @@ mod tests {
         assert!(s.render_scale_auto);
         assert!(!s.glow);
         assert!(s.vsync);
+    }
+
+    #[test]
+    fn vulkan_start_choice_follows_the_backend_and_the_crash_guard() {
+        // OpenGL ES and Auto start OpenGL ES, and set nothing
+        for backend in [MobileBackend::OpenGlEs, MobileBackend::Auto] {
+            let mut prefs = MobilePrefs {
+                graphics_backend: backend,
+                ..MobilePrefs::default()
+            };
+            assert_eq!(prefs.start_choice(true), StartChoice::OpenGlEs);
+            assert!(!prefs.vulkan_starting);
+        }
+        // Vulkan: the guard is set before the driver is touched
+        let mut prefs = MobilePrefs {
+            graphics_backend: MobileBackend::Vulkan,
+            ..MobilePrefs::default()
+        };
+        assert_eq!(prefs.start_choice(true), StartChoice::Vulkan);
+        assert!(prefs.vulkan_starting);
+        // a resume in the same process starts Vulkan again
+        assert_eq!(prefs.start_choice(false), StartChoice::Vulkan);
+        // the next launch finds the guard still set: the driver ended the app
+        assert_eq!(prefs.start_choice(true), StartChoice::OpenGlEs);
+        assert_eq!(prefs.graphics_backend, MobileBackend::OpenGlEs);
+        assert!(!prefs.vulkan_starting);
+        assert_eq!(prefs.vulkan_fallback, Some(VulkanFallback::StartCrashed));
+    }
+
+    #[test]
+    fn a_failed_vulkan_start_switches_to_opengl_es_with_its_reason() {
+        use aurora_render::RenderError;
+        assert_eq!(
+            VulkanFallback::of_start_error(&RenderError::Unsupported("descriptor indexing".into())),
+            VulkanFallback::Unsupported
+        );
+        assert_eq!(
+            VulkanFallback::of_start_error(&RenderError::NoAdapter("none".into())),
+            VulkanFallback::Unsupported
+        );
+        for e in [RenderError::Device("x".into()), RenderError::DeviceLost, RenderError::Surface("x".into())] {
+            assert_eq!(VulkanFallback::of_start_error(&e), VulkanFallback::StartFailed);
+        }
+        let mut prefs = MobilePrefs {
+            graphics_backend: MobileBackend::Vulkan,
+            vulkan_starting: true,
+            ..MobilePrefs::default()
+        };
+        prefs.fall_back(VulkanFallback::Unsupported);
+        assert_eq!(prefs.graphics_backend, MobileBackend::OpenGlEs);
+        assert!(!prefs.vulkan_starting);
+        assert_eq!(prefs.vulkan_fallback, Some(VulkanFallback::Unsupported));
+    }
+
+    #[test]
+    fn older_mobile_settings_files_still_load() {
+        let prefs: MobilePrefs = serde_json::from_str(r#"{"graphics_backend":"Vulkan"}"#).expect("deserialize");
+        assert_eq!(prefs.graphics_backend, MobileBackend::Vulkan);
+        assert!(!prefs.vulkan_starting);
+        assert_eq!(prefs.vulkan_fallback, None);
     }
 }

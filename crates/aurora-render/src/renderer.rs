@@ -1166,6 +1166,10 @@ pub enum RenderError {
     NoAdapter(String),
     #[error("device request failed: {0}")]
     Device(String),
+    /// The adapter lacks a feature or a limit the renderer cannot do
+    /// without (`backend_choice::vulkan_gaps`).
+    #[error("the GPU driver lacks what the renderer needs: {0}")]
+    Unsupported(String),
     #[error("surface error: {0}")]
     Surface(String),
     #[error("the graphics driver lost the device while the viewer was starting (see the log)")]
@@ -4791,6 +4795,12 @@ impl Backend {
         let mut seed = init.clone();
         seed.surface = None;
         Box::new(seed)
+    }
+
+    /// Whether part of the renderer (a pipeline, a buffer) was refused while
+    /// it was made, and waits to be made again (`refused_at_start`).
+    pub(crate) fn incomplete_at_start(&self) -> bool {
+        self.remake
     }
 
     /// The interface alone, with the notice, until `remake_refused` makes

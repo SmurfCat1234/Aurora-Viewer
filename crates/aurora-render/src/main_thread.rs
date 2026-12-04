@@ -943,6 +943,15 @@ impl Renderer {
             anim_clock,
             lost: lost.clone(),
         })?;
+        // A mobile driver that refuses a pipeline at the start (a shader it
+        // cannot compile, a buffer too large) would leave the interface
+        // alone over an empty world until a remake that fails the same way:
+        // on Android, where OpenGL ES can take over, it is a failed start.
+        if cfg!(target_os = "android") && backend.incomplete_at_start() {
+            return Err(RenderError::Device(
+                "the GPU driver refused part of the renderer (pipelines or buffers) while it was made".into(),
+            ));
+        }
         let msaa_supported = backend.msaa_supported().to_vec();
         let blend_exact_supported = backend.blend_exact_supported();
         let can_capture = backend.can_capture();
@@ -2851,6 +2860,37 @@ fn ray_tracing_support(card: bool, opened: bool, vr: bool) -> crate::RayTracingS
 /// no longer falls on the pages.
 const MEMORY_BLOCK: u64 = 16 << 20;
 
+/// Whether a Vulkan adapter of this system can run the renderer, asked of
+/// an instance of its own before any window surface is made: on Android a
+/// Vulkan surface left on the window (a device lost while it starts) keeps
+/// OpenGL ES from drawing in it, so a phone whose driver cannot run the
+/// renderer (a Vulkan 1.1 driver without descriptor indexing, small limits)
+/// never gives the window to Vulkan. Each adapter's gaps are logged.
+pub fn vulkan_probe() -> Result<(), RenderError> {
+    let mut desc = wgpu::InstanceDescriptor::new_without_display_handle();
+    desc.backends = crate::BACKENDS;
+    desc.flags = gpu_instance_flags(false);
+    let instance = wgpu::Instance::new(desc);
+    let adapters = pollster::block_on(instance.enumerate_adapters(crate::BACKENDS));
+    if adapters.is_empty() {
+        log::warn!("Vulkan probe: no Vulkan adapter");
+        return Err(RenderError::Unsupported("no Vulkan driver lists a graphics adapter".into()));
+    }
+    let mut first_gaps = None;
+    for adapter in &adapters {
+        let info = adapter.get_info();
+        let gaps = crate::backend_choice::vulkan_gaps(adapter.features(), &adapter.limits());
+        if gaps.is_empty() {
+            log::info!("Vulkan probe: {} (driver {} {}) can run the renderer", info.name, info.driver, info.driver_info);
+            return Ok(());
+        }
+        let line = crate::backend_choice::gaps_line(&gaps);
+        log::warn!("Vulkan probe: {} (driver {} {}) cannot run the renderer: {line}", info.name, info.driver, info.driver_info);
+        first_gaps.get_or_insert(line);
+    }
+    Err(RenderError::Unsupported(first_gaps.unwrap_or_default()))
+}
+
 /// Open `adapter` with the features the renderer needs and the optional
 /// ones it has; an error when it lacks a needed one or the device fails.
 fn open_device(
@@ -2859,32 +2899,14 @@ fn open_device(
 ) -> Result<OpenedDevice, RenderError> {
     let afeat = adapter.features();
     let alim = adapter.limits();
-    let bindless_feats =
-        wgpu::Features::TEXTURE_BINDING_ARRAY | wgpu::Features::SAMPLED_TEXTURE_AND_STORAGE_BUFFER_ARRAY_NON_UNIFORM_INDEXING;
-    let bindless = afeat.contains(bindless_feats) && alim.max_binding_array_elements_per_shader_stage >= 64;
-    if !bindless {
-        return Err(RenderError::Device(
-            "the GPU driver lacks descriptor indexing (texture binding arrays)".into(),
-        ));
+    // (backend_choice.rs: the same check Android makes before it gives the
+    // window to Vulkan, `vulkan_probe`)
+    let gaps = crate::backend_choice::vulkan_gaps(afeat, &alim);
+    if !gaps.is_empty() {
+        return Err(RenderError::Unsupported(crate::backend_choice::gaps_line(&gaps)));
     }
-    let mut features = bindless_feats;
-    if afeat.contains(wgpu::Features::INDIRECT_FIRST_INSTANCE) {
-        features |= wgpu::Features::INDIRECT_FIRST_INSTANCE;
-    } else {
-        return Err(RenderError::Device("INDIRECT_FIRST_INSTANCE unsupported".into()));
-    }
-    // The fragment stage of the world passes reads five storage buffers
-    // (the frame group's 9, 16 and 24, the night sky's stars in stars.rs;
-    // the records; the texture pages), one more than wgpu's downlevel
-    // minimum. Drivers with descriptor indexing give far more: say so here
-    // rather than fail when the pipelines are made.
-    const FRAGMENT_STORAGE_BUFFERS: u32 = 5;
-    if alim.max_storage_buffers_per_shader_stage < FRAGMENT_STORAGE_BUFFERS {
-        return Err(RenderError::Device(format!(
-            "the GPU driver allows {} storage buffers per shader stage, {FRAGMENT_STORAGE_BUFFERS} are needed",
-            alim.max_storage_buffers_per_shader_stage
-        )));
-    }
+    let bindless = true;
+    let mut features = crate::backend_choice::REQUIRED_FEATURES;
     // ray tracing (rt_shadows.rs), not with VR: its ray queries from the
     // start, so that turning it on needs no other device
     #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
