@@ -202,9 +202,14 @@ pub enum Target {
     Video(Video),
     /// A video file on a trusted site.
     Clip(Clip),
+    Music(Music),
     /// The page of an image service, which leads to its picture.
     Page(Service),
 }
+
+mod music;
+pub(crate) use music::spotify_catalog_from_click;
+pub use music::{Kind as MusicKind, Music, Provider as MusicProvider};
 
 /// A video file the media plugins' browser plays in a video card (#983):
 /// an `.mp4` or `.webm` link, an Imgur `.gifv` (its `.mp4`), a Gyazo video
@@ -536,7 +541,10 @@ fn player_server() -> Option<u16> {
                     let _ = stream.write_all(b"HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n");
                     continue;
                 }
-                let answer = match player_answer(line, port).or_else(|| clip_answer(line)) {
+                let answer = match player_answer(line, port)
+                    .or_else(|| clip_answer(line))
+                    .or_else(|| music::player_answer(line))
+                {
                     Some(page) => format!(
                         "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\n\
                          Content-Length: {}\r\nConnection: close\r\n\r\n{page}",
@@ -608,6 +616,9 @@ pub fn target(url: &str) -> Option<Target> {
     let parsed = reqwest::Url::parse(url).ok()?;
     if !matches!(parsed.scheme(), "http" | "https") {
         return None;
+    }
+    if let Some(music) = Music::of(&parsed) {
+        return Some(Target::Music(music));
     }
     let host = host(url)?;
     let host = host.strip_prefix("m.").or_else(|| host.strip_prefix("music.")).unwrap_or(&host);
@@ -715,7 +726,8 @@ pub fn decide(s: &Settings, place: Place, from: Sender, url: &str) -> Option<(Ta
     let start = match crate::link_trust::classify(url) {
         Trust::Dangerous(_) => return None,
         Trust::Trusted if s.load != Load::Never => Start::Load,
-        Trust::Unknown if s.load == Load::All => Start::Load,
+        // Recognized music items use the provider's catalog metadata only.
+        Trust::Unknown if s.load == Load::All || (s.load == Load::Trusted && matches!(target, Target::Music(_))) => Start::Load,
         _ => Start::Ask,
     };
     // only a preview about to load by itself is looked at further
@@ -753,6 +765,7 @@ pub struct ClipInfo {
 }
 
 pub enum Content {
+    Music(music::Info),
     Picture(Picture),
     Video(VideoInfo),
     Clip(ClipInfo),
@@ -797,7 +810,12 @@ pub fn client(trusted_only: bool) -> Option<reqwest::Client> {
 fn configure(trusted_only: bool, builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {
     let policy = reqwest::redirect::Policy::custom(move |attempt| {
         let to = attempt.url().as_str();
-        let off_trusted = trusted_only && crate::link_trust::classify(to) != Trust::Trusted;
+        let off_trusted = trusted_only
+            && crate::link_trust::classify(to) != Trust::Trusted
+            && !attempt
+                .previous()
+                .first()
+                .is_some_and(|from| music::same_catalog_page(from, attempt.url()));
         // a redirect never leads a preview to a region (`waits_for_click`):
         // only a link the user clicked may name one
         if attempt.previous().len() >= MAX_REDIRECTS || off_trusted || waits_for_click(to) || crate::link_trust::leads_to_local_network(to)
@@ -1238,6 +1256,7 @@ pub fn demo(target: &Target, url: &str) -> Result<Content, Failure> {
             thumbnail: None,
             aspect: None,
         })),
+        Target::Music(_) => Err(Failure::NotPicture),
         Target::Picture if file.ends_with(".gif") || file.ends_with(".webp") => Ok(Content::Picture(demo_gif())),
         Target::Picture => Ok(Content::Picture(demo_still(640, 480, 0))),
         // the saved answers of each service lead to the picture's address,
