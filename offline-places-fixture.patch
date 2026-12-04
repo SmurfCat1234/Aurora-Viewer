@@ -1,8 +1,8 @@
 diff --git a/crates/aurora-viewer/src/demo_place.rs b/crates/aurora-viewer/src/demo_place.rs
-index 69b7556..1923de3 100644
+index 69b7556..fd5a0e2 100644
 --- a/crates/aurora-viewer/src/demo_place.rs
 +++ b/crates/aurora-viewer/src/demo_place.rs
-@@ -482,8 +482,37 @@ pub(crate) fn landmark_ids(n: usize) -> (Uuid, Uuid) {
+@@ -482,8 +482,40 @@ pub(crate) fn landmark_ids(n: usize) -> (Uuid, Uuid) {
      (u(0x1A_0000 + n as u128), u(0x1B_0000 + n as u128))
  }
  
@@ -24,8 +24,11 @@ index 69b7556..1923de3 100644
 +    let n = n as usize;
 +    let sims = demo_sims();
 +    let sim = &sims[n % sims.len()];
-+    let x = 12 + (n * 17) % 220;
-+    let y = 12 + (n * 29) % 220;
++    // Assign every landmark in a region a separate cell. The stride is
++    // coprime with the cell count and spreads each region's early entries.
++    let slot = (n / sims.len() * 251) % (232 * 232);
++    let x = 12 + slot % 232;
++    let y = 12 + slot / 232;
 +    Some(format!(
 +        "Landmark version 2\nregion_id {}\nlocal_pos {x} {y} 22\n",
 +        region_id((sim.0 as u32, sim.1 as u32)),
@@ -40,7 +43,7 @@ index 69b7556..1923de3 100644
      let table = landmarks()
          .iter()
          .enumerate()
-@@ -569,6 +598,18 @@ pub fn folder_contents(folder_id: Uuid, owner: Uuid) -> Option<FolderContents> {
+@@ -569,6 +601,18 @@ pub fn folder_contents(folder_id: Uuid, owner: Uuid) -> Option<FolderContents> {
              ..Default::default()
          }
      };
@@ -59,7 +62,7 @@ index 69b7556..1923de3 100644
      let extra: Vec<InvItem> = if many_landmarks() {
          (0..GENERATED)
              .map(|g| (g, generated(g)))
-@@ -731,6 +772,10 @@ fn parse_history_count(v: &str) -> Option<usize> {
+@@ -731,6 +775,10 @@ fn parse_history_count(v: &str) -> Option<usize> {
  /// `history-big` / `n=…`, thousands of entries (most older than a month) so
  /// Places › History can stress the list (#2955).
  pub fn history() -> Vec<HistoryItem> {

@@ -1,6 +1,6 @@
 # Aurora Places performance reproduction for #5749
 
-This kit is prepared for a future matched A/B run. **The scripts and the new combined fixture have not been run.** The existing Agni screenshots in the pull request are historical observations from builds with different optimization profiles.
+This kit is prepared for a future matched A/B run. **The scripts and the new combined fixture have not been run.** The existing Agni screenshots in the pull request are historical observations from builds with different optimization profiles. The PowerShell entry points target Windows. [The Python 3.9+ entry point](run_places_ab.py) supplies both automated offline pairs and guided Agni or offline runs for Linux and macOS, and also supports Windows.
 
 ## 1. Prepare a matched pair of Windows builds
 
@@ -8,7 +8,7 @@ Use official main **`13d2c22aaf5a4729c94a036e49bef8207c339ff1`** as baseline A a
 
 Use separate checkouts and the same Cargo profile, features, and toolchain for both. For example, in each checkout run `cargo build --locked -p aurora-viewer --bin aurora-viewer` with the default optimized Viewer build. If choosing `--features dlss`, give it to both builds and keep DLSS and frame generation off while measuring. Record the actual renderer and display settings. Keep the same resolution, window size, UI scale, VSync, and frame cap.
 
-For the **large offline fixture**, apply [offline-places-fixture.patch](offline-places-fixture.patch) to **both** clean, disposable checkouts before compiling either. Run `git apply /path/to/offline-places-fixture.patch` from each checkout's root. It adds a demo-only opt-in with **2,385 seeded history entries, 4,030 landmarks and 2,238 favorite copies**. A demo arrival can add one more History row. Nothing in the PR source needs to be changed for a live Agni comparison. Existing matching binaries can run the stock offline cases with `-StockDemo`; those runs have a large History fixture and small stock Landmarks and Favorites fixtures.
+For the **large offline fixture**, apply [offline-places-fixture.patch](offline-places-fixture.patch) to **both** clean, disposable checkouts before compiling either. Run `git apply /path/to/offline-places-fixture.patch` from each checkout's root. It adds a demo-only opt-in with **2,385 seeded history entries, 4,030 distinct landmark assets at distinct simulated positions, and 2,238 favorite copies**. A favorite deliberately points to its matching landmark's asset, as it can on a real account. The baseline and patch use identical generated data, including the individual names, region IDs, and positions. Reusing a single destination for thousands of rows would underexercise the location lookups. A demo arrival can add one more History row. The demo uses a small simulated region set and synthetic parcel data, so it cannot reproduce the mix of map misses, thumbnails and replies of a live session. Existing matching binaries can run stock offline cases with `-StockDemo` or `--stock-demo`. Those runs have a large History fixture and small stock Landmarks and Favorites fixtures.
 
 ## 2. Automated offline A/B
 
@@ -19,6 +19,14 @@ Run the script in PowerShell with two local executables. Close any running Viewe
 ```
 
 The script launches offline Demo mode, opens each scenario automatically, and uses a common 120 FPS cap. It runs independent **History**, **Landmarks**, **Favorites**, and **large Inventory** launches. Pair 1 runs **A → B**. Pair 2 reverses both build order and scenario order. For a shorter first pass, use `-Pairs 1`. Re-running creates a separate output directory with fresh log names.
+
+On Linux or macOS, use executables built on that platform and the same options in both builds:
+
+```sh
+python3 run_places_ab.py offline --baseline /path/to/A/target/debug/aurora-viewer --patched /path/to/B/target/debug/aurora-viewer
+```
+
+On macOS, a packaged build can also use the actual binary under `Aurora Viewer.app/Contents/MacOS/`. Supply the executable path, quoted if it contains spaces. Run both builds in the same desktop session on the same machine. Use `--log-dir` if the logs are relocated, or `--pairs 1` for one pass. The scenarios, fixture, CSV measurements and build order match the PowerShell protocol. FPS can vary with the OS, renderer, hardware and compositor. Compare A and B within each platform.
 
 Under `aurora-5749-results`, check these files:
 
@@ -42,8 +50,15 @@ Use [Guide-Manual-Run.ps1](Guide-Manual-Run.ps1) with one Viewer at a time:
 
 Close each Viewer yourself before launching the next one. Repeat with **B first, then A**, using `-Order Reverse` on both passes. For an offline walkthrough, use `-Mode Offline` with the fixture-enabled builds and open the tabs yourself. Stock binaries can also use `-Mode Offline -StockDemo` for basic UI controls. The guided script leaves all login, window actions and inventory actions to you.
 
+```sh
+python3 run_places_ab.py manual --viewer /path/to/A/target/debug/aurora-viewer --build A --mode agni
+python3 run_places_ab.py manual --viewer /path/to/B/target/debug/aurora-viewer --build B --mode agni
+```
+
+For the reverse run, add `--reverse` to both commands. Use `--mode offline` for a guided Demo session.
+
 1. Wait for login, inventory sync and the scene to settle. Use the same account, scene, camera, resource monitor state, rendering settings and window focus. Record the three Places counts and the Inventory size separately.
-2. Start with both windows closed for 15 seconds. Open Places on History, wait 15 seconds, then scroll once toward the end and stop. After each source, close Places fully for **30 seconds**. Repeat for Landmarks and Favorites in the order prompted.
+2. Start with both windows closed for 15 seconds. Press **Alt+H** or use **World → Teleport history** to open **Places on History**. On macOS, try **Option+H** or use the menu if the shortcut is unavailable. If Places is already open, the command toggles it closed. Test **History** as the teleport history list, **Landmarks** as saved landmarks, and **Favorites** as favorited landmarks in the same window. Hold each tab for 15 seconds, then scroll once toward the end and stop. Close Places fully for **30 seconds** after each source.
 3. With Places closed, run All Inventory, Recent, Worn, Favorites and Received separately. Close Inventory between tabs. Type `skip` to omit unneeded controls or `stop` to finish early and summarize the completed phases.
 4. To check a burst of item arrivals, do a separate optional pass after the no-transfer comparison. Keep the same count and type of items, record the start and end of the transfer, and compare the same tab open versus closed. The script sends no transfer and makes no account changes.
 

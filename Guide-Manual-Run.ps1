@@ -43,7 +43,7 @@ $stages = @(
     @{ Name = 'closed'; Seconds = $WindowSeconds; Action = 'Close Places and Inventory. Keep the camera and the monitor state fixed.' }
 )
 foreach ($tab in $places) {
-    $stages += @{ Name = "places-$tab-idle"; Seconds = $WindowSeconds; Action = "Open Places > $tab with Inventory closed. Hold the window still." }
+    $stages += @{ Name = "places-$tab-idle"; Seconds = $WindowSeconds; Action = "With Places closed, use Alt+H or World > Teleport history, then select $tab. Keep Inventory closed." }
     $stages += @{ Name = "places-$tab-scroll"; Seconds = $WindowSeconds; Action = "Stay on $tab. During the recording, scroll once toward the far end and then stop." }
     $stages += @{ Name = "after-$tab"; Seconds = $RecoverySeconds; Action = "Close Places completely. Leave Inventory closed. Stay in the same scene." }
 }
