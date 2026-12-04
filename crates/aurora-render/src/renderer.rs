@@ -1315,6 +1315,10 @@ struct Pipelines {
     /// `Exact`, between runs of blended faces: the cut of each pixel into
     /// the depth of the pass (`fs_blend_cut`).
     blend_cut: wgpu::RenderPipeline,
+    /// The same two with the shortcuts of #5564 off, while a switch of
+    /// `blend_exact::Shortcuts` alternates (`AURORA_BLEND_SHORTCUTS=alt`).
+    blend_once_before: Option<SidedPipelines>,
+    blend_cut_before: Option<wgpu::RenderPipeline>,
     /// `Exact`, over the screen: the light of the blended fragments over
     /// what is drawn (`fs_blend_over`), then their glow (`fs_blend_glow`).
     blend_over: wgpu::RenderPipeline,
@@ -6845,7 +6849,12 @@ impl Backend {
             operation: wgpu::BlendOperation::Add,
         };
         let haze_blend = crate::blend_exact::once_blend();
-        let blend_once = order_sided(PipeDesc {
+        // the shortcuts of the pass (#5564), and those of before while a
+        // switch alternates
+        let shortcuts = crate::blend_exact::Shortcuts::get();
+        let [once_now, once_before] = [false, true].map(|before| shortcuts.once_constants(before));
+        let [cut_now, cut_before] = [false, true].map(|before| shortcuts.cut_constants(before));
+        let blend_once_desc = |constants| PipeDesc {
             blend: Some(haze_blend),
             write_mask: wgpu::ColorWrites::ALL,
             format: Some(crate::blend_exact::HAZE_FORMAT),
@@ -6853,25 +6862,28 @@ impl Backend {
             samples: 1,
             depth_write: false,
             depth_compare: static_compare,
-            constants: &[("WATER_CLIP", 1.0)],
+            constants,
             ..base("blend once", "vs_main", "fs_blend_once")
-        });
-        let blend_cut = batch.add(
-            &module,
-            &vis_layout,
-            PipeDesc {
-                vb: Vb::None,
-                cull: None,
-                blend: None,
-                write_mask: wgpu::ColorWrites::empty(),
-                format: Some(crate::blend_exact::HAZE_FORMAT),
-                range: Some((None, wgpu::ColorWrites::empty())),
-                samples: 1,
-                depth_write: true,
-                depth_compare: wgpu::CompareFunction::Greater,
-                ..base("blend cut", "vs_sky", "fs_blend_cut")
-            },
-        );
+        };
+        let blend_cut_desc = |constants| PipeDesc {
+            vb: Vb::None,
+            cull: None,
+            blend: None,
+            write_mask: wgpu::ColorWrites::empty(),
+            format: Some(crate::blend_exact::HAZE_FORMAT),
+            range: Some((None, wgpu::ColorWrites::empty())),
+            samples: 1,
+            depth_write: true,
+            depth_compare: wgpu::CompareFunction::Greater,
+            constants,
+            ..base("blend cut", "vs_sky", "fs_blend_cut")
+        };
+        let blend_once = order_sided(blend_once_desc(&once_now));
+        let blend_cut = batch.add(&module, &vis_layout, blend_cut_desc(&cut_now));
+        let blend_once_before = shortcuts.alternates().then(|| order_sided(blend_once_desc(&once_before)));
+        let blend_cut_before = shortcuts
+            .alternates()
+            .then(|| batch.add(&module, &vis_layout, blend_cut_desc(&cut_before)));
         // over the screen, whatever the depth
         let screen = |label: &'static str, fs: &'static str, blend: wgpu::BlendState, write_mask: wgpu::ColorWrites| {
             batch.add(
@@ -7836,6 +7848,8 @@ impl Backend {
             blend_depth_fringe_depth: blend_depth_fringe_depth.resolve(&mut done),
             blend_once: blend_once.resolve(&mut done),
             blend_cut: blend_cut.resolve(&mut done),
+            blend_once_before: blend_once_before.resolve(&mut done),
+            blend_cut_before: blend_cut_before.resolve(&mut done),
             blend_over: blend_over.resolve(&mut done),
             blend_glow: blend_glow.resolve(&mut done),
             blend_both: blend_both.resolve(&mut done),
@@ -16517,20 +16531,23 @@ impl Backend {
                 // the faces come nearest first: between runs of them, the cut
                 // of each pixel goes into the depth, and what lies under it
                 // in the next runs is left out before its shader
+                // (AURORA_BLEND_SHORTCUTS=alt: the half of the clock in
+                // which the shortcuts of #5564 are off, as before)
+                let shortcuts = crate::blend_exact::Shortcuts::get();
+                let before = shortcuts.alternates() && light_skip_off_now(2, std::time::SystemTime::now());
+                let (once, cut) = match (&self.pipelines.blend_once_before, &self.pipelines.blend_cut_before) {
+                    (Some(once), Some(cut)) if before => (once, cut),
+                    _ => (&self.pipelines.blend_once, &self.pipelines.blend_cut),
+                };
                 let stride = std::mem::size_of::<DrawIndexedIndirect>() as u64;
                 let mut from = 0u32;
-                for to in crate::blend_exact::runs(bn) {
+                for to in crate::blend_exact::runs(bn, shortcuts.runs_before(before)) {
                     if from > 0 {
-                        pass.set_pipeline(&self.pipelines.blend_cut);
+                        pass.set_pipeline(cut);
                         pass.draw(0..3, 0..1);
                         calls.set(calls.get() + 1);
                     }
-                    draw_sided(
-                        &mut pass,
-                        &self.pipelines.blend_once,
-                        (b0 + u64::from(from) * stride, to - from),
-                        from,
-                    );
+                    draw_sided(&mut pass, once, (b0 + u64::from(from) * stride, to - from), from);
                     from = to;
                 }
             }

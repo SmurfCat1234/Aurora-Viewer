@@ -5909,7 +5909,7 @@ both open states and the selection count. Capture at frame 620.
 | `AURORA_DEMO_MASK_255=<alpha>` | A texture of flat alpha 250-254 on two panels; the one with a Mask of cutoff 255 is hidden; 255: no alpha channel, shown whole (#2276) |
 | `AURORA_DEMO_RIGGED_PROP=1` | A rigged mesh chain rezzed on a cube ahead of the start position, and the same chain worn by our avatar |
 | `AURORA_DEMO_COPLANAR_LAYERS=1` | A worn dark layer lying exactly on a worn skin, in eight strips behind our avatar; `aux`: a blended bake over an add-on's own opaque face |
-| `AURORA_DEMO_VEILS=<n>[,<strings>[,<gap cm>]]` | A hall hung with `n` lace curtains, some crossing the others, and glowing strings among them: order and cost of many blended layers |
+| `AURORA_DEMO_VEILS=<n>[,<strings>[,<gap cm>[,<alpha>]]]` | A hall hung with `n` lace curtains, some crossing the others, and glowing strings among them: order and cost of many blended layers; `alpha` makes them even sheer veils |
 | `AURORA_DEMO_COPLANAR_DECAL=1`, `mask`, `blend` or `layers` | Two dirt strips blended over a grass face of the same static mesh, 9 m along the start view (#3059); `layers`: three blended faces on it and on one another |
 | `AURORA_DEMO_FOLIAGE=1` | The same cut-out foliage panel at 5, 10, 20, 35 and 60 m along the start view (alpha coverage of the mips) |
 | `AURORA_DEMO_PLANTS=1`, `far` or `dense` | Linden trees and grass: every species near or far along the start view, or a forest |
@@ -6086,7 +6086,7 @@ both open states and the selection count. Capture at frame 620.
     (`AURORA_BLEND_EARLY_DISCARD`): it only pays off where empty
     areas are in one piece on screen. `32,24,90,256` (large empty
     stretches) shows it, `32,24,60,16` (fine strands) gains nothing.
-- **`AURORA_DEMO_VEILS=<n>[,<strings>[,<gap cm>]]`**: `n` lace curtains
+- **`AURORA_DEMO_VEILS=<n>[,<strings>[,<gap cm>[,<alpha>]]]`**: `n` lace curtains
   (40 when `n` is not a number, 400 at most) 14 m wide and 8 m tall, one
   every `gap` centimeters (100 when left out) from 2.5 m ahead of the start
   view, in four tints: clear holes, a net 38 % opaque, opaque threads.
@@ -6099,7 +6099,11 @@ both open states and the selection count. Capture at frame 620.
   its tint from one side of a crossing to the other and the nearer of two
   is over the other on both sides; with the sorted one
   (`AURORA_BLEND_ORDER=0`) one side of each crossing is wrong. The strings behind several curtains glow less than
-  those in front. `AURORA_DEMO_POS="x,y"` moves the hall.
+  those in front. `AURORA_DEMO_POS="x,y"` moves the hall. `alpha`
+  (1 to 255) hangs even veils of that opacity instead of the lace (the
+  strings' texture, tinted): `200,0,5,24` is 200 veils 5 cm apart, each
+  about 9 % opaque, which hide what lies behind them only together, the
+  stack of #5563 (`AURORA_BLEND_SHORTCUTS`).
 - **`AURORA_DEMO_SHEER=1`** (with or without `AURORA_DEMO_HAIR`): our
   avatar also wears two rigged shells around the torso, 1.5 cm apart: a
   white dress whose alpha wavers between 0.25 and 0.75 from one 4-texel
@@ -14432,6 +14436,7 @@ What the inventory must show with these scenarios:
 | `AURORA_BLEND_AO=new`, `none`, `old` or `alt` | Which blended faces take the screen-space occlusion and indirect light: those opaque to the eye and the fainter ones lying on a solid surface (default), none, all, or `none` by turns |
 | `AURORA_LIGHT_SKIP=off` or `alt` | Lighting looked up in full where its result is multiplied by zero (black faces, the sun's shadow of faces turned away from the sun), as before, or five seconds in ten: same image, to compare the cost |
 | `AURORA_DEPTH_FACE_CULL=off` or `alt` | The occlusion's depth draws every blended face, those of which it keeps no texel too, as before, or five seconds in ten: same image, to compare the cost |
+| `AURORA_BLEND_SHORTCUTS=off` or `alt` | The shortcuts of the exact blend order's pass off, as before, or five seconds in ten: same image, to compare the cost; each has its own switch (`AURORA_BLEND_RUNS`, `AURORA_BLEND_FAST_CUT`, `AURORA_BLEND_EARLY_ALPHA`, `AURORA_BLEND_PAGE_WAIT`) |
 | `AURORA_DEMO_VIEWER_STATS=1` | Writes once to the log the viewer statistics report the grid would receive (demo mode, nothing sent) |
 | `AURORA_DEMO_RENDER_INFO=<overlimit>[/<reporting>]` | The demo's region answers the avatar render info with these counts (8 reporting by default): the "may not see you fully" notice; the report it would get goes to the log |
 
@@ -15673,6 +15678,29 @@ What the inventory must show with these scenarios:
   `off` while the seconds of the clock, divided by five, are even: nothing
   may change on screen, and with `AURORA_PROFILE=1` the `g_ssao` of the
   `perf summary` lines goes up and down with them. Main view only.
+- **`AURORA_BLEND_SHORTCUTS=off|alt`**: the pass of the blended faces of
+  the exact blend order (`fs_blend_once`, the cuts between its runs:
+  `blend_exact.rs`, `object.wgsl`) takes four shortcuts (#5564), each with
+  its own switch, which takes the value of `AURORA_BLEND_SHORTCUTS` when
+  it is not set:
+  - `AURORA_BLEND_RUNS`: with more than 384 blended faces the first cut
+    comes after the nearest 48 of them, instead of an eighth of them all;
+  - `AURORA_BLEND_FAST_CUT`: the cut adds up the light its pixel lets
+    through before it sorts anything, and writes only the pixels whose cut
+    moves;
+  - `AURORA_BLEND_EARLY_ALPHA`: a layer masked out, too faint to show (and
+    that neither glows nor shines) or under the cut is left out from its
+    base map alone, before its other maps and its lighting;
+  - `AURORA_BLEND_PAGE_WAIT`: a fragment waiting for the page another one
+    is taking for its pixel no longer reads the pool's count at each turn.
+
+  The image is the same (`the_shortcuts_of_the_pass_change_no_pixel_on_gpu`
+  draws stacks with and without them); the time shows in a stack of sheer
+  layers (`AURORA_DEMO_VEILS=200,0,5,24`). `off`: as before. `alt`: five
+  seconds each, `off` while the seconds of the clock, divided by five, are
+  even, as `AURORA_LIGHT_SKIP`: nothing may change on screen, and with
+  `AURORA_PROFILE=1` the `g_transparent` of the `perf summary` lines goes
+  up and down with them. Any other value: on.
 - **`AURORA_DEMO_HALO=1`**: a wide translucent pane (35 % opaque) 3 m
   ahead of the start position (`AURORA_DEMO_POS`), facing the camera, so
   that our avatar stands between the camera and the pane. With

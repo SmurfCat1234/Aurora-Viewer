@@ -1227,8 +1227,12 @@ fn eval_material_base(in: VsOut, front: bool) -> Material {
     portal_clip(records[in.record], in.world_pos);
     rez_fw = fwidth(in.world_pos);
     let rec = records[in.record];
+    return eval_material_with_base(in, front, sample_tex(rec.tex.x, in.uv));
+}
+
+fn eval_material_with_base(in: VsOut, front: bool, base_s: vec4<f32>) -> Material {
+    let rec = records[in.record];
     var m: Material;
-    let base_s = sample_tex(rec.tex.x, in.uv);
     // each map with its own transform (legacy and PBR materials)
     let nrm_s = sample_tex(rec.tex.y, in.uv_n);
     let mr_s = sample_tex(rec.tex.z, in.uv_s);
@@ -2606,6 +2610,9 @@ const BLEND_FAINT: u32 = 8u;
 // Nor does, alone, a glow of this byte or less (`blend_glow_pack`: under a
 // hundredth of a whole glow).
 const BLEND_FAINT_GLOW: u32 = 16u;
+override BLEND_EARLY_ALPHA: bool = true;
+override BLEND_FAST_CUT: bool = true;
+override BLEND_FAST_PAGE: bool = true;
 // What an opaque fragment stops, in nepers: it lets 1/4096 through, under
 // `BLEND_CULL`.
 const BLEND_OPAQUE: f32 = 8.3;
@@ -2671,7 +2678,9 @@ fn blend_page(head: u32, want: u32, opens: bool) -> u32 {
             }
             return page;
         }
-        if (spare == 0u && atomicLoad(&blend_front[blend_order.pool]) >= blend_order.pages) {
+        // (a pool once full stays full for the view: BLEND_FAST_PAGE reads
+        // it at the first turn and before taking a page, not at each)
+        if ((!BLEND_FAST_PAGE || step == 0u) && spare == 0u && atomicLoad(&blend_front[blend_order.pool]) >= blend_order.pages) {
             return 0u;
         }
         if ((have < want || !opens) && waits < BLEND_PAGE_WAITS) {
@@ -2679,6 +2688,9 @@ fn blend_page(head: u32, want: u32, opens: bool) -> u32 {
             continue;
         }
         if (spare == 0u) {
+            if (BLEND_FAST_PAGE && atomicLoad(&blend_front[blend_order.pool]) >= blend_order.pages) {
+                return 0u;
+            }
             let got = atomicAdd(&blend_front[blend_order.pool], 1u) + 1u;
             if (got > blend_order.pages) {
                 return 0u;
@@ -2699,6 +2711,9 @@ fn blend_page(head: u32, want: u32, opens: bool) -> u32 {
         atomicStore(&blend_front[blend_page_at(spare) + BLEND_PAGE_NEXT], word);
         let added = atomicCompareExchangeWeak(&blend_front[head + BLEND_HEAD_PAGE], word, ((have + 1u) << BLEND_LINK_BITS) | spare);
         if (added.exchanged) {
+            if (BLEND_FAST_PAGE && have == want) {
+                return blend_page_at(spare);
+            }
             spare = 0u;
         }
     }
@@ -2822,6 +2837,38 @@ struct BlendOnce {
     @location(1) range: vec4<f32>,
 };
 
+// Early-out of the Exact blend pass (BLEND_EARLY_ALPHA): reads only the base map
+// and the record, and drops a layer that the full material would drop anyway,
+// before its normal, specular and lighting reads. A layer is dropped when the
+// alpha mask cuts it, when it is under the pixel's cut, or when its coverage is
+// below what fs_blend_once keeps and nothing else (glare, glow) can light it.
+// may_glare and may_glow are supersets of the full material's tests, so a layer
+// fs_blend_once would keep is never dropped here.
+fn eval_blend_material(in: VsOut, front: bool, rez: f32, head: u32, key: u32) -> Material {
+    let rec = records[in.record];
+    portal_clip(rec, in.world_pos);
+    let base_s = sample_tex(rec.tex.x, in.uv);
+    let raw_a = select(base_s.a * rec.base_color.a, rec.base_color.a, (rec.flags.x & FLAG_EMISSIVE_MASK) != 0u);
+    let masked = (rec.flags.x & FLAG_ALPHA_MASK) != 0u && raw_a < rec.params.w;
+    let may_glare = (rec.flags.x & FLAG_LEGACY_MAT) != 0u && (rec.legacy.z > 0.0 || rec.legacy.w > 0.0);
+    let may_glow = (rec.rez.y & 0xffu) != 0u || rec.emissive.w > 0.0;
+    let empty = masked || (raw_a * rez < 0.004 && !may_glare && !may_glow);
+    var under_cut = false;
+    if (empty) {
+        discard;
+    } else {
+        under_cut = key < (atomicLoad(&blend_front[head + BLEND_HEAD_CUT]) & 0xffffff00u);
+        if (under_cut) {
+            discard;
+        }
+    }
+    var m = avatar_snow_on(eval_material_with_base(in, front, base_s), in);
+    if (empty || under_cut) {
+        m.color.a = -1.0;
+    }
+    return m;
+}
+
 // The one pass of the blended faces. The depth test comes first (`force`):
 // only what the opaque scene leaves visible is lit and filed.
 @fragment
@@ -2848,9 +2895,21 @@ fn fs_blend_once(in: VsOut, @builtin(front_facing) front: bool) -> BlendOnce {
     var a: f32;
     var glare = false;
     let rez = rez_alpha(rec, in);
+    let pixel = blend_pixel(in.clip);
+    let head = pixel * 4u;
+    let place = blend_place(rec, in.clip.z);
+    let key = place << 8u;
     if (portal) {
         let portal_aa = max(length(abs(dx) + abs(dy)) * 2.0 * PORTAL_SURFACE_SCALE, 0.001);
         a = portal_surface(rec, in.uv, portal_aa).alpha;
+    } else if (BLEND_EARLY_ALPHA) {
+        water_clip(in.world_pos);
+        m = eval_blend_material(in, front, rez, head, key);
+        if (m.color.a < 0.0) {
+            return out;
+        }
+        a = m.color.a * rez;
+        glare = m.color.a < 0.004 && legacy_may_glare(rec, m, in.world_pos, in.clip.xy);
     } else {
         water_clip(in.world_pos);
         m = eval_material(in, front);
@@ -2878,11 +2937,7 @@ fn fs_blend_once(in: VsOut, @builtin(front_facing) front: bool) -> BlendOnce {
         // (a glow alone: it stops nothing)
         a8 = 0u;
     }
-    let pixel = blend_pixel(in.clip);
-    let head = pixel * 4u;
-    let place = blend_place(rec, in.clip.z);
-    let key = place << 8u;
-    if (key < atomicLoad(&blend_front[head + BLEND_HEAD_CUT])) {
+    if ((!BLEND_EARLY_ALPHA || portal) && key < (atomicLoad(&blend_front[head + BLEND_HEAD_CUT]) & 0xffffff00u)) {
         // under the cut: nothing of it shows
         discard;
         return out;
@@ -2904,7 +2959,7 @@ fn fs_blend_once(in: VsOut, @builtin(front_facing) front: bool) -> BlendOnce {
     }
     light = blend_finite(light);
     let cover = f32(a8) / 255.0;
-    if (shows && 1.0 - cover < BLEND_CULL && atomicLoad(&blend_front[head + BLEND_HEAD_CUT]) < key) {
+    if (shows && 1.0 - cover < BLEND_CULL && (atomicLoad(&blend_front[head + BLEND_HEAD_CUT]) & 0xffffff00u) < key) {
         // opaque: it hides all that lies under it
         atomicMax(&blend_front[head + BLEND_HEAD_CUT], key);
     }
@@ -2962,6 +3017,76 @@ fn fs_blend_once(in: VsOut, @builtin(front_facing) front: bool) -> BlendOnce {
 // newest pages. (Of a pixel with more pages than that, some of its
 // fragments only: its cut is then no nearer than it should be.)
 fn blend_cut_deep(pixel: u32, head: u32, cut: u32) -> u32 {
+    if (BLEND_FAST_CUT) {
+        var through = 1.0;
+        for (var i = 0u; i < BLEND_SLOTS; i++) {
+            let e = atomicLoad(&blend_front[blend_slot(pixel, i)]);
+            if ((e & 0xffffff00u) > cut) {
+                through *= 1.0 - f32(e & 0xffu) / 255.0;
+            }
+        }
+        // (the newest pages, as below: walking down to the oldest costs a
+        // read after a read where a stack has more)
+        let start_word = atomicLoad(&blend_front[head + BLEND_HEAD_PAGE]);
+        let have = min(start_word >> BLEND_LINK_BITS, BLEND_PAGES);
+        var word = start_word;
+        if (through >= BLEND_CULL) {
+            for (var b = 0u; b < have; b++) {
+                let page = blend_page_at(word & BLEND_LINK_MASK);
+                for (var i = 0u; i < BLEND_SLOTS; i++) {
+                    let e = atomicLoad(&blend_front[page + i]);
+                    if ((e & 0xffffff00u) > cut) {
+                        through *= 1.0 - f32(e & 0xffu) / 255.0;
+                    }
+                }
+                if (through < BLEND_CULL) {
+                    break;
+                }
+                word = atomicLoad(&blend_front[page + BLEND_PAGE_NEXT]);
+            }
+        }
+        if (through >= BLEND_CULL) {
+            return cut;
+        }
+        var keys: array<u32, 42>;
+        var n = 0u;
+        for (var i = 0u; i < BLEND_SLOTS; i++) {
+            let e = atomicLoad(&blend_front[blend_slot(pixel, i)]);
+            if ((e & 0xffffff00u) > cut) {
+                keys[n] = e;
+                n++;
+            }
+        }
+        word = start_word;
+        for (var b = 0u; b < have; b++) {
+            let page = blend_page_at(word & BLEND_LINK_MASK);
+            for (var i = 0u; i < BLEND_SLOTS; i++) {
+                let e = atomicLoad(&blend_front[page + i]);
+                if ((e & 0xffffff00u) > cut) {
+                    keys[n] = e;
+                    n++;
+                }
+            }
+            word = atomicLoad(&blend_front[page + BLEND_PAGE_NEXT]);
+        }
+        var t = 1.0;
+        for (var step = 0u; step < n; step++) {
+            var best = 0u;
+            var at = 0u;
+            for (var i = 0u; i < n; i++) {
+                if (keys[i] > best) {
+                    best = keys[i];
+                    at = i;
+                }
+            }
+            keys[at] = 0u;
+            t *= 1.0 - f32(best & 0xffu) / 255.0;
+            if (t < BLEND_CULL) {
+                return max(cut, best & 0xffffff00u);
+            }
+        }
+        return cut;
+    }
     // the places of its fragments, and what they let through together
     var keys: array<u32, 42>;
     var n = 0u;
@@ -3020,9 +3145,67 @@ fn blend_cut_deep(pixel: u32, head: u32, cut: u32) -> u32 {
 fn fs_blend_cut(@builtin(position) clip: vec4<f32>) -> @builtin(frag_depth) f32 {
     let pixel = blend_pixel(clip);
     let head = pixel * 4u;
-    let was = atomicLoad(&blend_front[head + BLEND_HEAD_CUT]);
-    var cut = was;
+    let raw = atomicLoad(&blend_front[head + BLEND_HEAD_CUT]);
     let count = atomicLoad(&blend_front[head + BLEND_HEAD_COUNT]) & BLEND_COUNT_MASK;
+    if (BLEND_FAST_CUT) {
+        if (count == 0u && raw == 0u) {
+            discard;
+            return 0.0;
+        }
+        let stamp = min(count, 254u) + 1u;
+        if (count < 254u && (raw & 0xffu) == stamp) {
+            discard;
+            return 0.0;
+        }
+        let was = raw & 0xffffff00u;
+        var cut = was;
+        if (count > BLEND_SLOTS) {
+            cut = blend_cut_deep(pixel, head, cut);
+        } else if (count > 1u) {
+            var keys: array<u32, 6>;
+            var n = 0u;
+            var through = 1.0;
+            for (var i = 0u; i < count; i++) {
+                let e = atomicLoad(&blend_front[blend_slot(pixel, i)]);
+                if ((e & 0xffffff00u) > cut) {
+                    keys[n] = e;
+                    n++;
+                    through *= 1.0 - f32(e & 0xffu) / 255.0;
+                }
+            }
+            if (through < BLEND_CULL) {
+                var t = 1.0;
+                for (var step = 0u; step < n; step++) {
+                    var best = 0u;
+                    var at = 0u;
+                    for (var i = 0u; i < n; i++) {
+                        if (keys[i] > best) {
+                            best = keys[i];
+                            at = i;
+                        }
+                    }
+                    keys[at] = 0u;
+                    t *= 1.0 - f32(best & 0xffu) / 255.0;
+                    if (t < BLEND_CULL) {
+                        cut = max(cut, best & 0xffffff00u);
+                        break;
+                    }
+                }
+            }
+        }
+        let marked = cut | stamp;
+        if (marked != raw) {
+            atomicStore(&blend_front[head + BLEND_HEAD_CUT], marked);
+        }
+        if (cut == 0u || (cut == was && (raw & 0xffu) != 0u)) {
+            discard;
+            return 0.0;
+        }
+        cut = cut >> 8u;
+        return bitcast<f32>((((cut >> 19u) + 96u) << 23u) | (((cut >> 3u) & 0xffffu) << 7u));
+    }
+    let was = raw & 0xffffff00u;
+    var cut = was;
     if (count > BLEND_SLOTS) {
         cut = blend_cut_deep(pixel, head, cut);
     } else if (count > 1u) {

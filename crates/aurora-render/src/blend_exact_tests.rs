@@ -422,6 +422,21 @@ struct Surface {{alpha:f32,color:vec3<f32>}};
 fn portal_surface(r:DrawRecord,uv:vec2<f32>,aa:f32)->Surface {{return Surface(1.0,vec3<f32>(1.0));}}
 fn apply_fog(c:vec3<f32>,p:vec3<f32>)->vec3<f32> {{return c;}}
 fn eval_material(v:VsOut,front:bool)->Material {{return Material(records[v.record].base_color);}}
+fn eval_blend_material(v:VsOut,front:bool,rez:f32,head:u32,key:u32)->Material {{
+    let rec=records[v.record];
+    let raw_a=rec.base_color.a;
+    let masked=(rec.flags.x&FLAG_ALPHA_MASK)!=0u && raw_a<rec.params.w;
+    let may_glow=(rec.rez.y&0xffu)!=0u || rec.emissive.w>0.0;
+    let empty=masked || (raw_a*rez<0.004 && !may_glow && rec.params.y<=0.0);
+    var under_cut=false;
+    if (empty) {{ discard; }} else {{
+        under_cut=key<(atomicLoad(&blend_front[head+BLEND_HEAD_CUT])&0xffffff00u);
+        if (under_cut) {{ discard; }}
+    }}
+    var m=Material(rec.base_color);
+    if (empty || under_cut) {{ m.color.a=-1.0; }}
+    return m;
+}}
 fn legacy_may_glare(r:DrawRecord,m:Material,p:vec3<f32>,at:vec2<f32>)->bool {{return false;}}
 fn shade_material(v:VsOut,m:Material)->Shaded {{return Shaded(m.color);}}
 fn rez_alpha(r:DrawRecord,v:VsOut)->f32 {{return 1.0;}}
@@ -486,6 +501,16 @@ impl Bench {
     /// With a pool of `pages` for the fronts of its view; `narrow`: as a
     /// device without blending into 32-bit floats.
     fn with(pages: u64, narrow: bool) -> Option<Bench> {
+        Bench::made(pages, narrow, false)
+    }
+
+    /// With the shortcuts of the pass off, as before #5564
+    /// (`blend_exact::Shortcuts`).
+    fn before() -> Option<Bench> {
+        Bench::made(POOL, false, true)
+    }
+
+    fn made(pages: u64, narrow: bool, before: bool) -> Option<Bench> {
         let instance = wgpu::Instance::default();
         let adapter = pollster::block_on(instance.request_adapter(&Default::default())).ok()?;
         if !adapter.features().contains(EARLY_TEST) {
@@ -593,7 +618,14 @@ impl Bench {
                 fragment: Some(wgpu::FragmentState {
                     module: &shader,
                     entry_point: Some(d.entry),
-                    compilation_options: Default::default(),
+                    compilation_options: wgpu::PipelineCompilationOptions {
+                        constants: match d.entry {
+                            "once" if before => &[("BLEND_EARLY_ALPHA", 0.0), ("BLEND_FAST_PAGE", 0.0)],
+                            "cut" if before => &[("BLEND_FAST_CUT", 0.0)],
+                            _ => &[],
+                        },
+                        ..Default::default()
+                    },
                     targets: &targets,
                 }),
                 multiview_mask: None,
@@ -1504,6 +1536,52 @@ fn the_glow_of_a_layer_is_dimmed_by_those_before_it_on_gpu() {
         for way in EVERY_WAY {
             let got = bench.pixel(order, 0.0, way, "deep glows");
             assert!((got[3] - exact).abs() <= EXACT, "{name}, {way:?}: {} of {exact}", got[3]);
+        }
+    }
+}
+
+#[test]
+fn the_shortcuts_of_the_pass_change_no_pixel_on_gpu() {
+    let _gpu = crate::test_gpu::lock();
+    let (Some(bench), Some(before)) = (Bench::new(), Bench::before()) else {
+        return;
+    };
+    // (a fixed shuffle)
+    let shuffle = |layers: &[Layer]| {
+        let mut shuffled = layers.to_vec();
+        shuffled.sort_by_key(|l| ((l.z * 1000.0) as u32 * 7919) % 31);
+        shuffled
+    };
+    let stack = |count: usize, alpha: f32| -> Vec<Layer> {
+        (0..count)
+            .map(|i| layer([RED, GREEN, BLUE, WHITE][i % 4], alpha, 0.05 + 0.9 * i as f32 / count as f32))
+            .collect()
+    };
+    let mut glowing = stack(SLOTS as usize, 0.3);
+    for (i, l) in glowing.iter_mut().enumerate() {
+        l.glow = 0.1 * i as f32;
+    }
+    let cases = [
+        ("a full front", stack(SLOTS as usize, 0.3)),
+        // more fragments than the pages of a pixel hold: the cut walks
+        // the oldest pages, the pool runs out
+        ("past the pages", stack(MOST + SLOTS as usize * 2, 0.12)),
+        // sheer veils that hide what lies behind them only together
+        ("a sheer stack", stack(40, 0.2)),
+        // nearly opaque layers, the cut rises after the first ones
+        ("an opaque stack", stack(24, 0.9)),
+        // faint layers, left out of the slots (or before their material)
+        ("faint layers", stack(12, 0.002)),
+        ("glowing layers", glowing),
+    ];
+    for (case, layers) in &cases {
+        let nearest_first: Vec<Layer> = layers.iter().rev().copied().collect();
+        for order in [layers.clone(), nearest_first, shuffle(layers)] {
+            for way in EVERY_WAY {
+                let got = bench.pixel(&order, 0.0, way, case);
+                let want = before.pixel(&order, 0.0, way, case);
+                assert!(near(&got, &want, EXACT), "{case}, {way:?}: {got:?}, before {want:?}");
+            }
         }
     }
 }

@@ -255,15 +255,41 @@ pub(crate) fn fronts_size(pixels: u64, pages: u64, max_binding: u64) -> Option<u
 }
 
 /// Times the cut of the pixels goes into the depth of the pass of the
-/// blended faces. Each cut is a draw over the screen: three of them, each
-/// run twice the one before, leave out most of what is hidden (2.6 ms of
-/// 28 in a busy region) where a fourth gains nothing more.
+/// blended faces. Each cut is a draw over the screen: three of them leave
+/// out most of what is hidden (2.6 ms of 28 in a busy region) where a
+/// fourth gains nothing more.
 const CUTS: u32 = 3;
 
+/// The most faces drawn before the first cut. Below `FIRST_RUN_MOST * 8`
+/// faces the runs double (`n / 8`, `n / 4`, `n / 2`); above, the first cut
+/// comes after the nearest 48 faces whatever their number, and the next
+/// two divide the rest evenly on a log scale. A stack of sheer layers in
+/// front of the camera (veils, curtains, a fog of planes: #5563) reaches
+/// its cut within those, where waiting for `n / 8` of 2000 faces drew 250
+/// of them in full under it (veils demo: 17.9 to 13.7 ms).
+const FIRST_RUN_MOST: u32 = 48;
+
 /// Ends of the runs of `n` blended faces, nearest first, between which the
-/// cut of the pixels goes into the depth of the pass: each run twice the
-/// one before, the nearest faces being those that hide the most.
-pub(crate) fn runs(n: u32) -> Vec<u32> {
+/// cut of the pixels goes into the depth of the pass, the nearest faces
+/// being those that hide the most. `before`: the runs of before #5564, each
+/// twice the one before (`AURORA_BLEND_RUNS`).
+pub(crate) fn runs(n: u32, before: bool) -> Vec<u32> {
+    if before || n <= FIRST_RUN_MOST * (1 << CUTS) {
+        return runs_doubling(n);
+    }
+    let first = f64::from(FIRST_RUN_MOST);
+    let step = (f64::from(n) / first).cbrt();
+    let mut ends: Vec<u32> = (0..CUTS)
+        .map(|k| (first * step.powi(k as i32)).round() as u32)
+        .filter(|end| *end > 0 && *end < n)
+        .collect();
+    ends.push(n);
+    ends.dedup();
+    ends
+}
+
+/// Each run twice the one before: `n / 8`, `n / 4`, `n / 2`, `n`.
+fn runs_doubling(n: u32) -> Vec<u32> {
     let mut ends: Vec<u32> = (1..=CUTS)
         .map(|k| n.checked_shr(CUTS + 1 - k).unwrap_or(0))
         .filter(|end| *end > 0 && *end < n)
@@ -271,6 +297,96 @@ pub(crate) fn runs(n: u32) -> Vec<u32> {
     ends.push(n);
     ends.dedup();
     ends
+}
+
+/// The shortcuts of the pass of the blended faces (#5564), each with its
+/// switch for testing: the image must not change, only its cost. 0 on, 1
+/// off (as before), 2 five seconds each (the renderer's clock, as
+/// `AURORA_LIGHT_SKIP`). An unset switch takes `AURORA_BLEND_SHORTCUTS`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Shortcuts {
+    /// `AURORA_BLEND_RUNS`: the first cut after the nearest 48 faces.
+    pub runs: u8,
+    /// `AURORA_BLEND_FAST_CUT`: the cut adds up the light let through
+    /// before it sorts, and writes only the pixels whose cut moves
+    /// (object.wgsl `BLEND_FAST_CUT`).
+    pub cut: u8,
+    /// `AURORA_BLEND_EARLY_ALPHA`: a layer left out (masked, too faint, under
+    /// the cut) before its material is read in full
+    /// (object.wgsl `BLEND_EARLY_ALPHA`, `eval_blend_material`).
+    pub early_alpha: u8,
+    /// `AURORA_BLEND_PAGE_WAIT`: the page of a pixel that another fragment
+    /// is taking is waited for without reading the pool's count at each
+    /// turn (object.wgsl `BLEND_FAST_PAGE`).
+    pub page: u8,
+}
+
+impl Shortcuts {
+    /// The switches of the environment, read once.
+    pub(crate) fn get() -> Self {
+        static SHORTCUTS: std::sync::OnceLock<Shortcuts> = std::sync::OnceLock::new();
+        *SHORTCUTS.get_or_init(|| {
+            let var = |name: &str| std::env::var(name).ok();
+            Self::parse(
+                var("AURORA_BLEND_SHORTCUTS").as_deref(),
+                [
+                    var("AURORA_BLEND_RUNS").as_deref(),
+                    var("AURORA_BLEND_FAST_CUT").as_deref(),
+                    var("AURORA_BLEND_EARLY_ALPHA").as_deref(),
+                    var("AURORA_BLEND_PAGE_WAIT").as_deref(),
+                ],
+            )
+        })
+    }
+
+    fn parse(all: Option<&str>, each: [Option<&str>; 4]) -> Self {
+        let mode = |v: Option<&str>| match v.map(str::trim) {
+            Some("off") => Some(1),
+            Some("alt") => Some(2),
+            Some(_) => Some(0),
+            None => None,
+        };
+        let all = mode(all).unwrap_or(0);
+        let [runs, cut, early_alpha, page] = each.map(|v| mode(v).unwrap_or(all));
+        Self {
+            runs,
+            cut,
+            early_alpha,
+            page,
+        }
+    }
+
+    /// Whether a switch alternates: the pipelines of before are then made
+    /// too, and the renderer's clock picks them.
+    pub(crate) fn alternates(self) -> bool {
+        [self.runs, self.cut, self.early_alpha, self.page].contains(&2)
+    }
+
+    /// Whether the shortcut of `mode` is off: always for `off`, in the
+    /// half of the clock that is `before` for `alt`.
+    fn off(mode: u8, before: bool) -> bool {
+        mode == 1 || (mode == 2 && before)
+    }
+
+    /// Whether the runs of this frame are those of before.
+    pub(crate) fn runs_before(self, before: bool) -> bool {
+        Self::off(self.runs, before)
+    }
+
+    /// The constants of `fs_blend_once` (the pipeline of the half `before`).
+    pub(crate) fn once_constants(self, before: bool) -> [(&'static str, f64); 3] {
+        let on = |mode| if Self::off(mode, before) { 0.0 } else { 1.0 };
+        [
+            ("WATER_CLIP", 1.0),
+            ("BLEND_EARLY_ALPHA", on(self.early_alpha)),
+            ("BLEND_FAST_PAGE", on(self.page)),
+        ]
+    }
+
+    /// The constants of `fs_blend_cut` (the pipeline of the half `before`).
+    pub(crate) fn cut_constants(self, before: bool) -> [(&'static str, f64); 1] {
+        [("BLEND_FAST_CUT", if Self::off(self.cut, before) { 0.0 } else { 1.0 })]
+    }
 }
 
 /// `BlendOrderInfo` of object.wgsl.
@@ -601,6 +717,68 @@ impl Lists {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_runs_reach_the_cut_early_with_three_cuts_at_most() {
+        // few faces: each run twice the one before, as before
+        assert_eq!(runs(0, false), [0]);
+        assert_eq!(runs(1, false), [1]);
+        assert_eq!(runs(5, false), [1, 2, 5]);
+        assert_eq!(runs(80, false), [10, 20, 40, 80]);
+        assert_eq!(runs(384, false), runs(384, true));
+        // many: the first cut after the nearest 48, the others evenly on
+        // a log scale up to them all
+        assert_eq!(runs(2000, true), [250, 500, 1000, 2000]);
+        assert_eq!(runs(2000, false), [48, 166, 577, 2000]);
+        for n in [1, 7, 100, 385, 1000, 5000, 100_000, u32::MAX] {
+            for before in [false, true] {
+                let ends = runs(n, before);
+                assert!(ends.len() <= CUTS as usize + 1, "{n}: {ends:?}");
+                assert_eq!(ends.last(), Some(&n));
+                assert!(ends.windows(2).all(|w| w[0] < w[1]), "{n}: {ends:?}");
+            }
+            if n > FIRST_RUN_MOST * 8 {
+                assert_eq!(runs(n, false)[0], FIRST_RUN_MOST);
+            }
+        }
+    }
+
+    #[test]
+    fn each_shortcut_has_its_switch() {
+        let on = Shortcuts::parse(None, [None; 4]);
+        assert_eq!(on, Shortcuts::default());
+        assert!(!on.alternates() && !on.runs_before(true));
+        assert_eq!(
+            on.once_constants(true),
+            [("WATER_CLIP", 1.0), ("BLEND_EARLY_ALPHA", 1.0), ("BLEND_FAST_PAGE", 1.0)]
+        );
+        assert_eq!(on.cut_constants(true), [("BLEND_FAST_CUT", 1.0)]);
+        // all of them off, but the runs that alternate
+        let some = Shortcuts::parse(Some("off"), [Some(" alt "), None, None, Some("on")]);
+        assert_eq!(
+            some,
+            Shortcuts {
+                runs: 2,
+                cut: 1,
+                early_alpha: 1,
+                page: 0
+            }
+        );
+        assert!(some.alternates());
+        assert!(some.runs_before(true) && !some.runs_before(false));
+        assert_eq!(some.cut_constants(false), [("BLEND_FAST_CUT", 0.0)]);
+        assert_eq!(
+            some.once_constants(false),
+            [("WATER_CLIP", 1.0), ("BLEND_EARLY_ALPHA", 0.0), ("BLEND_FAST_PAGE", 1.0)]
+        );
+        // one alternating: on in one half, off in the other
+        let alt = Shortcuts::parse(Some("alt"), [None; 4]);
+        assert_eq!(alt.once_constants(false), on.once_constants(false));
+        assert_eq!(
+            alt.once_constants(true),
+            [("WATER_CLIP", 1.0), ("BLEND_EARLY_ALPHA", 0.0), ("BLEND_FAST_PAGE", 0.0)]
+        );
+    }
 
     #[test]
     fn the_early_test_leaves_the_shader_where_the_device_lacks_it() {
