@@ -1,0 +1,72 @@
+diff --git a/crates/aurora-viewer/src/demo_place.rs b/crates/aurora-viewer/src/demo_place.rs
+index 69b7556..ba7aad8 100644
+--- a/crates/aurora-viewer/src/demo_place.rs
++++ b/crates/aurora-viewer/src/demo_place.rs
+@@ -482,8 +482,37 @@ pub(crate) fn landmark_ids(n: usize) -> (Uuid, Uuid) {
+     (u(0x1A_0000 + n as u128), u(0x1B_0000 + n as u128))
+ }
+ 
++const PLACES_AB_LANDMARKS: usize = 4_030;
++const PLACES_AB_FAVORITES: usize = 2_238;
++const PLACES_AB_LANDMARK_OFFSET: usize = 0x1_0000;
++const PLACES_AB_FAVORITE_OFFSET: usize = 0x2_0000;
++
++fn places_ab_fixture() -> bool {
++    std::env::var("AURORA_DEMO_PLACES_AB").is_ok_and(|v| v == "1")
++}
++
++fn places_ab_asset(asset: Uuid) -> Option<String> {
++    let start = landmark_ids(PLACES_AB_LANDMARK_OFFSET).1.as_u128();
++    let n = asset.as_u128().checked_sub(start)?;
++    if n >= PLACES_AB_LANDMARKS as u128 {
++        return None;
++    }
++    let n = n as usize;
++    let sims = demo_sims();
++    let sim = &sims[n % sims.len()];
++    let x = 12 + (n * 17) % 220;
++    let y = 12 + (n * 29) % 220;
++    Some(format!(
++        "Landmark version 2\nregion_id {}\nlocal_pos {x} {y} 22\n",
++        region_id((sim.0 as u32, sim.1 as u32)),
++    ))
++}
++
+ /// The landmark asset text (LLLandmark version 2) of a demo landmark.
+ pub fn landmark_asset(asset: Uuid) -> Option<String> {
++    if places_ab_fixture() && let Some(text) = places_ab_asset(asset) {
++        return Some(text);
++    }
+     let table = landmarks()
+         .iter()
+         .enumerate()
+@@ -569,6 +598,18 @@ pub fn folder_contents(folder_id: Uuid, owner: Uuid) -> Option<FolderContents> {
+             ..Default::default()
+         }
+     };
++    if places_ab_fixture() && matches!(n, LANDMARKS_FOLDER | FAVORITES_FOLDER) {
++        let count = if n == FAVORITES_FOLDER { PLACES_AB_FAVORITES } else { PLACES_AB_LANDMARKS };
++        let offset = if n == FAVORITES_FOLDER { PLACES_AB_FAVORITE_OFFSET } else { PLACES_AB_LANDMARK_OFFSET };
++        let items = (0..count)
++            .map(|index| InvItem {
++                asset_id: landmark_ids(PLACES_AB_LANDMARK_OFFSET + index).1,
++                ..item(offset + index, &format!("Places A/B destination {index:04}"), 1_700_000_000 + index as i64)
++            })
++            .collect();
++        return Some(FolderContents { folder_id, owner_id: owner, version: 2, folders: Vec::new(), items });
++    }
++
+     let extra: Vec<InvItem> = if many_landmarks() {
+         (0..GENERATED)
+             .map(|g| (g, generated(g)))
+@@ -731,6 +772,10 @@ fn parse_history_count(v: &str) -> Option<usize> {
+ /// `history-big` / `n=…`, thousands of entries (most older than a month) so
+ /// Places › History can stress the list (#2955).
+ pub fn history() -> Vec<HistoryItem> {
++    if places_ab_fixture() {
++        log::info!("Places A/B fixture active: 2385 visits, 4030 landmarks, 2238 favorite copies");
++        return history_many(2_385);
++    }
+     if let Some(n) = std::env::var("AURORA_DEMO_PLACES").ok().and_then(|mode| parse_history_count(&mode)) {
+         log::info!("demo teleport history: {n} entries (FPS stress)");
+         return history_many(n);
