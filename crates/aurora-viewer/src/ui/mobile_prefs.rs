@@ -234,7 +234,10 @@ pub fn begin_start() -> StartChoice {
     let mut prefs = current();
     let forced = forced_backend();
     if let Some(f) = forced {
-        log::info!("AURORA_BACKEND forces {f:?} for this launch (Preferences: {:?})", prefs.graphics_backend);
+        log::info!(
+            "AURORA_BACKEND forces {f:?} for this launch (Preferences: {:?})",
+            prefs.graphics_backend
+        );
     }
     let choice = prefs.start_choice(first, forced);
     if prefs != current() {
@@ -567,7 +570,9 @@ fn backend_section(ui: &mut egui::Ui, p: &Palette, prefs: &mut MobilePrefs) {
             // (a Vulkan already chosen stays selectable, to see it chosen)
             let enabled = !(mode == MobileBackend::Vulkan && unsupported && prefs.graphics_backend != mode);
             let clicked = ui
-                .add_enabled_ui(enabled, |ui| widgets::action_button(ui, p, "cpu", label, kind, Vec2::new(0.0, 36.0)).clicked())
+                .add_enabled_ui(enabled, |ui| {
+                    widgets::action_button(ui, p, "cpu", label, kind, Vec2::new(0.0, 36.0)).clicked()
+                })
                 .inner;
             if clicked {
                 prefs.choose_backend(mode);
@@ -733,7 +738,11 @@ mod tests {
             VulkanFallback::of_start_error(&RenderError::NoAdapter("none".into())),
             VulkanFallback::Unsupported
         );
-        for e in [RenderError::Device("x".into()), RenderError::DeviceLost, RenderError::Surface("x".into())] {
+        for e in [
+            RenderError::Device("x".into()),
+            RenderError::DeviceLost,
+            RenderError::Surface("x".into()),
+        ] {
             assert_eq!(VulkanFallback::of_start_error(&e), VulkanFallback::StartFailed);
         }
         let mut prefs = MobilePrefs {
@@ -799,7 +808,10 @@ mod tests {
             gpu: "Mali".into(),
             driver: String::new(),
         };
-        let vk = Running { vulkan: true, ..gles.clone() };
+        let vk = Running {
+            vulkan: true,
+            ..gles.clone()
+        };
         assert!(restart_needed(MobileBackend::Vulkan, Some(&gles), None));
         assert!(!restart_needed(MobileBackend::OpenGlEs, Some(&gles), None));
         assert!(!restart_needed(MobileBackend::Auto, Some(&gles), None));
