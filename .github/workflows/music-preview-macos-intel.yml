@@ -1,0 +1,23 @@
+name: Music preview QA (macOS Intel)
+on:
+  push:
+    branches: [qa/chat-music-macos-intel]
+permissions:
+  contents: read
+jobs:
+  workspace:
+    name: Workspace tests on the pinned music candidate
+    runs-on: macos-15-intel
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 71751e29d23991b6a0f77d74d29bd1849429b249
+          fetch-depth: 0
+          filter: blob:none
+      - name: Verify the candidate checkout
+        run: test "$(git rev-parse HEAD)" = "71751e29d23991b6a0f77d74d29bd1849429b249"
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install --profile minimal --no-self-update
+      - name: Run the complete workspace
+        run: cargo test --profile ci --workspace --locked --no-fail-fast
