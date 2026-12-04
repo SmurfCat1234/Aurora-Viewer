@@ -17872,6 +17872,12 @@ impl App {
             }
             LoginAction::Quit => self.request_exit(),
             LoginAction::Preferences => ui::widgets::toggle_floater(&self.egui_ctx, ui::options::WINDOW, &mut self.panels.settings),
+            LoginAction::GraphicsBackend => {
+                ui::widgets::open_floater(&self.egui_ctx, ui::options::WINDOW, &mut self.panels.settings);
+                // the Touch / Mobile panel on phones; the Graphics page elsewhere
+                ui::mobile_prefs::request_panel();
+                self.options_ui.open(ui::options::Page::Graphics, 0);
+            }
             LoginAction::Accessibility => {
                 ui::widgets::open_floater(&self.egui_ctx, ui::options::WINDOW, &mut self.panels.settings);
                 self.options_ui.open(ui::options::Page::Accessibility, 0);
@@ -24061,13 +24067,14 @@ impl App {
         }
         self.note_gpus(&renderer);
         self.login_form.driver_notice = self.driver_notice(&renderer.info);
+        crate::ui::mobile_prefs::note_running(&renderer.info);
         #[cfg(target_os = "android")]
         {
             self.login_form.vulkan_fallback = crate::ui::mobile_prefs::take_vulkan_fallback();
             // the guard of a Vulkan start comes off once frames are drawn
             // (mobile_prefs.rs `vulkan_started`)
-            self.vulkan_started_at_frame =
-                (renderer.info.active_backend == aurora_render::ActiveBackend::Vulkan).then_some(self.frame_count + VULKAN_STARTED_FRAMES);
+            self.vulkan_started_at_frame = (renderer.info.active_backend == aurora_render::ActiveBackend::Vulkan)
+                .then_some(self.frame_count + VULKAN_STARTED_FRAMES);
         }
         self.safe_graphics_at_start();
         self.photo_quality_at_start();
@@ -28283,6 +28290,16 @@ impl ApplicationHandler for App {
 
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
         crate::crash::pumped();
+        // Preferences › Touch / Mobile › "Restart now" after a new renderer
+        // choice: the app closes as on Quit, and a helper activity opens it
+        // again once this process has ended (android.rs `restart_app`)
+        #[cfg(target_os = "android")]
+        if crate::ui::mobile_prefs::take_restart_request() {
+            log::info!("restarting to apply the renderer chosen in Preferences");
+            crate::android::restart_app();
+            self.shutdown(event_loop);
+            return;
+        }
         if self.ui_takes_pointer() || self.mobile_vr.enabled {
             self.touch_nav.clear();
             self.touch_pad.clear();
@@ -28357,10 +28374,11 @@ impl ApplicationHandler for App {
                                     Err(gl_err) => {
                                         // (a Vulkan surface left on the window keeps EGL out
                                         // of it: the next launch starts on OpenGL ES)
-                                        log::error!(
-                                            "Android OpenGL ES fallback also failed: {gl_err}; the next launch starts on OpenGL ES"
-                                        );
+                                        log::error!("Android OpenGL ES fallback also failed: {gl_err}; restarting on OpenGL ES");
                                         crate::android::crashlytics_record_error(&format!("OpenGL ES fallback failed: {gl_err}"));
+                                        // a new process gets a clean window: the app opens
+                                        // again on OpenGL ES instead of closing
+                                        crate::android::restart_app();
                                         Err(vulkan_err)
                                     }
                                 }

@@ -3,6 +3,7 @@ package org.auroraviewer.aurora;
 import android.app.Dialog;
 import android.app.NativeActivity;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.Typeface;
@@ -94,6 +95,14 @@ public class AuroraActivity extends NativeActivity {
                     .invoke(instance, new RuntimeException(message));
         } catch (Throwable ignored) {
         }
+    }
+
+    /** Opens the app again once this process has ended (Preferences' "Restart now"). */
+    public void restartApp() {
+        Intent intent = new Intent(this, RestartActivity.class);
+        intent.putExtra(RestartActivity.EXTRA_PID, android.os.Process.myPid());
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
     }
 
     @Override

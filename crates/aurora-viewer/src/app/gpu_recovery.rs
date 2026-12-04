@@ -311,7 +311,11 @@ impl App {
             if crate::ui::mobile_prefs::switch_to_opengl_es_on_device_lost() {
                 log::warn!("Android Vulkan device lost in Auto mode; switched next launch to OpenGL ES compatibility renderer");
                 #[cfg(target_os = "android")]
-                crate::android::crashlytics_log("recover_from_gpu_loss: switched Auto -> OpenGlEs for next launch");
+                {
+                    crate::android::crashlytics_log("recover_from_gpu_loss: switched Auto -> OpenGlEs for next launch");
+                    // the app opens again on OpenGL ES instead of closing
+                    crate::android::restart_app();
+                }
             }
             return false;
         }

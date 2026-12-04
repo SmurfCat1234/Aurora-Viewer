@@ -2028,6 +2028,10 @@ fn body(ui: &mut egui::Ui, p: &Palette, s: &mut Settings, d: &Settings, st: &mut
         let strip = Rect::from_min_max(full.left_top(), pos2(full.right(), full.top() + STRIP_H));
         let mobile_tab_id = ui.scope_id().with("options_mobile_touch_tab");
         let mut mobile_tab = ui.ctx().data(|d| d.get_temp::<bool>(mobile_tab_id)).unwrap_or(false);
+        // (the login screen's renderer button)
+        if crate::ui::mobile_prefs::take_panel_request() {
+            mobile_tab = true;
+        }
         let mut strip_ui = ui.new_child(
             egui::UiBuilder::new()
                 .max_rect(strip.shrink2(vec2(4.0, 4.0)))

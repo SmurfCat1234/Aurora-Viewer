@@ -350,6 +350,14 @@ pub(crate) fn set_landscape(landscape: bool) {
     }
 }
 
+/// Opens the app again once this process has ended: `AuroraActivity`
+/// starts `RestartActivity` in a process of its own, which waits for this
+/// one to close (Quit), ends it if it is still there, and launches the app.
+/// Used by Preferences' "Restart now" after a new renderer choice.
+pub(crate) fn restart_app() {
+    call_activity_void_method(c"restartApp");
+}
+
 fn call_activity_void_method(method_name: &CStr) {
     let Some(app) = ANDROID_APP.get() else {
         return;

@@ -172,6 +172,8 @@ pub enum LoginAction {
     CameraLimits(bool),
     /// The Vulkan fallback card was read.
     DismissVulkanFallback,
+    /// The renderer button (touch devices): Preferences on the renderer choice.
+    GraphicsBackend,
     #[default]
     None,
     Login,

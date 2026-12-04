@@ -165,6 +165,23 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
                 action = LoginAction::Accessibility;
             }
         });
+    // Touch devices: the renderer running now, and the way to change it
+    // (Preferences › Touch / Mobile), left of the accessibility button.
+    if crate::touch::FormFactor::is_touch_device()
+        && let Some(running) = crate::ui::mobile_prefs::running()
+    {
+        egui::Area::new(Id::unique("login_backend"))
+            .anchor(egui::Align2::RIGHT_TOP, Vec2::new(-101.0, ACTION_TOP))
+            .show(ctx, |ui| {
+                let hover = aurora_i18n::tr!("login-backend-button", backend = running.label());
+                if widgets::action_button(ui, p, "cpu", running.label(), ActionKind::Flat, Vec2::new(0.0, ACTION_SIZE))
+                    .on_hover_text(hover)
+                    .clicked()
+                {
+                    action = LoginAction::GraphicsBackend;
+                }
+            });
+    }
     egui::Area::new(Id::unique("login_quit"))
         .anchor(egui::Align2::RIGHT_BOTTOM, Vec2::new(-edge_x, -edge_y))
         .show(ctx, |ui| {
