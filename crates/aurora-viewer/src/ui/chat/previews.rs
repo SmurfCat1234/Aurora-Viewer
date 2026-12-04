@@ -1322,7 +1322,7 @@ fn music_card(ui: &mut egui::Ui, p: &Palette, pv: &mut Previews, k: u64, url: &s
         compact_card(ui, p, width, "music", cover, title, note, |ui| {
             open = crate::ui::widgets::icon_button(ui, p, "external-link-filled", &open_tip, true);
             if here {
-                stop = crate::ui::widgets::icon_button(ui, p, "player-stop-filled", aurora_i18n::tr!("ui-chat-preview-stop"), true);
+                stop = crate::ui::widgets::icon_button(ui, p, "player-stop-filled", aurora_i18n::tr!("ui-chat-preview-music-stop"), true);
                 false
             } else {
                 crate::ui::widgets::icon_button(ui, p, "player-play-filled", aurora_i18n::tr!("ui-chat-preview-music-open"), true)
@@ -1340,7 +1340,7 @@ fn music_card(ui: &mut egui::Ui, p: &Palette, pv: &mut Previews, k: u64, url: &s
     if resp.inner {
         let title = title.to_owned();
         pv.asked.insert(k);
-        let mut web = WebView::default();
+        let mut web = if spotify { WebView::spotify_preview() } else { WebView::default() };
         web.navigate(&music.player_page(url));
         pv.playing = Some(Playing {
             key: k,

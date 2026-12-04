@@ -60,6 +60,25 @@ fn digits(value: &str) -> bool {
     !value.is_empty() && value.bytes().all(|b| b.is_ascii_digit())
 }
 
+/// Convert a clicked catalog link or app URI from the Spotify embed into an
+/// HTTPS URL. The embed may prefer a native app, even when none is open.
+pub(crate) fn spotify_catalog_from_click(link: &str) -> Option<String> {
+    let url = if let Some(uri) = link.strip_prefix("spotify:") {
+        let (kind, item) = uri.split_once(':')?;
+        if !matches!(kind, "track" | "album" | "playlist") || !id(item, 22, 22, b"") {
+            return None;
+        }
+        Url::parse(&format!("https://open.spotify.com/{kind}/{item}")).ok()?
+    } else {
+        Url::parse(link).ok()?
+    };
+    let music = Music::of(&url)?;
+    if music.provider != Provider::Spotify {
+        return None;
+    }
+    music.public_page().map(String::from)
+}
+
 impl Music {
     pub(super) fn of(url: &Url) -> Option<Self> {
         if url.scheme() != "https" || !url.username().is_empty() || url.password().is_some() || url.port().is_some() {
@@ -397,6 +416,24 @@ pub(super) fn player_answer(request: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn spotify_music_embed_clicks_open_only_canonical_catalog_pages() {
+        let page = "https://open.spotify.com/track/0F1G4ssr0RMdm9h0GEbt40";
+        assert_eq!(
+            spotify_catalog_from_click("spotify:track:0F1G4ssr0RMdm9h0GEbt40").as_deref(),
+            Some(page)
+        );
+        assert_eq!(spotify_catalog_from_click(&format!("{page}?si=embed")).as_deref(), Some(page));
+        for url in [
+            "spotify:app:0F1G4ssr0RMdm9h0GEbt40",
+            "spotify:track:0F1G4ssr0RMdm9h0GEbt40:extra",
+            "https://open.spotify.com.example.org/track/0F1G4ssr0RMdm9h0GEbt40",
+            "http://open.spotify.com/track/0F1G4ssr0RMdm9h0GEbt40",
+        ] {
+            assert_eq!(spotify_catalog_from_click(url), None, "{url}");
+        }
+    }
     use crate::link_preview::{Place, Sender, Settings, Start, Target, decide, target};
 
     #[test]

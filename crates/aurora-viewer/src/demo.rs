@@ -1818,6 +1818,7 @@ pub fn bubbles_lines(world: &mut crate::world::World, view: Bubbles) {
                         ),
                         ("suno", "https://suno.com/song/015e1b03-5f5e-428c-9a5b-4da71ae8338f"),
                         ("soundcloud", "https://soundcloud.com/erasedtapes/olafur-arnalds-poland"),
+                        ("soundcloud", "https://soundcloud.com/monstercat/sets/monstercat-uncaged-vol-1"),
                     ]
                     .into_iter()
                     .filter(|(sample, _)| only.is_empty() || *sample == only || (only == "spotify" && sample.starts_with("spotify-")))

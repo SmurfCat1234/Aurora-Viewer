@@ -228,6 +228,9 @@ pub struct View {
     anchored_top: Option<f32>,
     /// Stable line number and the expanded player's bounds within its row.
     player_reveal: Option<(u64, std::ops::Range<f32>)>,
+    /// The row whose music player last expanded. Its cached height can
+    /// outlive the player when the row scrolls out of sight.
+    player_row: Option<u64>,
     /// How far the viewport's bottom stood above the end at the last `show`
     /// (0 against the end).
     below: f32,
@@ -706,6 +709,28 @@ impl View {
         // bring in sight, a viewport's height on each side. Then the others,
         // outward from the viewport, within the frame's budget.
         let mut shift_above = 0.0;
+        if let Some((next, _)) = &player_reveal {
+            let seq = self.seq(first, *next);
+            if let Some(previous) = self.player_row.replace(seq).filter(|&previous| previous != seq)
+                && let Some(index) = self.rows.iter().position(|row| first + row.line as u64 == previous)
+            {
+                // The previous player may be far outside the measured area.
+                // Collapse its cached row before positioning the next player.
+                let row = &mut self.rows[index];
+                let above = row.y + row.h <= viewport.top();
+                if row.measured {
+                    row.measured = false;
+                    self.unmeasured += 1;
+                }
+                let delta = self.measure(ui, first, index, draw);
+                if above {
+                    shift_above += delta;
+                }
+                if delta != 0.0 {
+                    self.reflow(index);
+                }
+            }
+        }
         if anchored && self.unmeasured > 0 {
             // the rows a viewport's height up from the end: exact, as the
             // rows above them no longer place them
@@ -1397,6 +1422,72 @@ mod tests {
         }
         assert!(opened, "the music card was visible before it expanded");
         assert!(player_in_view, "the expanded player should stay fully in the viewport");
+    }
+
+    #[test]
+    fn switching_music_players_collapses_an_offscreen_row_before_revealing_the_next_player() {
+        let lines: VecDeque<ChatLine> = (0..48).map(|i| line("Jane", &format!("line {i}"), i * 600)).collect();
+        let clock = LineClock::default();
+        let source = Source {
+            lines: &lines,
+            clock,
+            filter: "",
+            find: "",
+            layout: Layout::Aurora,
+            first_unread: None,
+            blocked: Blocked::default(),
+        };
+        let mut view = View::default();
+        view.sync(&source, 400.0);
+        let old = view.rows.iter().position(|row| row.line == 8).unwrap();
+        for i in 0..view.rows.len() {
+            let player_height = if i == old { 420.0 } else { 0.0 };
+            view.set_height(clock.first, i, 20.0 + GAP + player_height);
+        }
+        view.reflow(0);
+        view.player_row = Some(clock.first + 8);
+
+        let mut frames = crate::ui::widgets::elide_tests::Frames::new();
+        let mut active = 8;
+        let mut player_in_view = false;
+        for frame in 0..8 {
+            frames.run(Vec::new(), |ui| {
+                let mut player = None;
+                let out = crate::ui::widgets::scroll_offset::show(ui, egui::ScrollArea::vertical(), "switch_music")
+                    .stick_to_bottom(true)
+                    .animated(false)
+                    .auto_shrink([false, false])
+                    .max_height(300.0)
+                    .min_scrolled_height(300.0)
+                    .show_viewport(ui, |ui, viewport| {
+                        if frame == 2 {
+                            assert!(view.rows[old].y + view.rows[old].h <= viewport.top());
+                        }
+                        view.show(ui, viewport, clock.first, &mut |ui, row, painted| {
+                            ui.allocate_space(egui::vec2(400.0, 20.0));
+                            let clicked = painted && frame == 2 && row.line == 40;
+                            if clicked {
+                                active = row.line;
+                            }
+                            if row.line == active {
+                                let height = if active == 8 { 420.0 } else { 240.0 };
+                                let rect = ui.allocate_space(egui::vec2(280.0, height)).1;
+                                if clicked {
+                                    reveal_player(ui, rect);
+                                }
+                                if painted && active == 40 {
+                                    player = Some(rect);
+                                }
+                            }
+                        });
+                    });
+                player_in_view =
+                    player.is_some_and(|r| r.top() >= out.inner_rect.top() + 12.0 && r.bottom() <= out.inner_rect.bottom() - 12.0);
+            });
+        }
+        assert_eq!(active, 40, "the second card was visible and clicked");
+        assert_eq!(view.rows[old].h, 20.0 + GAP, "the closed player no longer takes space");
+        assert!(player_in_view, "the new player should remain in view");
     }
 
     /// A conversation just opened measures its rows out of sight a few per

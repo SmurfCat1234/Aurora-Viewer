@@ -208,6 +208,7 @@ pub enum Target {
 }
 
 mod music;
+pub(crate) use music::spotify_catalog_from_click;
 pub use music::{Kind as MusicKind, Music, Provider as MusicProvider};
 
 /// A video file the media plugins' browser plays in a video card (#983):

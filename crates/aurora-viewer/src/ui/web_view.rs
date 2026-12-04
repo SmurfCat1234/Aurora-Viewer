@@ -115,6 +115,7 @@ pub struct WebView {
     /// Page to show (loaded once the plugin runs).
     url: String,
     nav_pending: bool,
+    spotify_preview: bool,
     size: (i32, i32),
     failed: Option<String>,
     /// The page has the keyboard (clicked; a click elsewhere releases it).
@@ -181,6 +182,13 @@ pub struct JoinRequest {
 }
 
 impl WebView {
+    pub(super) fn spotify_preview() -> Self {
+        Self {
+            spotify_preview: true,
+            ..Self::default()
+        }
+    }
+
     /// The system id of this page's browser process, while one runs.
     pub fn process_id(&self) -> Option<u32> {
         self.plugin.as_ref().and_then(|p| p.pid())
@@ -444,6 +452,16 @@ impl WebView {
             if let Some(command) = trusted_folder_command(&ev, self.trusted.as_deref(), self.document.as_deref()) {
                 self.folder_commands.push(command);
                 continue;
+            }
+            if self.spotify_preview {
+                let link = match &ev {
+                    MediaEvent::ClickLinkHref { url, .. } => Some(url.as_str()),
+                    _ => ev.clicked_url(),
+                };
+                if let Some(page) = link.and_then(crate::link_preview::spotify_catalog_from_click) {
+                    super::context::request(ui.ctx(), super::context::CtxAction::OpenUrlExternal(page));
+                    continue;
+                }
             }
             if let Some(url) = ev.clicked_url() {
                 super::context::request(ui.ctx(), clicked_link_action(url));
