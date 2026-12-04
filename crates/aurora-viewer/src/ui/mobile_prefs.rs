@@ -297,9 +297,11 @@ pub fn show_panel(ui: &mut egui::Ui, p: &Palette, settings: &mut Settings, setti
         widgets::divider(ui, p);
         ui.label(RichText::new("Mobile Graphics Backend").size(15.0).strong().color(p.ink));
         ui.label(
-            RichText::new("Applies on next launch. OpenGL ES is the default on Android; Vulkan is optional and falls back to OpenGL ES on GPU loss.")
-                .size(12.5)
-                .color(p.muted),
+            RichText::new(
+                "Applies on next launch. OpenGL ES is the default on Android; Vulkan is optional and falls back to OpenGL ES on GPU loss.",
+            )
+            .size(12.5)
+            .color(p.muted),
         );
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = Vec2::new(8.0, 8.0);
@@ -486,7 +488,11 @@ mod tests {
             VulkanFallback::of_start_error(&RenderError::NoAdapter("none".into())),
             VulkanFallback::Unsupported
         );
-        for e in [RenderError::Device("x".into()), RenderError::DeviceLost, RenderError::Surface("x".into())] {
+        for e in [
+            RenderError::Device("x".into()),
+            RenderError::DeviceLost,
+            RenderError::Surface("x".into()),
+        ] {
             assert_eq!(VulkanFallback::of_start_error(&e), VulkanFallback::StartFailed);
         }
         let mut prefs = MobilePrefs {

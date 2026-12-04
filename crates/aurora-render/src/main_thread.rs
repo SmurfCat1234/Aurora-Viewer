@@ -2881,11 +2881,21 @@ pub fn vulkan_probe() -> Result<(), RenderError> {
         let info = adapter.get_info();
         let gaps = crate::backend_choice::vulkan_gaps(adapter.features(), &adapter.limits());
         if gaps.is_empty() {
-            log::info!("Vulkan probe: {} (driver {} {}) can run the renderer", info.name, info.driver, info.driver_info);
+            log::info!(
+                "Vulkan probe: {} (driver {} {}) can run the renderer",
+                info.name,
+                info.driver,
+                info.driver_info
+            );
             return Ok(());
         }
         let line = crate::backend_choice::gaps_line(&gaps);
-        log::warn!("Vulkan probe: {} (driver {} {}) cannot run the renderer: {line}", info.name, info.driver, info.driver_info);
+        log::warn!(
+            "Vulkan probe: {} (driver {} {}) cannot run the renderer: {line}",
+            info.name,
+            info.driver,
+            info.driver_info
+        );
         first_gaps.get_or_insert(line);
     }
     Err(RenderError::Unsupported(first_gaps.unwrap_or_default()))

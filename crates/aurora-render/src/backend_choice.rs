@@ -228,7 +228,10 @@ impl std::fmt::Display for VulkanGap {
         match self {
             Self::DescriptorIndexing => f.write_str("the GPU driver lacks descriptor indexing (texture binding arrays)"),
             Self::BindingArray { has } => {
-                write!(f, "the GPU driver allows {has} textures in a binding array, {MIN_BINDING_ARRAY} are needed")
+                write!(
+                    f,
+                    "the GPU driver allows {has} textures in a binding array, {MIN_BINDING_ARRAY} are needed"
+                )
             }
             Self::IndirectFirstInstance => f.write_str("INDIRECT_FIRST_INSTANCE unsupported"),
             Self::StorageBuffers { has } => write!(

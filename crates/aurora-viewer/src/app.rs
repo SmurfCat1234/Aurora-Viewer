@@ -24066,8 +24066,8 @@ impl App {
             self.login_form.vulkan_fallback = crate::ui::mobile_prefs::take_vulkan_fallback();
             // the guard of a Vulkan start comes off once frames are drawn
             // (mobile_prefs.rs `vulkan_started`)
-            self.vulkan_started_at_frame = (renderer.info.active_backend == aurora_render::ActiveBackend::Vulkan)
-                .then_some(self.frame_count + VULKAN_STARTED_FRAMES);
+            self.vulkan_started_at_frame =
+                (renderer.info.active_backend == aurora_render::ActiveBackend::Vulkan).then_some(self.frame_count + VULKAN_STARTED_FRAMES);
         }
         self.safe_graphics_at_start();
         self.photo_quality_at_start();
@@ -28357,7 +28357,9 @@ impl ApplicationHandler for App {
                                     Err(gl_err) => {
                                         // (a Vulkan surface left on the window keeps EGL out
                                         // of it: the next launch starts on OpenGL ES)
-                                        log::error!("Android OpenGL ES fallback also failed: {gl_err}; the next launch starts on OpenGL ES");
+                                        log::error!(
+                                            "Android OpenGL ES fallback also failed: {gl_err}; the next launch starts on OpenGL ES"
+                                        );
                                         crate::android::crashlytics_record_error(&format!("OpenGL ES fallback failed: {gl_err}"));
                                         Err(vulkan_err)
                                     }

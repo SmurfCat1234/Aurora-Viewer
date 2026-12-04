@@ -129,7 +129,11 @@ impl App {
                 aurora_render::vulkan_probe()?;
                 Renderer::new_send(window, size.width, size.height, vsync, &gpu, vr_set_up)
             }))
-            .unwrap_or_else(|_| Err(aurora_render::RenderError::Device("the Vulkan renderer panicked while it started".into())));
+            .unwrap_or_else(|_| {
+                Err(aurora_render::RenderError::Device(
+                    "the Vulkan renderer panicked while it started".into(),
+                ))
+            });
             match &res {
                 Ok(renderer) => {
                     crate::android::crashlytics_set_key("gpu_name", &renderer.info().name);
