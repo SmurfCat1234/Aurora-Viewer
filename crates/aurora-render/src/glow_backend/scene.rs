@@ -29,6 +29,7 @@ use glam::Vec4;
 use glam::{Mat4, Vec3};
 use glow::HasContext;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicI32, Ordering};
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
@@ -257,6 +258,12 @@ pub struct GlowScene {
     vbo: glow::Buffer,
     skin_vbo: glow::Buffer,
     ibo: glow::Buffer,
+    /// `glDrawElementsBaseVertex` exists (desktop GL 3.2+, OpenGL ES 3.2+).
+    base_vertex_draws: bool,
+    /// Without base vertex draws: the first vertex the main VAO's attribute
+    /// pointers point at now, so consecutive draws of one mesh set them once.
+    /// Only `draw_mesh` moves them after `new`.
+    vao_base_vertex: AtomicI32,
     vertex_cap: usize,
     skin_cap: usize,
     index_cap: usize,
@@ -399,6 +406,45 @@ pub struct GlowScene {
 }
 
 impl GlowScene {
+    /// Draws `index_count` u16 indices of the shared geometry buffers from
+    /// `first_index`, offset by `base_vertex`. Without base vertex draws the
+    /// attribute pointers of the bound main VAO are moved to the mesh's first
+    /// vertex instead: every indexed draw goes through here, so each one sets
+    /// the offsets it needs (and skips them when the previous draw left them
+    /// on the same vertex).
+    ///
+    /// # Safety
+    /// `self.gl` is current and `self.vao` is bound.
+    unsafe fn draw_mesh(&self, index_count: u32, first_index: u32, base_vertex: i32) {
+        let gl = &self.gl;
+        let offset = (first_index as usize * std::mem::size_of::<u16>()) as i32;
+        // SAFETY: the caller keeps `gl` current with `self.vao` bound; the
+        // buffers belong to that context.
+        unsafe {
+            if self.base_vertex_draws {
+                gl.draw_elements_base_vertex(glow::TRIANGLES, index_count as i32, glow::UNSIGNED_SHORT, offset, base_vertex);
+                return;
+            }
+            let base = base_vertex.max(0);
+            if self.vao_base_vertex.swap(base, Ordering::Relaxed) == base {
+                gl.draw_elements(glow::TRIANGLES, index_count as i32, glow::UNSIGNED_SHORT, offset);
+                return;
+            }
+            let stride = std::mem::size_of::<Vertex>() as i32;
+            let v = base * stride;
+            gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.vbo));
+            gl.vertex_attrib_pointer_f32(0, 3, glow::FLOAT, false, stride, v);
+            gl.vertex_attrib_pointer_f32(1, 4, glow::BYTE, true, stride, v + 12);
+            gl.vertex_attrib_pointer_f32(2, 2, glow::FLOAT, false, stride, v + 16);
+            let skin_stride = std::mem::size_of::<SkinVertex>() as i32;
+            let k = base * skin_stride;
+            gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.skin_vbo));
+            gl.vertex_attrib_pointer_f32(3, 4, glow::UNSIGNED_BYTE, false, skin_stride, k);
+            gl.vertex_attrib_pointer_f32(4, 4, glow::UNSIGNED_SHORT, true, skin_stride, k + 4);
+            gl.draw_elements(glow::TRIANGLES, index_count as i32, glow::UNSIGNED_SHORT, offset);
+        }
+    }
+
     pub fn new(gl: Arc<glow::Context>, is_gles: bool, has_color_buffer_float: bool) -> Result<Self, String> {
         let hdr = shaders::shader_header(is_gles);
         let sky_vs = format!("{hdr}{SKY_VERTEX_BODY}");
@@ -441,6 +487,19 @@ impl GlowScene {
             let bloom_extract_prog = link_program(&gl, "bloom_extract", &post_vs, &be_fs)?;
             let bloom_blur_prog = link_program(&gl, "bloom_blur", &post_vs, &bb_fs)?;
             let post_prog = link_program(&gl, "post", &post_vs, &post_fs)?;
+
+            // OpenGL ES 3.0 and 3.1 have no glDrawElementsBaseVertex (it came
+            // with ES 3.2); the Android emulator, for one, offers ES 3.1.
+            let version = gl.version();
+            let base_vertex_draws = !version.is_embedded || (version.major, version.minor) >= (3, 2);
+            log::info!(
+                "OpenGL indexed draws: {}",
+                if base_vertex_draws {
+                    "base vertex"
+                } else {
+                    "attribute offsets (no base vertex before ES 3.2)"
+                }
+            );
 
             // Main geometry VAO
             let vao = gl.create_vertex_array().map_err(|e| format!("create VAO: {e}"))?;
@@ -620,6 +679,8 @@ impl GlowScene {
                 vao,
                 vbo,
                 skin_vbo,
+                base_vertex_draws,
+                vao_base_vertex: AtomicI32::new(0),
                 ibo,
                 vertex_cap: 0,
                 skin_cap: 0,
@@ -1046,13 +1107,7 @@ impl GlowScene {
                             false,
                             bytemuck::cast_slice(&rec.model),
                         );
-                        gl.draw_elements_base_vertex(
-                            glow::TRIANGLES,
-                            cmd.index_count as i32,
-                            glow::UNSIGNED_SHORT,
-                            (cmd.first_index as usize * std::mem::size_of::<u16>()) as i32,
-                            cmd.base_vertex,
-                        );
+                        self.draw_mesh(cmd.index_count, cmd.first_index, cmd.base_vertex);
                         draws += 1;
                     }
                 }
@@ -1147,13 +1202,7 @@ impl GlowScene {
                 if cutoff > 0.0 {
                     gl.bind_texture(glow::TEXTURE_2D, Some(self.texture_for(rec.tex[0])));
                 }
-                gl.draw_elements_base_vertex(
-                    glow::TRIANGLES,
-                    cmd.index_count as i32,
-                    glow::UNSIGNED_SHORT,
-                    (cmd.first_index as usize * std::mem::size_of::<u16>()) as i32,
-                    cmd.base_vertex,
-                );
+                self.draw_mesh(cmd.index_count, cmd.first_index, cmd.base_vertex);
                 draws += 1;
             }
             gl.bind_framebuffer(glow::FRAMEBUFFER, None);
@@ -1179,13 +1228,7 @@ impl GlowScene {
                     gl.active_texture(glow::TEXTURE0 + i as u32);
                     gl.bind_texture(glow::TEXTURE_2D, Some(self.texture_for(rec.tex[i])));
                 }
-                gl.draw_elements_base_vertex(
-                    glow::TRIANGLES,
-                    cmd.index_count as i32,
-                    glow::UNSIGNED_SHORT,
-                    (cmd.first_index as usize * std::mem::size_of::<u16>()) as i32,
-                    cmd.base_vertex,
-                );
+                self.draw_mesh(cmd.index_count, cmd.first_index, cmd.base_vertex);
             }
             count += 1;
         }
@@ -1252,13 +1295,7 @@ impl GlowScene {
                     gl.active_texture(glow::TEXTURE6);
                     gl.bind_texture(glow::TEXTURE_2D, Some(self.texture_for(rec.flags[2])));
                 }
-                gl.draw_elements_base_vertex(
-                    glow::TRIANGLES,
-                    cmd.index_count as i32,
-                    glow::UNSIGNED_SHORT,
-                    (cmd.first_index as usize * std::mem::size_of::<u16>()) as i32,
-                    cmd.base_vertex,
-                );
+                self.draw_mesh(cmd.index_count, cmd.first_index, cmd.base_vertex);
             }
             count += 1;
         }
@@ -1364,13 +1401,7 @@ impl GlowScene {
                     }),
                 );
 
-                gl.draw_elements_base_vertex(
-                    glow::TRIANGLES,
-                    cmd.index_count as i32,
-                    glow::UNSIGNED_SHORT,
-                    (cmd.first_index as usize * std::mem::size_of::<u16>()) as i32,
-                    cmd.base_vertex,
-                );
+                self.draw_mesh(cmd.index_count, cmd.first_index, cmd.base_vertex);
             }
             count += 1;
         }

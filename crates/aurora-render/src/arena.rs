@@ -621,12 +621,15 @@ impl GeometryArena {
             self.cpu_vertices.resize(vend, bytemuck::Zeroable::zeroed());
         }
         self.cpu_vertices[voff as usize..vend].copy_from_slice(vertices);
+        // The skin stream stays as long as the vertex stream, as the GPU
+        // arena's: the OpenGL backend binds its joints and weights for every
+        // draw, so an unskinned mesh past its end would read out of bounds.
+        if vend > self.cpu_skin.len() {
+            self.cpu_skin.resize(vend, bytemuck::Zeroable::zeroed());
+        }
         if let Some(sk) = skin
             && sk.len() == vertices.len()
         {
-            if vend > self.cpu_skin.len() {
-                self.cpu_skin.resize(vend, bytemuck::Zeroable::zeroed());
-            }
             self.cpu_skin[voff as usize..vend].copy_from_slice(sk);
         }
         let iend = ioff as usize + indices.len();
@@ -1622,5 +1625,33 @@ mod tests {
                 assert!(free.windows(2).all(|w| w[0].0 + w[0].1 < w[1].0));
             }
         }
+    }
+
+    #[test]
+    fn cpu_skin_stream_covers_every_vertex() {
+        // The OpenGL backend reads joints and weights for every vertex it
+        // draws, skinned or not: the CPU skin stream must never be shorter.
+        let mut arena = GeometryArena::new_cpu(1 << 30);
+        let v: Vec<Vertex> = (0..8)
+            .map(|k| Vertex::new([k as f32, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0]))
+            .collect();
+        let idx: Vec<u16> = (0..6).collect();
+        let a = arena.alloc_cpu(&v, None, &idx).expect("unskinned mesh");
+        let (verts, skin, _) = arena.cpu_slices();
+        assert_eq!(skin.len(), verts.len());
+        assert!(skin.iter().all(|s| s.weights == [0; 4]));
+        let sk = vec![
+            SkinVertex {
+                joints: [1, 0, 0, 0],
+                weights: [u16::MAX, 0, 0, 0]
+            };
+            8
+        ];
+        let b = arena.alloc_cpu(&v, Some(&sk), &idx).expect("skinned mesh");
+        let c = arena.alloc_cpu(&v, None, &idx).expect("unskinned mesh after a skinned one");
+        let (verts, skin, _) = arena.cpu_slices();
+        assert_eq!(skin.len(), verts.len());
+        assert_eq!(skin[b.vertex_offset as usize].weights[0], u16::MAX);
+        assert!(a.vertex_offset != c.vertex_offset);
     }
 }
