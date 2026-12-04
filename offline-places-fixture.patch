@@ -1,5 +1,5 @@
 diff --git a/crates/aurora-viewer/src/demo_place.rs b/crates/aurora-viewer/src/demo_place.rs
-index 69b7556..ba7aad8 100644
+index 69b7556..1923de3 100644
 --- a/crates/aurora-viewer/src/demo_place.rs
 +++ b/crates/aurora-viewer/src/demo_place.rs
 @@ -482,8 +482,37 @@ pub(crate) fn landmark_ids(n: usize) -> (Uuid, Uuid) {
@@ -8,8 +8,8 @@ index 69b7556..ba7aad8 100644
  
 +const PLACES_AB_LANDMARKS: usize = 4_030;
 +const PLACES_AB_FAVORITES: usize = 2_238;
-+const PLACES_AB_LANDMARK_OFFSET: usize = 0x1_0000;
-+const PLACES_AB_FAVORITE_OFFSET: usize = 0x2_0000;
++const PLACES_AB_LANDMARK_OFFSET: usize = 0x100_0000;
++const PLACES_AB_FAVORITE_OFFSET: usize = 0x200_0000;
 +
 +fn places_ab_fixture() -> bool {
 +    std::env::var("AURORA_DEMO_PLACES_AB").is_ok_and(|v| v == "1")
