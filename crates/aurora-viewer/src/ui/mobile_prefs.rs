@@ -154,6 +154,7 @@ impl MobilePrefs {
     }
 
     /// The reason for the login screen, once (`vulkan_fallback_seen`).
+    #[cfg(any(target_os = "android", test))]
     pub fn take_unseen_fallback(&mut self) -> Option<VulkanFallback> {
         if self.vulkan_fallback_seen {
             return None;
@@ -380,6 +381,7 @@ static RESTART: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::n
 static OPEN_PANEL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// "Restart now" was pressed (the app restarts at its next frame).
+#[cfg(target_os = "android")]
 pub fn take_restart_request() -> bool {
     RESTART.swap(false, std::sync::atomic::Ordering::Relaxed)
 }
