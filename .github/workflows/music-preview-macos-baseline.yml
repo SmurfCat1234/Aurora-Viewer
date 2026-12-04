@@ -1,0 +1,34 @@
+name: Aurora main GPU baseline (macOS Intel)
+on:
+  push:
+    branches: [qa/chat-music-macos-baseline]
+permissions:
+  contents: read
+jobs:
+  renderer:
+    name: Reproduce renderer results on official main
+    runs-on: macos-15-intel
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: f48ec17ebff415438568a37f5dab49016cf387fe
+          fetch-depth: 0
+          filter: blob:none
+      - name: Verify the official baseline
+        run: test "$(git rev-parse HEAD)" = "f48ec17ebff415438568a37f5dab49016cf387fe"
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install --profile minimal --no-self-update
+      - name: Run the three renderer cases on main
+        shell: bash
+        run: |
+          cargo test --profile ci --locked -p aurora-render --lib --no-run
+          result=0
+          for case_name in \
+            blend_tests::a_fading_layer_rises_out_of_the_surface_under_it_gpu \
+            textures::tests::a_late_or_failed_page_is_never_made_by_the_main_thread \
+            textures::tests::a_late_page_is_made_by_the_caller_once_the_page_thread_is_gone
+          do
+            cargo test --profile ci --locked -p aurora-render --lib "$case_name" -- --exact --nocapture || result=1
+          done
+          exit "$result"
