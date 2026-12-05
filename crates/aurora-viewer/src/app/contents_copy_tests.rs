@@ -326,6 +326,57 @@ fn a_large_contents_copy_dispatches_at_most_one_window_and_progress_extends_the_
 }
 
 #[test]
+fn copyable_contents_refill_free_slots_without_waiting_for_a_straggler() {
+    let (mut copy, mut inv, now) = large_copy(534);
+    let first = copy.batch().unwrap();
+    copy.record_batch(&first, now);
+    let mut sent = first.items.iter().map(|item| item.item_id).collect::<HashSet<_>>();
+    let delayed = &first.items[0];
+    for (i, item) in first.items.iter().enumerate().skip(1) {
+        receive(&mut inv, copy.folder, 10000 + i as u128, &item.name, 7, 7);
+        assert_eq!(copy.poll(&inv, now), CopyState::Pending);
+        if i < COPY_REFILL {
+            assert!(copy.batch().is_none(), "avoid refilling one slot per arrival");
+        }
+    }
+    while let Some(batch) = copy.batch() {
+        let previous = copy.sent;
+        copy.record_batch(&batch, now);
+        assert!(copy.sent - copy.arrived <= COPY_WINDOW);
+        for (i, item) in batch.items.iter().enumerate() {
+            assert!(sent.insert(item.item_id), "submit each source item only once");
+            receive(&mut inv, copy.folder, 10000 + (previous + i) as u128, &item.name, 7, 7);
+        }
+        assert_eq!(copy.poll(&inv, now), CopyState::Pending);
+    }
+    assert_eq!((sent.len(), copy.arrived), (534, 533));
+    receive(&mut inv, copy.folder, 10000, &delayed.name, 7, 7);
+    assert_eq!(copy.poll(&inv, now), CopyState::Complete);
+}
+
+#[test]
+fn moves_and_copy_and_wear_keep_the_full_confirmation_barrier() {
+    for wear in [false, true] {
+        let (mut copy, mut inv, now) = large_copy(32);
+        if wear {
+            copy.wear = Some(WearMode::Append);
+        } else {
+            copy.source.transfer.moved.push(copy.source.items[0].item_id);
+        }
+        let first = copy.batch().unwrap();
+        copy.record_batch(&first, now);
+        for (i, item) in first.items.iter().enumerate() {
+            receive(&mut inv, copy.folder, 10000 + i as u128, &item.name, 7, 7);
+            assert_eq!(copy.poll(&inv, now), CopyState::Pending);
+            if i + 1 < COPY_WINDOW {
+                assert!(copy.batch().is_none());
+            }
+        }
+        assert_eq!(copy.batch().unwrap().items.len(), COPY_WINDOW);
+    }
+}
+
+#[test]
 fn a_stalled_window_is_reconciled_without_resending_or_counting_unsent_items() {
     let (mut copy, mut inv, now) = large_copy(32);
     let batch = copy.batch().unwrap();
