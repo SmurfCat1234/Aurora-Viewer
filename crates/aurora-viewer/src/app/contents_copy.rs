@@ -35,6 +35,7 @@ mod tests;
 const WEAR_TIMEOUT: Duration = Duration::from_secs(60);
 const COPY_TIMEOUT: Duration = Duration::from_secs(60);
 const COPY_WINDOW: usize = 16;
+const COPY_REFILL: usize = COPY_WINDOW / 2;
 const COPY_RECONCILE: Duration = Duration::from_secs(10);
 
 /// Keep the per-item transfer path's recheck after a move confirmation and
@@ -155,13 +156,23 @@ impl PendingCopy {
     }
 
     fn batch(&self) -> Option<CopyRequest> {
-        if !self.active || self.sent != self.arrived || self.sent == self.count {
+        let remaining = self.count - self.sent;
+        if !self.active || remaining == 0 {
+            return None;
+        }
+        let outstanding = self.sent.saturating_sub(self.arrived);
+        let available = COPY_WINDOW.saturating_sub(outstanding);
+        // Copyable items can fill free slots without waiting for the slowest
+        // arrival. Refill in groups to avoid revalidating the source per item.
+        // A transfer that moves originals or will wear the folder keeps the
+        // full confirmation barrier between batches.
+        if outstanding != 0 && (self.wear.is_some() || !self.source.transfer.moved.is_empty() || available < COPY_REFILL.min(remaining)) {
             return None;
         }
         Some(CopyRequest {
             object: self.source.object,
             name: self.source.name.clone(),
-            items: self.source.items[self.sent..(self.sent + COPY_WINDOW).min(self.count)].to_vec(),
+            items: self.source.items[self.sent..self.sent + available.min(remaining)].to_vec(),
             transfer: self.source.transfer.clone(),
             wear: self.wear,
         })
@@ -209,14 +220,16 @@ impl PendingCopy {
             {
                 if item.parent == self.folder {
                     *received
-                        .entry((item.name.clone(), item.asset_type, item.inv_type))
+                        .entry((item.name.as_str(), item.asset_type, item.inv_type))
                         .or_insert(0usize) += 1;
                 }
             }
             let arrived = self
                 .expected
                 .iter()
-                .map(|(key, count)| (*count).min(received.get(key).copied().unwrap_or(0)))
+                .map(|((name, asset_type, inv_type), count)| {
+                    (*count).min(received.get(&(name.as_str(), *asset_type, *inv_type)).copied().unwrap_or(0))
+                })
                 .sum();
             if arrived > self.arrived {
                 self.since = now;
