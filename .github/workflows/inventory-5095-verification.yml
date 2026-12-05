@@ -1,0 +1,49 @@
+name: Inventory cold-load verification
+on:
+  pull_request:
+    branches: [verify/5095-base]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Inventory verification (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Verify source matches the upstream PR head
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: git diff --exit-code "$EXPECTED_HEAD" HEAD -- . ':(exclude).github/workflows/inventory-5095-verification.yml'
+      - name: Linux system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install --profile minimal --no-self-update
+          rustup component add rustfmt clippy
+      - name: Formatting and Clippy
+        shell: bash
+        run: |
+          cargo fmt --all -- --check
+          if [ "$RUNNER_OS" = Windows ]; then
+            cargo clippy --profile ci --workspace --all-targets --locked -- -D warnings
+          else
+            cargo clippy --profile ci --workspace --all-targets --locked -- -D warnings -A dead-code
+          fi
+      - name: Network and inventory request tests
+        run: cargo test --profile ci --locked -p aurora-net
+      - name: Viewer background inventory regression tests
+        if: runner.os == 'Windows'
+        run: cargo test --profile ci --locked -p aurora-viewer --bin aurora-viewer -- world::inventory::background
