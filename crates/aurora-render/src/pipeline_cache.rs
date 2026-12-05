@@ -11,10 +11,20 @@
 //!
 //! - **One file per GPU** (`<cache>/pipelines/<wgpu key>.bin`, the key of
 //!   `wgpu::util::pipeline_cache_key`: the backend, vendor and device ids).
-//!   Its header names the driver and the Aurora build that wrote it, plus a
-//!   checksum of the data: another driver or build starts an empty cache
-//!   (and overwrites the file), a damaged file is ignored. wgpu checks its
-//!   own header again and the driver the `VkPipelineCache` one.
+//!   Its header names the driver that wrote it, plus a checksum of the data:
+//!   another driver starts an empty cache (and overwrites the file), a
+//!   damaged file is ignored. wgpu checks its own header again and the
+//!   driver the `VkPipelineCache` one.
+//! - **Shared by every Aurora build.** The driver finds each pipeline in
+//!   the data by a hash of its code and state: what another build wrote is
+//!   never taken for this build's, and every pipeline both builds have
+//!   loads. The file named the build once, and any other build that ran
+//!   started an empty one and overwrote it: a PC with an installed viewer
+//!   and test builds, or after each update, compiled everything again
+//!   (29–73 s on an RTX 4080 SUPER when the driver's own cache had lost
+//!   them too). The data grows with each build's new pipelines, up to
+//!   [`MAX_DATA`], past which a start begins an empty cache again. A file
+//!   whose header still names a build (before this rule) is read too.
 //! - **Every pipeline** goes through [`CachedPipelines`] (a test refuses a
 //!   direct `create_render_pipeline` / `create_compute_pipeline` in this
 //!   crate), those of the render thread's worker (`PipelineBuild`) and the
@@ -38,6 +48,9 @@ use std::time::{Duration, Instant};
 const MAGIC: &[u8; 8] = b"AURPLC\0\x01";
 /// Past it the file is not read (a cache is a few MB).
 const MAX_FILE: u64 = 512 << 20;
+/// Past this much data, the builds' pipelines added up, a start begins an
+/// empty cache (one build's set is 10 to 25 MB).
+const MAX_DATA: usize = 128 << 20;
 /// No pipeline made for that long: the set is complete, it is saved.
 const QUIET: Duration = Duration::from_secs(2);
 
@@ -106,13 +119,25 @@ pub(crate) fn feature(adapter: wgpu::Features) -> wgpu::Features {
     }
 }
 
-/// The header's identity: what must match for the data to be used.
-pub(crate) fn identity(wgpu_key: &str, info: &wgpu::AdapterInfo, build: &str) -> String {
-    identity_of(wgpu_key, &info.name, &info.driver, &info.driver_info, build)
+/// The header's identity: what must match for the data to be used (the
+/// GPU and its driver, not the build: the module's notes).
+pub(crate) fn identity(wgpu_key: &str, info: &wgpu::AdapterInfo) -> String {
+    identity_of(wgpu_key, &info.name, &info.driver, &info.driver_info)
 }
 
-fn identity_of(wgpu_key: &str, name: &str, driver: &str, driver_info: &str, build: &str) -> String {
-    format!("{wgpu_key}|{name}|{driver}|{driver_info}|{build}")
+fn identity_of(wgpu_key: &str, name: &str, driver: &str, driver_info: &str) -> String {
+    format!("{wgpu_key}|{name}|{driver}|{driver_info}")
+}
+
+/// Whether a file's identity `stored` is `identity`'s: the same, or that
+/// followed by the build of an older file (`|<build>`, which no driver
+/// field holds after the identity's last one).
+fn same_identity(stored: &[u8], identity: &str) -> bool {
+    stored == identity.as_bytes()
+        || stored
+            .strip_prefix(identity.as_bytes())
+            .and_then(|rest| rest.strip_prefix(b"|"))
+            .is_some_and(|build| !build.contains(&b'|'))
 }
 
 /// Why a file's data is not used.
@@ -120,7 +145,7 @@ fn identity_of(wgpu_key: &str, name: &str, driver: &str, driver_info: &str, buil
 pub(crate) enum Reject {
     /// Not one of our files, or too short for its header.
     Format,
-    /// Written for another GPU, driver or build.
+    /// Written for another GPU or driver.
     Identity,
     /// Shorter or longer than its header says.
     Length,
@@ -175,7 +200,7 @@ pub(crate) fn decode<'a>(bytes: &'a [u8], identity: &str) -> Result<Stored<'a>, 
         return Err(Reject::Format);
     }
     let id_len = u16::from_le_bytes(take(&mut rest, 2)?.try_into().map_err(|_| Reject::Format)?) as usize;
-    if take(&mut rest, id_len)? != identity.as_bytes() {
+    if !same_identity(take(&mut rest, id_len)?, identity) {
         return Err(Reject::Identity);
     }
     let pipelines = u32::from_le_bytes(take(&mut rest, 4)?.try_into().map_err(|_| Reject::Format)?);
@@ -253,7 +278,7 @@ pub(crate) fn open(device: &wgpu::Device, info: &wgpu::AdapterInfo) {
         return;
     };
     let path = dir.join(format!("{wgpu_key}.bin"));
-    let identity = identity(&wgpu_key, info, &build);
+    let identity = identity(&wgpu_key, info);
     let started = Instant::now();
     let bytes = match std::fs::metadata(&path) {
         Ok(m) if m.len() > MAX_FILE => {
@@ -275,10 +300,18 @@ pub(crate) fn open(device: &wgpu::Device, info: &wgpu::AdapterInfo) {
     };
     let stored = bytes.as_deref().map(|b| decode(b, &identity));
     let (data, saved) = match &stored {
+        Some(Ok(s)) if s.data.len() > MAX_DATA => {
+            log::info!(
+                "pipeline cache: {} MB of the builds' pipelines, past {} MB: starting an empty one",
+                s.data.len() >> 20,
+                MAX_DATA >> 20
+            );
+            (None, 0)
+        }
         Some(Ok(s)) => {
             crate::start_progress::expect(s.pipelines);
             log::info!(
-                "pipeline cache: {} KB read for {} pipelines in {:.1} ms",
+                "pipeline cache: {} KB read for {} pipelines in {:.1} ms (any build's; this one is {build})",
                 s.data.len() >> 10,
                 s.pipelines,
                 started.elapsed().as_secs_f64() * 1000.0
@@ -295,7 +328,7 @@ pub(crate) fn open(device: &wgpu::Device, info: &wgpu::AdapterInfo) {
         }
     };
     // SAFETY: `data` is what `PipelineCache::get_data` gave an earlier run:
-    // the file's identity (this GPU, driver and build) and its checksum
+    // the file's identity (this GPU and driver) and its checksum
     // were checked above, and `fallback` makes wgpu start an empty cache
     // when its own header (adapter, driver key) does not match; the driver
     // checks the VkPipelineCache header (vendor, device, cache UUID) too.
@@ -397,7 +430,20 @@ static START: Mutex<StartTimes> = Mutex::new(StartTimes {
     slowest: Vec::new(),
 });
 
+/// A pipeline the driver took at least this long for is named in the log,
+/// with its thread: what holds a start whose cache the driver does not have
+/// (a new version's shaders, a driver update) shows there.
+const SLOW: Duration = Duration::from_secs(1);
+
 fn made(label: Option<&str>, took: Duration) {
+    if took >= SLOW {
+        log::info!(
+            "slow pipeline: {} {:.0} ms on {}",
+            label.unwrap_or("unnamed"),
+            took.as_secs_f64() * 1000.0,
+            std::thread::current().name().unwrap_or("an unnamed thread")
+        );
+    }
     if crate::start_progress::made_at_ready().is_none() {
         let mut s = START.lock();
         s.total += took;
@@ -555,7 +601,7 @@ impl CachedPipelines for wgpu::Device {
 mod tests {
     use super::*;
 
-    const ID: &str = "wgpu_pipeline_cache_vulkan_4318_11524|RTX|NVIDIA|596.10|0.8.4+3.gabc";
+    const ID: &str = "wgpu_pipeline_cache_vulkan_4318_11524|RTX|NVIDIA|596.10";
 
     #[test]
     fn intels_windows_driver_gets_no_cache() {
@@ -607,19 +653,32 @@ mod tests {
     }
 
     #[test]
-    fn another_gpu_driver_or_build_starts_empty() {
+    fn another_gpu_or_driver_starts_empty() {
         let file = encode(ID, 117, b"data");
         for other in [
-            "wgpu_pipeline_cache_vulkan_4098_29772|RX|AMD|24.10|0.8.4+3.gabc",
-            "wgpu_pipeline_cache_vulkan_4318_11524|RTX|NVIDIA|597.02|0.8.4+3.gabc",
-            "wgpu_pipeline_cache_vulkan_4318_11524|RTX|NVIDIA|596.10|0.8.5",
+            "wgpu_pipeline_cache_vulkan_4098_29772|RX|AMD|24.10",
+            "wgpu_pipeline_cache_vulkan_4318_11524|RTX|NVIDIA|597.02",
+            // a driver whose version only starts like ours
+            "wgpu_pipeline_cache_vulkan_4318_11524|RTX|NVIDIA|596.1",
         ] {
             assert_eq!(decode(&file, other), Err(Reject::Identity), "{other}");
         }
-        assert_eq!(
-            identity_of("wgpu_pipeline_cache_vulkan_4318_11524", "RTX", "NVIDIA", "596.10", "0.8.4+3.gabc"),
-            ID
-        );
+        assert_eq!(identity_of("wgpu_pipeline_cache_vulkan_4318_11524", "RTX", "NVIDIA", "596.10"), ID);
+    }
+
+    #[test]
+    fn every_build_reads_the_same_file() {
+        // written by any build, the identity names no build
+        let data = b"pipelines of two builds".to_vec();
+        assert_eq!(decode(&encode(ID, 117, &data), ID).map(|s| s.data), Ok(&data[..]));
+        // an older file, whose identity ended with the build that wrote it
+        let old = encode(&format!("{ID}|0.9.14+3.gabc"), 117, &data);
+        assert_eq!(decode(&old, ID).map(|s| s.data), Ok(&data[..]));
+        // but not another driver's whose version continues ours
+        let longer = encode(&format!("{ID}|5|0.9.14"), 117, &data);
+        assert_eq!(decode(&longer, ID), Err(Reject::Identity));
+        let other_driver = encode("wgpu_pipeline_cache_vulkan_4318_11524|RTX|NVIDIA|596.1|0.9.14", 117, &data);
+        assert_eq!(decode(&other_driver, ID), Err(Reject::Identity));
     }
 
     #[test]

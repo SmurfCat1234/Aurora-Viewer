@@ -224,6 +224,12 @@ pub fn dlss_fg_ready() -> bool {
 pub fn dlss_fg_unavailable() -> Option<DlssFgUnavailable> {
     dlss::fg_unavailable()
 }
+/// The render settings the window will first draw with, given before
+/// `Renderer::new`: the start compiles the scene's pipelines for them, not
+/// for the defaults it then had to compile again for them.
+pub fn settings_at_start(settings: RenderSettings) {
+    renderer::set_start_settings(settings);
+}
 /// The DLSS frame generation setting as the renderer is about to be made
 /// (before `Renderer::new`): on Windows, Streamline loads frame generation
 /// at its start only when it is wanted then.
