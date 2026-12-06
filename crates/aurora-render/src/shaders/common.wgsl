@@ -1524,8 +1524,12 @@ fn water_scene_lit_at(col:vec3<f32>,own:vec3<f32>,world_pos:vec3<f32>,level:f32)
     return (col-kept)*water_scene_light_at(world_pos,level)+kept;
 }
 
-// (`weather_fog` called from one place: see `apply_fog`)
 fn apply_air_fog(col:vec3<f32>,world_pos:vec3<f32>)->vec3<f32> {
+    return weather_fog(air_haze(col,world_pos),world_pos);
+}
+
+// The haze of `apply_air_fog` alone, before the weather's fog.
+fn air_haze(col:vec3<f32>,world_pos:vec3<f32>)->vec3<f32> {
     var hazed: vec3<f32>;
     if (frame.sky_ll.x < 0.5) {
         // a sky with a reflection probe ambiance: hazeF.glsl, as its surfaces
@@ -1537,7 +1541,7 @@ fn apply_air_fog(col:vec3<f32>,world_pos:vec3<f32>)->vec3<f32> {
         let f = 1.0 - exp(-dist * frame.fog.w * height_factor);
         hazed = mix(col, frame.fog.rgb, clamp(f, 0.0, 1.0));
     }
-    return weather_fog(hazed, world_pos);
+    return hazed;
 }
 
 // ------------------------------------------------- Aurora Weather's fog
@@ -1850,17 +1854,24 @@ fn water_source_density_at(level: f32) -> f32 {
 // of a start's compiling when the driver's cache does not have them
 // (cold-start-pipelines, TASKS.md).
 fn apply_fog(col: vec3<f32>, world_pos: vec3<f32>) -> vec3<f32> {
-    return apply_fog_at(col, world_pos, camera_water_level());
+    return apply_fog_at(col, world_pos, camera_water_level(), false);
 }
 
 // `apply_fog`, the camera's water level given (`level`, see
-// `legacy_water_fog_view_at`).
-fn apply_fog_at(col: vec3<f32>, world_pos: vec3<f32>, level: f32) -> vec3<f32> {
-    if (water_fogs_source_at(world_pos, level) && (camera_underwater_at(level) || !water_excluded(world_pos))) {
+// `legacy_water_fog_view_at`). `hazed`: `col` already holds a classic sky's
+// haze (shade_material's ll_haze), which then takes the weather's fog alone
+// where it takes no water's fog (one `weather_fog` call for both).
+fn apply_fog_at(col: vec3<f32>, world_pos: vec3<f32>, level: f32, hazed: bool) -> vec3<f32> {
+    let source = water_fogs_source_at(world_pos, level);
+    if (source && (camera_underwater_at(level) || !water_excluded(world_pos))) {
         let wf=water_fog_view_at(world_pos-frame.camera_pos.xyz,water_source_density_at(level),level);
         return col*wf.transmission+wf.color;
     }
-    return apply_air_fog(col,world_pos);
+    var c = col;
+    if (!hazed || source) {
+        c = air_haze(col, world_pos);
+    }
+    return weather_fog(c, world_pos);
 }
 
 // `apply_fog` for an additive layer (additive particles). What it lands on

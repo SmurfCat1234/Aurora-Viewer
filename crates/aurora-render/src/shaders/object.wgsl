@@ -2042,12 +2042,8 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         col = water_scene_lit_at(col, own, in.world_pos, cam_level);
     }
     col = rez_apply(rec, in, m.n, col);
-    if (!hazed || water_fogs_source_at(in.world_pos, cam_level)) {
-        col = apply_fog_at(col, in.world_pos, cam_level);
-    } else {
-        // a classic sky's haze is ll_haze's: the weather's fog over it
-        col = weather_fog(col, in.world_pos);
-    }
+    // (a classic sky's haze is ll_haze's: the weather's fog over it)
+    col = apply_fog_at(col, in.world_pos, cam_level, hazed);
     var s: Shaded;
     col = debug_view_with(col, in.world_pos, in.view_depth, in.clip.xy, sun_seen);
     // Studio isolation leaves the live avatar and attachments in this pass.
