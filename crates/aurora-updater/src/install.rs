@@ -51,9 +51,10 @@ const START_PROGRESS: &str = "start-progress";
 /// The new viewer is ended when it showed no sign of its start for this
 /// long: since its launch while it writes no [`START_PROGRESS`] (a viewer
 /// stuck before its renderer, or one older than this rule: the fixed 90 s
-/// every helper waited before), since its last step otherwise. A first start
-/// compiles every pipeline again (the cache's identity names the build), and
-/// slower PCs took more than 90 s for them while the splash counted them:
+/// every helper waited before), since its last step otherwise. A new
+/// version's first start compiles again every pipeline whose shaders changed
+/// (the cache keeps those of every build, aurora-render's pipeline_cache.rs),
+/// and slower PCs took more than 90 s for them while the splash counted them:
 /// those updates were rolled back (#3072, #3273, #4100 and others).
 const START_STALL: Duration = Duration::from_secs(90);
 /// However far it moves, a start that has shown no frame after this long is

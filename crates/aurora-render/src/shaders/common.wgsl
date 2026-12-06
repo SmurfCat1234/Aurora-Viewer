@@ -874,6 +874,22 @@ struct ProbePair {
     b: vec4<f32>,
 }
 
+// The walk of the probes a lighting model asks for, worked out before it
+// runs: `shade_material` walks them for every model in one place (written
+// in each model, the walk was compiled into every scene shader once per
+// model: `shade_pbr`, `ll_classic_pbr` and `legacy_light`)
+struct ProbeAsk {
+    pos: vec3<f32>,
+    a: ProbeLookup,
+    b: ProbeLookup,
+    want_b: bool,
+    amblit: vec3<f32>,
+}
+
+fn walk_probe_ask(q: ProbeAsk, frag: vec2<f32>) -> ProbePair {
+    return sample_probes_pair(q.pos, frag, q.a, q.b, q.want_b, true, q.amblit);
+}
+
 // A probe's contribution to a lookup, along `v` in its cube (tapRefMap,
 // tapIrradianceMap); `outside` as `default_probe_outside`'s.
 fn probe_tap(i: u32, v: vec3<f32>, lookup: ProbeLookup, amblit: vec3<f32>, outside: vec4<f32>) -> vec3<f32> {
@@ -1084,17 +1100,6 @@ fn sample_probes_pair(pos: vec3<f32>, frag: vec2<f32>, a: ProbeLookup, b: ProbeL
         out.b = probe_mix(b0, b1, w0, w1, dw1, sample_automatic);
     }
     return out;
-}
-
-// Radiance of the environment along `r` for a surface of the given
-// perceptual roughness (glossiness = 1 - roughness): the probes when they
-// cover `pos`, else `fallback` (sky reflection).
-fn probe_radiance(pos: vec3<f32>, frag: vec2<f32>, r: vec3<f32>, roughness: f32, fallback: vec3<f32>) -> vec3<f32> {
-    if (!probes_on()) {
-        return fallback;
-    }
-    let s = sample_probes(pos, frag, r, clamp(roughness, 0.0, 1.0) * probe_max_lod());
-    return select(fallback, s.rgb, s.w > 0.0);
 }
 
 // The largest value of the Rgba16Float scene targets (HDR_FORMAT).
@@ -1399,7 +1404,16 @@ fn legacy_water_fog_segment(delta:vec3<f32>,kd:f32,depth:f32)->vec4<f32> {
 }
 
 fn legacy_water_fog_view(pos_rel:vec3<f32>,kd:f32)->vec4<f32> {
-    let depth=camera_water_level()-frame.camera_pos.z;
+    return legacy_water_fog_view_at(pos_rel,kd,camera_water_level());
+}
+
+// The `_at` forms of the water's functions take the camera's water level
+// (`camera_water_level`) from their caller: the same for every pixel of a
+// view, a caller that needs it in several of them reads it once. Each call
+// of it is compiled in full (see `apply_fog`), and shade_material's water
+// fog, light and caustics compiled it ten times.
+fn legacy_water_fog_view_at(pos_rel:vec3<f32>,kd:f32,level:f32)->vec4<f32> {
+    let depth=level-frame.camera_pos.z;
     var end=pos_rel;
     if(depth>0.0 && end.z>depth){end*=depth/max(end.z,0.0001);}
     var entry=vec3<f32>(0.0);
@@ -1433,11 +1447,15 @@ fn water_fog_segment(delta:vec3<f32>,kd:f32,start_depth:f32,end_depth:f32)->Wate
 }
 
 fn water_fog_view(pos_rel:vec3<f32>,kd:f32)->WaterFog {
+    return water_fog_view_at(pos_rel,kd,camera_water_level());
+}
+
+fn water_fog_view_at(pos_rel:vec3<f32>,kd:f32,level:f32)->WaterFog {
     if(!water_fx_on(256u)) {
-        let legacy=legacy_water_fog_view(pos_rel,kd);
+        let legacy=legacy_water_fog_view_at(pos_rel,kd,level);
         return WaterFog(legacy.rgb,vec3<f32>(legacy.a));
     }
-    let depth=camera_water_level()-frame.camera_pos.z;
+    let depth=level-frame.camera_pos.z;
     var start=vec3<f32>(0.0);
     var end=pos_rel;
     if(depth>0.0) {
@@ -1461,6 +1479,14 @@ fn camera_underwater() -> bool {
     return frame.camera_pos.z < camera_water_level();
 }
 
+// `camera_underwater`, the camera's water level given (`level`).
+fn camera_underwater_at(level:f32) -> bool {
+    if(frame.water_air.y > 0.5 || in_reflection_pass()) { return false; }
+    let depth = frame.cam_up.w-frame.camera_pos.z;
+    if(abs(depth)>0.16 || !water_fx_on(16u)) { return depth>0.0; }
+    return frame.camera_pos.z < level;
+}
+
 // LLDrawPoolWaterExclusion: the nearest front-facing exclusion surface
 // hides water only when it is in front of the nearest water interface.
 fn water_excluded(world_pos:vec3<f32>) -> bool {
@@ -1473,8 +1499,12 @@ fn water_excluded(world_pos:vec3<f32>) -> bool {
 }
 
 fn water_scene_light(world_pos:vec3<f32>) -> vec3<f32> {
+    return water_scene_light_at(world_pos,camera_water_level());
+}
+
+fn water_scene_light_at(world_pos:vec3<f32>,level:f32) -> vec3<f32> {
     if(!water_fx_on(256u)) { return vec3<f32>(1.0); }
-    if(!camera_underwater() && water_excluded(world_pos)){return vec3<f32>(1.0);}
+    if(!camera_underwater_at(level) && water_excluded(world_pos)){return vec3<f32>(1.0);}
     // Attenuate environmental lighting, leaving emissive/fullbright sources
     // to lose their wavelengths along the view path only.
     let depth = max(frame.params.y-world_pos.z,0.0);
@@ -1491,20 +1521,32 @@ fn water_scene_light(world_pos:vec3<f32>) -> vec3<f32> {
 // material's environment mixes it away): never more than `col`, so a pixel
 // the depth does not dim keeps `col` exactly.
 fn water_scene_lit(col:vec3<f32>,own:vec3<f32>,world_pos:vec3<f32>)->vec3<f32> {
+    return water_scene_lit_at(col,own,world_pos,camera_water_level());
+}
+
+fn water_scene_lit_at(col:vec3<f32>,own:vec3<f32>,world_pos:vec3<f32>,level:f32)->vec3<f32> {
     let kept=clamp(own,vec3<f32>(0.0),max(col,vec3<f32>(0.0)));
-    return (col-kept)*water_scene_light(world_pos)+kept;
+    return (col-kept)*water_scene_light_at(world_pos,level)+kept;
 }
 
 fn apply_air_fog(col:vec3<f32>,world_pos:vec3<f32>)->vec3<f32> {
+    return weather_fog(air_haze(col,world_pos),world_pos);
+}
+
+// The haze of `apply_air_fog` alone, before the weather's fog.
+fn air_haze(col:vec3<f32>,world_pos:vec3<f32>)->vec3<f32> {
+    var hazed: vec3<f32>;
     if (frame.sky_ll.x < 0.5) {
         // a sky with a reflection probe ambiance: hazeF.glsl, as its surfaces
         // are lit by softenLightF's non-classic branch (env.rs)
-        return weather_fog(ll_haze(col, ll_atmos(world_pos - frame.camera_pos.xyz)), world_pos);
+        hazed = ll_haze(col, ll_atmos(world_pos - frame.camera_pos.xyz));
+    } else {
+        let dist = distance(world_pos, frame.camera_pos.xyz);
+        let height_factor = exp(-max(world_pos.z - frame.params.y, 0.0) * 0.004);
+        let f = 1.0 - exp(-dist * frame.fog.w * height_factor);
+        hazed = mix(col, frame.fog.rgb, clamp(f, 0.0, 1.0));
     }
-    let dist = distance(world_pos, frame.camera_pos.xyz);
-    let height_factor = exp(-max(world_pos.z - frame.params.y, 0.0) * 0.004);
-    let f = 1.0 - exp(-dist * frame.fog.w * height_factor);
-    return weather_fog(mix(col, frame.fog.rgb, clamp(f, 0.0, 1.0)), world_pos);
+    return hazed;
 }
 
 // ------------------------------------------------- Aurora Weather's fog
@@ -1741,31 +1783,40 @@ fn weather_fog(col_in: vec3<f32>, world_pos: vec3<f32>) -> vec3<f32> {
     // would come out darker than the fog in front of it)
     let col = max(col_in, vec3<f32>(0.0));
     let cam = frame.camera_pos.xyz;
-    if (mode == FOG_MODE_HEIGHT) { return fog_segment(col, cam, world_pos, fog_cover(world_pos)); }
-    let uvw = fog_volume_uvw(world_pos);
-    let slices = frame.fog_look[2].z;
-    // the slice's far side holds what it integrated: a point inside the
-    // first slice takes its share of it. Read up to half a slice nearer or
-    // farther, by the pixel and the frame (the anti-aliasing averages it):
-    // the steps from one slice to the next showed as bands across the
-    // ground at a low angle
-    let pixel = uvw.xy * frame.screen.xy + vec2<f32>(f32((frame.anim_clock.x / 16u) % 64u) * 5.588238);
-    let k = uvw.z * slices + fog_ign(pixel) - 0.5;
-    let at = vec3<f32>(clamp(uvw.xy, vec2<f32>(0.0), vec2<f32>(1.0)), clamp((k - 0.5) / slices, 0.5 / slices, 1.0 - 0.5 / slices));
-    var v = textureSampleLevel(fog_volume, lin_clamp, at, 0.0);
-    if (k < 1.0) { v = mix(vec4<f32>(0.0, 0.0, 0.0, 1.0), v, max(k, 0.0)); }
-    if (uvw.z <= 1.0) {
-        // a surface seen from sealed air through sealed air (a closed room's
-        // walls from inside it) takes none: the volume's froxels, metres
-        // deep, reach past the walls and brought the fog outside in
-        let air = max(max(fog_air(cam), fog_air(mix(cam, world_pos, 0.5))), fog_air(world_pos));
-        return mix(col, col * v.a + v.rgb, smoothstep(0.0, 0.3, air));
+    // (`fog_segment` called from one place: see `apply_fog`) the height fog
+    // from the camera, or from the volume's far end behind what it holds
+    var start = cam;
+    var cover = 0.0;
+    var v = vec4<f32>(0.0, 0.0, 0.0, 1.0);
+    if (mode == FOG_MODE_HEIGHT) {
+        cover = fog_cover(world_pos);
+    } else {
+        let uvw = fog_volume_uvw(world_pos);
+        let slices = frame.fog_look[2].z;
+        // the slice's far side holds what it integrated: a point inside the
+        // first slice takes its share of it. Read up to half a slice nearer or
+        // farther, by the pixel and the frame (the anti-aliasing averages it):
+        // the steps from one slice to the next showed as bands across the
+        // ground at a low angle
+        let pixel = uvw.xy * frame.screen.xy + vec2<f32>(f32((frame.anim_clock.x / 16u) % 64u) * 5.588238);
+        let k = uvw.z * slices + fog_ign(pixel) - 0.5;
+        let at = vec3<f32>(clamp(uvw.xy, vec2<f32>(0.0), vec2<f32>(1.0)), clamp((k - 0.5) / slices, 0.5 / slices, 1.0 - 0.5 / slices));
+        v = textureSampleLevel(fog_volume, lin_clamp, at, 0.0);
+        if (k < 1.0) { v = mix(vec4<f32>(0.0, 0.0, 0.0, 1.0), v, max(k, 0.0)); }
+        if (uvw.z <= 1.0) {
+            // a surface seen from sealed air through sealed air (a closed room's
+            // walls from inside it) takes none: the volume's froxels, metres
+            // deep, reach past the walls and brought the fog outside in
+            let air = max(max(fog_air(cam), fog_air(mix(cam, world_pos, 0.5))), fog_air(world_pos));
+            return mix(col, col * v.a + v.rgb, smoothstep(0.0, 0.3, air));
+        }
+        // past its far end: the height fog from there on, behind the volume
+        let rel = world_pos - cam;
+        let depth = dot(rel, frame.fog_look[3].yzw);
+        start = cam + rel * (frame.fog_look[2].y / max(depth, 1e-3));
     }
-    // past its far end: the height fog from there on, behind the volume
-    let rel = world_pos - cam;
-    let depth = dot(rel, frame.fog_look[3].yzw);
-    let edge = cam + rel * (frame.fog_look[2].y / max(depth, 1e-3));
-    return fog_segment(col, edge, world_pos, 0.0) * v.a + v.rgb;
+    // (the height fog alone: times 1, plus 0, to the bit)
+    return fog_segment(col, start, world_pos, cover) * v.a + v.rgb;
 }
 
 // Whether a surface takes the water's fog in its own shading (apply_fog):
@@ -1780,23 +1831,54 @@ fn weather_fog(col_in: vec3<f32>, world_pos: vec3<f32>) -> vec3<f32> {
 // it: where a faint blended face lay just under the surface, the bed behind
 // it lost its fog, and a sheet crossing the water plane showed its triangles.
 fn water_fogs_source(world_pos: vec3<f32>) -> bool {
-    return frame.water_air.y < 0.5 && (camera_underwater() || world_pos.z < camera_water_level());
+    return water_fogs_source_at(world_pos, camera_water_level());
+}
+
+fn water_fogs_source_at(world_pos: vec3<f32>, level: f32) -> bool {
+    return frame.water_air.y < 0.5 && (camera_underwater_at(level) || world_pos.z < level);
 }
 
 // Density of that fog: the under-water one from below (and for the enhanced
 // absorption, which is tuned on it), the plain one from above, as
 // LLSettingsVOWater::getModifiedWaterFogDensity(underwater).
 fn water_source_density() -> f32 {
-    return select(frame.water_fog.w, frame.water_normal.w, camera_underwater() || water_fx_on(256u));
+    return water_source_density_at(camera_water_level());
 }
 
+fn water_source_density_at(level: f32) -> f32 {
+    return select(frame.water_fog.w, frame.water_normal.w, camera_underwater_at(level) || water_fx_on(256u));
+}
+
+// The water's fog where it takes it (`water_fogs_source`, not on a surface
+// the water excludes seen from above), else the haze and the weather's fog.
+// The fog's functions call the next one from one place only (`weather_fog`
+// once here, `fog_segment` once in it): the driver inlines every call, and a
+// call written twice doubles all that comes after it. Written as two calls
+// at each of three steps, the fog was compiled 8 times into every shader
+// that fogs once, 18 times into fs_blend, a third of its code; the driver's
+// compile time grows faster than the code. The scene shaders keep to this
+// rule for every heavy function (the sun's shadow, the lights, the camera's
+// water level): it halved a start's compiling when the driver's cache does
+// not have them (TASKS.md, "Fewer cold starts, and a faster one").
 fn apply_fog(col: vec3<f32>, world_pos: vec3<f32>) -> vec3<f32> {
-    if (water_fogs_source(world_pos)) {
-        if(!camera_underwater() && water_excluded(world_pos)){return apply_air_fog(col,world_pos);}
-        let wf=water_fog_view(world_pos-frame.camera_pos.xyz,water_source_density());
+    return apply_fog_at(col, world_pos, camera_water_level(), false);
+}
+
+// `apply_fog`, the camera's water level given (`level`, see
+// `legacy_water_fog_view_at`). `hazed`: `col` already holds a classic sky's
+// haze (shade_material's ll_haze), which then takes the weather's fog alone
+// where it takes no water's fog (one `weather_fog` call for both).
+fn apply_fog_at(col: vec3<f32>, world_pos: vec3<f32>, level: f32, hazed: bool) -> vec3<f32> {
+    let source = water_fogs_source_at(world_pos, level);
+    if (source && (camera_underwater_at(level) || !water_excluded(world_pos))) {
+        let wf=water_fog_view_at(world_pos-frame.camera_pos.xyz,water_source_density_at(level),level);
         return col*wf.transmission+wf.color;
     }
-    return apply_air_fog(col,world_pos);
+    var c = col;
+    if (!hazed || source) {
+        c = air_haze(col, world_pos);
+    }
+    return weather_fog(c, world_pos);
 }
 
 // `apply_fog` for an additive layer (additive particles). What it lands on
@@ -2028,6 +2110,23 @@ fn screen_motion(cur: vec4<f32>, prev: vec4<f32>) -> vec2<f32> {
 // occluded (and everywhere when the effect is off), whatever the exposure
 // of the sky; cubed, the occlusion being too faint to read as it is.
 fn debug_view(col: vec3<f32>, world_pos: vec3<f32>, n: vec3<f32>, vertex_depth: f32, frag: vec2<f32>) -> vec3<f32> {
+    var shadow = 1.0;
+    if (debug_view_shadows()) {
+        shadow = sun_shadow(world_pos, n, vertex_depth, frag);
+    }
+    return debug_view_with(col, world_pos, vertex_depth, frag, shadow);
+}
+
+// Whether the view shown is 1, which reads the sun's shadow.
+fn debug_view_shadows() -> bool {
+    let view = frame.light_mode.z & 0xffu;
+    return view != 0u && view != 2u;
+}
+
+// `debug_view` with the sun's shadow its caller already has (`sun_shadow`
+// at `world_pos`, read when `debug_view_shadows`): shade_material, which
+// otherwise compiled a second lookup of it (see `apply_fog`).
+fn debug_view_with(col: vec3<f32>, world_pos: vec3<f32>, vertex_depth: f32, frag: vec2<f32>, shadow: f32) -> vec3<f32> {
     let view = frame.light_mode.z & 0xffu;
     if (view == 0u) {
         return col;
@@ -2056,7 +2155,7 @@ fn debug_view(col: vec3<f32>, world_pos: vec3<f32>, n: vec3<f32>, vertex_depth: 
             w[k + 1u] = t;
         }
     }
-    return w * (0.12 + 0.88 * sun_shadow(world_pos, n, vertex_depth, frag));
+    return w * (0.12 + 0.88 * shadow);
 }
 
 // How much of the contact shadows' mask the fragment being shaded takes: 1
@@ -2326,16 +2425,30 @@ fn sun_shadow(world_pos: vec3<f32>, n: vec3<f32>, vertex_depth: f32, frag: vec2<
     if (!SHADOW_PATH) {
         return 1.0;
     }
+    // `shadow_factor` called from one place, for whichever of the three ways
+    // below needs it (see `apply_fog`: it was compiled three times)
+    // the traced mask holds where the surface is the prepass's
+    let traced_mask = !fiber_direct && TRACE_PATH && frame.contact.z > 0.5 && frame.params.z > 0.5
+        && (contact_share > 0.0 || has_layer_direct) && !in_reflection_pass();
+    var soft = -1.0;
+    if (!fiber_direct && !traced_mask) {
+        soft = soft_shadow(world_pos, frag);
+    }
+    var mapped = 1.0;
+    if ((fiber_direct && layer_confidence < 1.0)
+        || (traced_mask && !has_layer_direct && contact_share < 1.0)
+        || (!fiber_direct && !traced_mask && soft < 0.0)) {
+        mapped = shadow_factor(world_pos, n, vertex_depth);
+    }
     if (fiber_direct) {
         var visibility = layer_sun.w;
         if (layer_confidence < 1.0) {
-            visibility = mix(shadow_factor(world_pos, n, vertex_depth), visibility, layer_confidence);
+            visibility = mix(mapped, visibility, layer_confidence);
         }
         sun_glass = mix(vec3<f32>(1.0), layer_sun.rgb, layer_confidence);
         return select(visibility, shadow_lift(visibility), frame.sky_ll.x < 0.5);
     }
-    // the traced mask holds where the surface is the prepass's
-    if (TRACE_PATH && frame.contact.z > 0.5 && frame.params.z > 0.5 && (contact_share > 0.0 || has_layer_direct) && !in_reflection_pass()) {
+    if (traced_mask) {
         let p = vec2<i32>(frag);
         let size = vec2<i32>(textureDimensions(sun_glass_tex));
         if (has_layer_direct) { sun_glass = layer_sun.rgb; }
@@ -2346,14 +2459,14 @@ fn sun_shadow(world_pos: vec3<f32>, n: vec3<f32>, vertex_depth: f32, frag: vec2<
         if (has_layer_direct) {
             traced = mix(layer_sun.w, traced, contact_share);
         } else if (contact_share < 1.0) {
-            traced = mix(shadow_factor(world_pos, n, vertex_depth), traced, contact_share);
+            traced = mix(mapped, traced, contact_share);
         }
         // (as below: a classic sky lifts it in `classic_shadowed`)
         return select(traced, shadow_lift(traced), frame.sky_ll.x < 0.5);
     }
-    var s = soft_shadow(world_pos, frag);
+    var s = soft;
     if (s < 0.0) {
-        s = shadow_factor(world_pos, n, vertex_depth);
+        s = mapped;
     }
     if (frame.params.z < 0.5) {
         return s;
@@ -2415,28 +2528,42 @@ fn shadow_factor(world_pos: vec3<f32>, n: vec3<f32>, vertex_depth: f32) -> f32 {
     if (view_depth > splits.z) {
         return 1.0;
     }
-    var s = cascade_shadow(world_pos, n, cascade);
     // blend into the next cascade over the last 15 % of this one: no visible
     // border between cascades
+    var t = 0.0;
     if (cascade < 2u) {
         let start = select(0.0, splits.x, cascade == 1u);
         let end = select(splits.x, splits.y, cascade == 1u);
         let band = (end - start) * 0.15;
-        let t = clamp((view_depth - (end - band)) / max(band, 1e-4), 0.0, 1.0);
-        if (t > 0.0) {
-            let next = cascade_shadow(world_pos, n, cascade + 1u);
-            if (s < 0.0) {
-                s = next;
-            } else if (next >= 0.0) {
-                s = mix(s, next, t);
-            }
-        }
+        t = clamp((view_depth - (end - band)) / max(band, 1e-4), 0.0, 1.0);
     }
-    // the mirror also sees behind the main camera, where the near cascades
-    // do not reach: a coarser one that does
-    if (planar) {
-        for (var k = cascade + 1u; k < 3u && s < 0.0; k++) {
-            s = cascade_shadow(world_pos, n, k);
+    // The pixel's cascade, the next one it blends into, then (the mirror,
+    // which also sees behind the main camera, where the near cascades do
+    // not reach) a coarser one that does while none holds it: one
+    // `cascade_shadow` call for them all (see `apply_fog`: written once for
+    // each, it was compiled three times into every call of this).
+    var s = -1.0;
+    var k = cascade;
+    loop {
+        let read = cascade_shadow(world_pos, n, k);
+        if (k == cascade) {
+            s = read;
+        } else if (k == cascade + 1u && t > 0.0) {
+            if (s < 0.0) {
+                s = read;
+            } else if (read >= 0.0) {
+                s = mix(s, read, t);
+            }
+        } else {
+            s = read;
+        }
+        k += 1u;
+        let blend_next = k == cascade + 1u && t > 0.0;
+        // (after the blend, the next one held nothing when `s` is still
+        // empty: the mirror's search goes on from the one after it)
+        let mirror_next = planar && k < 3u && s < 0.0;
+        if (!blend_next && !mirror_next) {
+            break;
         }
     }
     if (s < 0.0) {
@@ -2789,6 +2916,36 @@ fn read_skip() -> bool {
 
 fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>,
              world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, legacy: bool) -> vec3<f32> {
+    var probe: ProbePair;
+    if (shade_pbr_walks_probes(base, metallic, legacy)) {
+        probe = walk_probe_ask(shade_pbr_probe_ask(roughness_in, n, v, world_pos, legacy), frag);
+    }
+    return shade_pbr_with(base, metallic, roughness_in, mat_ao, n, v, world_pos, shadow, frag, legacy, probe);
+}
+
+// Whether `shade_pbr` reads the probes: they are on, and the face does not
+// leave before them (a legacy face of no diffuse colour, `light_skip`)
+fn shade_pbr_walks_probes(base: vec3<f32>, metallic: f32, legacy: bool) -> bool {
+    return probes_on() && !(legacy && light_skip() && all(base * (1.0 - metallic) == vec3<f32>(0.0)));
+}
+
+// `shade_pbr`'s walk: the irradiance along the normal, mixed with the sky
+// ambient by each probe's ambiance (sampleProbeAmbient), and the radiance
+// along the reflected ray at the roughness' level (pbrIbl), a legacy face
+// taking the irradiance only
+fn shade_pbr_probe_ask(roughness_in: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>, legacy: bool) -> ProbeAsk {
+    let roughness = clamp(roughness_in, 0.04, 1.0);
+    let up = n.z * 0.5 + 0.5;
+    let hemi = mix(mix(frame.ground_color.rgb, frame.sky_horizon.rgb, clamp(up * 2.0, 0.0, 1.0)),
+                   frame.sky_zenith.rgb, clamp(up * 2.0 - 1.0, 0.0, 1.0));
+    let r = reflect(-v, n);
+    return ProbeAsk(probe_point(world_pos, n), ProbeLookup(n, 0.0, true), ProbeLookup(r, roughness * probe_max_lod(), false), !legacy, hemi);
+}
+
+// `shade_pbr` with its walk of the probes done (`probe`, read only where
+// `shade_pbr_walks_probes`)
+fn shade_pbr_with(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>,
+                  world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, legacy: bool, probe: ProbePair) -> vec3<f32> {
     let roughness = clamp(roughness_in, 0.04, 1.0);
     let a = roughness * roughness;
     let f0 = mix(vec3<f32>(0.04), base, metallic);
@@ -2868,10 +3025,6 @@ fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: 
         // with GTAO, the occlusion of the reflected ray instead of the ambient one
         spec_ao = specular_occlusion(frag, r, roughness, ao);
     }
-    if (!lazy) {
-        env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness);
-        occl = (0.35 + 0.65 * shadow) * (1.0 - 0.75 * roughness) * spec_ao;
-    }
     // the sky's reflection, where no reflection probe gives the place's,
     // takes the traced probes' sight of the sky as the ambient does
     var env_of_sky = true;
@@ -2880,7 +3033,7 @@ fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: 
         // normal, each probe mixed with the sky ambient by its ambiance
         // (sampleProbeAmbient), and pbrIbl radiance from the probes (ambient
         // occlusion only), in one walk of the probes
-        let s = sample_probes_pair(probe_point(world_pos, n), frag, ProbeLookup(n, 0.0, true), ProbeLookup(r, roughness * probe_max_lod(), false), !legacy, true, hemi);
+        let s = probe;
         if (s.a.w > 0.0) {
             amb = s.a.rgb * probe_pass_ambiance();
         }
@@ -2890,9 +3043,15 @@ fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: 
             env_of_sky = false;
         }
     }
-    if (lazy && !legacy && env_of_sky) {
-        env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness);
-        occl = (0.35 + 0.65 * shadow) * (1.0 - 0.75 * roughness) * spec_ao;
+    // (the sky where no probe gave the reflection: one `sky_color` call, see
+    // `apply_fog`; a lazy legacy face takes none, and with `read_skip` off
+    // every face looks it up, as before the shortcut)
+    if (!lazy || (!legacy && env_of_sky)) {
+        let sky_env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness);
+        if (env_of_sky) {
+            env = sky_env;
+            occl = (0.35 + 0.65 * shadow) * (1.0 - 0.75 * roughness) * spec_ao;
+        }
     }
     let sky = screen_sky(frag);
     if (env_of_sky) {
@@ -3688,6 +3847,24 @@ fn ll_pbr_diffuse_color(base: vec3<f32>, metallic: f32) -> vec3<f32> {
 // before softenLightF's final_scale. The local lights are separate
 // (ll_classic_pbr_local), as LL adds them in another pass.
 fn ll_classic_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, a: LLAtmos) -> vec3<f32> {
+    var probe: ProbePair;
+    if (probes_on()) {
+        probe = walk_probe_ask(ll_classic_pbr_probe_ask(roughness_in, n, v, world_pos), frag);
+    }
+    return ll_classic_pbr_with(base, metallic, roughness_in, mat_ao, n, v, world_pos, shadow, frag, a, probe);
+}
+
+// `ll_classic_pbr`'s walk (when `probes_on`): the radiance along the
+// reflected ray at the roughness' level (`probe_radiance`)
+fn ll_classic_pbr_probe_ask(roughness_in: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>) -> ProbeAsk {
+    let roughness = clamp(roughness_in, 0.04, 1.0);
+    let radiance = ProbeLookup(reflect(-v, n), roughness * probe_max_lod(), false);
+    return ProbeAsk(probe_point(world_pos, n), radiance, radiance, false, vec3<f32>(0.0));
+}
+
+// `ll_classic_pbr` with its walk of the probes done (`probe`, read only
+// when `probes_on`)
+fn ll_classic_pbr_with(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, a: LLAtmos, probe: ProbePair) -> vec3<f32> {
     let roughness = clamp(roughness_in, 0.04, 1.0);
     let ra = roughness * roughness;
     let f0 = mix(vec3<f32>(0.04), base, metallic);
@@ -3722,7 +3899,11 @@ fn ll_classic_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32
     // (the sky's reflection, where no reflection probe gives the place's,
     // takes the traced probes' sight of the sky, as `shade_pbr`'s)
     let sky_env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness) * screen_sky(frag);
-    var env = probe_radiance(probe_point(world_pos, n), frag, r, roughness, sky_env);
+    // (probe_radiance)
+    var env = sky_env;
+    if (probes_on() && probe.a.w > 0.0) {
+        env = probe.a.rgb;
+    }
     let m = mirror_tap(world_pos, r, 1.0 - clamp(roughness_in, 0.0, 1.0));
     env = mix(env, m.rgb, m.a);
     // pbrIbl scales the specular by the material's occlusion only (ORM red);
@@ -3901,8 +4082,12 @@ fn water_caustic_combine(a:vec3<f32>,b:f32)->vec3<f32> {
 // lookup, and red and blue a little apart along the sun's refracted ray
 // (the water's dispersion, more with the depth).
 fn water_caustic_light(pos:vec3<f32>,normal:vec3<f32>)->vec3<f32> {
+    return water_caustic_light_at(pos,normal,camera_water_level());
+}
+
+fn water_caustic_light_at(pos:vec3<f32>,normal:vec3<f32>,level:f32)->vec3<f32> {
     if(!water_fx_on(32u) || frame.misc.w>0.5){return vec3<f32>(0.0);}
-    if(!camera_underwater() && water_excluded(pos)){return vec3<f32>(0.0);}
+    if(!camera_underwater_at(level) && water_excluded(pos)){return vec3<f32>(0.0);}
     let bed=water_fx_bed(pos.xy);let depth=bed.y-pos.z;
     if(depth<0.03 || depth>18.0 || frame.sky_sun.z<0.05 || frame.sun_dir.w<0.01){return vec3<f32>(0.0);}
     let light=normalize(frame.sun_dir.xyz);
@@ -3930,7 +4115,11 @@ fn water_caustic_light(pos:vec3<f32>,normal:vec3<f32>)->vec3<f32> {
     return frame.sun_color.rgb*energy*extinction*max(dot(normal,light),0.0)*frame.sun_dir.w*smoothstep(0.03,0.3,depth);
 }
 fn water_caustics(pos:vec3<f32>,normal:vec3<f32>)->vec3<f32> {
-    let focused=water_caustic_light(pos,normal);
+    return water_caustics_at(pos,normal,camera_water_level());
+}
+
+fn water_caustics_at(pos:vec3<f32>,normal:vec3<f32>,level:f32)->vec3<f32> {
+    let focused=water_caustic_light_at(pos,normal,level);
     // no focused light here, or a face turned away from the sun: nothing for
     // the shadow to dim, it is not looked up
     if(max(focused.r,max(focused.g,focused.b))<=0.0){return vec3<f32>(0.0);}

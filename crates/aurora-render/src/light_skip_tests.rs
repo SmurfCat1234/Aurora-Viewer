@@ -17,6 +17,21 @@ fn shader_struct(shader: &str, name: &str) -> String {
 /// a probe's ambiance (and its reflection once `reflection_probe` is set),
 /// and counts of the screen and probe lookups, of the sky's reflections and
 /// of the reflected rays' occlusions made.
+/// `shade_pbr` with what it calls to walk the probes (`sample_probes_pair`
+/// itself is the stub of [`surroundings`]).
+fn shade_pbr_source(common: &str) -> String {
+    [
+        "walk_probe_ask",
+        "shade_pbr",
+        "shade_pbr_walks_probes",
+        "shade_pbr_probe_ask",
+        "shade_pbr_with",
+    ]
+    .iter()
+    .map(|name| shader_function(common, name, &[]))
+    .collect()
+}
+
 fn surroundings(common: &str) -> String {
     let mut source = String::from(
         "struct Frame {
@@ -39,7 +54,7 @@ var<private> reflection_probe: bool = false;
 const PI: f32 = 3.14159265359;
 ",
     );
-    for name in ["Light", "LightWalk", "LightAt", "ProbeLookup", "ProbePair", "LLAtmos"] {
+    for name in ["Light", "LightWalk", "LightAt", "ProbeLookup", "ProbePair", "ProbeAsk", "LLAtmos"] {
         source += &shader_struct(common, name);
     }
     source += "
@@ -187,8 +202,10 @@ fn rule(v: vec4<f32>) -> f32 {
     if (dot(n, frame.sun_dir.xyz) <= 0.0) { out |= 8u; }
     return f32(out);
 }";
+    // (a classic sky takes the second, unnormalised form of `away`)
     assert!(
-        object.contains("if (!(black || (plain && dot(m.n, frame.sun_dir.xyz) <= 0.0))) {"),
+        object.contains("let away = select(dot(m.n, normalize(frame.sun_dir.xyz)), dot(m.n, frame.sun_dir.xyz), classic) <= 0.0;")
+            && object.contains("let shadow_lit = lit && !(black || (plain && away));"),
         "shade_material asks the question the rule above answers"
     );
     let faces = faces(&[0.0, 0.4, 1.0, 1.4]);
@@ -227,7 +244,7 @@ fn a_probe_sky_lights_a_legacy_face_away_from_the_sun_or_black_the_same_with_les
     let common = include_str!("shaders/common.wgsl").replace("\r\n", "\n");
     let object = include_str!("shaders/object.wgsl").replace("\r\n", "\n");
     let source = surroundings(&common)
-        + &shader_function(&common, "shade_pbr", &[])
+        + &shade_pbr_source(&common)
         + "
 // v: the normal's angle from the sun, the shadow, 1 for a PBR face, the grey
 fn rule(v: vec4<f32>) -> f32 {
@@ -256,8 +273,10 @@ fn rule(v: vec4<f32>) -> f32 {
     if (dot(n, normalize(frame.sun_dir.xyz)) <= 0.0) { out |= 8u; }
     return f32(out);
 }";
+    // (any other sky takes the first, normalised form of `away`)
     assert!(
-        object.contains("if (!(black || (plain && dot(m.n, normalize(frame.sun_dir.xyz)) <= 0.0))) {"),
+        object.contains("let away = select(dot(m.n, normalize(frame.sun_dir.xyz)), dot(m.n, frame.sun_dir.xyz), classic) <= 0.0;")
+            && object.contains("let shadow_lit = lit && !(black || (plain && away));"),
         "shade_material asks the question the rule above answers"
     );
     let faces = faces(&[0.0, 1.0]);
@@ -303,7 +322,7 @@ fn the_shortcuts_make_no_value_that_is_not_finite_gpu() {
     let source = surroundings(&common)
         + &shader_function(&common, "ll_classic_sun_ambient", &[])
         + &shader_function(&common, "ll_local_diffuse", &[])
-        + &shader_function(&common, "shade_pbr", &[])
+        + &shade_pbr_source(&common)
         + &shader_function(&object, "not_finite", &[])
         + "
 fn bad(c: vec3<f32>) -> bool {
@@ -402,13 +421,16 @@ fn a_face_without_shine_leaves_the_legacy_lighting_before_any_lookup() {
         let function = shader_function(&object, name, &[]);
         function[function.find(") -> vec3<f32> {\n").expect("the function's body")..].to_owned()
     };
-    let light = body("legacy_light");
+    let light = body("legacy_light_with");
     let leaves = light
         .find("if (spec.a <= 0.0 && env <= 0.0) {\n        return mix(col, base, unlit);\n    }")
         .expect("legacy_light's early return");
-    for lookup in ["shadow", "sky_color", "sample_probes_pair", "mirror_tap", "legacy_glare"] {
+    for lookup in ["shadow", "sky_color", "let both = probe;", "mirror_tap", "legacy_glare"] {
         assert!(light.find(lookup).expect(lookup) > leaves, "{lookup} comes after the return");
     }
+    // and its walk of the probes is not asked for either
+    let walks = shader_function(&object, "legacy_light_walks_probes", &[]);
+    assert!(walks.contains("return !(spec.a <= 0.0 && env <= 0.0) && probes_on();"));
     let spec = body("legacy_local_spec");
     let leaves = spec
         .find("if (spec.a <= 0.0 && env <= 0.0) {\n        return col;\n    }")
@@ -434,7 +456,7 @@ fn a_face_works_its_reflection_out_only_where_it_shows_gpu() {
     let common = include_str!("shaders/common.wgsl").replace("\r\n", "\n");
     let object = include_str!("shaders/object.wgsl").replace("\r\n", "\n");
     let source = surroundings(&common)
-        + &shader_function(&common, "shade_pbr", &[])
+        + &shade_pbr_source(&common)
         + &shader_function(&object, "not_finite", &[])
         + "
 fn bad(c: vec3<f32>) -> bool {

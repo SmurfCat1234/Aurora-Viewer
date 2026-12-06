@@ -14377,6 +14377,7 @@ What the inventory must show with these scenarios:
 | `AURORA_GPU=<number>`, `<name>` or `auto` | The GPU to draw with for this launch, over Preferences › Graphics |
 | `AURORA_GPU_START_FAIL=1` or `lost` | Start as if no graphics card could draw the window, or as if the driver lost the device during the start: the message the user gets then |
 | `AURORA_PIPELINE_CACHE=0` | No pipeline cache of Aurora's own: every pipeline compiled by the driver, or taken from its own cache, as before |
+| `AURORA_PIPELINE_SHARE=0` | The start's pipelines all compiled at once, the variants of a shader with it, as before (to compare) |
 | `AURORA_HOVER_CHECK=1` | Diagnostics of the hover cursor |
 | `AURORA_HOVER_TRACE=1` | Log line at each change of the hover cursor's target or of its source |
 | `AURORA_CLICK_PICK=wait` or `check` | Depth under a click read by waiting for the GPU, or checked |
@@ -14649,11 +14650,24 @@ What the inventory must show with these scenarios:
   launch with the same folder is warm). The log says `pipeline cache: … read
   for <n> pipelines`, `… not used (<reason>)` or `none yet`, then
   `pipelines at start: <n> made in <ms>` with the three slowest. Its file
-  is `<cache>/pipelines/<wgpu key>.bin` (`cache\demo\pipelines` in demo).
+  is `<cache>/pipelines/<wgpu key>.bin` (`cache\demo\pipelines` in demo),
+  shared by every build: the log line of a read names the build that
+  reads it (`any build's; this one is <version>`), and past 128 MB of data
+  a start begins an empty one (`… past 128 MB: starting an empty one`).
+  Each pipeline the driver took a second or more for is named with its
+  thread: `slow pipeline: <label> <ms> on <thread>`.
   Intel's Windows driver (or an Intel driver that gives no name) never
   gets this cache, whatever the variable: it crashed handing the cache back
   to be saved (#4502), and the log says `pipeline cache: off on this
   driver, which crashes saving it`.
+- **`AURORA_PIPELINE_SHARE=0`**: the start's pipelines (`pipeline_batch.rs`)
+  are all compiled at once, as before. By default the first pipeline of
+  each shader (its module, entry points and constants) is compiled first,
+  and the pipelines that differ from it only in fixed state (the two sides
+  of a blended pipeline, the depth states) wait for it and then find the
+  driver's compile in its cache. The log line says `pipelines: <n> made
+  (<m> shader sets, each made first) on <t> threads in <ms>`; with the
+  variable, <m> equals <n>. Compare both on a cold start (above).
 - **`AURORA_BANDWIDTH_KBPS=<n>`**: the "Maximum bandwidth" of Preferences ›
   Network and cache for this launch, without changing the saved setting,
   from 100 to 10,000. A session first asks its simulator for one and a

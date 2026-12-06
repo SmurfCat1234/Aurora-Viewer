@@ -141,6 +141,27 @@ pub(crate) fn gbuf_format(high: bool, wide: bool) -> wgpu::TextureFormat {
 /// its format. `wide`: the sample counts of the 16 normalized bits
 /// (`Backend::gbuf_wide`). The reflections count as traced with the sun's
 /// shadows on only: nothing is traced without them (`rt_now`).
+/// The scene's sample count for the anti-aliasing `aa`, among those the
+/// device offers (`supported`).
+fn samples_wanted(supported: &[u32], aa: AntiAliasing) -> u32 {
+    match aa {
+        AntiAliasing::Msaa(n) => supported.iter().copied().filter(|&m| m <= n).max().unwrap_or(1),
+        _ => 1,
+    }
+}
+
+/// The settings the window's renderer will first draw with, given before
+/// it is made ([`crate::settings_at_start`]).
+static START_SETTINGS: parking_lot::Mutex<Option<RenderSettings>> = parking_lot::Mutex::new(None);
+
+pub(crate) fn set_start_settings(s: RenderSettings) {
+    *START_SETTINGS.lock() = Some(s);
+}
+
+fn start_settings() -> Option<RenderSettings> {
+    *START_SETTINGS.lock()
+}
+
 fn gbuf_wanted(device: &wgpu::Device, external: bool, wide: &[u32], s: &RenderSettings, samples: u32) -> Option<wgpu::TextureFormat> {
     let traced = s.shadow_resolution > 0 && crate::rt_shadows::traced(device, external, s.ray_tracing).reflections;
     s.gbuffer()
@@ -3123,7 +3144,7 @@ fn particle_layout() -> wgpu::VertexBufferLayout<'static> {
     }
 }
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Debug)]
 enum Vb {
     None,
     Mesh,
@@ -3302,7 +3323,7 @@ pub(crate) fn object_highlight_test_pipeline(
 #[path = "part_tests.rs"]
 mod part_tests;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 struct PipeDesc<'a> {
     label: &'a str,
     vs: &'a str,
@@ -5823,16 +5844,28 @@ impl Backend {
                     && gbuf_features.flags.sample_count_supported(*n)
             })
             .collect();
-        let msaa_samples = if msaa_supported.contains(&4) { 4 } else { 1 };
         let settings = RenderSettings::default();
-        let shader_paths = ShaderPaths::wanted(&device, external, &settings);
+        // The scene's set for the settings the window will draw with
+        // (`settings_at_start`): made for the defaults (4 samples), it was
+        // made again for them once the login screen was up, 139 pipelines
+        // more a start without the driver's cache compiled for nothing.
+        // The rest of the start keeps the defaults, which the first
+        // `apply_settings` changes as before; it finds this set wanted.
+        let start = (!external).then(start_settings).flatten();
+        let msaa_samples = match start {
+            Some(s) => samples_wanted(&msaa_supported, s.aa),
+            None if msaa_supported.contains(&4) => 4,
+            None => 1,
+        };
+        let start = start.unwrap_or(settings);
+        let shader_paths = ShaderPaths::wanted(&device, external, &start);
         let gbuf_wide: Vec<u32> = if device.features().contains(GBUF_WIDE) {
             let wide = adapter.get_texture_format_features(wgpu::TextureFormat::Rgba16Unorm).flags;
             [1u32, 2, 4, 8].into_iter().filter(|n| wide.sample_count_supported(*n)).collect()
         } else {
             Vec::new()
         };
-        let gbuf_pipelines = gbuf_wanted(&device, external, &gbuf_wide, &settings, msaa_samples);
+        let gbuf_pipelines = gbuf_wanted(&device, external, &gbuf_wide, &start, msaa_samples);
         let bloom = crate::bloom::Bloom::new(&device, &post_layout);
         // what the stochastic transparency is made from, the first frame the
         // method is on (`make_st`): nothing of it exists before
@@ -5858,21 +5891,57 @@ impl Backend {
                 scene_groups: vec![frame_entries.clone(), records_entries.clone(), tex_layout_entries.clone()],
             }
         };
-        let rr = rr_wanted(&device, &lost, external, &settings);
-        let pipelines = Self::make_pipelines(
-            &device,
-            &frame_layout,
-            &records_layout,
-            &tex_layout,
-            &shadow_layout,
-            [&post_layout, &bloom.post_layout],
-            &gbuf_layout,
-            msaa_samples,
-            format,
-            gbuf_drawn(gbuf_pipelines, rr),
-            rr,
-            shader_paths,
-        );
+        let rr = rr_wanted(&device, &lost, external, &start);
+        // The impostors' pictures are drawn with the scene's shaders, in a
+        // module of their own. Made on this thread once the scene's set was
+        // done, their two capture pipelines held a start without the
+        // driver's cache 13 to 16 s more (RTX 4080 SUPER): they are made on
+        // a worker while the scene's set compiles.
+        let parent = crate::gpu_alloc::enclosing();
+        let cache = crate::pipeline_cache::capture(&device);
+        let drawn = gbuf_drawn(gbuf_pipelines, rr);
+        let make_impostors = || {
+            Impostors::new(
+                &device,
+                &frame_layout,
+                &records_layout,
+                &tex_layout,
+                msaa_samples,
+                drawn,
+                rr,
+                shader_paths,
+            )
+        };
+        let (pipelines, impostors) = std::thread::scope(|s| {
+            let worker = std::thread::Builder::new()
+                .name("aurora-impostor-pipelines".to_owned())
+                .spawn_scoped(s, || {
+                    let _cache = crate::pipeline_cache::enter(&cache);
+                    crate::gpu_alloc::on_worker(&device, parent.as_deref(), make_impostors)
+                });
+            let pipelines = Self::make_pipelines(
+                &device,
+                &frame_layout,
+                &records_layout,
+                &tex_layout,
+                &shadow_layout,
+                [&post_layout, &bloom.post_layout],
+                &gbuf_layout,
+                msaa_samples,
+                format,
+                drawn,
+                rr,
+                shader_paths,
+            );
+            let impostors = match worker {
+                Ok(worker) => worker.join().unwrap_or_else(|panic| std::panic::resume_unwind(panic)),
+                Err(e) => {
+                    log::warn!("impostor pipelines: no worker ({e}), made here");
+                    make_impostors()
+                }
+            };
+            (pipelines, impostors)
+        });
         let ssao = Self::make_ssao(&device);
         let gtao = crate::gtao::Gtao::new(&device);
         lost_at_start(&lost, &surface)?;
@@ -5998,16 +6067,6 @@ impl Backend {
         // (the test modes from the start; the setting's when it is first on)
         let frame_gen =
             crate::frame_gen::mode().map(|mode| crate::frame_gen::FrameGen::new(&device, &queue, mode, crate::frame_gen::presents()));
-        let impostors = Impostors::new(
-            &device,
-            &frame_layout,
-            &records_layout,
-            &tex_layout,
-            msaa_samples,
-            gbuf_drawn(gbuf_pipelines, rr),
-            rr,
-            shader_paths,
-        );
         let particle_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("particles"),
             size: 4096 * std::mem::size_of::<ParticleInstance>() as u64,
@@ -9475,10 +9534,7 @@ impl Backend {
     /// Apply quality settings (rebuilds pipelines / targets only when
     /// needed). The anisotropy belongs to the scene's texture table.
     pub fn apply_settings(&mut self, s: RenderSettings) {
-        let samples = match s.aa {
-            AntiAliasing::Msaa(n) => self.msaa_supported.iter().copied().filter(|&m| m <= n).max().unwrap_or(1),
-            _ => 1,
-        };
+        let samples = samples_wanted(&self.msaa_supported, s.aa);
         let paths = ShaderPaths::wanted(&self.device, self.external, &s);
         let albedo = self.rr_here(&s);
         let gbuf = gbuf_wanted(&self.device, self.external, &self.gbuf_wide, &s, samples);

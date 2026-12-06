@@ -1414,6 +1414,32 @@ fn legacy_glare_alpha(unlit: f32) -> f32 {
 // in another pass (multiPointLightF).
 fn legacy_light(col_in: vec3<f32>, base: vec3<f32>, unlit: f32, spec: vec4<f32>, env: f32, n: vec3<f32>, v: vec3<f32>,
                 world_pos: vec3<f32>, frag: vec2<f32>, shadow: f32, sun_lin: vec3<f32>, sky_scale: f32) -> vec3<f32> {
+    var probe: ProbePair;
+    if (legacy_light_walks_probes(spec, env)) {
+        probe = walk_probe_ask(legacy_light_probe_ask(spec, env, n, v, world_pos), frag);
+    }
+    return legacy_light_with(col_in, base, unlit, spec, env, n, v, world_pos, frag, shadow, sun_lin, sky_scale, probe);
+}
+
+// Whether `legacy_light` reads the probes: they are on, and the face has a
+// highlight or an environment (without, it leaves before any lookup)
+fn legacy_light_walks_probes(spec: vec4<f32>, env: f32) -> bool {
+    return !(spec.a <= 0.0 && env <= 0.0) && probes_on();
+}
+
+// `legacy_light`'s walk (sampleReflectionProbesLegacy): the glossy
+// environment at the glossiness' level, and the legacy environment at the
+// sharpest one where the face has one, both along the reflected ray
+fn legacy_light_probe_ask(spec: vec4<f32>, env: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>) -> ProbeAsk {
+    let r = reflect(-v, n);
+    return ProbeAsk(probe_point(world_pos, n), ProbeLookup(r, (1.0 - spec.a) * probe_max_lod(), false), ProbeLookup(r, 0.0, false),
+                    env > 0.0, vec3<f32>(0.0));
+}
+
+// `legacy_light` with its walk of the probes done (`probe`, read only where
+// `legacy_light_walks_probes`)
+fn legacy_light_with(col_in: vec3<f32>, base: vec3<f32>, unlit: f32, spec: vec4<f32>, env: f32, n: vec3<f32>, v: vec3<f32>,
+                     world_pos: vec3<f32>, frag: vec2<f32>, shadow: f32, sun_lin: vec3<f32>, sky_scale: f32, probe: ProbePair) -> vec3<f32> {
     var col = col_in;
     if (spec.a <= 0.0 && env <= 0.0) {
         return mix(col, base, unlit);
@@ -1427,16 +1453,8 @@ fn legacy_light(col_in: vec3<f32>, base: vec3<f32>, unlit: f32, spec: vec4<f32>,
     var gloss_sky = sky;
     var env_sky = sky;
     if (probes_on()) {
-        // (both in one walk of the probes)
-        let both = sample_probes_pair(
-            probe_point(world_pos, n),
-            frag,
-            ProbeLookup(r, (1.0 - spec.a) * probe_max_lod(), false),
-            ProbeLookup(r, 0.0, false),
-            env > 0.0,
-            true,
-            vec3<f32>(0.0),
-        );
+        // (both in one walk of the probes, `legacy_light_probe_ask`)
+        let both = probe;
         let g = both.a;
         if (g.w > 0.0) {
             gloss_sky = g.rgb * probe_pass_radiance();
@@ -1925,8 +1943,11 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
     // Share this calculation across both lighting branches: duplicating its
     // wave/shadow code crashes Apple's Metal pipeline compiler.
     var caustic_light = vec3<f32>(0.0);
+    // the camera's water level, read once for the caustics, the depth's
+    // light and the fog below (common.wgsl `legacy_water_fog_view_at`)
+    let cam_level = camera_water_level();
     if ((rec.flags.x & FLAG_FULLBRIGHT) == 0u && !black) {
-        caustic_light = m.color.rgb * (1.0-m.unlit) * water_caustics(in.world_pos,m.n);
+        caustic_light = m.color.rgb * (1.0-m.unlit) * water_caustics_at(in.world_pos,m.n,cam_level);
     }
     var col: vec3<f32>;
     // the share of `col` from the local lights and the emissive, which the
@@ -1934,69 +1955,139 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
     var own = m.emissive;
     let classic = is_classic_sky();
     var hazed = false;
-    if ((rec.flags.x & FLAG_FULLBRIGHT) != 0u) {
+    let lit = (rec.flags.x & FLAG_FULLBRIGHT) == 0u;
+    // `sun_shadow`, `legacy_light` and `legacy_local_spec` are called from
+    // one place each for both skies, each sky's part before and after them
+    // (common.wgsl `apply_fog`: written in each sky's branch, they were
+    // compiled twice into every scene shader)
+    let v = normalize(frame.camera_pos.xyz - in.world_pos);
+    // softenLightF: scol = max(shadow, emissive)
+    // (a plain face turned away from the sun, n.l as
+    // ll_classic_sun_ambient, or shade_pbr under a probe ambiance, works it
+    // out, or a black one: the shadow has no sunlight to dim, min(n.l,
+    // shadow) x colour is zero whatever it is. It is not looked up, as in
+    // water_caustics: up to 49 taps of the shadow map per layer of a stack
+    // of blended faces)
+    let away = select(dot(m.n, normalize(frame.sun_dir.xyz)), dot(m.n, frame.sun_dir.xyz), classic) <= 0.0;
+    // (also read for the debug view of the cascades, which then shows it
+    // whatever the face: debug_view_with)
+    let shadow_lit = lit && !(black || (plain && away));
+    var sun_seen = 1.0;
+    if (shadow_lit || debug_view_shadows()) {
+        sun_seen = sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy);
+    }
+    let shadow = select(1.0, sun_seen, shadow_lit);
+    let sh = max(shadow, m.unlit);
+    let pbr = (rec.flags.x & FLAG_PBR) != 0u;
+    // the legacy lighting (legacy_light, legacy_local_spec): a legacy face
+    // under a classic sky, any face with a highlight, an environment or an
+    // emissive mask under a probe ambiance
+    let legacy_lit = lit && select(m.legacy_spec.a > 0.0 || m.legacy_env > 0.0 || m.unlit > 0.0, !pbr && !black, classic);
+    // The walks of the probes the face's lighting models ask for, from one
+    // place (`ProbeAsk`): ll_classic_pbr's or shade_pbr's, then
+    // legacy_light's (both for a legacy face under a probe ambiance)
+    var ask0: ProbeAsk;
+    var ask1: ProbeAsk;
+    var asks = 0u;
+    if (lit && classic && pbr && probes_on()) {
+        ask0 = ll_classic_pbr_probe_ask(m.roughness, m.n, v, in.world_pos);
+        asks = 1u;
+    } else if (lit && !classic && shade_pbr_walks_probes(m.color.rgb, m.metallic, !pbr)) {
+        ask0 = shade_pbr_probe_ask(m.roughness, m.n, v, in.world_pos, !pbr);
+        asks = 1u;
+    }
+    if (legacy_lit && legacy_light_walks_probes(m.legacy_spec, m.legacy_env)) {
+        let q = legacy_light_probe_ask(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos);
+        if (asks == 0u) {
+            ask0 = q;
+        } else {
+            ask1 = q;
+        }
+        asks += 1u;
+    }
+    var probe0: ProbePair;
+    var probe1: ProbePair;
+    for (var k = 0u; k < asks; k += 1u) {
+        var q = ask0;
+        if (k == 1u) {
+            q = ask1;
+        }
+        let p = walk_probe_ask(q, in.clip.xy);
+        if (k == 0u) {
+            probe0 = p;
+        } else {
+            probe1 = p;
+        }
+    }
+    var legacy_probe = probe0;
+    if (asks == 2u) {
+        legacy_probe = probe1;
+    }
+    var a: LLAtmos;
+    var local = vec3<f32>(0.0);
+    // the legacy lighting's colour, shadow and sunlight, when it is used
+    var legacy_in = vec3<f32>(0.0);
+    var legacy_sh = 0.0;
+    var legacy_sun = vec3<f32>(0.0);
+    if (!lit) {
         col = m.color.rgb + m.emissive;
         // opaque fullbright faces are not hazed on classic skies
         hazed = classic;
     } else if (classic) {
-        let v = normalize(frame.camera_pos.xyz - in.world_pos);
-        // softenLightF: scol = max(shadow, emissive)
-        // (a plain face turned away from the sun, n.l as
-        // ll_classic_sun_ambient works it out, or a black one: the shadow
-        // has no sunlight to dim, min(n.l, shadow) x colour is zero whatever
-        // it is. It is not looked up, as in water_caustics: up to 49 taps
-        // of the shadow map per layer of a stack of blended faces)
-        var shadow = 1.0;
-        if (!(black || (plain && dot(m.n, frame.sun_dir.xyz) <= 0.0))) {
-            shadow = sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy);
-        }
-        let sh = max(shadow, m.unlit);
-        let a = ll_atmos(in.world_pos - frame.camera_pos.xyz);
+        a = ll_atmos(in.world_pos - frame.camera_pos.xyz);
         // softenLightF: (sun + sky + specular + environment + emissive) x
         // final_scale, then the local lights pass, then hazeF
-        var local: vec3<f32>;
         if ((rec.flags.x & FLAG_PBR) != 0u) {
-            col = ll_classic_pbr(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, a);
+            col = ll_classic_pbr_with(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, a, probe0);
             local = ll_classic_pbr_local(m.color.rgb, m.metallic, m.roughness, m.n, v, in.world_pos, in.clip.xy);
         } else if (black) {
             // the sun, the sky and each local light times a colour of zero:
             // the face keeps its emissive and the haze below
             col = vec3<f32>(0.0);
-            local = vec3<f32>(0.0);
         } else {
             col = ll_classic_sun_ambient(m.color.rgb, m.n, sh, in.clip.xy, a);
-            col = legacy_light(col, m.color.rgb, m.unlit, m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy, shadow_lift(sh), ll_sun_linear(a), 1.0);
-            local = ll_local_diffuse(m.color.rgb, m.n, in.world_pos, in.clip.xy)
-                + legacy_local_spec(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy) * ll_local_scale();
+            legacy_in = col;
+            legacy_sh = shadow_lift(sh);
+            legacy_sun = ll_sun_linear(a);
+            // (it writes nothing legacy_light and legacy_local_spec read)
+            local = ll_local_diffuse(m.color.rgb, m.n, in.world_pos, in.clip.xy);
+        }
+    } else {
+        // (as under a classic sky, n.l as shade_pbr works it out: its legacy
+        // sunlight is colour x n.l x shadow)
+        // a sky with a probe ambiance: softenLightF's non-classic branch, a
+        // face without a PBR material lit as a legacy one
+        col = shade_pbr_with(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, !pbr, probe0) + m.emissive;
+        own += shade_pbr_local;
+        if (legacy_lit) {
+            // legacy_light mixes the local lights' share toward the
+            // emissive mask and the environment as the rest
+            // its highlights in the sunlight (sunlit_linear) and its
+            // environment at the probes' radiance
+            legacy_in = col - m.emissive;
+            legacy_sh = sh;
+            legacy_sun = frame.sun_color.rgb * sun_glass / 3.0;
+        }
+    }
+    var local_spec = vec3<f32>(0.0);
+    if (legacy_lit) {
+        // (legacy_light first: both add to legacy_glare, whose sum depends
+        // on the order)
+        col = legacy_light_with(legacy_in, m.color.rgb, m.unlit, m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy, legacy_sh,
+                                legacy_sun, 1.0, legacy_probe);
+        local_spec = legacy_local_spec(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy);
+    }
+    if (lit && classic) {
+        if (legacy_lit) {
+            local += local_spec * ll_local_scale();
         }
         col = (col + m.emissive) * ll_final_scale() + local;
         // (ll_haze scales what it is given by a.atten, then adds its glow)
         own = (local + m.emissive * ll_final_scale()) * a.atten;
         col = ll_haze(col + caustic_light, a);
         hazed = true;
-    } else {
-        let v = normalize(frame.camera_pos.xyz - in.world_pos);
-        // (as under a classic sky, n.l as shade_pbr works it out: its legacy
-        // sunlight is colour x n.l x shadow)
-        var shadow = 1.0;
-        if (!(black || (plain && dot(m.n, normalize(frame.sun_dir.xyz)) <= 0.0))) {
-            shadow = sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy);
-        }
-        let sh = max(shadow, m.unlit);
-        // a sky with a probe ambiance: softenLightF's non-classic branch, a
-        // face without a PBR material lit as a legacy one
-        let legacy = (rec.flags.x & FLAG_PBR) == 0u;
-        col = shade_pbr(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, legacy) + m.emissive;
-        own += shade_pbr_local;
-        if (m.legacy_spec.a > 0.0 || m.legacy_env > 0.0 || m.unlit > 0.0) {
-            // legacy_light mixes the local lights' share toward the
-            // emissive mask and the environment as the rest
-            // its highlights in the sunlight (sunlit_linear) and its
-            // environment at the probes' radiance (legacy_light first: both
-            // add to legacy_glare, whose sum depends on the order)
-            col = legacy_light(col - m.emissive, m.color.rgb, m.unlit, m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy, sh,
-                               frame.sun_color.rgb * sun_glass / 3.0, 1.0);
-            let local_spec = legacy_local_spec(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy);
+    } else if (lit) {
+        if (legacy_lit) {
             col += local_spec + m.emissive;
             own = m.emissive + shade_pbr_local * (1.0 - clamp(m.unlit, 0.0, 1.0)) * (1.0 - clamp(m.legacy_env, 0.0, 1.0)) + local_spec;
         }
@@ -2007,17 +2098,13 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         own *= 0.65;
     }
     if(water_fx_on(256u) && in.world_pos.z<frame.params.y && (rec.flags.x & FLAG_FULLBRIGHT) == 0u) {
-        col = water_scene_lit(col, own, in.world_pos);
+        col = water_scene_lit_at(col, own, in.world_pos, cam_level);
     }
     col = rez_apply(rec, in, m.n, col);
-    if (!hazed || water_fogs_source(in.world_pos)) {
-        col = apply_fog(col, in.world_pos);
-    } else {
-        // a classic sky's haze is ll_haze's: the weather's fog over it
-        col = weather_fog(col, in.world_pos);
-    }
+    // (a classic sky's haze is ll_haze's: the weather's fog over it)
+    col = apply_fog_at(col, in.world_pos, cam_level, hazed);
     var s: Shaded;
-    col = debug_view(col, in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy);
+    col = debug_view_with(col, in.world_pos, in.view_depth, in.clip.xy, sun_seen);
     // Studio isolation leaves the live avatar and attachments in this pass.
     // Blend the final radiance, preserving material alpha/cutouts and never
     // editing their records. HUDs use fs_hud and scenery carries its own bit.
