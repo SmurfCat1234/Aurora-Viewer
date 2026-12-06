@@ -1925,8 +1925,11 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
     // Share this calculation across both lighting branches: duplicating its
     // wave/shadow code crashes Apple's Metal pipeline compiler.
     var caustic_light = vec3<f32>(0.0);
+    // the camera's water level, read once for the caustics, the depth's
+    // light and the fog below (common.wgsl `legacy_water_fog_view_at`)
+    let cam_level = camera_water_level();
     if ((rec.flags.x & FLAG_FULLBRIGHT) == 0u && !black) {
-        caustic_light = m.color.rgb * (1.0-m.unlit) * water_caustics(in.world_pos,m.n);
+        caustic_light = m.color.rgb * (1.0-m.unlit) * water_caustics_at(in.world_pos,m.n,cam_level);
     }
     var col: vec3<f32>;
     // the share of `col` from the local lights and the emissive, which the
@@ -2036,11 +2039,11 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         own *= 0.65;
     }
     if(water_fx_on(256u) && in.world_pos.z<frame.params.y && (rec.flags.x & FLAG_FULLBRIGHT) == 0u) {
-        col = water_scene_lit(col, own, in.world_pos);
+        col = water_scene_lit_at(col, own, in.world_pos, cam_level);
     }
     col = rez_apply(rec, in, m.n, col);
-    if (!hazed || water_fogs_source(in.world_pos)) {
-        col = apply_fog(col, in.world_pos);
+    if (!hazed || water_fogs_source_at(in.world_pos, cam_level)) {
+        col = apply_fog_at(col, in.world_pos, cam_level);
     } else {
         // a classic sky's haze is ll_haze's: the weather's fog over it
         col = weather_fog(col, in.world_pos);

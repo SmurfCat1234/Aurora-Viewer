@@ -1399,7 +1399,16 @@ fn legacy_water_fog_segment(delta:vec3<f32>,kd:f32,depth:f32)->vec4<f32> {
 }
 
 fn legacy_water_fog_view(pos_rel:vec3<f32>,kd:f32)->vec4<f32> {
-    let depth=camera_water_level()-frame.camera_pos.z;
+    return legacy_water_fog_view_at(pos_rel,kd,camera_water_level());
+}
+
+// The `_at` forms of the water's functions take the camera's water level
+// (`camera_water_level`) from their caller: the same for every pixel of a
+// view, a caller that needs it in several of them reads it once. Each call
+// of it is compiled in full (see `apply_fog`), and shade_material's water
+// fog, light and caustics compiled it ten times.
+fn legacy_water_fog_view_at(pos_rel:vec3<f32>,kd:f32,level:f32)->vec4<f32> {
+    let depth=level-frame.camera_pos.z;
     var end=pos_rel;
     if(depth>0.0 && end.z>depth){end*=depth/max(end.z,0.0001);}
     var entry=vec3<f32>(0.0);
@@ -1433,11 +1442,15 @@ fn water_fog_segment(delta:vec3<f32>,kd:f32,start_depth:f32,end_depth:f32)->Wate
 }
 
 fn water_fog_view(pos_rel:vec3<f32>,kd:f32)->WaterFog {
+    return water_fog_view_at(pos_rel,kd,camera_water_level());
+}
+
+fn water_fog_view_at(pos_rel:vec3<f32>,kd:f32,level:f32)->WaterFog {
     if(!water_fx_on(256u)) {
-        let legacy=legacy_water_fog_view(pos_rel,kd);
+        let legacy=legacy_water_fog_view_at(pos_rel,kd,level);
         return WaterFog(legacy.rgb,vec3<f32>(legacy.a));
     }
-    let depth=camera_water_level()-frame.camera_pos.z;
+    let depth=level-frame.camera_pos.z;
     var start=vec3<f32>(0.0);
     var end=pos_rel;
     if(depth>0.0) {
@@ -1461,6 +1474,14 @@ fn camera_underwater() -> bool {
     return frame.camera_pos.z < camera_water_level();
 }
 
+// `camera_underwater`, the camera's water level given (`level`).
+fn camera_underwater_at(level:f32) -> bool {
+    if(frame.water_air.y > 0.5 || in_reflection_pass()) { return false; }
+    let depth = frame.cam_up.w-frame.camera_pos.z;
+    if(abs(depth)>0.16 || !water_fx_on(16u)) { return depth>0.0; }
+    return frame.camera_pos.z < level;
+}
+
 // LLDrawPoolWaterExclusion: the nearest front-facing exclusion surface
 // hides water only when it is in front of the nearest water interface.
 fn water_excluded(world_pos:vec3<f32>) -> bool {
@@ -1473,8 +1494,12 @@ fn water_excluded(world_pos:vec3<f32>) -> bool {
 }
 
 fn water_scene_light(world_pos:vec3<f32>) -> vec3<f32> {
+    return water_scene_light_at(world_pos,camera_water_level());
+}
+
+fn water_scene_light_at(world_pos:vec3<f32>,level:f32) -> vec3<f32> {
     if(!water_fx_on(256u)) { return vec3<f32>(1.0); }
-    if(!camera_underwater() && water_excluded(world_pos)){return vec3<f32>(1.0);}
+    if(!camera_underwater_at(level) && water_excluded(world_pos)){return vec3<f32>(1.0);}
     // Attenuate environmental lighting, leaving emissive/fullbright sources
     // to lose their wavelengths along the view path only.
     let depth = max(frame.params.y-world_pos.z,0.0);
@@ -1491,8 +1516,12 @@ fn water_scene_light(world_pos:vec3<f32>) -> vec3<f32> {
 // material's environment mixes it away): never more than `col`, so a pixel
 // the depth does not dim keeps `col` exactly.
 fn water_scene_lit(col:vec3<f32>,own:vec3<f32>,world_pos:vec3<f32>)->vec3<f32> {
+    return water_scene_lit_at(col,own,world_pos,camera_water_level());
+}
+
+fn water_scene_lit_at(col:vec3<f32>,own:vec3<f32>,world_pos:vec3<f32>,level:f32)->vec3<f32> {
     let kept=clamp(own,vec3<f32>(0.0),max(col,vec3<f32>(0.0)));
-    return (col-kept)*water_scene_light(world_pos)+kept;
+    return (col-kept)*water_scene_light_at(world_pos,level)+kept;
 }
 
 // (`weather_fog` called from one place: see `apply_fog`)
@@ -1793,14 +1822,22 @@ fn weather_fog(col_in: vec3<f32>, world_pos: vec3<f32>) -> vec3<f32> {
 // it: where a faint blended face lay just under the surface, the bed behind
 // it lost its fog, and a sheet crossing the water plane showed its triangles.
 fn water_fogs_source(world_pos: vec3<f32>) -> bool {
-    return frame.water_air.y < 0.5 && (camera_underwater() || world_pos.z < camera_water_level());
+    return water_fogs_source_at(world_pos, camera_water_level());
+}
+
+fn water_fogs_source_at(world_pos: vec3<f32>, level: f32) -> bool {
+    return frame.water_air.y < 0.5 && (camera_underwater_at(level) || world_pos.z < level);
 }
 
 // Density of that fog: the under-water one from below (and for the enhanced
 // absorption, which is tuned on it), the plain one from above, as
 // LLSettingsVOWater::getModifiedWaterFogDensity(underwater).
 fn water_source_density() -> f32 {
-    return select(frame.water_fog.w, frame.water_normal.w, camera_underwater() || water_fx_on(256u));
+    return water_source_density_at(camera_water_level());
+}
+
+fn water_source_density_at(level: f32) -> f32 {
+    return select(frame.water_fog.w, frame.water_normal.w, camera_underwater_at(level) || water_fx_on(256u));
 }
 
 // The water's fog where it takes it (`water_fogs_source`, not on a surface
@@ -1813,8 +1850,14 @@ fn water_source_density() -> f32 {
 // of a start's compiling when the driver's cache does not have them
 // (cold-start-pipelines, TASKS.md).
 fn apply_fog(col: vec3<f32>, world_pos: vec3<f32>) -> vec3<f32> {
-    if (water_fogs_source(world_pos) && (camera_underwater() || !water_excluded(world_pos))) {
-        let wf=water_fog_view(world_pos-frame.camera_pos.xyz,water_source_density());
+    return apply_fog_at(col, world_pos, camera_water_level());
+}
+
+// `apply_fog`, the camera's water level given (`level`, see
+// `legacy_water_fog_view_at`).
+fn apply_fog_at(col: vec3<f32>, world_pos: vec3<f32>, level: f32) -> vec3<f32> {
+    if (water_fogs_source_at(world_pos, level) && (camera_underwater_at(level) || !water_excluded(world_pos))) {
+        let wf=water_fog_view_at(world_pos-frame.camera_pos.xyz,water_source_density_at(level),level);
         return col*wf.transmission+wf.color;
     }
     return apply_air_fog(col,world_pos);
@@ -3965,8 +4008,12 @@ fn water_caustic_combine(a:vec3<f32>,b:f32)->vec3<f32> {
 // lookup, and red and blue a little apart along the sun's refracted ray
 // (the water's dispersion, more with the depth).
 fn water_caustic_light(pos:vec3<f32>,normal:vec3<f32>)->vec3<f32> {
+    return water_caustic_light_at(pos,normal,camera_water_level());
+}
+
+fn water_caustic_light_at(pos:vec3<f32>,normal:vec3<f32>,level:f32)->vec3<f32> {
     if(!water_fx_on(32u) || frame.misc.w>0.5){return vec3<f32>(0.0);}
-    if(!camera_underwater() && water_excluded(pos)){return vec3<f32>(0.0);}
+    if(!camera_underwater_at(level) && water_excluded(pos)){return vec3<f32>(0.0);}
     let bed=water_fx_bed(pos.xy);let depth=bed.y-pos.z;
     if(depth<0.03 || depth>18.0 || frame.sky_sun.z<0.05 || frame.sun_dir.w<0.01){return vec3<f32>(0.0);}
     let light=normalize(frame.sun_dir.xyz);
@@ -3994,7 +4041,11 @@ fn water_caustic_light(pos:vec3<f32>,normal:vec3<f32>)->vec3<f32> {
     return frame.sun_color.rgb*energy*extinction*max(dot(normal,light),0.0)*frame.sun_dir.w*smoothstep(0.03,0.3,depth);
 }
 fn water_caustics(pos:vec3<f32>,normal:vec3<f32>)->vec3<f32> {
-    let focused=water_caustic_light(pos,normal);
+    return water_caustics_at(pos,normal,camera_water_level());
+}
+
+fn water_caustics_at(pos:vec3<f32>,normal:vec3<f32>,level:f32)->vec3<f32> {
+    let focused=water_caustic_light_at(pos,normal,level);
     // no focused light here, or a face turned away from the sun: nothing for
     // the shadow to dim, it is not looked up
     if(max(focused.r,max(focused.g,focused.b))<=0.0){return vec3<f32>(0.0);}
