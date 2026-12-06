@@ -912,7 +912,8 @@ mod tests {
         assert!(common.contains("* shadow_lift(shadow), vec3<f32>(0.0), vec3<f32>(10.0)"));
         assert!(common.contains("shadow_lift(shadow_factor(pos,normal"));
         assert!(include_str!("shaders/env.wgsl").contains("shadow_lift(shadow_factor(in.world_pos"));
-        assert!(include_str!("shaders/object.wgsl").contains("shadow_lift(sh), ll_sun_linear(a)"));
+        let object = include_str!("shaders/object.wgsl");
+        assert!(object.contains("legacy_sh = shadow_lift(sh);") && object.contains("legacy_sun = ll_sun_linear(a);"));
     }
 
     #[test]

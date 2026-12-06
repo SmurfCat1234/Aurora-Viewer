@@ -187,8 +187,10 @@ fn rule(v: vec4<f32>) -> f32 {
     if (dot(n, frame.sun_dir.xyz) <= 0.0) { out |= 8u; }
     return f32(out);
 }";
+    // (a classic sky takes the second, unnormalised form of `away`)
     assert!(
-        object.contains("if (!(black || (plain && dot(m.n, frame.sun_dir.xyz) <= 0.0))) {"),
+        object.contains("let away = select(dot(m.n, normalize(frame.sun_dir.xyz)), dot(m.n, frame.sun_dir.xyz), classic) <= 0.0;")
+            && object.contains("let shadow_lit = lit && !(black || (plain && away));"),
         "shade_material asks the question the rule above answers"
     );
     let faces = faces(&[0.0, 0.4, 1.0, 1.4]);
@@ -256,8 +258,10 @@ fn rule(v: vec4<f32>) -> f32 {
     if (dot(n, normalize(frame.sun_dir.xyz)) <= 0.0) { out |= 8u; }
     return f32(out);
 }";
+    // (any other sky takes the first, normalised form of `away`)
     assert!(
-        object.contains("if (!(black || (plain && dot(m.n, normalize(frame.sun_dir.xyz)) <= 0.0))) {"),
+        object.contains("let away = select(dot(m.n, normalize(frame.sun_dir.xyz)), dot(m.n, frame.sun_dir.xyz), classic) <= 0.0;")
+            && object.contains("let shadow_lit = lit && !(black || (plain && away));"),
         "shade_material asks the question the rule above answers"
     );
     let faces = faces(&[0.0, 1.0]);

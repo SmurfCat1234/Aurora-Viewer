@@ -3009,10 +3009,14 @@ fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: 
         }
     }
     // (the sky where no probe gave the reflection: one `sky_color` call, see
-    // `apply_fog`; a lazy legacy face takes none)
-    if (env_of_sky && (!lazy || !legacy)) {
-        env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness);
-        occl = (0.35 + 0.65 * shadow) * (1.0 - 0.75 * roughness) * spec_ao;
+    // `apply_fog`; a lazy legacy face takes none, and with `read_skip` off
+    // every face looks it up, as before the shortcut)
+    if (!lazy || (!legacy && env_of_sky)) {
+        let sky_env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness);
+        if (env_of_sky) {
+            env = sky_env;
+            occl = (0.35 + 0.65 * shadow) * (1.0 - 0.75 * roughness) * spec_ao;
+        }
     }
     let sky = screen_sky(frag);
     if (env_of_sky) {
