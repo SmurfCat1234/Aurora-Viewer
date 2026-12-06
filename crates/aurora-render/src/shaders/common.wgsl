@@ -2049,6 +2049,23 @@ fn screen_motion(cur: vec4<f32>, prev: vec4<f32>) -> vec2<f32> {
 // occluded (and everywhere when the effect is off), whatever the exposure
 // of the sky; cubed, the occlusion being too faint to read as it is.
 fn debug_view(col: vec3<f32>, world_pos: vec3<f32>, n: vec3<f32>, vertex_depth: f32, frag: vec2<f32>) -> vec3<f32> {
+    var shadow = 1.0;
+    if (debug_view_shadows()) {
+        shadow = sun_shadow(world_pos, n, vertex_depth, frag);
+    }
+    return debug_view_with(col, world_pos, vertex_depth, frag, shadow);
+}
+
+// Whether the view shown is 1, which reads the sun's shadow.
+fn debug_view_shadows() -> bool {
+    let view = frame.light_mode.z & 0xffu;
+    return view != 0u && view != 2u;
+}
+
+// `debug_view` with the sun's shadow its caller already has (`sun_shadow`
+// at `world_pos`, read when `debug_view_shadows`): shade_material, which
+// otherwise compiled a second lookup of it (see `apply_fog`).
+fn debug_view_with(col: vec3<f32>, world_pos: vec3<f32>, vertex_depth: f32, frag: vec2<f32>, shadow: f32) -> vec3<f32> {
     let view = frame.light_mode.z & 0xffu;
     if (view == 0u) {
         return col;
@@ -2077,7 +2094,7 @@ fn debug_view(col: vec3<f32>, world_pos: vec3<f32>, n: vec3<f32>, vertex_depth: 
             w[k + 1u] = t;
         }
     }
-    return w * (0.12 + 0.88 * sun_shadow(world_pos, n, vertex_depth, frag));
+    return w * (0.12 + 0.88 * shadow);
 }
 
 // How much of the contact shadows' mask the fragment being shaded takes: 1
@@ -2917,10 +2934,6 @@ fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: 
         // with GTAO, the occlusion of the reflected ray instead of the ambient one
         spec_ao = specular_occlusion(frag, r, roughness, ao);
     }
-    if (!lazy) {
-        env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness);
-        occl = (0.35 + 0.65 * shadow) * (1.0 - 0.75 * roughness) * spec_ao;
-    }
     // the sky's reflection, where no reflection probe gives the place's,
     // takes the traced probes' sight of the sky as the ambient does
     var env_of_sky = true;
@@ -2939,7 +2952,9 @@ fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: 
             env_of_sky = false;
         }
     }
-    if (lazy && !legacy && env_of_sky) {
+    // (the sky where no probe gave the reflection: one `sky_color` call, see
+    // `apply_fog`; a lazy legacy face takes none)
+    if (env_of_sky && (!lazy || !legacy)) {
         env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness);
         occl = (0.35 + 0.65 * shadow) * (1.0 - 0.75 * roughness) * spec_ao;
     }

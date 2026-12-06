@@ -1948,10 +1948,14 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
     // water_caustics: up to 49 taps of the shadow map per layer of a stack
     // of blended faces)
     let away = select(dot(m.n, normalize(frame.sun_dir.xyz)), dot(m.n, frame.sun_dir.xyz), classic) <= 0.0;
-    var shadow = 1.0;
-    if (lit && !(black || (plain && away))) {
-        shadow = sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy);
+    // (also read for the debug view of the cascades, which then shows it
+    // whatever the face: debug_view_with)
+    let shadow_lit = lit && !(black || (plain && away));
+    var sun_seen = 1.0;
+    if (shadow_lit || debug_view_shadows()) {
+        sun_seen = sun_shadow(in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy);
     }
+    let shadow = select(1.0, sun_seen, shadow_lit);
     let sh = max(shadow, m.unlit);
     var a: LLAtmos;
     var local = vec3<f32>(0.0);
@@ -2042,7 +2046,7 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         col = weather_fog(col, in.world_pos);
     }
     var s: Shaded;
-    col = debug_view(col, in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy);
+    col = debug_view_with(col, in.world_pos, in.view_depth, in.clip.xy, sun_seen);
     // Studio isolation leaves the live avatar and attachments in this pass.
     // Blend the final radiance, preserving material alpha/cutouts and never
     // editing their records. HUDs use fs_hud and scenery carries its own bit.
