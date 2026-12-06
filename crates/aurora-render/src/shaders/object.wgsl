@@ -1414,6 +1414,32 @@ fn legacy_glare_alpha(unlit: f32) -> f32 {
 // in another pass (multiPointLightF).
 fn legacy_light(col_in: vec3<f32>, base: vec3<f32>, unlit: f32, spec: vec4<f32>, env: f32, n: vec3<f32>, v: vec3<f32>,
                 world_pos: vec3<f32>, frag: vec2<f32>, shadow: f32, sun_lin: vec3<f32>, sky_scale: f32) -> vec3<f32> {
+    var probe: ProbePair;
+    if (legacy_light_walks_probes(spec, env)) {
+        probe = walk_probe_ask(legacy_light_probe_ask(spec, env, n, v, world_pos), frag);
+    }
+    return legacy_light_with(col_in, base, unlit, spec, env, n, v, world_pos, frag, shadow, sun_lin, sky_scale, probe);
+}
+
+// Whether `legacy_light` reads the probes: they are on, and the face has a
+// highlight or an environment (without, it leaves before any lookup)
+fn legacy_light_walks_probes(spec: vec4<f32>, env: f32) -> bool {
+    return !(spec.a <= 0.0 && env <= 0.0) && probes_on();
+}
+
+// `legacy_light`'s walk (sampleReflectionProbesLegacy): the glossy
+// environment at the glossiness' level, and the legacy environment at the
+// sharpest one where the face has one, both along the reflected ray
+fn legacy_light_probe_ask(spec: vec4<f32>, env: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>) -> ProbeAsk {
+    let r = reflect(-v, n);
+    return ProbeAsk(probe_point(world_pos, n), ProbeLookup(r, (1.0 - spec.a) * probe_max_lod(), false), ProbeLookup(r, 0.0, false),
+                    env > 0.0, vec3<f32>(0.0));
+}
+
+// `legacy_light` with its walk of the probes done (`probe`, read only where
+// `legacy_light_walks_probes`)
+fn legacy_light_with(col_in: vec3<f32>, base: vec3<f32>, unlit: f32, spec: vec4<f32>, env: f32, n: vec3<f32>, v: vec3<f32>,
+                     world_pos: vec3<f32>, frag: vec2<f32>, shadow: f32, sun_lin: vec3<f32>, sky_scale: f32, probe: ProbePair) -> vec3<f32> {
     var col = col_in;
     if (spec.a <= 0.0 && env <= 0.0) {
         return mix(col, base, unlit);
@@ -1427,16 +1453,8 @@ fn legacy_light(col_in: vec3<f32>, base: vec3<f32>, unlit: f32, spec: vec4<f32>,
     var gloss_sky = sky;
     var env_sky = sky;
     if (probes_on()) {
-        // (both in one walk of the probes)
-        let both = sample_probes_pair(
-            probe_point(world_pos, n),
-            frag,
-            ProbeLookup(r, (1.0 - spec.a) * probe_max_lod(), false),
-            ProbeLookup(r, 0.0, false),
-            env > 0.0,
-            true,
-            vec3<f32>(0.0),
-        );
+        // (both in one walk of the probes, `legacy_light_probe_ask`)
+        let both = probe;
         let g = both.a;
         if (g.w > 0.0) {
             gloss_sky = g.rgb * probe_pass_radiance();
@@ -1960,10 +1978,54 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
     }
     let shadow = select(1.0, sun_seen, shadow_lit);
     let sh = max(shadow, m.unlit);
+    let pbr = (rec.flags.x & FLAG_PBR) != 0u;
+    // the legacy lighting (legacy_light, legacy_local_spec): a legacy face
+    // under a classic sky, any face with a highlight, an environment or an
+    // emissive mask under a probe ambiance
+    let legacy_lit = lit && select(m.legacy_spec.a > 0.0 || m.legacy_env > 0.0 || m.unlit > 0.0, !pbr && !black, classic);
+    // The walks of the probes the face's lighting models ask for, from one
+    // place (`ProbeAsk`): ll_classic_pbr's or shade_pbr's, then
+    // legacy_light's (both for a legacy face under a probe ambiance)
+    var ask0: ProbeAsk;
+    var ask1: ProbeAsk;
+    var asks = 0u;
+    if (lit && classic && pbr && probes_on()) {
+        ask0 = ll_classic_pbr_probe_ask(m.roughness, m.n, v, in.world_pos);
+        asks = 1u;
+    } else if (lit && !classic && shade_pbr_walks_probes(m.color.rgb, m.metallic, !pbr)) {
+        ask0 = shade_pbr_probe_ask(m.roughness, m.n, v, in.world_pos, !pbr);
+        asks = 1u;
+    }
+    if (legacy_lit && legacy_light_walks_probes(m.legacy_spec, m.legacy_env)) {
+        let q = legacy_light_probe_ask(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos);
+        if (asks == 0u) {
+            ask0 = q;
+        } else {
+            ask1 = q;
+        }
+        asks += 1u;
+    }
+    var probe0: ProbePair;
+    var probe1: ProbePair;
+    for (var k = 0u; k < asks; k += 1u) {
+        var q = ask0;
+        if (k == 1u) {
+            q = ask1;
+        }
+        let p = walk_probe_ask(q, in.clip.xy);
+        if (k == 0u) {
+            probe0 = p;
+        } else {
+            probe1 = p;
+        }
+    }
+    var legacy_probe = probe0;
+    if (asks == 2u) {
+        legacy_probe = probe1;
+    }
     var a: LLAtmos;
     var local = vec3<f32>(0.0);
     // the legacy lighting's colour, shadow and sunlight, when it is used
-    var legacy_lit = false;
     var legacy_in = vec3<f32>(0.0);
     var legacy_sh = 0.0;
     var legacy_sun = vec3<f32>(0.0);
@@ -1976,7 +2038,7 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         // softenLightF: (sun + sky + specular + environment + emissive) x
         // final_scale, then the local lights pass, then hazeF
         if ((rec.flags.x & FLAG_PBR) != 0u) {
-            col = ll_classic_pbr(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, a);
+            col = ll_classic_pbr_with(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, a, probe0);
             local = ll_classic_pbr_local(m.color.rgb, m.metallic, m.roughness, m.n, v, in.world_pos, in.clip.xy);
         } else if (black) {
             // the sun, the sky and each local light times a colour of zero:
@@ -1984,7 +2046,6 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
             col = vec3<f32>(0.0);
         } else {
             col = ll_classic_sun_ambient(m.color.rgb, m.n, sh, in.clip.xy, a);
-            legacy_lit = true;
             legacy_in = col;
             legacy_sh = shadow_lift(sh);
             legacy_sun = ll_sun_linear(a);
@@ -1996,15 +2057,13 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         // sunlight is colour x n.l x shadow)
         // a sky with a probe ambiance: softenLightF's non-classic branch, a
         // face without a PBR material lit as a legacy one
-        let legacy = (rec.flags.x & FLAG_PBR) == 0u;
-        col = shade_pbr(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, legacy) + m.emissive;
+        col = shade_pbr_with(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, !pbr, probe0) + m.emissive;
         own += shade_pbr_local;
-        if (m.legacy_spec.a > 0.0 || m.legacy_env > 0.0 || m.unlit > 0.0) {
+        if (legacy_lit) {
             // legacy_light mixes the local lights' share toward the
             // emissive mask and the environment as the rest
             // its highlights in the sunlight (sunlit_linear) and its
             // environment at the probes' radiance
-            legacy_lit = true;
             legacy_in = col - m.emissive;
             legacy_sh = sh;
             legacy_sun = frame.sun_color.rgb * sun_glass / 3.0;
@@ -2014,8 +2073,8 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
     if (legacy_lit) {
         // (legacy_light first: both add to legacy_glare, whose sum depends
         // on the order)
-        col = legacy_light(legacy_in, m.color.rgb, m.unlit, m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy, legacy_sh,
-                           legacy_sun, 1.0);
+        col = legacy_light_with(legacy_in, m.color.rgb, m.unlit, m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy, legacy_sh,
+                                legacy_sun, 1.0, legacy_probe);
         local_spec = legacy_local_spec(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy);
     }
     if (lit && classic) {

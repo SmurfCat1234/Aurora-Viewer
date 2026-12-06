@@ -874,6 +874,22 @@ struct ProbePair {
     b: vec4<f32>,
 }
 
+// The walk of the probes a lighting model asks for, worked out before it
+// runs: `shade_material` walks them for every model in one place (written
+// in each model, the walk was compiled into every scene shader once per
+// model: `shade_pbr`, `ll_classic_pbr` and `legacy_light`)
+struct ProbeAsk {
+    pos: vec3<f32>,
+    a: ProbeLookup,
+    b: ProbeLookup,
+    want_b: bool,
+    amblit: vec3<f32>,
+}
+
+fn walk_probe_ask(q: ProbeAsk, frag: vec2<f32>) -> ProbePair {
+    return sample_probes_pair(q.pos, frag, q.a, q.b, q.want_b, true, q.amblit);
+}
+
 // A probe's contribution to a lookup, along `v` in its cube (tapRefMap,
 // tapIrradianceMap); `outside` as `default_probe_outside`'s.
 fn probe_tap(i: u32, v: vec3<f32>, lookup: ProbeLookup, amblit: vec3<f32>, outside: vec4<f32>) -> vec3<f32> {
@@ -1084,17 +1100,6 @@ fn sample_probes_pair(pos: vec3<f32>, frag: vec2<f32>, a: ProbeLookup, b: ProbeL
         out.b = probe_mix(b0, b1, w0, w1, dw1, sample_automatic);
     }
     return out;
-}
-
-// Radiance of the environment along `r` for a surface of the given
-// perceptual roughness (glossiness = 1 - roughness): the probes when they
-// cover `pos`, else `fallback` (sky reflection).
-fn probe_radiance(pos: vec3<f32>, frag: vec2<f32>, r: vec3<f32>, roughness: f32, fallback: vec3<f32>) -> vec3<f32> {
-    if (!probes_on()) {
-        return fallback;
-    }
-    let s = sample_probes(pos, frag, r, clamp(roughness, 0.0, 1.0) * probe_max_lod());
-    return select(fallback, s.rgb, s.w > 0.0);
 }
 
 // The largest value of the Rgba16Float scene targets (HDR_FORMAT).
@@ -2911,6 +2916,36 @@ fn read_skip() -> bool {
 
 fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>,
              world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, legacy: bool) -> vec3<f32> {
+    var probe: ProbePair;
+    if (shade_pbr_walks_probes(base, metallic, legacy)) {
+        probe = walk_probe_ask(shade_pbr_probe_ask(roughness_in, n, v, world_pos, legacy), frag);
+    }
+    return shade_pbr_with(base, metallic, roughness_in, mat_ao, n, v, world_pos, shadow, frag, legacy, probe);
+}
+
+// Whether `shade_pbr` reads the probes: they are on, and the face does not
+// leave before them (a legacy face of no diffuse colour, `light_skip`)
+fn shade_pbr_walks_probes(base: vec3<f32>, metallic: f32, legacy: bool) -> bool {
+    return probes_on() && !(legacy && light_skip() && all(base * (1.0 - metallic) == vec3<f32>(0.0)));
+}
+
+// `shade_pbr`'s walk: the irradiance along the normal, mixed with the sky
+// ambient by each probe's ambiance (sampleProbeAmbient), and the radiance
+// along the reflected ray at the roughness' level (pbrIbl), a legacy face
+// taking the irradiance only
+fn shade_pbr_probe_ask(roughness_in: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>, legacy: bool) -> ProbeAsk {
+    let roughness = clamp(roughness_in, 0.04, 1.0);
+    let up = n.z * 0.5 + 0.5;
+    let hemi = mix(mix(frame.ground_color.rgb, frame.sky_horizon.rgb, clamp(up * 2.0, 0.0, 1.0)),
+                   frame.sky_zenith.rgb, clamp(up * 2.0 - 1.0, 0.0, 1.0));
+    let r = reflect(-v, n);
+    return ProbeAsk(probe_point(world_pos, n), ProbeLookup(n, 0.0, true), ProbeLookup(r, roughness * probe_max_lod(), false), !legacy, hemi);
+}
+
+// `shade_pbr` with its walk of the probes done (`probe`, read only where
+// `shade_pbr_walks_probes`)
+fn shade_pbr_with(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>,
+                  world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, legacy: bool, probe: ProbePair) -> vec3<f32> {
     let roughness = clamp(roughness_in, 0.04, 1.0);
     let a = roughness * roughness;
     let f0 = mix(vec3<f32>(0.04), base, metallic);
@@ -2998,7 +3033,7 @@ fn shade_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: 
         // normal, each probe mixed with the sky ambient by its ambiance
         // (sampleProbeAmbient), and pbrIbl radiance from the probes (ambient
         // occlusion only), in one walk of the probes
-        let s = sample_probes_pair(probe_point(world_pos, n), frag, ProbeLookup(n, 0.0, true), ProbeLookup(r, roughness * probe_max_lod(), false), !legacy, true, hemi);
+        let s = probe;
         if (s.a.w > 0.0) {
             amb = s.a.rgb * probe_pass_ambiance();
         }
@@ -3812,6 +3847,24 @@ fn ll_pbr_diffuse_color(base: vec3<f32>, metallic: f32) -> vec3<f32> {
 // before softenLightF's final_scale. The local lights are separate
 // (ll_classic_pbr_local), as LL adds them in another pass.
 fn ll_classic_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, a: LLAtmos) -> vec3<f32> {
+    var probe: ProbePair;
+    if (probes_on()) {
+        probe = walk_probe_ask(ll_classic_pbr_probe_ask(roughness_in, n, v, world_pos), frag);
+    }
+    return ll_classic_pbr_with(base, metallic, roughness_in, mat_ao, n, v, world_pos, shadow, frag, a, probe);
+}
+
+// `ll_classic_pbr`'s walk (when `probes_on`): the radiance along the
+// reflected ray at the roughness' level (`probe_radiance`)
+fn ll_classic_pbr_probe_ask(roughness_in: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>) -> ProbeAsk {
+    let roughness = clamp(roughness_in, 0.04, 1.0);
+    let radiance = ProbeLookup(reflect(-v, n), roughness * probe_max_lod(), false);
+    return ProbeAsk(probe_point(world_pos, n), radiance, radiance, false, vec3<f32>(0.0));
+}
+
+// `ll_classic_pbr` with its walk of the probes done (`probe`, read only
+// when `probes_on`)
+fn ll_classic_pbr_with(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32, n: vec3<f32>, v: vec3<f32>, world_pos: vec3<f32>, shadow: f32, frag: vec2<f32>, a: LLAtmos, probe: ProbePair) -> vec3<f32> {
     let roughness = clamp(roughness_in, 0.04, 1.0);
     let ra = roughness * roughness;
     let f0 = mix(vec3<f32>(0.04), base, metallic);
@@ -3846,7 +3899,11 @@ fn ll_classic_pbr(base: vec3<f32>, metallic: f32, roughness_in: f32, mat_ao: f32
     // (the sky's reflection, where no reflection probe gives the place's,
     // takes the traced probes' sight of the sky, as `shade_pbr`'s)
     let sky_env = mix(sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))), hemi, roughness) * screen_sky(frag);
-    var env = probe_radiance(probe_point(world_pos, n), frag, r, roughness, sky_env);
+    // (probe_radiance)
+    var env = sky_env;
+    if (probes_on() && probe.a.w > 0.0) {
+        env = probe.a.rgb;
+    }
     let m = mirror_tap(world_pos, r, 1.0 - clamp(roughness_in, 0.0, 1.0));
     env = mix(env, m.rgb, m.a);
     // pbrIbl scales the specular by the material's occlusion only (ORM red);
