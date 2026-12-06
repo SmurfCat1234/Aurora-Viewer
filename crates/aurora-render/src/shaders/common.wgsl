@@ -1846,13 +1846,15 @@ fn water_source_density_at(level: f32) -> f32 {
 
 // The water's fog where it takes it (`water_fogs_source`, not on a surface
 // the water excludes seen from above), else the haze and the weather's fog.
-// Each of `apply_air_fog`, `weather_fog` and `fog_segment` calls the next
-// from one place only: the driver inlines every call, and each call written
-// twice doubled what came after it. Written as two calls at each of the
-// three steps, the fog was compiled 8 times into every shader that fogs
-// once, 18 times into fs_blend: about a third of the scene shaders' code, and
-// of a start's compiling when the driver's cache does not have them
-// (cold-start-pipelines, TASKS.md).
+// The fog's functions call the next one from one place only (`weather_fog`
+// once here, `fog_segment` once in it): the driver inlines every call, and a
+// call written twice doubles all that comes after it. Written as two calls
+// at each of three steps, the fog was compiled 8 times into every shader
+// that fogs once, 18 times into fs_blend, a third of its code; the driver's
+// compile time grows faster than the code. The scene shaders keep to this
+// rule for every heavy function (the sun's shadow, the lights, the camera's
+// water level): it halved a start's compiling when the driver's cache does
+// not have them (TASKS.md, "Fewer cold starts, and a faster one").
 fn apply_fog(col: vec3<f32>, world_pos: vec3<f32>) -> vec3<f32> {
     return apply_fog_at(col, world_pos, camera_water_level(), false);
 }
