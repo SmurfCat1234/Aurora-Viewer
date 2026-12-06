@@ -20,10 +20,16 @@ fn shader_struct(shader: &str, name: &str) -> String {
 /// `shade_pbr` with what it calls to walk the probes (`sample_probes_pair`
 /// itself is the stub of [`surroundings`]).
 fn shade_pbr_source(common: &str) -> String {
-    ["walk_probe_ask", "shade_pbr", "shade_pbr_walks_probes", "shade_pbr_probe_ask", "shade_pbr_with"]
-        .iter()
-        .map(|name| shader_function(common, name, &[]))
-        .collect()
+    [
+        "walk_probe_ask",
+        "shade_pbr",
+        "shade_pbr_walks_probes",
+        "shade_pbr_probe_ask",
+        "shade_pbr_with",
+    ]
+    .iter()
+    .map(|name| shader_function(common, name, &[]))
+    .collect()
 }
 
 fn surroundings(common: &str) -> String {
