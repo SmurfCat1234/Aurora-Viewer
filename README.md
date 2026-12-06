@@ -1,6 +1,6 @@
 # Aurora Places performance reproduction for #5749
 
-This kit is prepared for a future matched A/B run. **The scripts and the new combined fixture have not been run.** The existing Agni screenshots in the pull request are historical observations from builds with different optimization profiles. The PowerShell entry points target Windows. [The Python 3.9+ entry point](run_places_ab.py) supplies both automated offline pairs and guided Agni or offline runs for Linux and macOS, and also supports Windows.
+This kit is prepared for a future matched A/B run. **The log readers have been checked with actual Viewer output. The full runners and new combined fixture are still awaiting a matched run.** The existing Agni screenshots in the pull request are historical observations from builds with different optimization profiles. The PowerShell entry points target Windows. [The Python 3.9+ entry point](run_places_ab.py) supplies both automated offline pairs and guided Agni or offline runs for Linux and macOS, and also supports Windows.
 
 ## 1. Prepare a matched pair of Windows builds
 

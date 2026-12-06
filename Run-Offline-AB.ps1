@@ -27,7 +27,7 @@ function Read-Samples([string]$Path) {
     }
     foreach ($line in Get-Content -LiteralPath $Path) {
         if ($line -notmatch 'perf summary: (.*)') { continue }
-        $average = ($Matches[1] -split ' \| max: ', 2)[0]
+        $average = $Matches[1] -replace '\| (?:max|off_cpu):[^|]*', ''
         $sample = [ordered]@{}
         foreach ($entry in $metrics.GetEnumerator()) {
             $pattern = '(?:^|[ |])' + $entry.Value + '=([0-9.]+)(?= |$)'

@@ -24,6 +24,7 @@ SCENARIOS = (
 FIXTURE_MARKER = "Places A/B fixture active:"
 PROFILE = re.compile(r"^\[([^ ]+) .*?perf summary: (.*)")
 NUMBERS = re.compile(r"(?:^|[ |])([a-z0-9_]+)=([0-9.]+)(?= |$)")
+NON_AVERAGE_SECTIONS = re.compile(r"\| (?:max|off_cpu):[^|]*")
 
 
 def logs_dir():
@@ -80,7 +81,7 @@ def read_profile(path):
                 utc = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
             except ValueError:
                 continue
-            metrics = dict(NUMBERS.findall(profile.split(" | max: ", 1)[0]))
+            metrics = dict(NUMBERS.findall(NON_AVERAGE_SECTIONS.sub("", profile)))
             if "fps" in metrics and "u_places" in metrics:
                 rows.append({"utc": utc, **{key: float(metrics[key]) for key in COUNTERS if key in metrics}})
     return rows, fixture

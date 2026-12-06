@@ -104,7 +104,7 @@ if ($Mode -eq 'Offline' -and !$StockDemo -and !(Select-String -LiteralPath $log 
 $rows = foreach ($line in Get-Content -LiteralPath $log) {
     if ($line -notmatch '^\[([^ ]+) .*?perf summary: (.*)') { continue }
     $utc = [DateTimeOffset]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture)
-    $average = ($Matches[2] -split ' \| max: ', 2)[0]
+    $average = $Matches[2] -replace '\| (?:max|off_cpu):[^|]*', ''
     foreach ($phase in $phases) {
         $transition = [DateTimeOffset]::Parse($phase.TransitionStartUtc)
         $steady = [DateTimeOffset]::Parse($phase.SteadyStartUtc)
