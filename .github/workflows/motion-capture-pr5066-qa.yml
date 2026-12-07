@@ -1,0 +1,104 @@
+name: Motion capture PR 5066 QA
+
+on:
+  push:
+    branches: [qa/pr5066-motion-capture]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.repository == 'SmurfCat1234/Aurora-Viewer'
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-x64, runner: ubuntu-24.04, arch: x86_64, package: true }
+          - { platform: macos-arm64, runner: macos-15, arch: arm64, package: true }
+          - { platform: macos-x64, runner: macos-15-intel, arch: x86_64, package: false }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev libgl1 libportaudio2
+      - name: Validate and time native companion install
+        shell: bash
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "$ARCH"
+          export AURORA_MOTION_INSTALL_ROOT="$RUNNER_TEMP/motion-capture-companion"
+          export AURORA_MOTION_PROGRESS_FILE="$RUNNER_TEMP/motion-progress"
+          plan=$(sh scripts/motion-capture/Setup.command --plan)
+          printf '%s\n' "${plan%%$'\n'*}"
+          test ! -e "$AURORA_MOTION_INSTALL_ROOT"
+          SECONDS=0
+          sh scripts/motion-capture/Setup.command --install 2>&1 | tee "$RUNNER_TEMP/install.log"
+          test "$(cat "$AURORA_MOTION_INSTALL_ROOT/ready")" = 1
+          test "$(cat "$AURORA_MOTION_PROGRESS_FILE")" = verify
+          printf 'Clean native install: %s s\n' "$SECONDS" | tee "$RUNNER_TEMP/elapsed.txt"
+          printf '{"shutdown": true}\n' | "$AURORA_MOTION_INSTALL_ROOT/venv/bin/python" -I -u "$AURORA_MOTION_INSTALL_ROOT/worker.py"
+          grep -E '^Tracking packages installed|^Tracking models and packages verified' "$RUNNER_TEMP/install.log" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/elapsed.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Installer results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-results-${{ matrix.platform }}
+          path: |
+            ${{ runner.temp }}/install.log
+            ${{ runner.temp }}/elapsed.txt
+          retention-days: 14
+      - name: Build motion capture Viewer
+        if: matrix.package
+        env:
+          CARGO_PROFILE_DEV_DEBUG: '0'
+          CARGO_PROFILE_DEV_INCREMENTAL: 'false'
+        run: |
+          rustup toolchain install --profile minimal --no-self-update
+          cargo build --locked -p aurora-viewer --features motion-capture
+          target/debug/aurora-viewer --version
+      - name: Linux QA archive
+        if: matrix.platform == 'linux-x64'
+        shell: pwsh
+        run: |
+          ./scripts/package.ps1 -Exe target/debug/aurora-viewer -Out 'Aurora-Motion-Capture-QA'
+          tar -czf Aurora-Motion-Capture-QA-linux-x64.tar.gz Aurora-Motion-Capture-QA
+          if ($LASTEXITCODE) { throw 'tar failed' }
+          sha256sum Aurora-Motion-Capture-QA-linux-x64.tar.gz | Set-Content -Encoding utf8NoBOM Aurora-Motion-Capture-QA-linux-x64.tar.gz.sha256
+      - name: Package macOS QA application
+        if: matrix.platform == 'macos-arm64'
+        shell: pwsh
+        run: ./scripts/package-macos.ps1 -Exe target/debug/aurora-viewer -Out 'Aurora Motion Capture QA.app' -MotionCapture
+      - name: Sign macOS QA application locally and archive it
+        if: matrix.platform == 'macos-arm64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          app='Aurora Motion Capture QA.app'
+          plist="$app/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier org.aurora-viewer.AuroraViewer.MotionCaptureQA' "$plist"
+          /usr/libexec/PlistBuddy -c 'Print :NSCameraUsageDescription' "$plist"
+          codesign --force --sign - "$app"
+          codesign --verify --strict "$app"
+          ditto -c -k --keepParent "$app" Aurora-Motion-Capture-QA-macos-arm64.zip
+          shasum -a 256 Aurora-Motion-Capture-QA-macos-arm64.zip > Aurora-Motion-Capture-QA-macos-arm64.zip.sha256
+      - name: Viewer package
+        if: matrix.package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: viewer-pr5066-${{ matrix.platform }}
+          path: Aurora-Motion-Capture-QA-${{ matrix.platform }}.*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
