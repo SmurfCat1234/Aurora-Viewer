@@ -1,0 +1,471 @@
+[
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "streamable",
+    "Title": "Streamable",
+    "Url": "https://streamable.com/hn8hq",
+    "Expected": "Check audible playback. Turn Auto-play video off, switch chats and return, then turn it back on and repeat."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "vimeo",
+    "Title": "Vimeo",
+    "Url": "https://vimeo.com/1084537",
+    "Expected": "Check the video starts and its own audio controls work."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "imgur",
+    "Title": "Imgur video and local download",
+    "Url": "https://imgur.com/KDM0UfE",
+    "Expected": "Check playback, audio, Save video to disk, preview size and scrolling at the bottom without flicker."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "imgur-photo",
+    "Title": "Imgur still image",
+    "Url": "https://i.imgur.com/KDM0UfE.jpg?fbplay",
+    "Expected": "Open the image overlay, then close it with the corner X."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "imgur-missing",
+    "Title": "Invalid Imgur image",
+    "Url": "https://i.imgur.com/zzq6vRx483Z.jpg",
+    "Expected": "The original link remains. No placeholder photo should be shown as the real image."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "youtube",
+    "Title": "YouTube",
+    "Url": "https://youtu.be/jNQXAC9IVRw",
+    "Expected": "Check the existing click-to-play flow and provider controls."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "tiktok",
+    "Title": "TikTok public video",
+    "Url": "https://www.tiktok.com/@scout2015/video/6718335390845095173",
+    "Expected": "Use the embedded player controls. Check the video fits the preview."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "bilibili",
+    "Title": "Bilibili",
+    "Url": "https://www.bilibili.com/video/BV1B7411m7LV/",
+    "Expected": "Check the original player and sound controls."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "x",
+    "Title": "X public video",
+    "Url": "https://x.com/NASA/status/2042791040516845925",
+    "Expected": "Check the video uses native controls when the publisher exposes its public MP4."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "framatube",
+    "Title": "PeerTube / Framatube",
+    "Url": "https://framatube.org/w/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+    "Expected": "Check the official player and its own volume control."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "giphy",
+    "Title": "GIPHY",
+    "Url": "https://giphy.com/gifs/dance-happy-cute-l0HU3vwj7M52g35Be",
+    "Expected": "The card should animate."
+  },
+  {
+    "Group": "Core video, images and playback controls",
+    "Id": "tenor",
+    "Title": "Tenor",
+    "Url": "https://tenor.com/view/happy-dance-dan%C3%A7ando-gif-25925999",
+    "Expected": "The card should animate. Check the source link if the item is unavailable."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "reddit-post",
+    "Title": "Reddit vertical video and original post",
+    "Url": "https://www.reddit.com/r/funnyvideos/comments/15byye8/turning_delay_into_play_these_guys_know_how_to/",
+    "Expected": "Check portrait video playback and audio when Reddit supplies the media. Click the post title to open the original. If Reddit refuses the preview request, click Open on Reddit on the fallback card."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "reddit-photo",
+    "Title": "Reddit image post",
+    "Url": "https://www.reddit.com/r/pics/comments/1u58ant/photo_of_my_friends_cousins_door/",
+    "Expected": "Press Show if offered. Check the actual post photo fits and opens the original post."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "reddit-gif",
+    "Title": "Reddit GIF post",
+    "Url": "https://www.reddit.com/r/spaceporn/comments/1v9hwzg/spacex_shares_hd_video_of_the_starship_flight_13/",
+    "Expected": "Check the GIF animates or plays its own published video rendition. Confirm the post title still identifies the source."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "reddit-video",
+    "Title": "Reddit-hosted direct video",
+    "Url": "https://v.redd.it/5o5cu4n0upeb1",
+    "Expected": "Check the video keeps its own shape and plays with the original audio when available."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "reddit-text",
+    "Title": "Reddit discussion or text post",
+    "Url": "https://www.reddit.com/r/books/comments/1u31b0q/favourite_reads_of_2026_so_far/",
+    "Expected": "Check the title and any publisher-provided summary. A text discussion should never receive a fabricated image or player."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "instagram",
+    "Title": "Instagram Reel",
+    "Url": "https://www.instagram.com/reel/DfF3eqGSKKc/",
+    "Expected": "Check the public Reel embed and click Play. Login, branding and surrounding controls may come from Instagram."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "facebook",
+    "Title": "Facebook Reel",
+    "Url": "https://www.facebook.com/reel/1557618349384047/",
+    "Expected": "Check the original embed, Play, Pause and audio controls."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "snapchat",
+    "Title": "Snapchat Spotlight",
+    "Url": "https://www.snapchat.com/@valentina340712/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYZ2pqYWh2YWdoAaHbME46AaHbME4MAAAAAA",
+    "Expected": "Check the published portrait video keeps its shape and opens inside the chat card."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "reddit-mobile-share",
+    "Title": "Reddit mobile Share link",
+    "Url": "https://www.reddit.com/r/funny/s/aQxOZ3duDQ",
+    "Expected": "Check for the r/funny post titled So my boss thought this was a good idea, or an unavailable preview with Refresh preview. Refresh should retry through the normal queue."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "reddit-missing-video",
+    "Title": "Unavailable Reddit video URL",
+    "Url": "https://v.redd.it/aurora51234missing",
+    "Expected": "Expect Preview unavailable and Refresh preview. The original URL remains clickable."
+  },
+  {
+    "Group": "Social posts, Reels and Reddit",
+    "Id": "reddit-gallery-link",
+    "Title": "Reddit gallery permalink",
+    "Url": "https://www.reddit.com/gallery/1unzcle",
+    "Expected": "Use the post preview if Reddit supplies it. The public short-link metadata request returned HTTP 400, so an unavailable preview is an expected result for this sample."
+  },
+  {
+    "Group": "Live streams and recordings",
+    "Id": "twitch-live",
+    "Title": "Twitch live channel",
+    "Url": "https://www.twitch.tv/lofigirl",
+    "Expected": "Play, then choose Continue in chat at the top of the first player window. Repeat after moving to a separate system window. Ads and live status depend on Twitch."
+  },
+  {
+    "Group": "Live streams and recordings",
+    "Id": "twitch-clip",
+    "Title": "Twitch clip",
+    "Url": "https://clips.twitch.tv/IncredulousAbstemiousFennelImGlitch",
+    "Expected": "Check the recorded clip opens the Twitch player and can return to chat."
+  },
+  {
+    "Group": "Live streams and recordings",
+    "Id": "twitch-vod",
+    "Title": "Twitch VOD example from developer documentation",
+    "Url": "https://www.twitch.tv/videos/335921245",
+    "Expected": "Check the VOD card title or VOD ID and use Continue in chat from the first player window. Twitch may omit the title or poster in public HTML. Its player can supply the title after loading."
+  },
+  {
+    "Group": "Live streams and recordings",
+    "Id": "kick",
+    "Title": "Kick live channel",
+    "Url": "https://kick.com/chessbrah",
+    "Expected": "Check the player when the channel is live. Offline is a provider state."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "dailymotion",
+    "Title": "Dailymotion published player",
+    "Url": "https://geo.dailymotion.com/player/x8lr5.html?video=x84sh87",
+    "Expected": "Confirm the player opens inside chat and starts on Play."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "arte",
+    "Title": "ARTE programme",
+    "Url": "https://www.arte.tv/en/videos/135503-000-A/the-polish-silicon-valley/",
+    "Expected": "Check the official embed when ARTE still offers it. Programme expiry or region restrictions may leave a card."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "bbc-programme",
+    "Title": "BBC programme",
+    "Url": "https://www.bbc.co.uk/programmes/b006mywy",
+    "Expected": "Check available programme title or a clean original-link fallback."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "bbc-iplayer",
+    "Title": "BBC iPlayer programme",
+    "Url": "https://www.bbc.co.uk/iplayer/episode/m001jjq0",
+    "Expected": "A publisher card or original link is expected. Availability and UK restrictions apply."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "ard",
+    "Title": "ARD Mediathek",
+    "Url": "https://www.ardmediathek.de/video/Y3JpZDovL3RhZ2Vzc2NoYXUuZGUvN2Y0NzZkMDgtNzlhNC00Njk5LWExY2QtYmZhNGEwN2I1ODgxLVNFTkRVTkdTVklERU8",
+    "Expected": "Check the publisher title and link. This case is a metadata card."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "tver",
+    "Title": "TVer episode",
+    "Url": "https://tver.jp/episodes/eprsa2v6r4",
+    "Expected": "Check title and source link when TVer supplies data. A clean original link is expected if the episode expired or is region-limited."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "niconico",
+    "Title": "Niconico watch link",
+    "Url": "https://www.nicovideo.jp/watch/sm8628149",
+    "Expected": "Check the original URL or a metadata card. Niconico returned 403 in the earlier Windows run."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "naver-clip",
+    "Title": "Naver Clip",
+    "Url": "https://clip.naver.com/contents?recType=CLIP_PC&recId=%7B%22targetProfileId%22%3A%22pVCXiYAaDLKBBOO3ZZN-%22%2C%22open%22%3Atrue%7D&mediaType=ALL&serviceType=CLIP&seedMediaId=11D069478E37849F788A539917A6A68D3809&seedMediaType=SHORT_FORM",
+    "Expected": "Check the card refers to the same Clip and keeps the original item context."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "naver-tv",
+    "Title": "Naver TV replay migrated to Naver Clip",
+    "Url": "https://tv.naver.com/v/36118442",
+    "Expected": "Choose Show, load the official player, and click Play if paused. Check the Korean report about honeybees, its genuine title and cover, and use the provider's speaker to enable audio."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "chzzk",
+    "Title": "CHZZK recorded video",
+    "Url": "https://chzzk.naver.com/video/16308641",
+    "Expected": "Check the provider metadata card if available. Inline playback is unverified."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "soop",
+    "Title": "SOOP tournament replay",
+    "Url": "https://vod.sooplive.com/player/207576381",
+    "Expected": "Click Show, then Play. Check the real title and the official SOOP player. Allow time for the replay to start."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "kakao",
+    "Title": "KakaoTV retired service",
+    "Url": "https://tv.kakao.com/channel/2853776/cliplink/381455744",
+    "Expected": "Expect the original link only. KakaoTV has closed the service and retired its players."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "naver-tv-embed",
+    "Title": "Naver TV legacy embed",
+    "Url": "https://tv.naver.com/embed/36118442",
+    "Expected": "Check that the legacy embed URL resolves to the same honeybee report as the old watch URL."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "ard-embed",
+    "Title": "ARD shared embed link",
+    "Url": "https://www.ardmediathek.de/embed/Y3JpZDovL3RhZ2Vzc2NoYXUuZGUvN2Y0NzZkMDgtNzlhNC00Njk5LWExY2QtYmZhNGEwN2I1ODgxLVNFTkRVTkdTVklERU8",
+    "Expected": "Choose Show and load the official player, then click the player's Play control. Check the tagesschau programme and audio."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "niconico-embed",
+    "Title": "Niconico shared embed link",
+    "Url": "https://embed.nicovideo.jp/watch/sm9",
+    "Expected": "Choose Show and check that this gives the same Japanese title and publisher cover as the Niconico watch URL, subject to availability."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "chzzk-clip",
+    "Title": "CHZZK public clip",
+    "Url": "https://chzzk.naver.com/clips/cpdvcacQdI",
+    "Expected": "Choose Show and load the player, then click Play inside the official CHZZK player. Verify the video and audio."
+  },
+  {
+    "Group": "Europe, Japan and Korea",
+    "Id": "chzzk-clip-embed",
+    "Title": "CHZZK clip embed link",
+    "Url": "https://chzzk.naver.com/embed/clip/cpdvcacQdI",
+    "Expected": "Open the same CHZZK clip through its official embed link. Click Play inside the player and check the video and audio."
+  },
+  {
+    "Group": "Telegram and Russian media",
+    "Id": "telegram-video",
+    "Title": "Telegram public video",
+    "Url": "https://t.me/telegram/330",
+    "Expected": "Press Show if asked. Check video with its original sound and controls."
+  },
+  {
+    "Group": "Telegram and Russian media",
+    "Id": "telegram-video-alt",
+    "Title": "Telegram second public video and capitalized channel",
+    "Url": "https://t.me/Telegram/394",
+    "Expected": "Check the capitalized link resolves to the same public post and the video plays."
+  },
+  {
+    "Group": "Telegram and Russian media",
+    "Id": "telegram-video-378",
+    "Title": "Telegram third public video",
+    "Url": "https://t.me/telegram/378",
+    "Expected": "Check playback with audio and the original post link."
+  },
+  {
+    "Group": "Telegram and Russian media",
+    "Id": "telegram-photo",
+    "Title": "Telegram photo and text post",
+    "Url": "https://t.me/durov/43",
+    "Expected": "Check the caption and real picture from this public post."
+  },
+  {
+    "Group": "Telegram and Russian media",
+    "Id": "vk",
+    "Title": "VK Video public watch link",
+    "Url": "https://vkvideo.ru/video-23712441_456312884",
+    "Expected": "Check the original link and the official player if available. The official player returned unavailable during prior tests."
+  },
+  {
+    "Group": "Telegram and Russian media",
+    "Id": "rutube",
+    "Title": "Rutube public video",
+    "Url": "https://rutube.ru/video/6840af8411a8be4e7da9f82cb4a25103/",
+    "Expected": "Check the official player loads in Aurora. Playback with audio was verified in Edge."
+  },
+  {
+    "Group": "Telegram and Russian media",
+    "Id": "ok",
+    "Title": "OK Video public kitten clip",
+    "Url": "https://ok.ru/video/336614525515",
+    "Expected": "Check the official player or original-link fallback. Inline playback is unverified."
+  },
+  {
+    "Group": "Telegram and Russian media",
+    "Id": "dzen-public",
+    "Title": "Dzen public watch link",
+    "Url": "https://dzen.ru/video/watch/6ab8d69d429e4938ff6f71d0",
+    "Expected": "Check the original link or available public metadata. The publisher redirected this sample to its sign-in service."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "douyin",
+    "Title": "Douyin public short link",
+    "Url": "https://v.douyin.com/zPECWR4R9EI/",
+    "Expected": "Check short-link resolution and official player when the original post is available."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "douyin-watch",
+    "Title": "Douyin official player route from a public watch link",
+    "Url": "https://www.douyin.com/video/7616708656440085779",
+    "Expected": "Press Show if asked. Check the player corresponds to the same video ID."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "kuaishou",
+    "Title": "Kuaishou public short link",
+    "Url": "https://v.kuaishou.com/FvG1It",
+    "Expected": "Check share resolution, metadata when public, or a clean original link. No working player was observed for this sample."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "rednote-watch",
+    "Title": "RedNote public campaign note",
+    "Url": "https://www.xiaohongshu.com/explore/6506c745000000001303700d",
+    "Expected": "Check that RedNote shows as a source card with an original-link button when public post data is unavailable. A public post with published metadata can show more."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "rednote-share",
+    "Title": "RedNote app share link",
+    "Url": "https://xhslink.com/a/VkoHs2pUtClcb",
+    "Expected": "The sampled share link led to login. Check that the RedNote source card links to the pasted share URL."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "tencent-video",
+    "Title": "Tencent Video series link",
+    "Url": "https://v.qq.com/x/cover/m441e3rjq9kwpsc/h0025x3mn7z.html",
+    "Expected": "Check the original series link and available metadata. This sample did not start in the official browser player."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "iqiyi",
+    "Title": "iQIYI public watch link",
+    "Url": "https://www.iqiyi.com/v_1uwvgjoon1g.html",
+    "Expected": "This sample exposed a generic title in an earlier request. Check that the source link is still available."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "youku",
+    "Title": "Youku public watch link",
+    "Url": "https://v.youku.com/v_show/id_XNjMzNzY4MjYxNg==.html",
+    "Expected": "Check the card or original link. Use U with a published embed carrying its application ID to test an official player."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "mango-tv",
+    "Title": "Mango TV episode share URL",
+    "Url": "https://www.mgtv.com/h/305080/6402362.html",
+    "Expected": "Check that the card title identifies the exact episode. Use its original link for playback."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "tencent-public-video",
+    "Title": "Tencent Video standalone public video",
+    "Url": "https://v.qq.com/x/page/f3323m4pu8q.html",
+    "Expected": "Choose Show, load the official player, and press Play inside the player. Wait through pre-roll, then check the published 30-second clip and audio."
+  },
+  {
+    "Group": "China and public publisher links",
+    "Id": "tencent-legacy-embed",
+    "Title": "Tencent Video public legacy embed",
+    "Url": "https://v.qq.com/iframe/player.html?vid=f3323m4pu8q&auto=0",
+    "Expected": "Choose Show and press Play inside the official player. Wait through pre-roll, then check that this is the same video as the standalone link."
+  },
+  {
+    "Group": "Direct media and content-type discovery",
+    "Id": "mp4",
+    "Title": "Direct MP4",
+    "Url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "Expected": "If no card appears, add interactive-examples.mdn.mozilla.net to Preferences > Chat > Picture sites and reopen the chat. Check the native controls and local download."
+  },
+  {
+    "Group": "Direct media and content-type discovery",
+    "Id": "webm",
+    "Title": "Direct WebM",
+    "Url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm",
+    "Expected": "Use the same Picture sites setting as MP4. Check the native playback controls and Save video to disk."
+  },
+  {
+    "Group": "Direct media and content-type discovery",
+    "Id": "extensionless-png",
+    "Title": "Extensionless image URL",
+    "Url": "https://httpbin.org/image/png",
+    "Expected": "Add httpbin.org to Picture sites, then check that the PNG opens as a picture despite no extension."
+  },
+  {
+    "Group": "Direct media and content-type discovery",
+    "Id": "extensionless-html",
+    "Title": "Extensionless ordinary HTML",
+    "Url": "https://httpbin.org/html",
+    "Expected": "With the same Picture sites setting, verify that ordinary HTML stays a link."
+  }
+]
