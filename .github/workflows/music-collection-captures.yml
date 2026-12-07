@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 08aab48fc2d636aa65ea97def9c44be8f4234378
+          ref: c04a074460c215321a4e5c9f17a4ad473c6d9a66
           persist-credentials: false
       - name: Build the exact QA revision
         run: |
@@ -41,7 +41,9 @@ jobs:
             AURORA_CAPTURE="$captures/$provider-known-sites.png" target/ci/aurora-viewer --title "Music QA $provider"
             test -s "$captures/$provider-known-sites.png"
             if [ "$provider" != youtube ]; then
-              printf '{"link_previews":{"load":"Trusted","music_details":["%s"]}}\n' "$provider" > "$profiles/settings.json"
+              consent_provider="$provider"
+              if [ "$provider" = soundcloud ]; then consent_provider=sound_cloud; fi
+              printf '{"link_previews":{"load":"Trusted","music_details":["%s"]}}\n' "$consent_provider" > "$profiles/settings.json"
               AURORA_CAPTURE="$captures/$provider-consent.png" target/ci/aurora-viewer --title "Music QA $provider"
               test -s "$captures/$provider-consent.png"
             fi
@@ -49,6 +51,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: music-collection-demo-08aab48fc
+          name: music-collection-demo-c04a07446
           path: ${{ runner.temp }}/music-collections/*.png
           if-no-files-found: error
