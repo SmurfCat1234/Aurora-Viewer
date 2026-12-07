@@ -15,7 +15,7 @@ pwsh -NoProfile -File ./music-qa.ps1 -Mode auto -Case scroll -Repo "/path/to/Aur
 pwsh -NoProfile -File ./music-qa.ps1 -Mode auto -Case all -Repo "/path/to/Aurora-Viewer"
 ```
 
-Double-click `music-qa.cmd` on Windows to open the numbered menu. On macOS and Linux, run `sh ./music-qa.sh` from this directory. The launcher asks for the checkout if needed. To reuse a packaged build, run the menu with `-Viewer` and the path to that executable.
+Double-click `music-qa.cmd` on Windows to open the numbered menu. On macOS and Linux, run `sh ./music-qa.sh` from this directory. If asked for a path, enter a Viewer executable or source checkout for a Demo case. Automated cases require a source checkout. You can also provide the path up front with `-Repo` or `-Viewer`.
 
 Use `-DryRun` to print the chosen command. Quit the Demo before starting the next case. For Apple Music and SoundCloud, the Demo shows several cards in one conversation. Choose the item listed for your case.
 

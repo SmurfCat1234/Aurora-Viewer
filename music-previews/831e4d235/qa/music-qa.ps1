@@ -65,10 +65,23 @@ if ($Mode -eq 'menu') {
         }
 
         $selected = $choices[$number - 1]
-        if ((!$Viewer -or $selected.Mode -eq 'auto') -and !(Test-Path -LiteralPath (Join-Path $Repo 'crates/aurora-viewer/Cargo.toml'))) {
-            $checkout = Read-Host 'Enter the Aurora source checkout path, or press Enter to go back'
-            if (!$checkout) { continue }
-            $Repo = $checkout.Trim('"')
+        $hasCheckout = Test-Path -LiteralPath (Join-Path $Repo 'crates/aurora-viewer/Cargo.toml') -PathType Leaf
+        if (!$hasCheckout -and (!$Viewer -or $selected.Mode -eq 'auto')) {
+            $prompt = if ($selected.Mode -eq 'demo') {
+                'Enter an Aurora executable or source checkout path, or press Enter to go back'
+            } else {
+                'Enter the Aurora source checkout path, or press Enter to go back'
+            }
+            $path = (Read-Host $prompt).Trim().Trim('"')
+            if (!$path) { continue }
+            if (Test-Path -LiteralPath $path -PathType Container) {
+                $Repo = $path
+            } elseif ($selected.Mode -eq 'demo' -and (Test-Path -LiteralPath $path -PathType Leaf)) {
+                $Viewer = $path
+            } else {
+                Write-Host 'The path does not point to a usable checkout or executable for this case.'
+                continue
+            }
         }
         $selected.Repo = $Repo
         $selected.DryRun = $DryRun
