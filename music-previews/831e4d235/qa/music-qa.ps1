@@ -39,6 +39,7 @@ $autoCases = [ordered]@{
     )
     'details'        = @('ui::chat::previews::tests::music_details_open_without_starting_the_player')
     'provider-consent' = @('link_preview::music::tests::remembered_music_details_are_limited_to_the_approved_provider')
+    'collections'      = @('link_preview::music::tests::music_collections_follow_provider_consent_and_use_provider_players')
 }
 
 if ($Mode -eq 'list') {
