@@ -25,6 +25,7 @@ $demoCases = [ordered]@{
     'soundcloud-set'   = 'soundcloud'
     'switch-player'    = 'all'
     'preview-privacy'  = 'all'
+    'provider-consent' = 'apple'
 }
 
 $autoCases = [ordered]@{
@@ -37,6 +38,7 @@ $autoCases = [ordered]@{
         'ui::chat::view::tests::switching_music_players_collapses_an_offscreen_row_before_revealing_the_next_player'
     )
     'details'        = @('ui::chat::previews::tests::music_details_open_without_starting_the_player')
+    'provider-consent' = @('link_preview::music::tests::remembered_music_details_are_limited_to_the_approved_provider')
 }
 
 if ($Mode -eq 'list') {

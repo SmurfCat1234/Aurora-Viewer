@@ -36,9 +36,10 @@ Use `-DryRun` to print the chosen command. Quit the Demo before starting the nex
 | `soundcloud-set` | Open Monstercat Uncaged Vol. 1. Choose a different track and verify the timer restarts on that track. |
 | `switch-player` | Open POP CUBE, scroll it out of view and click Play on 1989. Verify the new player stays in view and the previous audio stops. |
 | `preview-privacy` | With **Known sites** and a fresh Demo, verify that Spotify, Apple Music, Suno and SoundCloud show generic cards. Click **Show details** on one card and verify its details load without opening a player. Repeat with **All links** to check that details can load automatically. YouTube Music uses the existing YouTube trust rule. |
+| `provider-consent` | With **Known sites**, choose **Always show details…** on an Apple Music card. Cancel and verify the cards remain generic. Open it again and choose **Allow music details**. Verify the Apple Music track, album and playlist populate with the players closed. Remove Apple Music under **Preferences → Chat → Link previews → Automatic music details** and verify unopened cards need consent again. |
 
 Record the OS and build revision, the case, the observed result and any provider message. Playback duration depends on the provider and account.
 
 ## Automated cases
 
-`catalog` runs the music-module tests. `spotify-web`, `apple-catalog` and `privacy` run individual cases from that suite. `scroll` runs the two chat player position regressions. `details` checks that Show details leaves the player closed and respects consent per card. `all` runs the catalog, scroll and details tests. These run without provider requests. The manual cases cover browser opening, actual streaming, and provider UI.
+`catalog` runs the music-module tests. `spotify-web`, `apple-catalog`, `privacy`, and `provider-consent` run individual cases from that suite. `scroll` runs the two chat player position regressions. `details` checks that Show details leaves the player closed and respects consent per card. `all` runs the catalog, scroll and details tests. These run without provider requests. The manual cases cover browser opening, actual streaming, and provider UI. The Demo keeps provider consent for its current session. Use a normal Viewer session to check that a choice survives a restart.
