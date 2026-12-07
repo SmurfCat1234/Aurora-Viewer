@@ -73,3 +73,5 @@ Captured in the offline Windows Conversations demo on 6 December 2026. Every scr
 | Dzen | [Dzen public watch link](<https://dzen.ru/video/watch/6ab8d69d429e4938ff6f71d0>) | The sampled watch URL remained a source link. An independent signed-out request redirected to sign-in. Playback of a published embed remains unverified. | `f6caf403d` | [Windows screenshot](dzen-public.jpg) |
 
 To run your own Windows check, launch the Viewer with `AURORA_DEMO=1`, `AURORA_DEMO_CONV=aurora:im`, and `AURORA_DEMO_CONV_PREVIEWS=hosted:url:<public HTTPS URL>`.
+
+[Post-main Windows smoke capture](post-main-smoke.png). Viewer version `c4b8bcf0f`. Top row: Streamable and Imgur frames. Bottom row: Reddit portrait video and the Twitch player with Continue in chat during pre-roll.
