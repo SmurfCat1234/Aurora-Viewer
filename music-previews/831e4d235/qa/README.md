@@ -1,6 +1,6 @@
 # Aurora Music QA
 
-Download the launcher ZIP and extract it. Keep its files together. Use a Viewer build that contains [PR #5947](https://github.com/Aurora-Viewer/Aurora-Viewer/pull/5947).
+[Download the launcher ZIP](https://github.com/SmurfCat1234/Aurora-Viewer/raw/refs/heads/captures/music-previews/qa-downloads/aurora-music-qa.zip) and extract it. Keep its files together. Use a Viewer build that contains [PR #5947](https://github.com/Aurora-Viewer/Aurora-Viewer/pull/5947).
 
 | Platform | Open the test menu |
 | --- | --- |
@@ -9,6 +9,10 @@ Download the launcher ZIP and extract it. Keep its files together. Use a Viewer 
 | Linux | Open **music-qa.desktop** if your desktop supports launchers. From a terminal in this folder, run `sh ./music-qa.sh`. |
 
 Pick a number. If asked for a Viewer, select the executable, macOS app bundle, or source checkout. Close the Demo to return to the menu. A compatible Viewer is enough for manual testing. Rust and the checkout's normal build tools are needed only for automated tests or building a Viewer from source. Demo uses example conversations and does not require a Second Life login. Live artwork and player playback need internet access.
+
+| Numbered menu output | Demo opened from a music case |
+| --- | --- |
+| [![Numbered menu output with Demo and automated cases](images/menu.png)](images/menu.png) | [![Aurora Demo showing a SoundCloud playlist playing in chat](images/demo.jpg)](images/demo.jpg) |
 
 ## Run a specific case
 
