@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 [CmdletBinding()]
 param(
-    [ValidateSet('list', 'demo', 'auto')]
+    [ValidateSet('list', 'menu', 'demo', 'auto')]
     [string] $Mode = 'list',
     [string] $Case,
     [string] $Repo = (Get-Location).Path,
@@ -15,7 +15,7 @@ $demoCases = [ordered]@{
     'spotify-track'    = 'spotify-track'
     'spotify-album'    = 'spotify-album'
     'spotify-playlist' = 'spotify-playlist'
-    'spotify-handoff'  = 'spotify-track'
+    'spotify-web'      = 'spotify-track'
     'apple-track'      = 'apple'
     'apple-album'      = 'apple'
     'apple-playlist'   = 'apple'
@@ -24,13 +24,14 @@ $demoCases = [ordered]@{
     'soundcloud-track' = 'soundcloud'
     'soundcloud-set'   = 'soundcloud'
     'switch-player'    = 'all'
+    'preview-privacy'  = 'all'
 }
 
 $autoCases = [ordered]@{
     'catalog'        = @('link_preview::music::tests::')
-    'spotify-uri'    = @('link_preview::music::tests::only_validated_spotify_catalog_links_produce_app_uris')
-    'apple-redirect' = @('link_preview::music::tests::apple_music_metadata_redirects_stay_on_the_same_catalog_item')
-    'metadata'       = @('link_preview::music::tests::public_music_cards_load_metadata_without_a_click_when_allowed')
+    'spotify-web'    = @('link_preview::music::tests::spotify_music_embed_clicks_open_only_canonical_catalog_pages')
+    'apple-catalog'  = @('link_preview::music::tests::apple_music_metadata_uses_the_public_catalog_item')
+    'privacy'        = @('link_preview::music::tests::music_cards_follow_the_normal_link_trust_policy')
     'scroll'         = @(
         'ui::chat::view::tests::expanding_a_music_player_reveals_it_while_following_live_chat'
         'ui::chat::view::tests::switching_music_players_collapses_an_offscreen_row_before_revealing_the_next_player'
@@ -41,6 +42,44 @@ if ($Mode -eq 'list') {
     "Demo: $($demoCases.Keys -join ', ')"
     "Automated: all, $($autoCases.Keys -join ', ')"
     return
+}
+
+if ($Mode -eq 'menu') {
+    $demoNames = @($demoCases.Keys)
+    $autoNames = @('all') + @($autoCases.Keys)
+    $choices = @(
+        foreach ($name in $demoNames) { @{ Mode = 'demo'; Case = $name } }
+        foreach ($name in $autoNames) { @{ Mode = 'auto'; Case = $name } }
+    )
+    while ($true) {
+        Write-Host 'Aurora Music QA'
+        for ($i = 0; $i -lt $choices.Count; $i++) {
+            Write-Host ('{0,2}  {1,-4}  {2}' -f ($i + 1), $choices[$i].Mode, $choices[$i].Case)
+        }
+        $answer = (Read-Host 'Enter a test number, or Q to quit').Trim()
+        if ($answer -eq 'q') { return }
+        $number = 0
+        if (![int]::TryParse($answer, [ref]$number) -or $number -lt 1 -or $number -gt $choices.Count) {
+            Write-Host 'Choose a number from the menu.'
+            continue
+        }
+
+        $selected = $choices[$number - 1]
+        if ((!$Viewer -or $selected.Mode -eq 'auto') -and !(Test-Path -LiteralPath (Join-Path $Repo 'crates/aurora-viewer/Cargo.toml'))) {
+            $checkout = Read-Host 'Enter the Aurora source checkout path, or press Enter to go back'
+            if (!$checkout) { continue }
+            $Repo = $checkout.Trim('"')
+        }
+        $selected.Repo = $Repo
+        $selected.DryRun = $DryRun
+        if ($Viewer -and $selected.Mode -eq 'demo') { $selected.Viewer = $Viewer }
+        try {
+            & $PSCommandPath @selected
+            if ($LASTEXITCODE -gt 0) { Write-Host "Test exited with code $LASTEXITCODE." }
+        } catch {
+            Write-Host $_.Exception.Message
+        }
+    }
 }
 
 $repoPath = (Resolve-Path -LiteralPath $Repo).ProviderPath
