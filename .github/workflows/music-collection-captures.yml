@@ -26,6 +26,8 @@ jobs:
         env:
           AURORA_DEMO: '1'
           AURORA_DEMO_CONV: aurora:im
+          AURORA_DEMO_MEDIA_PACK: declined
+          AURORA_WINDOW_SIZE: '1400,900'
           AURORA_CAPTURE_EXIT: '1'
           AURORA_CAPTURE_FRAMES: '900'
         run: |
