@@ -1,0 +1,52 @@
+name: Music collection captures
+
+on:
+  push:
+    branches: [captures]
+    paths: [.github/workflows/music-collection-captures.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  captures:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 2b79199132185b0b88d58eb65617382307d75cc5
+          persist-credentials: false
+      - name: Build the exact QA revision
+        run: |
+          rustup toolchain install --profile minimal --no-self-update
+          cargo build --profile ci --locked -p aurora-viewer --bin aurora-viewer
+      - name: Capture public music links in the Demo
+        timeout-minutes: 12
+        env:
+          AURORA_DEMO: '1'
+          AURORA_DEMO_CONV: aurora:im
+          AURORA_CAPTURE_EXIT: '1'
+          AURORA_CAPTURE_FRAMES: '900'
+        run: |
+          set -euo pipefail
+          profiles="$HOME/Library/Application Support/org.Aurora.AuroraViewer/demo"
+          captures="$RUNNER_TEMP/music-collections"
+          mkdir -p "$profiles" "$captures"
+          for provider in suno soundcloud youtube; do
+            export AURORA_DEMO_CONV_PREVIEWS="music:$provider"
+            printf '%s\n' '{"link_previews":{"load":"Trusted","music_details":[]}}' > "$profiles/settings.json"
+            AURORA_CAPTURE="$captures/$provider-known-sites.png" target/ci/aurora-viewer --title "Music QA $provider"
+            test -s "$captures/$provider-known-sites.png"
+            if [ "$provider" != youtube ]; then
+              printf '{"link_previews":{"load":"Trusted","music_details":["%s"]}}\n' "$provider" > "$profiles/settings.json"
+              AURORA_CAPTURE="$captures/$provider-consent.png" target/ci/aurora-viewer --title "Music QA $provider"
+              test -s "$captures/$provider-consent.png"
+            fi
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: music-collection-demo-2b7919913
+          path: ${{ runner.temp }}/music-collections/*.png
+          if-no-files-found: error
