@@ -1,0 +1,32 @@
+# mode|case|viewer scenario or Rust test filters|instructions
+demo|spotify-track|spotify-track|Load details on the ZARD track, then play the inline preview.
+demo|spotify-album|spotify-album|Open POP CUBE and select an available track from the album.
+demo|spotify-playlist|spotify-playlist|Open the R&B playlist and try Next.
+demo|spotify-web|spotify-track|With Spotify closed, use the external arrow and confirm it opens in your browser.
+demo|apple-track|apple|Load details on Dreams, then open the player and press Play.
+demo|apple-album|apple|Open 1989. Check its track list and try an available track.
+demo|apple-playlist|apple|Open Todays Hits. Check the title, art and editor, then try a track.
+demo|youtube-single|youtube|Open On & On. Confirm it uses the usual YouTube player without asking for music details consent.
+demo|youtube-playlist|youtube|Open the NCS playlist. Try next and previous, then wait for an available track to advance.
+demo|suno-track|suno|Open the single and check that the song player advances.
+demo|suno-album|suno|Open Prime Drive. Check the track list and Listen on Suno.
+demo|suno-playlist|suno|Open the Christmas playlist. Check its track list and Listen on Suno.
+demo|soundcloud-track|soundcloud|Open Poland. Check the waveform and elapsed time.
+demo|soundcloud-album|soundcloud|Open Monstercat Uncaged Vol. 1. Choose another available track.
+demo|soundcloud-playlist|soundcloud|Open Chill Music. Verify it plays and can switch to another available track.
+demo|provider-consent|apple|Under Known sites, cancel once. Then approve Apple Music and verify all three cards fill in with players closed.
+demo|spotify-consent|spotify|Under Known sites, approve Spotify and verify the track, album and playlist fill in without starting playback.
+demo|suno-consent|suno|Load details for one card. Then approve Suno and verify all three cards fill in with players closed.
+demo|soundcloud-consent|soundcloud|Approve SoundCloud and confirm the track, release and playlist fill in with players closed.
+demo|switch-player|all|Open POP CUBE, scroll it out of view, then open 1989. Verify the new player stays in view and the old one stops.
+demo|preview-privacy|all|Start with Known sites and no saved provider consent. Verify the four opt-in providers wait and YouTube follows its existing rule.
+auto|all|link_preview::music::tests::,ui::chat::view::tests::expanding_a_music_player_reveals_it_while_following_live_chat,ui::chat::view::tests::switching_music_players_collapses_an_offscreen_row_before_revealing_the_next_player,ui::chat::previews::tests::music_details_open_without_starting_the_player|All focused music and chat regressions. Runs without contacting the providers.
+auto|workspace|workspace|Full Aurora workspace suite, matching the three-platform fork CI.
+auto|collections|link_preview::music::tests::music_collections_follow_provider_consent_and_use_provider_players|Suno and SoundCloud collections and the existing path for a standalone YouTube Music track.
+auto|provider-consent|link_preview::music::tests::remembered_music_details_are_limited_to_the_approved_provider|Saved approval, provider isolation, and revocation.
+auto|catalog|link_preview::music::tests::|All music catalog, embed and consent tests.
+auto|spotify-web|link_preview::music::tests::spotify_music_embed_clicks_open_only_canonical_catalog_pages|Spotify catalog links stay on the browser path.
+auto|apple-catalog|link_preview::music::tests::apple_music_metadata_uses_the_public_catalog_item|Apple Music canonical catalog lookup.
+auto|privacy|link_preview::music::tests::music_cards_follow_the_normal_link_trust_policy|Default preview settings and existing link trust.
+auto|scroll|ui::chat::view::tests::expanding_a_music_player_reveals_it_while_following_live_chat,ui::chat::view::tests::switching_music_players_collapses_an_offscreen_row_before_revealing_the_next_player|Chat position on playback and on changing players.
+auto|details|ui::chat::previews::tests::music_details_open_without_starting_the_player|Load card details with the player closed.

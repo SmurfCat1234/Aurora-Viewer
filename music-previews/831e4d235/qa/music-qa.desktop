@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Aurora Music QA
+Comment=Open the music preview test menu
+Exec=sh -c "exec sh \\"\\${1%/*}/music-qa.sh\\"" sh %k
+Terminal=true
+Categories=Utility;

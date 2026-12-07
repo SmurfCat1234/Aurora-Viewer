@@ -1,0 +1,85 @@
+name: Music QA launcher smoke test
+
+on:
+  push:
+    branches: [captures]
+    paths:
+      - .github/workflows/music-qa-launcher.yml
+      - music-previews/831e4d235/qa/**
+
+permissions:
+  contents: read
+
+jobs:
+  launcher:
+    name: Launcher (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15, ubuntu-24.04]
+    defaults:
+      run:
+        working-directory: music-previews/831e4d235/qa
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Windows PowerShell 5.1, menu and native arguments
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $fixtures = Join-Path $env:RUNNER_TEMP 'Music QA fixture'
+          $repo = Join-Path $fixtures 'Source checkout'
+          $bin = Join-Path $fixtures 'tools'
+          New-Item -ItemType Directory -Force (Join-Path $repo 'crates/aurora-viewer'), $bin | Out-Null
+          New-Item -ItemType File (Join-Path $repo 'crates/aurora-viewer/Cargo.toml') | Out-Null
+          $viewer = Join-Path $fixtures 'Test Viewer.exe'
+          Add-Type -OutputAssembly $viewer -OutputType ConsoleApplication -TypeDefinition @'
+          using System;
+          public static class TestViewer {
+              public static void Main(string[] a) {
+                  Console.WriteLine(Environment.GetEnvironmentVariable("AURORA_DEMO_CONV_PREVIEWS"));
+                  Console.WriteLine(String.Join("|", a));
+              }
+          }
+          '@
+          Set-Content (Join-Path $bin 'cargo.cmd') '@echo running 1 test' -Encoding ASCII
+          $env:PATH = "$bin;$env:PATH"
+          $demo = .\music-qa.cmd -Mode demo -Case suno-album -Viewer $viewer
+          if ($LASTEXITCODE -or $demo -notcontains 'music:suno' -or $demo -notcontains '--title|Music QA suno-album') { throw 'Viewer arguments do not match' }
+          $menu = @('22', 'q') | .\music-qa.cmd -Repo $repo -DryRun
+          if ($LASTEXITCODE -or ($menu -join "`n") -notmatch 'Aurora Music QA|Automated Rust tests') { throw 'Menu did not open' }
+          $auto = .\music-qa.cmd -Mode auto -Case collections -Repo $repo
+          if ($LASTEXITCODE -or ($auto -join "`n") -notmatch 'music_collections_follow_provider_consent') { throw 'Collection test not dispatched' }
+          Set-Content (Join-Path $bin 'cargo.cmd') '@echo running 0 tests' -Encoding ASCII
+          .\music-qa.cmd -Mode auto -Case collections -Repo $repo
+          if (!$LASTEXITCODE) { throw 'A zero-test run should fail' }
+          exit 0
+      - name: Native sh, menu, bundles and automated filters
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$RUNNER_TEMP/Source checkout"
+          viewer="$RUNNER_TEMP/Test Viewer.app"
+          bin="$RUNNER_TEMP/qa-bin"
+          mkdir -p "$repo/crates/aurora-viewer" "$viewer/Contents/MacOS" "$bin"
+          touch "$repo/crates/aurora-viewer/Cargo.toml"
+          printf '#!/bin/sh\nprintf "%%s\\n" "$AURORA_DEMO_CONV_PREVIEWS" "$2"\n' > "$viewer/Contents/MacOS/aurora-viewer"
+          printf '#!/bin/sh\nprintf "running 1 test\\n"\n' > "$bin/cargo"
+          chmod +x "$viewer/Contents/MacOS/aurora-viewer" "$bin/cargo"
+          export PATH="$bin:$PATH"
+          demo=$(sh ./music-qa.sh -Mode demo -Case suno-album -Viewer "$viewer")
+          grep -qx 'music:suno' <<< "$demo"
+          grep -qx 'Music QA suno-album' <<< "$demo"
+          if [ "$RUNNER_OS" = macOS ]; then launcher=./music-qa.command; else launcher=./music-qa.sh; fi
+          printf '22\nq\n' | "$launcher" -Repo "$repo" -DryRun > "$RUNNER_TEMP/music-qa-menu.txt"
+          grep -q 'Aurora Music QA' "$RUNNER_TEMP/music-qa-menu.txt"
+          grep -q 'music_details_open_without_starting_the_player' "$RUNNER_TEMP/music-qa-menu.txt"
+          sh ./music-qa.sh -Mode auto -Case collections -Repo "$repo" | grep 'music_collections_follow_provider_consent'
+          sh ./music-qa.sh -Mode auto -Case workspace -Repo "$repo" -DryRun | grep -F -- '--workspace --no-fail-fast'
+          printf '#!/bin/sh\nprintf "running 0 tests\\n"\n' > "$bin/cargo"
+          if sh ./music-qa.sh -Mode auto -Case collections -Repo "$repo"; then exit 1; fi
+          if command -v desktop-file-validate >/dev/null; then desktop-file-validate ./music-qa.desktop; fi

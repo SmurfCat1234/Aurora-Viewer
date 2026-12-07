@@ -1,3 +1,6 @@
 @echo off
-pwsh -NoProfile -File "%~dp0music-qa.ps1" -Mode menu %*
-if errorlevel 1 pause
+setlocal
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0music-qa.ps1" %*
+set "qa_exit=%errorlevel%"
+if not "%qa_exit%"=="0" if "%~1"=="" pause
+exit /b %qa_exit%
