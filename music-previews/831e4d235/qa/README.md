@@ -31,7 +31,7 @@ Use `-DryRun` to print the chosen command. Quit the Demo before starting the nex
 | `apple-album` | Expand 1989. Verify the track list and play a track. |
 | `apple-playlist` | Expand Today’s Hits. Verify the playlist title, art and the editor when available, then play one item. |
 | `youtube` | Open the standalone music track and verify that it uses the usual YouTube player. Then open the NCS playlist and verify playback, previous/next and automatic advance. |
-| `suno` | In **Known sites**, use **Show details** on one card. Only that card should populate. Use **Always show details…** on another card to approve Suno, then confirm the song, Prime Drive album and Christmas playlist all show their details. Open the players and verify each can start playback. |
+| `suno` | In **Known sites**, use **Show details** on one card. Only that card should populate. Use **Always show details…** on another card to approve Suno, then confirm the song, Prime Drive album and Christmas playlist all show their details. Verify playback in the song widget. The provider's collection widget can show the track list and offer **Listen on Suno** for playback. |
 | `soundcloud-track` | Open Poland. Verify the waveform and playback timer. |
 | `soundcloud-set` | In **Known sites**, approve SoundCloud details once and verify Poland, Monstercat Uncaged Vol. 1 and Chill Music all populate. Open the compilation and the user playlist, then choose another track in each. Both collections use SoundCloud’s `/sets/` player. |
 | `switch-player` | Open POP CUBE, scroll it out of view and click Play on 1989. Verify the new player stays in view and the previous audio stops. |
