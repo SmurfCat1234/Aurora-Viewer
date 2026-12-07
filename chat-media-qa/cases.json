@@ -18,7 +18,7 @@
     "Id": "imgur",
     "Title": "Imgur video and local download",
     "Url": "https://imgur.com/KDM0UfE",
-    "Expected": "Check seek, audio, and the compact speed control in chat and in the player window. Use Continue in chat. Save to a new filename, then choose that filename again and verify the existing file is preserved."
+    "Expected": "Hold and drag the timeline to check the picture updates before release. Check picture and sound after release, the speed control, Continue in chat, and saving without replacing an existing file."
   },
   {
     "Group": "Core video, images and playback controls",
