@@ -1,12 +1,18 @@
 # Aurora Music QA
 
-[Download the launcher ZIP](https://github.com/SmurfCat1234/Aurora-Viewer/raw/refs/heads/captures/music-previews/qa-downloads/aurora-music-qa.zip) and extract it. Keep its files together. Use a Viewer build that contains [PR #5947](https://github.com/Aurora-Viewer/Aurora-Viewer/pull/5947).
+Start with [the manual test links](manual-links.md). Copy the whole list and paste the URLs one at a time into a test conversation in a Viewer build that contains [PR #5947](https://github.com/Aurora-Viewer/Aurora-Viewer/pull/5947). The links can also be opened on the providers' sites to check whether a sample is available.
+
+## Optional launcher source
+
+Inspect the individual files here on GitHub. If you choose to use the launcher, save the files for your platform beside the shared case list.
 
 | Platform | Open the test menu |
 | --- | --- |
-| Windows | Double-click **music-qa.cmd**. Uses the Windows PowerShell included with Windows. |
-| macOS | Double-click **music-qa.command**. Uses the built-in shell. |
-| Linux | Open **music-qa.desktop** if your desktop supports launchers. From a terminal in this folder, run `sh ./music-qa.sh`. |
+| Windows | Double-click [music-qa.cmd](music-qa.cmd). Uses the Windows PowerShell included with Windows and the [PowerShell script](music-qa.ps1). |
+| macOS | Open [music-qa.command](music-qa.command) with the [shell script](music-qa.sh) beside it. |
+| Linux | Open [music-qa.desktop](music-qa.desktop) if your desktop supports launchers, or run `sh ./music-qa.sh`. Keep the [shell script](music-qa.sh) beside the launcher. |
+
+All platforms use [music-qa-cases.txt](music-qa-cases.txt). The manual links work without the launcher.
 
 Pick a number. If asked for a Viewer, select the executable, macOS app bundle, or source checkout. Close the Demo to return to the menu. A compatible Viewer is enough for manual testing. Rust and the checkout's normal build tools are needed only for automated tests or building a Viewer from source. Demo uses example conversations and does not require a Second Life login. Live artwork and player playback need internet access.
 
