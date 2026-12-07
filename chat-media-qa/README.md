@@ -23,14 +23,18 @@ Linux:
 sh ./media-qa.sh -Viewer "$PWD/target/debug/aurora-viewer"
 ```
 
-The same options work on each platform. Use `-List` to list case IDs, `-CaseId imgur` to open only Imgur, or `-Source /path/to/checkout -Test all` to run the focused offline tests against a source checkout. `-Viewer` and `-Source` can also be set through `AURORA_VIEWER` and `AURORA_SOURCE`. Closing a demo case returns to the menu.
+The same options work on each platform. Use `-List` to list case IDs and `-CaseId imgur` to open only Imgur. `-Viewer` and `-Source` can also be set through `AURORA_VIEWER` and `AURORA_SOURCE`. Closing a demo case returns to the menu.
+
+## Run without internet access
+
+With the locked Cargo dependencies already cached, use `media-qa.cmd -Source C:\path\to\aurora-viewer -Offline` on Windows, or `sh ./media-qa.sh -Source /path/to/aurora-viewer -Offline` on macOS and Linux. This runs the media, preview UI, maturity, and trust suites with Cargo's offline mode. Pass `-Test media`, `-Test preview-ui`, `-Test maturity`, or `-Test trust` to select one suite. The fixtures cover routing, local HTTP responses, download interruption and an existing destination, and the consent and rating gates. Public provider playback is available through the Demo menu and requires access to the selected provider. Neither mode requires a grid login.
 
 ## What to record
 
 - Record the Viewer revision and OS for each result.
 - For playback, check that the picture advances and test audio on an item with a known audio track. Record provider errors separately from card failures and keep the original link in view.
 - For `imgur`, hover the card to save an eligible video. Check that the chosen filename is available after completion and that an existing destination is preserved. Test picture-only and missing-item examples separately.
-- For `tiktok`, select **Show** when offered, load the player and click the provider's Play control. If the poster stays static, compare with the original link in the system browser.
+- For `tiktok`, select **Show** when offered, load the player and click the provider's Play control. If it reports a playback error, use **Open in the browser** below the player and verify that the same post opens. The Windows sample reproduced a `3001` error in the embedded player. Its original post played in Edge.
 - For unknown hosts under **Known sites**, check that the **Show** prompt states the connection impact. Use **Preferences → Protections → Trusted sites** to test an explicit trust decision. The demo retains its own settings.
 - For direct extensionless samples, configure the stated host in **Picture sites** before grading content-type discovery. Ordinary HTML should stay a link.
 

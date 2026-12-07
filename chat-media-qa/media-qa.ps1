@@ -3,6 +3,7 @@ param(
     [string]$Source = $env:AURORA_SOURCE,
     [string]$CaseId,
     [ValidateSet('media', 'preview-ui', 'maturity', 'trust', 'all')][string]$Test,
+    [switch]$Offline,
     [switch]$List
 )
 
@@ -33,7 +34,10 @@ function Invoke-Regression([string]$Suite) {
     Push-Location -LiteralPath $Source
     try {
         foreach ($name in $(if ($Suite -eq 'all') { $suites.Keys } else { $Suite })) {
-            & cargo test --locked -p aurora-viewer $suites[$name]
+            $arguments = @('test', '--locked')
+            if ($Offline) { $arguments += '--offline' }
+            $arguments += @('-p', 'aurora-viewer', $suites[$name])
+            & cargo @arguments
             if ($LASTEXITCODE) { throw "The $name test suite failed ($LASTEXITCODE)." }
         }
     } finally { Pop-Location }
@@ -90,7 +94,9 @@ function Start-Demo($Case) {
     } finally { $process.Dispose() }
 }
 
-if ($Test) { Invoke-Regression $Test; return }
+if ($Test -and $CaseId) { throw 'Choose either a suite (-Test) or a demo sample (-CaseId).' }
+if ($Offline -and $CaseId) { throw 'Public demo samples require the provider. Use -Offline -Test media for fixture-based checks.' }
+if ($Offline -or $Test) { Invoke-Regression $(if ($Test) { $Test } else { 'all' }); return }
 if ($CaseId) {
     $case = $catalog | Where-Object Id -eq $CaseId | Select-Object -First 1
     if (!$case) { throw "Unknown case '$CaseId'. Use -List to see the case IDs." }

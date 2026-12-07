@@ -18,7 +18,7 @@
     "Id": "imgur",
     "Title": "Imgur video and local download",
     "Url": "https://imgur.com/KDM0UfE",
-    "Expected": "Check playback, audio, Save video to disk, preview size and scrolling at the bottom without flicker."
+    "Expected": "Check seek, audio, and the compact speed control in chat and in the player window. Use Continue in chat. Save to a new filename, then choose that filename again and verify the existing file is preserved."
   },
   {
     "Group": "Core video, images and playback controls",
@@ -46,7 +46,7 @@
     "Id": "tiktok",
     "Title": "TikTok public video",
     "Url": "https://www.tiktok.com/@scout2015/video/6718335390845095173",
-    "Expected": "Use the embedded player controls. Check the video fits the preview."
+    "Expected": "Load the card and use the provider's Play control. If it reports a playback error, choose Open in the browser below the player and check playback on the original post."
   },
   {
     "Group": "Core video, images and playback controls",
