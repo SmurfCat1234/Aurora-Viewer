@@ -6,7 +6,7 @@ Captured in the offline Windows Conversations demo on 6 December 2026. Every scr
 | --- | --- | --- | --- | --- |
 | Streamable | [Streamable](<https://streamable.com/hn8hq>) | Inline video frame and title. Audible playback and restoring autoplay after revisiting chat were accepted on Windows. | `f6caf403d` | [Windows screenshot](streamable.jpg) |
 | Vimeo | [Vimeo](<https://vimeo.com/1084537>) | Inline video frame and title. Audio was verified in the earlier Windows pass. | `f6caf403d` | [Windows screenshot](vimeo.jpg) |
-| Imgur | [Imgur video and local download](<https://imgur.com/KDM0UfE>) | Portrait video frame. The user accepted playback controls and saving on this build. | `f6caf403d` | [Windows screenshot](imgur.jpg) |
+| Imgur | [Imgur video and local download](<https://imgur.com/KDM0UfE>) | Portrait video frame. The author requested a fresh hands-on playback and save check. The result is pending. | `f6caf403d` | [Windows screenshot](imgur.jpg) |
 | Imgur | [Imgur still image](<https://i.imgur.com/KDM0UfE.jpg?fbplay>) | Publisher still image preserved its portrait framing. | `f6caf403d` | [Windows screenshot](imgur-photo.jpg) |
 | Imgur | [Invalid Imgur image](<https://i.imgur.com/zzq6vRx483Z.jpg>) | Intentional invalid link remained a plain link. | `f6caf403d` | [Windows screenshot](imgur-missing.jpg) |
 | YouTube | [YouTube](<https://youtu.be/jNQXAC9IVRw>) | Existing click-to-play route opened the inline player after a simulated Play action. | `f6caf403d` | [Windows screenshot](youtube.jpg) |
