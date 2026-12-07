@@ -36,6 +36,7 @@ $autoCases = [ordered]@{
         'ui::chat::view::tests::expanding_a_music_player_reveals_it_while_following_live_chat'
         'ui::chat::view::tests::switching_music_players_collapses_an_offscreen_row_before_revealing_the_next_player'
     )
+    'details'        = @('ui::chat::previews::tests::music_details_open_without_starting_the_player')
 }
 
 if ($Mode -eq 'list') {
@@ -149,7 +150,7 @@ if ($Viewer) {
     throw 'Automated tests run from the source checkout. Use -Repo without -Viewer.'
 }
 if (!$Case -or $Case -eq 'all') {
-    $filters = @($autoCases['catalog']) + @($autoCases['scroll'])
+    $filters = @($autoCases['catalog']) + @($autoCases['scroll']) + @($autoCases['details'])
 } elseif ($autoCases.Contains($Case)) {
     $filters = $autoCases[$Case]
 } else {
