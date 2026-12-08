@@ -1,0 +1,3 @@
+"Pair","Build","Scenario","Status","Samples","SteadyFpsMedian","SteadyFrameMsMedian","SteadyUiMsMedian","SteadyBarsMsMedian","SteadyPlacesMsMedian","SteadyInventoryMsMedian","HighestPerWindowFrameP95Ms","HighestFrameMs","HighestSampledPlacesMs"
+"1","A","inventory","completed","11","79.6","12.565","7.505000000000001","1.22","0.11","4.695","20.56","1387.06","0.16"
+"1","B","inventory","completed","9","89.65","11.16","6.07","1.22","0.11","3.295","14.9","1359.58","0.16"
