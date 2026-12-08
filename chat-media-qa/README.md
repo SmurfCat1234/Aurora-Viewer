@@ -1,5 +1,16 @@
 # Aurora #5045 chat media QA
 
+## Quick check
+
+Paste one URL from [public-samples.txt](public-samples.txt) into Conversations on a build of the PR and select **Show** if requested. Start with Streamable for playback, Imgur for saving, and TikTok for the original-post fallback. The file uses one URL per line, so selected lines can be copied into chat together.
+
+To use the same quick check in a demo session without a grid login, extract the QA ZIP next to your preferred working folder and run one command. The commands require PowerShell 7 and an existing Viewer build with its media plugins.
+
+- Windows `media-qa.cmd -Quick -Viewer "C:\path\to\aurora-viewer.exe"`
+- macOS or Linux `sh ./media-qa.sh -Quick -Viewer "/path/to/Aurora Viewer.app"` (use the executable path on Linux)
+
+The quick menu also includes a Reddit text post and an animated GIPHY sample. Remove `-Quick` to browse all cases. Report the case ID, Viewer revision, operating system, and whether the card, playback, sound, or source link worked.
+
 These launchers exercise the Conversations demo and the focused Rust regression suites. They use PowerShell 7 on Windows, macOS, and Linux. The demo uses an offline grid session and makes real network requests to the selected public provider after preview permission. It needs a Viewer build of PR #5045 with the normal media plugins available. Some providers still require a click inside the player, show ads, or restrict playback by region or account.
 
 ## Start the numbered menu

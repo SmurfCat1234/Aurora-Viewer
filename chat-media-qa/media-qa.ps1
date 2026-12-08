@@ -4,7 +4,8 @@ param(
     [string]$CaseId,
     [ValidateSet('media', 'preview-ui', 'maturity', 'trust', 'all')][string]$Test,
     [switch]$Offline,
-    [switch]$List
+    [switch]$List,
+    [switch]$Quick
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,6 +19,14 @@ foreach ($item in $catalog) {
     }
 }
 if ($catalog.Count -ne @($catalog.Id | Sort-Object -Unique).Count) { throw 'Duplicate media case ID.' }
+if ($Quick) {
+    $quickIds = @('streamable', 'imgur', 'reddit-text', 'giphy', 'tiktok')
+    $catalog = @($quickIds | ForEach-Object {
+        $id = $_
+        $catalog | Where-Object Id -eq $id
+    })
+    if ($catalog.Count -ne $quickIds.Count) { throw 'The quick QA list is incomplete.' }
+}
 if ($List) { $catalog | Format-Table Id, Title, Group -AutoSize; return }
 
 $suites = [ordered]@{
