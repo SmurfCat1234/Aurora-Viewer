@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][string]$ViewerExe,
     [Parameter(Mandatory)][ValidateSet('A', 'B')][string]$Build,
     [ValidateSet('Agni', 'Offline')][string]$Mode = 'Agni',
+    [ValidateSet('Full', 'LandmarksJump')][string]$Scenario = 'Full',
     [ValidateSet('Forward', 'Reverse')][string]$Order = 'Forward',
     [ValidateRange(10, 60)][int]$WindowSeconds = 15,
     [ValidateRange(20, 90)][int]$RecoverySeconds = 30,
@@ -42,21 +43,30 @@ if ($Order -eq 'Reverse') { [array]::Reverse($places) }
 $stages = @(
     @{ Name = 'closed'; Seconds = $WindowSeconds; Action = 'Close Places and Inventory. Keep the camera and the monitor state fixed.' }
 )
-foreach ($tab in $places) {
-    $stages += @{ Name = "places-$tab-idle"; Seconds = $WindowSeconds; Action = "With Places closed, use Alt+H or World > Teleport history, then select $tab. Keep Inventory closed." }
-    $stages += @{ Name = "places-$tab-scroll"; Seconds = $WindowSeconds; Action = "Stay on $tab. During the recording, scroll once toward the far end and then stop." }
-    $stages += @{ Name = "after-$tab"; Seconds = $RecoverySeconds; Action = "Close Places completely. Leave Inventory closed. Stay in the same scene." }
-}
-$inventoryTabs = @('All', 'Recent', 'Worn', 'Favorites', 'Received')
-if ($Order -eq 'Reverse') { [array]::Reverse($inventoryTabs) }
-foreach ($tab in $inventoryTabs) {
-    $stages += @{ Name = "inventory-$tab"; Seconds = $WindowSeconds; Action = "Open Inventory > $tab with Places closed. Hold the window still." }
-    $stages += @{ Name = "after-inventory-$tab"; Seconds = $WindowSeconds; Action = 'Close Inventory. Keep Places closed.' }
+if ($Scenario -eq 'LandmarksJump') {
+    $stages += @(
+        @{ Name = 'landmarks-top'; Seconds = $WindowSeconds; Action = 'Press Alt+H (or World > Teleport history), click Landmarks, and leave the list at the top. If needed, move the scrollbar thumb to the top before the countdown ends. Keep Inventory closed.' }
+        @{ Name = 'landmarks-jump'; Seconds = 10; Action = 'Return to the Viewer immediately. Drag the Landmarks list scrollbar thumb to the very bottom in one motion and release. Keep the list and camera still. If the first previously blank thumbnail appears, note the seconds after release.' }
+        @{ Name = 'after-landmarks'; Seconds = $RecoverySeconds; Action = 'Click the Places window X. Keep Inventory closed and leave the camera still for the whole recovery recording.' }
+    )
+} else {
+    foreach ($tab in $places) {
+        $stages += @{ Name = "places-$tab-idle"; Seconds = $WindowSeconds; Action = "With Places closed, use Alt+H or World > Teleport history, then select $tab. Keep Inventory closed." }
+        $stages += @{ Name = "places-$tab-scroll"; Seconds = $WindowSeconds; Action = "Stay on $tab. During the recording, scroll once toward the far end and then stop." }
+        $stages += @{ Name = "after-$tab"; Seconds = $RecoverySeconds; Action = "Close Places completely. Leave Inventory closed. Stay in the same scene." }
+    }
+    $inventoryTabs = @('All', 'Recent', 'Worn', 'Favorites', 'Received')
+    if ($Order -eq 'Reverse') { [array]::Reverse($inventoryTabs) }
+    foreach ($tab in $inventoryTabs) {
+        $stages += @{ Name = "inventory-$tab"; Seconds = $WindowSeconds; Action = "Open Inventory > $tab with Places closed. Hold the window still." }
+        $stages += @{ Name = "after-inventory-$tab"; Seconds = $WindowSeconds; Action = 'Close Inventory. Keep Places closed.' }
+    }
 }
 
 @(
     "Build $Build SHA256 $((Get-FileHash -LiteralPath $exe).Hash)"
-    "Mode $Mode, order $Order"
+    "Viewer version $((Get-Item -LiteralPath $exe).VersionInfo.ProductVersion)"
+    "Mode $Mode, order $Order, scenario $Scenario"
     "Log $tag.log"
 ) | Set-Content -LiteralPath (Join-Path $out.FullName 'run-info.txt') -Encoding UTF8
 
@@ -89,6 +99,13 @@ try {
         $phases += $phase
         $phase | Export-Csv -LiteralPath (Join-Path $out.FullName 'phases.csv') -Append -NoTypeInformation
         Write-Host 'Recorded. Return to this terminal for the next prompt.'
+        if ($stage.Name -eq 'landmarks-jump') {
+            $observation = Read-Host 'Return here and enter seconds to first previously blank thumbnail, or enter cached, absent, or unknown'
+            if ($observation -match '^(?:\d+(?:\.\d+)?|cached|absent|unknown)$') {
+                [pscustomobject]@{ Phase = $stage.Name; FirstThumbnail = $observation } |
+                    Export-Csv -LiteralPath (Join-Path $out.FullName 'thumbnail-observation.csv') -NoTypeInformation
+            }
+        }
     }
 } finally {
     $process.Dispose()

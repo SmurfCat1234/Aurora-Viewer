@@ -5,6 +5,9 @@ param(
     [Parameter(Mandatory)][string]$PatchedExe,
     [string]$OutputRoot = (Join-Path $PWD 'aurora-5749-results'),
     [string]$LogDirectory = (Join-Path $env:LOCALAPPDATA 'Aurora/AuroraViewer/data/logs'),
+    [ValidateSet('All','History','Landmarks','Favorites','Inventory')][string]$Case = 'All',
+    [ValidateRange(1000, 600000)][int]$InventoryItems = 222678,
+    [ValidateRange(0, 10000)][int]$InventoryChurnMs = 0,
     [ValidateRange(1, 5)][int]$Pairs = 2,
     [ValidateRange(800, 7200)][int]$CaptureFrame = 1800,
     [ValidateRange(30, 900)][int]$TimeoutSeconds = 150,
@@ -61,34 +64,38 @@ if ($hash.A -eq $hash.B) { throw 'The two inputs are byte-identical. Supply sepa
 
 $runId = (Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 5)
 $out = New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "offline-$runId")
+$inventoryMode = "big:$InventoryItems"
+if ($InventoryChurnMs -gt 0) { $inventoryMode += ",churn=$InventoryChurnMs" }
 $cases = @(
     @{ Name = 'history'; Places = 'history:n=2385'; Inventory = '' },
     @{ Name = 'landmarks'; Places = 'landmarks:wide'; Inventory = '' },
     @{ Name = 'favorites'; Places = 'favorites:wide'; Inventory = '' },
-    @{ Name = 'inventory'; Places = ''; Inventory = 'big:222678' }
+    @{ Name = 'inventory'; Places = ''; Inventory = $inventoryMode }
 )
 @(
+    "Case $Case"
+    "Inventory mode $inventoryMode"
     "A SHA256 $($hash.A)"
     "B SHA256 $($hash.B)"
     "Fixture $(if ($StockDemo) { 'stock demos' } else { 'large Places A/B patch in both binaries' })"
-    "FPS limit 120. Capture at frame $CaptureFrame. Timeout $TimeoutSeconds seconds per run."
+    "Potato graphics, 1280x800, DLSS off, FPS limit 120. Capture at frame $CaptureFrame. Timeout $TimeoutSeconds seconds per run."
 ) | Set-Content -LiteralPath (Join-Path $out.FullName 'run-info.txt') -Encoding UTF8
 
 $results = @()
 for ($pair = 1; $pair -le $Pairs; $pair++) {
     $order = if ($pair % 2) { @('A', 'B') } else { @('B', 'A') }
-    $scenarios = @($cases)
+    $scenarios = @($cases | Where-Object { $Case -eq 'All' -or $_.Name -eq $Case })
     if ($pair % 2 -eq 0) { [array]::Reverse($scenarios) }
-    foreach ($case in $scenarios) {
+    foreach ($scenario in $scenarios) {
         foreach ($side in $order) {
-            $tag = "aurora-5749-$runId-$pair-$side-$($case.Name)"
+            $tag = "aurora-5749-$runId-$pair-$side-$($scenario.Name)"
             $log = Join-Path $LogDirectory "$tag.log"
-            $capture = Join-Path $out.FullName "$pair-$side-$($case.Name).png"
-            $needsFixture = !$StockDemo -and [bool]$case.Places
+            $capture = Join-Path $out.FullName "$pair-$side-$($scenario.Name).png"
+            $needsFixture = !$StockDemo -and [bool]$scenario.Places
             $info = New-Object Diagnostics.ProcessStartInfo
             $info.FileName = $exe[$side]
             $info.WorkingDirectory = Split-Path -Parent $info.FileName
-            $info.Arguments = '--title "Test Places A-B {0} {1}"' -f $side, $case.Name
+            $info.Arguments = '--title "Test Places A-B {0} {1}"' -f $side, $scenario.Name
             $info.UseShellExecute = $false
             foreach ($key in @($info.EnvironmentVariables.Keys)) {
                 if ($key -like 'AURORA_*') { $info.EnvironmentVariables.Remove($key) }
@@ -96,15 +103,16 @@ for ($pair = 1; $pair -le $Pairs; $pair++) {
             $environment = @{
                 AURORA_DEMO = '1'; AURORA_PROFILE = '1'; RUST_LOG = 'info'
                 AURORA_DLSS = '0'; AURORA_FPS_LIMIT = '120'; AURORA_LOG_NAME = $tag
+                AURORA_GRAPHICS_PRESET = 'potato'; AURORA_WINDOW_SIZE = '1280,800'; AURORA_RT_SHADOWS = '0'
                 AURORA_CAPTURE = $capture; AURORA_CAPTURE_EXIT = '1'; AURORA_CAPTURE_FRAMES = "$CaptureFrame"
-                AURORA_DEMO_PLACES = $case.Places; AURORA_DEMO_INVENTORY = $case.Inventory
+                AURORA_DEMO_PLACES = $scenario.Places; AURORA_DEMO_INVENTORY = $scenario.Inventory
             }
             if ($needsFixture) { $environment.AURORA_DEMO_PLACES_AB = '1' }
             foreach ($entry in $environment.GetEnumerator()) {
                 if ($entry.Value) { $info.EnvironmentVariables[$entry.Key] = [string]$entry.Value }
             }
 
-            Write-Host "Pair $pair  $side  $($case.Name)"
+            Write-Host "Pair $pair  $side  $($scenario.Name)"
             $process = [Diagnostics.Process]::Start($info)
             $state = 'completed'
             try {
@@ -132,10 +140,10 @@ for ($pair = 1; $pair -le $Pairs; $pair++) {
             }
             if ($state -eq 'completed' -and !(Test-Path -LiteralPath $capture -PathType Leaf)) { $state = 'capture-missing' }
             if ($state -eq 'completed' -and $samples.Count -lt 8) { $state = 'insufficient-samples' }
-            if ($samples.Count) { $samples | Export-Csv -NoTypeInformation -Path (Join-Path $out.FullName "$pair-$side-$($case.Name)-samples.csv") }
+            if ($samples.Count) { $samples | Export-Csv -NoTypeInformation -Path (Join-Path $out.FullName "$pair-$side-$($scenario.Name)-samples.csv") }
             $tail = @($samples | Select-Object -Last 8)
             $row = [pscustomobject]@{
-                Pair = $pair; Build = $side; Scenario = $case.Name; Status = $state; Samples = $samples.Count
+                Pair = $pair; Build = $side; Scenario = $scenario.Name; Status = $state; Samples = $samples.Count
                 SteadyFpsMedian = Get-Median ($tail.FPS | Where-Object { $null -ne $_ })
                 SteadyFrameMsMedian = Get-Median ($tail.FrameMs | Where-Object { $null -ne $_ })
                 SteadyUiMsMedian = Get-Median ($tail.UiMs | Where-Object { $null -ne $_ })

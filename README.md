@@ -2,9 +2,24 @@
 
 This kit is prepared for a future matched A/B run. **The log readers have been checked with actual Viewer output. The full runners and new combined fixture are still awaiting a matched run.** The existing Agni screenshots in the pull request are historical observations from builds with different optimization profiles. The PowerShell entry points target Windows. [The Python 3.9+ entry point](run_places_ab.py) supplies both automated offline pairs and guided Agni or offline runs for Linux and macOS, and also supports Windows.
 
+## Windows one-click QA
+
+Open [Run-5749-QA.cmd](Run-5749-QA.cmd) from Explorer. Paste the full path to each built Viewer executable when asked. The Windows offline runner uses Potato graphics, 1280 × 800 and a 120 FPS cap for both builds. It does not install or replace the Viewer.
+
+| Choice | Builds needed | What runs |
+| --- | --- | --- |
+| 1. Quick Agni QA | Patched B only | Guided Landmarks jump with a closed reference and 30-second recovery |
+| 2. Guided Agni A/B | Baseline A and patched B | The same Landmarks jump on both builds, with a new login for each |
+| 3. Automated offline A/B | Baseline A and patched B | Stock offline History, Landmarks, Favorites and Inventory, one matched pair |
+| 4. 300K Inventory stress A/B | Baseline A and patched B | Seed 300,000 items and apply one local item update every 1.5 seconds |
+
+The guide records phase times, hashes, and numeric profiler samples. The jump also prompts for a manually observed thumbnail arrival time. Use **cached** if the relevant images were already visible, **absent** if none appeared, and **unknown** if you could not time it. Treat these as observations rather than extrapolated times. Guided runs also write `guided-summary.csv`, with per-phase medians and the highest sampled window p95, plus `guided-comparison.csv` for paired phases with at least three steady samples per build. Keep raw Agni logs private.
+
+You can pass `-Reverse` to perform two opposite build orders, `-Scenario Full` for all guided tabs, or `-FullFixture` for offline binaries that both contain the fixture patch. Run record files contain unique IDs and are saved under `aurora-5749-results` next to the launcher.
+
 ## 1. Prepare a matched pair of Windows builds
 
-Use official main **`13d2c22aaf5a4729c94a036e49bef8207c339ff1`** as baseline A and PR head **`cadbcefa6631f6412069d41a4db31a4dd777b00e`** as patched B. These hold the main revision, including #5741, constant and isolate the UI changes in #5749. If reviewing a later PR head, use that head and its agreed baseline instead and record both hashes.
+For the current official PR, use **`d1c626c5211da67ecaff8ba66b8e1f54a3558988`** as A and **`9233586c3eb580586fc06f44398dfc2b5f01ff3e`** as B. For a separate thumbnail-only comparison use **`c4d72ceb2`** as A and **`97e8bec19`** as B on the local follow-up. These measure two different changes. Record exact hashes beside the results.
 
 Use separate checkouts and the same Cargo profile, features, and toolchain for both. For example, in each checkout run `cargo build --locked -p aurora-viewer --bin aurora-viewer` with the default optimized Viewer build. If choosing `--features dlss`, give it to both builds and keep DLSS and frame generation off while measuring. Record the actual renderer and display settings. Keep the same resolution, window size, UI scale, VSync, and frame cap.
 
@@ -39,6 +54,15 @@ Under `aurora-5749-results`, check these files:
 
 The run supplies the combined demo fixture to Places cases only. The Inventory case uses its own stock large-inventory fixture. Review captions and fixture counters before accepting a pair. A timeout, missing sample, different view, or missing fixture marker leaves that pair inconclusive. If both viewers reach the FPS cap, compare `u_places`, `u_bars`, frame time, and opening spikes. The offline map does not replay the reporter's live map-reply traffic, so use the human protocol below to validate post-close toolbar recovery. The screenshot's historical 5 FPS is an observation, not a threshold for the offline run.
 
+### Large Inventory controls
+
+Start with **222,678 seeded items** for a workload close to the original large account. The UI total can be higher because it includes folders and other entries. Then use **300,000** for the separate mutation test. There is no proven minimum threshold. A higher count is useful for a scaling check once the same workload reproduces at 300,000. Use **400,000** or **600,000** as separate runs with the same count on A and B.
+
+```powershell
+.\Run-5749-QA.ps1 -Task OfflineAB -OfflineCase Inventory -InventoryItems 300000 -InventoryChurnMs 1500 -Reverse
+```
+
+Run the same command with `-InventoryChurnMs 0` as the steady control. The injected update changes one item's description through the local inventory update path. It measures local invalidation and frame stalls without requesting real AIS data. It does not simulate wear/unwear or deletion replies. To check #5749's sort-only optimization directly, use a guided offline Inventory run, keep the window open, switch the same sort columns on A and B, and compare the immediate `u_inventory` samples before adding any churn. Inspect both capture PNGs for the same view and counts before interpreting timing deltas.
 ## 3. Guided manual reproduction on Agni or offline
 
 Use [Guide-Manual-Run.ps1](Guide-Manual-Run.ps1) with one Viewer at a time:
