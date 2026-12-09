@@ -112,6 +112,16 @@ pub fn page(cx: &mut Cx, tab: usize) {
                         (RecentEmojisToggle::Off, tr!("ui-options-recent-emojis-toggle-off")),
                     ],
                 );
+                // #4942: the people's messages follow the Conversations
+                // style (Preferences › Aurora › Windows, Compact for one row
+                // per message), which the two compact rows below leave alone:
+                // the row that sets it, reached from here
+                cx.link_setting(
+                    tr!("ui-options-chat-people-look"),
+                    tr!("ui-options-chat-people-look-hint"),
+                    super::super::Page::Aurora.name(),
+                    "chat_style",
+                );
                 // #475: objects' lines like the notices, off (not in the
                 // Legacy Viewer)
                 cx.toggle(
@@ -667,6 +677,31 @@ fn link_previews(cx: &mut Cx) {
                 (Size::Large, tr!("ui-options-link-previews-large"), true),
             ],
         );
+        if !cx.s.link_previews.music_details.is_empty() {
+            cx.below().row(
+                tr!("ui-options-link-previews-music-details"),
+                tr!("ui-options-link-previews-music-details-hint"),
+                &field!(link_previews.music_details),
+                |ui, s| {
+                    let mut removed = None;
+                    ui.horizontal_wrapped(|ui| {
+                        for (i, provider) in s.link_previews.music_details.iter().enumerate() {
+                            ui.label(egui::RichText::new(provider.name()).size(12.0).color(p.ink));
+                            let tip = tr!("ui-options-link-previews-music-details-remove", provider = provider.name());
+                            if crate::ui::widgets::icon_button(ui, &p, "x", &tip, true) {
+                                removed = Some(i);
+                            }
+                        }
+                    });
+                    if let Some(i) = removed {
+                        s.link_previews.music_details.remove(i);
+                    }
+                    removed.is_some()
+                },
+            );
+        } else {
+            cx.track(&field!(link_previews.music_details));
+        }
         if !cx.s.link_previews.hidden_sites.is_empty() {
             let sites = cx.s.link_previews.hidden_sites.join(" ");
             cx.below().keywords(&sites).row(
@@ -1547,8 +1582,7 @@ fn away_and_replies(cx: &mut Cx) {
     fn text(cx: &mut Cx, label: &str, f: &super::super::cx::F<String>) {
         let get = f.get_mut;
         cx.below().row(label, "", f, |ui, s| {
-            ui.add(egui::TextEdit::multiline(get(s)).desired_rows(2).desired_width(f32::INFINITY))
-                .changed()
+            crate::ui::widgets::text_edit(ui, egui::TextEdit::multiline(get(s)).desired_rows(2).desired_width(f32::INFINITY)).changed()
         });
     }
     cx.group(tr!("ui-options-auto-replies"), |cx| {
