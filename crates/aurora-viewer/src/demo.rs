@@ -1576,6 +1576,114 @@ pub fn gifs_scenario() -> Option<Gifs> {
     })
 }
 
+/// AURORA_DEMO_PASTE: pictures pasted with Ctrl+V (`paste_media.rs`), in a
+/// conversation's field or with nothing taking the keys.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Paste {
+    /// `1` / `chat`: three pasted into the friend's conversation, waiting
+    /// for Send; Catbox chosen, the uploads answered here.
+    Chat,
+    /// `nearby`: the same in the nearby chat's field.
+    Nearby,
+    /// `send`: then sent: the message with its links.
+    Send,
+    /// `nohost`: no host chosen: the row says so, Send keeps the draft.
+    NoHost,
+    /// `import`: pasted with nothing taking the keys: the import window.
+    Import,
+    /// `net`: in the friend's conversation, with the real hosts and keys of
+    /// Preferences (nothing answered here).
+    Net,
+}
+
+pub fn paste_scenario() -> Option<Paste> {
+    static MODE: std::sync::OnceLock<Option<Paste>> = std::sync::OnceLock::new();
+    *MODE.get_or_init(|| match std::env::var("AURORA_DEMO_PASTE").ok()?.trim() {
+        "1" | "chat" => Some(Paste::Chat),
+        "nearby" => Some(Paste::Nearby),
+        "send" => Some(Paste::Send),
+        "nohost" => Some(Paste::NoHost),
+        "import" => Some(Paste::Import),
+        "net" => Some(Paste::Net),
+        other => {
+            log::warn!("AURORA_DEMO_PASTE={other}: unknown");
+            None
+        }
+    })
+}
+
+impl Paste {
+    /// The image hosts of the scenario, in place of Preferences (nothing
+    /// saved): Catbox, none for `nohost`, the user's own for `net`.
+    pub fn settings(self, own: &crate::image_share::Settings) -> crate::image_share::Settings {
+        match self {
+            Paste::NoHost => crate::image_share::Settings::default(),
+            Paste::Net => own.clone(),
+            _ => crate::image_share::Settings {
+                still: Some(crate::image_share::Service::Catbox),
+                ..Default::default()
+            },
+        }
+    }
+
+    /// The uploads are answered here, never sent.
+    pub fn made_here(self) -> bool {
+        self != Paste::Net
+    }
+
+    /// The field that has the keys, if any: none (the nearby chat) or the
+    /// friend's conversation.
+    pub fn conversation(self) -> Option<Option<uuid::Uuid>> {
+        match self {
+            Paste::Import => None,
+            Paste::Nearby => Some(None),
+            _ => Some(Some(DEMO_FRIEND)),
+        }
+    }
+}
+
+/// The demo's paste: two screenshots made here, and an animated GIF file
+/// written to the system's temporary folder (a file copied in a file
+/// manager).
+pub fn paste_items() -> Vec<crate::paste_media::Item> {
+    use crate::paste_media::Item;
+    let shot = |w: usize, h: usize, a: [u8; 3], b: [u8; 3]| {
+        let mut img = egui::ColorImage::filled([w, h], egui::Color32::BLACK);
+        for y in 0..h {
+            for x in 0..w {
+                let t = (x + y) as f32 / (w + h) as f32;
+                let mix = |i: usize| (f32::from(a[i]) * (1.0 - t) + f32::from(b[i]) * t) as u8;
+                img.pixels[y * w + x] = egui::Color32::from_rgb(mix(0), mix(1), mix(2));
+            }
+        }
+        Item::Pixels(std::sync::Arc::new(img))
+    };
+    let mut items = vec![
+        shot(640, 360, [92, 60, 200], [40, 200, 220]),
+        shot(360, 480, [240, 140, 60], [200, 40, 120]),
+    ];
+    let path = std::env::temp_dir().join("aurora-demo-paste.gif");
+    let mut gif = Vec::new();
+    {
+        let mut encoder = image::codecs::gif::GifEncoder::new(&mut gif);
+        for n in 0..6u8 {
+            let frame = image::RgbaImage::from_fn(96, 96, |x, y| {
+                let on = (x / 16 + y / 16 + u32::from(n)) % 2 == 0;
+                if on {
+                    image::Rgba([250, 200, 60, 255])
+                } else {
+                    image::Rgba([60, 60, 90, 255])
+                }
+            });
+            let _ = encoder.encode_frame(image::Frame::from_parts(frame, 0, 0, image::Delay::from_numer_denom_ms(120, 1)));
+        }
+    }
+    if std::fs::write(&path, gif).is_ok() {
+        items.push(Item::File(path));
+    }
+    items
+}
+
 /// Whether `AURORA_DEMO_RECENT_EMOJIS` is set: the row is shown then.
 pub fn recent_emojis_on() -> bool {
     std::env::var_os("AURORA_DEMO_RECENT_EMOJIS").is_some()

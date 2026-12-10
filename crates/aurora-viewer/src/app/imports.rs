@@ -871,6 +871,26 @@ impl App {
         }
     }
 
+    /// Pictures pasted with Ctrl+V while nothing took the keys
+    /// (`paste_media.rs`): textures for the import window. Pixels and the
+    /// first frame of an animation are written as PNG files of their own
+    /// (a texture does not move); a file the importer reads goes as it is;
+    /// a video is left out. Not at the login screen: there is no inventory.
+    pub(super) fn import_pasted(&mut self, ctx: &egui::Context, items: Vec<crate::paste_media::Item>) {
+        if !self.in_world() {
+            return;
+        }
+        let paths = pasted_textures(items);
+        if paths.is_empty() {
+            return;
+        }
+        log::info!("paste: {} picture(s) to the import window", paths.len());
+        let jobs = &self.scene.jobs;
+        if !self.imports.paste_files(jobs, ctx, self.settings.imports.texture(), paths) {
+            log::info!("paste: the importer is busy, the pictures are not added");
+        }
+    }
+
     fn stop_import_sound(&mut self) {
         for entry in &mut self.imports.entries {
             entry.sound.stop();
@@ -1314,4 +1334,69 @@ impl App {
         }
         self.on_app_event(NetEvent::AssetUploaded { request, result });
     }
+}
+
+/// The folder of the pictures pasted for the importer, in the cache: files
+/// older than a day go at each paste.
+fn pasted_dir() -> std::path::PathBuf {
+    crate::settings::cache_dir().join("pasted")
+}
+
+/// The files the importer reads for `items`: PNG files written for pixels
+/// and animations, the user's own PNG, JPEG and BMP files as they are.
+fn pasted_textures(items: Vec<crate::paste_media::Item>) -> Vec<std::path::PathBuf> {
+    use crate::paste_media::Item;
+    let dir = pasted_dir();
+    if std::fs::create_dir_all(&dir).is_err() {
+        return Vec::new();
+    }
+    if let Ok(old) = std::fs::read_dir(&dir) {
+        let day = std::time::Duration::from_secs(24 * 3600);
+        for f in old.flatten() {
+            let stale = f
+                .metadata()
+                .and_then(|m| m.modified())
+                .is_ok_and(|t| t.elapsed().is_ok_and(|e| e > day));
+            if stale {
+                let _ = std::fs::remove_file(f.path());
+            }
+        }
+    }
+    let stamp = chrono::Local::now().format("%Y-%m-%d %H%M%S").to_string();
+    let mut out = Vec::new();
+    for (n, item) in items.into_iter().enumerate() {
+        // the texture's name in the inventory is the file's
+        let name = if n == 0 {
+            format!("Pasted image {stamp}.png")
+        } else {
+            format!("Pasted image {stamp} ({}).png", n + 1)
+        };
+        let image = match item {
+            Item::Pixels(pixels) => {
+                let rgba: Vec<u8> = pixels.pixels.iter().flat_map(|c| c.to_srgba_unmultiplied()).collect();
+                image::RgbaImage::from_raw(pixels.size[0] as u32, pixels.size[1] as u32, rgba).map(image::DynamicImage::ImageRgba8)
+            }
+            Item::File(path) => {
+                let ext = path.extension().and_then(|e| e.to_str()).unwrap_or_default().to_ascii_lowercase();
+                match ext.as_str() {
+                    "png" | "jpg" | "jpeg" | "bmp" => {
+                        out.push(path);
+                        continue;
+                    }
+                    // its first frame
+                    "gif" | "webp" => image::ImageReader::open(&path)
+                        .ok()
+                        .and_then(|r| r.with_guessed_format().ok())
+                        .and_then(|r| r.decode().ok()),
+                    _ => None,
+                }
+            }
+        };
+        let Some(image) = image else { continue };
+        let path = dir.join(name);
+        if image.save_with_format(&path, image::ImageFormat::Png).is_ok() {
+            out.push(path);
+        }
+    }
+    out
 }

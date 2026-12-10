@@ -65,6 +65,7 @@ pub(crate) mod docking;
 mod find;
 mod flash;
 pub use flash::{ButtonFlash, ButtonMenu, button_menu, nearby_flashes, nearby_out_of_sight};
+pub mod attachments;
 mod gif_picker;
 mod head;
 mod header;
@@ -239,6 +240,9 @@ pub struct ChatUi {
     /// emoji picker's (`gif_picker.rs`); its settings given every frame by
     /// the app.
     pub gifs: gif_picker::GifPicker,
+    /// The pictures pasted into the fields, uploaded on Send and sent as
+    /// links (`attachments.rs`); its settings given every frame by the app.
+    pub attachments: attachments::Attachments,
     /// The emoji picker of the chat island's field is open.
     pub bar_emoji_open: bool,
     /// The chat bar's channel menu is open: it keeps an autohidden bar shown
@@ -5012,6 +5016,10 @@ fn classic_pane(
     let mut gif_btn = None;
     let mut send_clicked = false;
     let mut draft = std::mem::take(st.draft_mut(st.selected));
+    // the text of a message whose pictures failed to upload (`attachments.rs`)
+    if let Some(back) = st.attachments.returned_draft(st.selected) {
+        draft = if draft.is_empty() { back } else { format!("{back} {draft}") };
+    }
     // the recent emojis, over the field (under it with the Legacy chat style)
     let over = if st.recent_emojis.above {
         let w = ui.available_width();
@@ -5082,7 +5090,7 @@ fn classic_pane(
             if show_channel {
                 channel::show(ui, p, &mut st.chat_channel, sidebar::control_id("box-channel"));
             }
-            let has_text = !draft.trim().is_empty();
+            let has_text = !draft.trim().is_empty() || st.attachments.has(st.selected);
             send_clicked = send_button(ui, p, icons, has_text).clicked() && has_text;
             let local = st.selected.is_none();
             let field = output.response.response;
@@ -5162,6 +5170,10 @@ fn classic_pane(
         ChatType::Normal,
         actions,
     );
+    // the pictures pasted into the field, over it (`attachments.rs`)
+    st.attachments.take_paste(ui.ctx(), st.selected, resp.id);
+    st.attachments
+        .row(ui.ctx(), p, st.selected, resp.id, resp.rect.left_top(), resp.rect.width());
     // the Enter that asked for the keyboard (start_chat) is not one typed in
     // the field (compose.rs, Aurora's style, does the same)
     let focusing = std::mem::take(&mut st.conv_focus_request);
@@ -5187,19 +5199,32 @@ fn classic_pane(
         if send == SendKey::Ooc {
             text = ooc(&text);
         }
-        if !text.is_empty() {
-            sent = true;
-            st.input_history.entry(st.selected).or_default().record(conv_input, &draft);
-            match st.selected {
+        // pasted pictures leave with the text, or alone
+        let mut keep = false;
+        if !text.is_empty() || st.attachments.has(st.selected) {
+            let action = match st.selected {
                 None => {
                     let chat_type = send.chat_type(ChatType::Normal);
-                    actions.push(ConvAction::Local(channel::resolve(&text, st.selector_channel(), chat_type)));
+                    ConvAction::Local(channel::resolve(&text, st.selector_channel(), chat_type))
                 }
-                Some(to) => actions.push(ConvAction::Im { to, text }),
+                Some(to) => ConvAction::Im { to, text },
+            };
+            match st.attachments.send(ui.ctx(), st.selected, Some(action)) {
+                attachments::Sent::Plain(action) => {
+                    actions.push(*action);
+                    sent = true;
+                }
+                attachments::Sent::Held => sent = true,
+                attachments::Sent::Blocked => keep = true,
             }
-            st.used_conversation(st.selected);
+            if sent {
+                st.input_history.entry(st.selected).or_default().record(conv_input, &draft);
+                st.used_conversation(st.selected);
+            }
         }
-        draft.clear();
+        if !keep {
+            draft.clear();
+        }
         let local = st.selected.is_none();
         if compose::returns_to_world(local, st.enter_toggles_in(local), st.keep_focus, sent, send_clicked) {
             resp.surrender_focus();
@@ -6308,6 +6333,18 @@ pub(crate) fn bar_input(
     if resp.gained_focus() {
         st.last_field = ChatField::Bar;
     }
+    // the pictures pasted into the bar, over it (`attachments.rs`): the
+    // nearby chat's, shared with its field in Conversations
+    st.attachments.take_paste(ui.ctx(), None, resp.id);
+    st.attachments
+        .row(ui.ctx(), p, None, resp.id, resp.rect.left_top(), resp.rect.width());
+    if let Some(back) = st.attachments.returned_draft(None) {
+        st.input = if st.input.is_empty() {
+            back
+        } else {
+            format!("{back} {}", st.input)
+        };
+    }
     let enter = send.first.is_some();
     // Enter, even on an empty bar, ends the typing (sendChat → stopTyping)
     let said = typing::says_aloud(&st.input, st.type_during_emote, st.colon_emote) && st.selector_channel().unwrap_or(0) == 0;
@@ -6315,7 +6352,41 @@ pub(crate) fn bar_input(
     if let Some(key) = send.first {
         let body = std::mem::replace(&mut st.input, send.next_draft);
         cursor_to_end(ui.ctx(), resp.id, &st.input);
-        if !body.trim().is_empty() {
+        // pasted pictures leave with the text, or alone; a draft that
+        // cannot leave yet (no image host) stays in the bar
+        let attached = st.attachments.has(None);
+        let mut blocked = false;
+        if attached {
+            let mut text = st.suggest.expand(None, body.trim());
+            if key == SendKey::Ooc {
+                text = ooc(&text);
+            }
+            let action = ConvAction::Local(channel::resolve(&text, st.selector_channel(), key.chat_type(ChatType::Normal)));
+            match st.attachments.send(ui.ctx(), None, Some(action)) {
+                attachments::Sent::Plain(action) => {
+                    if let ConvAction::Local(o) = *action {
+                        out = Some(o);
+                    }
+                }
+                attachments::Sent::Blocked => {
+                    blocked = true;
+                    st.input = format!("{body}{}", st.input);
+                    cursor_to_end(ui.ctx(), resp.id, &st.input);
+                }
+                _ => {}
+            }
+        }
+        if blocked {
+            // the keyboard stays with the bar and its pictures
+        } else if attached {
+            st.last_field = ChatField::Bar;
+            if !body.trim().is_empty() {
+                st.input_history.entry(None).or_default().record(bar_input_id(), &body);
+            }
+            if !(st.keep_focus || send.another) {
+                resp.surrender_focus();
+            }
+        } else if !body.trim().is_empty() {
             st.last_field = ChatField::Bar;
             st.input_history.entry(None).or_default().record(bar_input_id(), &body);
             let mut text = st.suggest.expand(None, body.trim());

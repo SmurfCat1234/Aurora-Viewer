@@ -6890,6 +6890,35 @@ ui-options-gifs-rating-moderate = Modéré
 ui-options-gifs-rating-relaxed = Souple
 ui-options-gifs-key = Clé { $service }
 ui-options-gifs-key-placeholder = Clé d’API
+ui-options-image-share = Images collées
+ui-options-image-share-intro = Collez une image dans une conversation (Ctrl+V, Cmd+V sur Mac) : Envoyer la dépose chez l’hébergeur d’images choisi ici, puis envoie son lien. Aurora affiche l’image dessous, les autres viewers affichent le lien. Collée sans champ de conversation actif, elle s’ouvre plutôt dans la fenêtre d’importation, comme texture.
+ui-options-image-share-off = Aucun (rien n’est envoyé)
+ui-options-image-share-still = Hébergeur des images
+ui-options-image-share-still-hint = Choisir un hébergeur, c’est accepter que les images collées dans une conversation y soient déposées, selon ses conditions. Ses liens sont publics : quiconque en a un peut voir l’image.
+ui-options-image-share-same = Le même que les images
+ui-options-image-share-animated = Hébergeur des GIF et vidéos
+ui-options-image-share-animated-hint = Fichiers GIF et WebP animés, vidéos MP4 et WebM copiés dans votre gestionnaire de fichiers. Seuls Catbox et Imgur acceptent les vidéos.
+ui-options-image-share-steps-imgbb = ImgBB : 1. créez un compte gratuit · 2. sur la page de l’API, choisissez « Get API key » · 3. copiez-la ici. Images et GIF jusqu’à 32 Mo.
+ui-options-image-share-steps-gyazo = Gyazo : 1. connectez-vous, puis créez une application sur la page des développeurs · 2. générez son jeton d’accès · 3. copiez-le ici. Images et GIF.
+ui-options-image-share-steps-imgur = Imgur : 1. connectez-vous, puis enregistrez une application pour un usage anonyme · 2. copiez son Client ID ici. Imgur n’est pas accessible depuis le Royaume-Uni et supprime les contenus pour adultes.
+ui-options-image-share-storage = Catbox ne demande aucun compte. Vos clés restent sur cet ordinateur, en clair dans settings.json, et ne sont jamais écrites dans une sauvegarde des réglages. Les images vont directement de ce viewer à l’hébergeur choisi.
+image-share-open-settings = Choisir un hébergeur d’images
+image-share-remove = Retirer
+image-share-status-no-service = Les images sont partagées par lien : choisissez d’abord un hébergeur d’images. Rien n’est envoyé avant.
+image-share-status-uploading = Envoi { $done } sur { $total }…
+image-share-status-ready = { $count ->
+    [one] Envoyer dépose cette image chez { $service } et envoie son lien
+   *[other] Envoyer dépose ces { $count } images chez { $service } et envoie leurs liens
+    }
+image-share-two-services = { $first } et { $second }
+image-share-error-no-service = Aucun hébergeur d’images choisi.
+image-share-error-key = { $service } demande votre clé dans Préférences › Chat, ou l’a refusée.
+image-share-error-unsupported = Ni une image, ni une animation, ni une vidéo.
+image-share-error-not-taken = { $service } n’accepte pas ce type de fichier : choisissez pour les GIF et vidéos un hébergeur qui l’accepte.
+image-share-error-too-large = Trop lourd pour { $service }.
+image-share-error-rate-limited = { $service } demande d’attendre avant d’en envoyer d’autres.
+image-share-error-unavailable = { $service } est injoignable ou n’a pas donné de lien : Envoyer réessaie.
+image-share-error-read = Ce fichier n’a pas pu être lu.
 build-ui-floaters-preview = Prévisualiser
 ui-profile-publish-a-classified-listing-paid-coming-soon = Publier une petite annonce (payante) : à venir
 ui-inventory-dialogs-purge = Purger

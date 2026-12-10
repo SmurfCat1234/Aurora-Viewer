@@ -348,6 +348,7 @@ mod tests {
         };
         s.gifs.giphy_key = "a-service-key".into();
         s.gifs.klipy_key = "another-key".into();
+        s.image_share.gyazo_token = "an-image-host-token".into();
         let list = entries(&s, &defaults());
         for key in [
             "username",
@@ -370,6 +371,9 @@ mod tests {
             "gifs.giphy_key",
             "gifs.klipy_key",
             "gifs.customer_id",
+            "image_share.imgbb_key",
+            "image_share.gyazo_token",
+            "image_share.imgur_client_id",
             "audio.output_device",
             "audio.input_device",
         ] {

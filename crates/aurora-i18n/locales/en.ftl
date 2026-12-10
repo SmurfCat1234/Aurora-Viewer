@@ -6881,6 +6881,35 @@ ui-options-gifs-rating-moderate = Moderate
 ui-options-gifs-rating-relaxed = Relaxed
 ui-options-gifs-key = { $service } key
 ui-options-gifs-key-placeholder = API key
+ui-options-image-share = Pasted pictures
+ui-options-image-share-intro = Paste a picture into a conversation (Ctrl+V, Cmd+V on a Mac) and Send uploads it to the image host you choose here, then sends its link: Aurora shows the picture under it, other viewers show the link. Pasted with no conversation field active, it opens in the import window as a texture instead.
+ui-options-image-share-off = None (nothing is uploaded)
+ui-options-image-share-still = Host for pictures
+ui-options-image-share-still-hint = Choosing a host agrees that the pictures you paste into a conversation are uploaded to that site, under its terms. Its links are public: anyone who has one can see the picture.
+ui-options-image-share-same = Same as pictures
+ui-options-image-share-animated = Host for GIFs and videos
+ui-options-image-share-animated-hint = Animated GIF and WebP files, MP4 and WebM videos copied in your file manager. Only Catbox and Imgur take videos.
+ui-options-image-share-steps-imgbb = ImgBB: 1. create a free account · 2. on the API page, choose “Get API key” · 3. copy it here. Pictures and GIFs up to 32 MB.
+ui-options-image-share-steps-gyazo = Gyazo: 1. sign in, then create an application on the developers’ page · 2. generate its access token · 3. copy it here. Pictures and GIFs.
+ui-options-image-share-steps-imgur = Imgur: 1. sign in, then register an application for anonymous use · 2. copy its Client ID here. Imgur cannot be reached from the United Kingdom, and removes adult content.
+ui-options-image-share-storage = Catbox needs no account. Your keys stay on this computer, in plain text in settings.json, and are never written to a settings backup. Pictures go straight from this viewer to the host you chose.
+image-share-open-settings = Choose an image host
+image-share-remove = Remove
+image-share-status-no-service = Pictures are shared as links: choose an image host first. Nothing is uploaded before.
+image-share-status-uploading = Uploading { $done } of { $total }…
+image-share-status-ready = { $count ->
+    [one] Send uploads this picture to { $service } and sends its link
+   *[other] Send uploads these { $count } pictures to { $service } and sends their links
+    }
+image-share-two-services = { $first } and { $second }
+image-share-error-no-service = No image host chosen yet.
+image-share-error-key = { $service } needs your key in Preferences › Chat, or refused it.
+image-share-error-unsupported = Not a picture, an animation or a video.
+image-share-error-not-taken = { $service } does not take this kind of file: choose a host for GIFs and videos that does.
+image-share-error-too-large = Too large for { $service }.
+image-share-error-rate-limited = { $service } asks you to wait before uploading more.
+image-share-error-unavailable = { $service } could not be reached or gave no link: Send tries again.
+image-share-error-read = This file could not be read.
 build-ui-floaters-preview = Preview
 ui-profile-publish-a-classified-listing-paid-coming-soon = Publish a classified listing (paid): coming soon
 ui-inventory-dialogs-purge = Delete permanently

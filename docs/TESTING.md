@@ -7981,6 +7981,7 @@ before (`amis`, `groupes`, `repere`, `historique`…) are still accepted.
 | `AURORA_DEMO_PREVIEW_PLAY=card\|window` | The first video card plays by itself, in its card or in the player window |
 | `AURORA_DEMO_VIDEO_VOLUME=<0-100>` | The level a playing video starts at, as if kept from an earlier one |
 | `AURORA_DEMO_GIFS=1\|klipy\|sent\|recent\|menu\|nokey\|net` | Conversations open on the GIF picker of the field, its results made here; `sent` sends the first GIF; `recent` its Recent tab; `menu` the button's right-click menu; `nokey` no button; `net` the real services |
+| `AURORA_DEMO_PASTE=1\|nearby\|send\|nohost\|import\|net` | Pictures pasted with Ctrl+V at frame 650: into the friend's conversation (`nearby`: the nearby chat's field), their row over the field; `send` sends them as links; `nohost` with no image host chosen; `import` with nothing taking the keys (the import window); `net` the real hosts |
 | `AURORA_DEMO_PREVIEW_ZOOM=1\|gif\|zoom\|pan\|window\|copy\|links` | Enlarge a picture, open its independent window, click Copy image or hover its URL actions |
 | `AURORA_DEMO_CONV_SELECT=all\|part` | Conversations open with its lines selected (Ctrl+A, or across three lines) |
 | `AURORA_DEMO_CONV_MENU=local\|im\|group\|conference` | Right-click menu of a conversation of the list open (with `AURORA_DEMO_CONV`) |
@@ -10525,6 +10526,23 @@ failure. Grid validation and any paid upload are performed by the human.
   player's volume icon shows one wave instead of two at frame 1500; no
   `video volume kept` line follows (the player's own 100 % before it is
   set is not taken for a change).
+- **`AURORA_DEMO_PASTE=1|nearby|send|nohost|import|net`**: pictures pasted
+  with Ctrl+V (`paste_media.rs`, `ui/chat/attachments.rs`,
+  `image_share.rs`). The Conversations window opens on the friend's
+  conversation (`nearby`: the nearby chat), its field takes the keys at
+  frame 640 and at 650 the demo pastes two screenshots made here and an
+  animated GIF file written to the system's temporary folder. `1` / `chat`:
+  their row over the field (thumbnails, "GIF" on the animation, a × under
+  the pointer), and the line "Send uploads these 3 pictures to Catbox",
+  Catbox chosen for the run only (nothing saved). `send`: Enter at frame
+  700: the uploads are answered here with `https://demo.invalid/…` links
+  (no network), and the message leaves with them. `nohost`: no host
+  chosen: the row says so with its link to Preferences, and Send keeps
+  the draft. `import`: no field takes the keys: the import window opens on
+  the batch with the two screenshots and the GIF's first frame as PNG
+  textures (nothing is uploaded before its confirmation). `net`: the real
+  hosts and keys of Preferences › Chat › Pasted pictures: Send really
+  uploads.
 - **`AURORA_DEMO_GIFS=1|klipy|sent|recent|menu|nokey|net`** (#932): the
   Conversations window open on the friend's conversation (or the one of
   `AURORA_DEMO_CONV`), its field's GIF picker open (`gif_picker.rs`,

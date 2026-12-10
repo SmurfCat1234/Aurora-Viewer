@@ -926,6 +926,27 @@ impl Imports {
             self.load_files(jobs, ctx, options, choice, false, Selection::Paths(vec![path]));
         }
     }
+    /// Pictures pasted with nothing taking the keys (`paste_media.rs`): the
+    /// import window opens on them, as if picked with "Add files…" (one
+    /// picture on Textures, several on the batch). Nothing is uploaded
+    /// before the user confirms there, with the price shown. False while
+    /// the importer is busy: the window is shown, the paste is dropped.
+    pub fn paste_files(
+        &mut self,
+        jobs: &crate::scene::jobs::Jobs,
+        ctx: &egui::Context,
+        options: import_texture::Options,
+        paths: Vec<PathBuf>,
+    ) -> bool {
+        self.open_window(ctx);
+        if paths.is_empty() || self.busy() || self.pending_files.is_some() || self.confirm {
+            return false;
+        }
+        let choice = if paths.len() == 1 { Choice::Texture } else { Choice::Bulk };
+        self.select_type(choice);
+        self.load_files(jobs, ctx, options, choice, false, Selection::Paths(paths));
+        true
+    }
     /// Loads `paths`, or the files chosen in a dialog filtered on `choice`.
     fn load_files(
         &mut self,

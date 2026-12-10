@@ -3873,6 +3873,27 @@ impl App {
         self.net.send(cmd);
     }
 
+    /// AURORA_DEMO_PASTE: the field given the keys at frame 640, the
+    /// pictures pasted at 650 (as `paste_media::after_key` keeps them),
+    /// Enter at 700 for `send`.
+    fn demo_paste_input(&mut self, raw: &mut egui::RawInput) {
+        let Some(mode) = crate::demo::paste_scenario().filter(|_| self.demo) else {
+            return;
+        };
+        match self.frame_count {
+            640 if mode.conversation().is_some() => self.chat_ui.conv_focus_request = true,
+            650 => crate::paste_media::inject(&self.egui_ctx, crate::demo::paste_items()),
+            700 if mode == crate::demo::Paste::Send => raw.events.push(egui::Event::Key {
+                key: egui::Key::Enter,
+                physical_key: None,
+                pressed: true,
+                repeat: false,
+                modifiers: egui::Modifiers::NONE,
+            }),
+            _ => {}
+        }
+    }
+
     fn in_world(&self) -> bool {
         matches!(self.screen, Screen::World | Screen::Loading { .. })
     }
@@ -14681,6 +14702,7 @@ impl App {
         raw.events.extend(self.alt_text.drain(..).map(egui::Event::Text));
         self.carry_own_input(&mut raw);
         self.demo_script_input(&mut raw);
+        self.demo_paste_input(&mut raw);
         // Synthetic preedit uses the ordinary focused Conversations editor.
         if self.demo && self.frame_count == 710 && std::env::var("AURORA_DEMO_CHAT_INPUT").is_ok_and(|mode| mode == "ime") {
             raw.events.push(egui::Event::Ime(egui::ImeEvent::Preedit {
@@ -15083,6 +15105,13 @@ impl App {
         ui::chat::previews::clipboard_update(&ctx, &mut full.platform_output);
         self.inventory_ui.clipboard_output(&full.platform_output.commands);
         self.thumbnail_clipboard_output(&full.platform_output.commands, || gfx.egui_state.clipboard_text());
+        // a paste of pictures no conversation's field took (`paste_media.rs`):
+        // the import window's when nothing had the keys, else dropped
+        let keys_taken = ctx.memory(|m| m.focused().is_some());
+        let pasted = crate::paste_media::end_pass(&ctx, keys_taken);
+        if !pasted.is_empty() {
+            self.import_pasted(&ctx, pasted);
+        }
         // AURORA_DEMO_INVENTORY=ime, AURORA_DEMO_CHAT_INPUT=os-ime: what the
         // viewer asks of the system's input method (scripts/test-ime-linux.py).
         // A drop of the composition lasts one frame: every one is counted, and
@@ -22161,6 +22190,19 @@ impl App {
                 // GIF scenarios, the real settings and keys otherwise
                 self.chat_ui.gifs.settings.clone_from(&self.settings.gifs);
                 self.chat_ui.gifs.demo = self.demo && crate::demo::gifs_scenario().is_some_and(crate::demo::Gifs::made_here);
+                // the pictures pasted into the fields (`ui/chat/attachments.rs`):
+                // uploaded to the host of Preferences › Chat, answered here in
+                // the demo's paste scenario
+                match crate::demo::paste_scenario().filter(|_| self.demo) {
+                    Some(mode) => {
+                        self.chat_ui.attachments.settings = mode.settings(&self.settings.image_share);
+                        self.chat_ui.attachments.demo = mode.made_here();
+                    }
+                    None => {
+                        self.chat_ui.attachments.settings.clone_from(&self.settings.image_share);
+                        self.chat_ui.attachments.demo = false;
+                    }
+                }
                 let volume = self.media_volume();
                 self.chat_ui.previews.web = self.chat_ui.previews.playing().then(|| ui::chat::previews::WebEnv {
                     paths: self.media.plugins(&self.settings.media).cloned(),
@@ -22285,7 +22327,7 @@ impl App {
                 });
                 let mut contacts_people = Vec::new();
                 let mut snoozes = Vec::new();
-                let conversation_actions = ui::chat::show(
+                let mut conversation_actions = ui::chat::show(
                     &ctx,
                     &p,
                     icons,
@@ -22301,6 +22343,9 @@ impl App {
                     friends,
                     &mut open,
                 );
+                // the messages whose pasted pictures are now uploaded: they
+                // leave with their links, from whichever field sent them
+                conversation_actions.extend(self.chat_ui.attachments.poll(&ctx));
                 // the torn-off Contacts window, in the look of the tab it
                 // left (#961): the friends pane where Conversations shows it
                 // (Aurora's People in the workspace), the contact list
@@ -22462,6 +22507,11 @@ impl App {
                     self.chat_ui.gif_open = false;
                     ui::widgets::open_floater(&self.egui_ctx, ui::options::WINDOW, &mut self.panels.settings);
                     self.options_ui.open_gifs();
+                }
+                // "Choose an image host" under pasted pictures
+                if std::mem::take(&mut self.chat_ui.attachments.open_settings) {
+                    ui::widgets::open_floater(&self.egui_ctx, ui::options::WINDOW, &mut self.panels.settings);
+                    self.options_ui.open_image_share();
                 } // a YouTube video playing in its window, or a card's that
                 // stopped being drawn
                 self.chat_ui.previews.player_window(&ctx, &p);
@@ -25526,6 +25576,18 @@ impl ApplicationHandler for App {
                 }
                 self.chat_ui.gifs.demo_scene(mode);
             }
+            // AURORA_DEMO_PASTE=chat|nearby|send|nohost|import|net: pictures
+            // pasted with Ctrl+V (`paste_media.rs`), at frame 650
+            if let Some(mode) = crate::demo::paste_scenario() {
+                self.panels.people = false;
+                self.panels.inventory = false;
+                self.panels.perf = false;
+                if let Some(conversation) = mode.conversation() {
+                    self.panels.chat = true;
+                    self.chat_ui.selected = conversation;
+                    ui::widgets::place_floater(&self.egui_ctx, "conversations", egui::pos2(460.0, 230.0), egui::vec2(700.0, 560.0));
+                }
+            }
             // AURORA_DEMO_OBJECT_CHAT=<style>|lines[:on]: the nearby chat in
             // the Conversations window of that style, or the lines above the
             // chat bar with the window closed
@@ -28050,6 +28112,17 @@ impl ApplicationHandler for App {
             self.cursor_shown.event(&event);
             g.egui_state.on_window_event(&g.window, &event)
         };
+        // Ctrl+V of pictures or of files copied in a file manager: kept for
+        // the field or the window that takes them (`paste_media.rs`)
+        if let WindowEvent::KeyboardInput { event: key, .. } = &event {
+            let input = g.egui_state.egui_input();
+            crate::paste_media::after_key(
+                &self.egui_ctx,
+                key,
+                self.own_modifiers,
+                &input.events[first_event.min(input.events.len())..],
+            );
+        }
         let events = &mut g.egui_state.egui_input_mut().events;
         if (self.alt_text.len() != pending_alt_chars || events[first_event..].iter().any(typing_pointer::inserts_text))
             && !self.cursor_hold.held()

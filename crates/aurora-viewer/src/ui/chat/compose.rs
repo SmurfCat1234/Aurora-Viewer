@@ -162,6 +162,10 @@ pub(super) fn show(
             }
             // ---- the box
             let mut draft = std::mem::take(st.draft_mut(st.selected));
+            // the text of a message whose pictures failed to upload
+            if let Some(back) = st.attachments.returned_draft(st.selected) {
+                draft = if draft.is_empty() { back } else { format!("{back} {draft}") };
+            }
             if let Some(q) = quote {
                 draft = format!("{q}{draft}");
                 st.conv_focus_request = true;
@@ -274,7 +278,7 @@ pub(super) fn show(
                         let right = area_top.x + area_w - strip;
                         let column =
                             egui::Rect::from_min_max(egui::pos2(right - beside + 8.0, area_top.y), egui::pos2(right, area_top.y + BUTTON));
-                        let has_text = !draft.trim().is_empty();
+                        let has_text = !draft.trim().is_empty() || st.attachments.has(st.selected);
                         ui.scope_builder(
                             egui::UiBuilder::new()
                                 .max_rect(column)
@@ -301,6 +305,16 @@ pub(super) fn show(
                     .inner
                 });
             let resp = field.inner;
+            // ---- the pictures pasted into the field, over its box
+            st.attachments.take_paste(ui.ctx(), st.selected, resp.id);
+            st.attachments.row(
+                ui.ctx(),
+                p,
+                st.selected,
+                resp.id,
+                field.response.rect.left_top(),
+                field.response.rect.width(),
+            );
             // ---- or under it, with the Legacy chat style
             if !st.recent_emojis.above {
                 st.recent_emojis.strip(ui, p, emoji, width - 28.0, conv_input, &mut draft);
@@ -368,19 +382,32 @@ pub(super) fn show(
                 if send == SendKey::Ooc {
                     text = ooc(&text);
                 }
-                if !text.is_empty() {
-                    sent = true;
-                    st.input_history.entry(st.selected).or_default().record(conv_input, &draft);
-                    match st.selected {
+                // pasted pictures leave with the text, or alone
+                let mut keep = false;
+                if !text.is_empty() || st.attachments.has(st.selected) {
+                    let action = match st.selected {
                         None => {
                             let chat_type = send.chat_type(st.volume.chat_type());
-                            actions.push(ConvAction::Local(super::channel::resolve(&text, st.selector_channel(), chat_type)));
+                            ConvAction::Local(super::channel::resolve(&text, st.selector_channel(), chat_type))
                         }
-                        Some(to) => actions.push(ConvAction::Im { to, text }),
+                        Some(to) => ConvAction::Im { to, text },
+                    };
+                    match st.attachments.send(ui.ctx(), st.selected, Some(action)) {
+                        super::attachments::Sent::Plain(action) => {
+                            actions.push(*action);
+                            sent = true;
+                        }
+                        super::attachments::Sent::Held => sent = true,
+                        super::attachments::Sent::Blocked => keep = true,
                     }
-                    st.used_conversation(st.selected);
+                    if sent {
+                        st.input_history.entry(st.selected).or_default().record(conv_input, &draft);
+                        st.used_conversation(st.selected);
+                    }
                 }
-                draft.clear();
+                if !keep {
+                    draft.clear();
+                }
                 if returns_to_world(local, st.enter_toggles_in(local), st.keep_focus, sent, send_clicked) {
                     resp.surrender_focus();
                 } else {

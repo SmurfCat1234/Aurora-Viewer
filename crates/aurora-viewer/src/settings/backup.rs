@@ -71,8 +71,14 @@ const THIS_PC_AUDIO: &[&str] = &["output_device", "voice_output_device", "input_
 /// The same inside `gifs`: the user's own service keys, and this viewer's
 /// random id. A backup file is carried around and shared; keys are not.
 const THIS_PC_GIFS: &[&str] = &["giphy_key", "klipy_key", "customer_id"];
+/// The same inside `image_share`: the user's own keys of the image hosts.
+const THIS_PC_IMAGE_SHARE: &[&str] = &["imgbb_key", "gyazo_token", "imgur_client_id"];
 /// The nested sections that hold settings of this PC, and those settings.
-const THIS_PC_NESTED: &[(&str, &[&str])] = &[("audio", THIS_PC_AUDIO), ("gifs", THIS_PC_GIFS)];
+const THIS_PC_NESTED: &[(&str, &[&str])] = &[
+    ("audio", THIS_PC_AUDIO),
+    ("gifs", THIS_PC_GIFS),
+    ("image_share", THIS_PC_IMAGE_SHARE),
+];
 
 /// Whether the path of a setting (`gifs.giphy_key`) names a setting of the
 /// login or of this PC.
@@ -326,6 +332,9 @@ impl Settings {
         self.gifs.giphy_key = current.gifs.giphy_key.clone();
         self.gifs.klipy_key = current.gifs.klipy_key.clone();
         self.gifs.customer_id = current.gifs.customer_id.clone();
+        self.image_share.imgbb_key = current.image_share.imgbb_key.clone();
+        self.image_share.gyazo_token = current.image_share.gyazo_token.clone();
+        self.image_share.imgur_client_id = current.image_share.imgur_client_id.clone();
         self.mfa_hash = current.mfa_hash.clone();
         self.debug = current.debug;
         // a newer build's own values are not the backup's to drop
@@ -408,6 +417,7 @@ mod tests {
         s.gifs.giphy_key = "giphy-key-of-this-pc".into();
         s.gifs.klipy_key = "klipy-key-of-this-pc".into();
         s.gifs.customer_id = "id-of-this-pc".into();
+        s.image_share.imgbb_key = "imgbb-key-of-this-pc".into();
         s
     }
 
@@ -428,6 +438,7 @@ mod tests {
             "Headset",
             "Microphone",
             "giphy-key-of-this-pc",
+            "imgbb-key-of-this-pc",
             "klipy-key-of-this-pc",
             "id-of-this-pc",
         ] {

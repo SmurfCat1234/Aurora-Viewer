@@ -813,6 +813,13 @@ impl OptionsUi {
         self.reveal = Some((Page::Chat, 0, aurora_i18n::tr!("ui-options-gifs-show")));
     }
 
+    /// Opens Preferences › Chat on the image hosts of pasted pictures (the
+    /// link under a conversation's pasted pictures).
+    pub fn open_image_share(&mut self) {
+        self.open(Page::Chat, 0);
+        self.reveal = Some((Page::Chat, 0, aurora_i18n::tr!("ui-options-image-share-still")));
+    }
+
     /// Opens Preferences › Chat › Away and replies on the auto-reply texts
     /// (the Online status menu's "Auto-reply messages…"; it opened the
     /// Nearby chat tab).

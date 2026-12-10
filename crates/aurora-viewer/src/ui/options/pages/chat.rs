@@ -432,6 +432,7 @@ pub fn page(cx: &mut Cx, tab: usize) {
             });
             link_previews(cx);
             gifs(cx);
+            image_share(cx);
         }
         1 => notifications(cx),
         2 => keyword_alerts(cx),
@@ -943,6 +944,85 @@ fn gifs(cx: &mut Cx) {
             });
         }
         cx.note(tr!("ui-options-gifs-storage"));
+    });
+}
+
+/// The image hosts of the pictures pasted into a conversation
+/// (`image_share.rs`, `ui/chat/attachments.rs`): none until the user picks
+/// one, which is agreeing that what they paste leaves for that site; one
+/// for pictures, another for animations and videos if they like. Each
+/// brings their own key where the host asks for one, as for the GIFs.
+fn image_share(cx: &mut Cx) {
+    use crate::image_share::Service;
+    use crate::ui::widgets;
+    use aurora_i18n::tr;
+    let p = cx.p;
+    cx.group(tr!("ui-options-image-share"), |cx| {
+        cx.note(tr!("ui-options-image-share-intro"));
+        let mut still: Vec<(Option<Service>, &str, bool)> = vec![(None, tr!("ui-options-image-share-off"), true)];
+        still.extend(Service::ALL.map(|s| (Some(s), s.name(), true)));
+        cx.choice(
+            tr!("ui-options-image-share-still"),
+            tr!("ui-options-image-share-still-hint"),
+            &field!(image_share.still),
+            &still,
+        );
+        let off = cx.s.image_share.still.is_none();
+        cx.subs(off, |cx| {
+            let mut animated: Vec<(Option<Service>, &str, bool)> = vec![(None, tr!("ui-options-image-share-same"), true)];
+            animated.extend(Service::ALL.map(|s| (Some(s), s.name(), true)));
+            cx.choice(
+                tr!("ui-options-image-share-animated"),
+                tr!("ui-options-image-share-animated-hint"),
+                &field!(image_share.animated),
+                &animated,
+            );
+        });
+        for service in Service::ALL.into_iter().filter(|s| s.needs_key()) {
+            let steps = match service {
+                Service::ImgBb => tr!("ui-options-image-share-steps-imgbb"),
+                Service::Gyazo => tr!("ui-options-image-share-steps-gyazo"),
+                _ => tr!("ui-options-image-share-steps-imgur"),
+            };
+            let site = service.key_site().unwrap_or_default();
+            cx.note(steps);
+            let label = tr!("ui-options-gifs-key", service = service.name());
+            let key_field = match service {
+                Service::ImgBb => field!(image_share.imgbb_key),
+                Service::Gyazo => field!(image_share.gyazo_token),
+                _ => field!(image_share.imgur_client_id),
+            };
+            cx.keywords("image upload").wide().row(&label, steps, &key_field, |ui, s| {
+                let key = match service {
+                    Service::ImgBb => &mut s.image_share.imgbb_key,
+                    Service::Gyazo => &mut s.image_share.gyazo_token,
+                    _ => &mut s.image_share.imgur_client_id,
+                };
+                let changed = ui
+                    .add(
+                        egui::TextEdit::singleline(key)
+                            .password(true)
+                            .desired_width(super::super::COMBO_W)
+                            .hint_text(tr!("ui-options-gifs-key-placeholder")),
+                    )
+                    .changed();
+                if widgets::action_button(
+                    ui,
+                    &p,
+                    "external-link",
+                    tr!("ui-options-gifs-get-key"),
+                    widgets::ActionKind::Flat,
+                    egui::Vec2::new(0.0, 24.0),
+                )
+                .on_hover_text(site)
+                .clicked()
+                {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(site));
+                }
+                changed
+            });
+        }
+        cx.note(tr!("ui-options-image-share-storage"));
     });
 }
 
