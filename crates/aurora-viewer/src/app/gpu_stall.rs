@@ -105,14 +105,29 @@ fn due(held: Duration, stalled: Duration, stall: &GpuStall, now: Instant) -> Due
 }
 
 impl App {
+    /// The state at a loss that begins a run of losses, for the report: a
+    /// recovery notes its new renderer after it, the safe graphics level
+    /// included (#2968). With no state noted yet, an earlier run's goes, so
+    /// the report never names it for this loss.
+    pub(super) fn note_state_at_loss(&self, now: Instant) {
+        if !super::gpu_recovery::begins_run(&self.gpu_losses, now) {
+            return;
+        }
+        match self.crash_kept.state() {
+            Some(state) => crate::crash::note_state_at_loss(state),
+            None => crate::crash::forget_state_at_loss(),
+        }
+    }
+
     /// Each frame, after the renderer was asked for one.
     pub(super) fn gpu_stall_frame(&mut self, renderer: &aurora_render::Renderer) {
         let now = Instant::now();
-        // a VR session is not recovered yet (TASKS.md): it closes as before
+        // a VR session is not recovered yet (the AV plan): it closes as before
         let recovers = super::gpu_recovery::enabled(self.settings.gpu_recovery) && !renderer.vr_engaged();
         // once per loss, whether it is recovered or closes the viewer
         if renderer.device_lost() && !self.gpu_stall.lost {
             crate::crash::open_files_at_loss();
+            self.note_state_at_loss(now);
         }
         if renderer.device_lost() && recovers && !self.gpu_stall.lost {
             crate::crash::gpu_loss_snapshot();
@@ -179,10 +194,10 @@ impl App {
                         stalled.as_secs(),
                         if notice { "notice shown" } else { "recorded, no notice in setup" }
                     );
-                    crate::crash::gpu_stalled(held.as_secs(), setup_note(renderer).as_deref());
+                    crate::crash::gpu_stalled(held.as_secs(), setup_note(renderer).as_deref(), renderer.info.software.is_some());
                 }
                 if box_due {
-                    let (title, body) = text(held.as_secs());
+                    let (title, body) = text(held.as_secs(), self.options_ui.gpu_software.as_ref());
                     stall.notice = show(title, body, true);
                 }
             }
@@ -217,23 +232,41 @@ impl App {
     /// thread may never give the GPU back, and whatever waits for it at
     /// exit would keep the process alive: it ends at the latest 10 s later.
     pub(super) fn close_while_gpu_stalled(&mut self, event_loop: &ActiveEventLoop) {
+        crate::crash::closing_on_card_trouble();
         let _ = std::thread::Builder::new().name("aurora-exit-guard".into()).spawn(|| {
             std::thread::sleep(Duration::from_secs(10));
             log::warn!("the graphics card kept the viewer from closing: ended");
             withdraw_all(Duration::from_secs(1));
             crate::logging::drain(crate::logging::DRAIN_WAIT);
-            std::process::exit(0);
+            // without the libraries' exit and detach, which can fault in
+            // the graphics driver after a loss (crash::end_process), and
+            // without a flush a stuck thread's lock could hold up
+            crate::crash::end_unflushed(0);
         });
         self.shutdown(event_loop);
     }
 }
 
-/// The box's title and text.
-pub(super) fn text(seconds: u64) -> (String, String) {
-    (
-        aurora_i18n::tr!("app-gpu-stall-title").to_string(),
-        aurora_i18n::tr!("app-gpu-stall", seconds = seconds.to_string()).to_string(),
-    )
+/// The box's title and text. On a software renderer (#3740) no graphics
+/// card hangs: the processor draws every image, and a busy scene takes it
+/// seconds, so the box says that rather than asking for a new driver. One
+/// asked for shows no login card: the box says how to undo the choice.
+pub(super) fn text(seconds: u64, software: Option<&aurora_render::adapter_choice::Software>) -> (String, String) {
+    let seconds = seconds.to_string();
+    match software {
+        Some(aurora_render::adapter_choice::Software::Chosen) => (
+            aurora_i18n::tr!("app-gpu-stall-software-title").to_string(),
+            aurora_i18n::tr!("app-gpu-stall-software-chosen", seconds = seconds).to_string(),
+        ),
+        Some(_) => (
+            aurora_i18n::tr!("app-gpu-stall-software-title").to_string(),
+            aurora_i18n::tr!("app-gpu-stall-software", seconds = seconds).to_string(),
+        ),
+        None => (
+            aurora_i18n::tr!("app-gpu-stall-title").to_string(),
+            aurora_i18n::tr!("app-gpu-stall", seconds = seconds).to_string(),
+        ),
+    }
 }
 
 /// The device loss box's title and text.
@@ -568,10 +601,21 @@ mod tests {
 
     #[test]
     fn the_text_says_how_long_and_what_to_try() {
-        let (title, body) = text(12);
+        use aurora_render::adapter_choice::Software;
+        let (title, body) = text(12, None);
         assert!(!title.is_empty());
         assert!(body.contains("12"));
         assert!(body.lines().count() >= 5, "{body}");
+        // a software renderer: its own words, not the driver advice
+        let (soft_title, soft) = text(12, Some(&Software::NoGpu { asked: None }));
+        assert_ne!(soft_title, title);
+        assert!(soft.contains("12") && soft != body);
+        assert!(soft.lines().count() >= 5, "{soft}");
+        // one asked for: no login card to point at, how to undo the choice
+        let (chosen_title, chosen) = text(12, Some(&Software::Chosen));
+        assert_eq!(chosen_title, soft_title);
+        assert!(chosen.contains("12") && chosen != soft && chosen.contains("AURORA_GPU"));
+        assert!(chosen.lines().count() >= 5, "{chosen}");
     }
 
     #[test]

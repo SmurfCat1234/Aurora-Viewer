@@ -75,8 +75,21 @@ fn row_text(ui: &mut egui::Ui, icons: &Icons, icon: Option<&str>, text: &str, co
 
 pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sidebar_visible: bool, form: &mut LoginForm) -> LoginAction {
     let mut action = LoginAction::None;
-    if form.safe_graphics.is_some() || form.photo_quality_off || form.camera_limits_restored || form.driver_notice.is_some() {
+    if form.safe_graphics.is_some()
+        || form.photo_quality_off
+        || form.vr_start_off
+        || form.camera_limits_restored
+        || form.driver_notice.is_some()
+        || form.software_notice.is_some()
+    {
         super::driver_notice::column(ctx, |ui, width| {
+            // first: nothing else on this screen matters as much while the
+            // processor draws every image
+            if let Some(s) = &form.software_notice
+                && super::software_notice::card(ui, p, icons, s, width)
+            {
+                action = LoginAction::DismissSoftwareNotice;
+            }
             if let Some(state) = form.safe_graphics
                 && let Some(choice) = super::safe_graphics_notice::card(ui, p, icons, state, width)
             {
@@ -86,6 +99,11 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
                 && let Some(back_on) = super::photo_quality_notice::card(ui, p, icons, width)
             {
                 action = LoginAction::PhotoQualityOff(back_on);
+            }
+            if form.vr_start_off
+                && let Some(back_on) = super::vr_start_notice::card(ui, p, icons, width)
+            {
+                action = LoginAction::VrStartOff(back_on);
             }
             if form.camera_limits_restored
                 && let Some(open) = super::camera_limits_notice::card(ui, p, icons, width)

@@ -366,7 +366,7 @@ fn body(ui: &mut egui::Ui, p: &Palette, heading: &Heading, tallest: f32, content
     // text. The room offered is the screen's, which the area then follows.
     let room = Rect::from_min_size(ui.cursor().min, Vec2::new(ui.available_width(), tallest));
     ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| {
-        egui::ScrollArea::vertical()
+        crate::ui::scroll_area::ScrollArea::vertical()
             .id_salt("viewer_update_body")
             .max_height(tallest)
             .auto_shrink([false, true])
@@ -449,7 +449,7 @@ fn header(ui: &mut egui::Ui, p: &Palette, heading: &Heading) {
         ui.label(RichText::new(build).size(11.0).color(p.muted));
     }
     if let Some((text, color)) = &heading.text {
-        ui.label(RichText::new(text).size(13.5).color(*color));
+        crate::ui::widgets::dialog_text(ui, RichText::new(text).size(13.5).color(*color));
     }
     if heading.offered.is_some() {
         let installed = version_parts(heading.installed).0;
@@ -472,7 +472,7 @@ fn notes_card(ui: &mut egui::Ui, p: &Palette, width: f32, notes: &str) {
     let blocks = notes::parse(notes);
     card(ui, p).show(ui, |ui| {
         ui.set_width(width - 28.0);
-        egui::ScrollArea::vertical().max_height(150.0).show(ui, |ui| {
+        crate::ui::scroll_area::ScrollArea::vertical().max_height(150.0).show(ui, |ui| {
             ui.spacing_mut().item_spacing.y = 4.0;
             if blocks.is_empty() {
                 ui.label(RichText::new(aurora_i18n::tr!("update-no-notes")).size(NOTES_SIZE).color(p.muted));
@@ -483,11 +483,11 @@ fn notes_card(ui: &mut egui::Ui, p: &Palette, width: f32, notes: &str) {
                         if at > 0 {
                             ui.add_space(4.0);
                         }
-                        ui.label(RichText::new(heading.text()).size(NOTES_SIZE).strong().color(p.ink));
+                        crate::ui::widgets::dialog_text(ui, RichText::new(heading.text()).size(NOTES_SIZE).strong().color(p.ink));
                     }
                     notes::Block::Item(item) => notes_item(ui, p, item),
                     notes::Block::Text(text) => {
-                        ui.label(RichText::new(text).size(NOTES_SIZE).color(p.muted));
+                        crate::ui::widgets::dialog_text(ui, RichText::new(text).size(NOTES_SIZE).color(p.muted));
                     }
                 }
             }
@@ -506,7 +506,7 @@ fn notes_item(ui: &mut egui::Ui, p: &Palette, item: &notes::Item) {
         ui.label(RichText::new("•").size(NOTES_SIZE).color(p.muted));
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = 5.0;
-            ui.label(RichText::new(&item.text).size(NOTES_SIZE).color(p.muted));
+            crate::ui::widgets::dialog_text(ui, RichText::new(&item.text).size(NOTES_SIZE).color(p.muted));
             if let Some((number, page)) = &item.pull {
                 let link = ui.link(RichText::new(format!("#{number}")).size(NOTES_SIZE).color(p.violet_pale));
                 if link.on_hover_text(page).clicked() {
