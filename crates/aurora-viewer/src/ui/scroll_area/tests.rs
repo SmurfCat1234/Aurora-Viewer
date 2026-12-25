@@ -58,6 +58,8 @@ struct Bench {
     claim_from: Option<usize>,
     /// The list is not shown.
     hidden: bool,
+    /// The list brings this row into view, at its top, this frame.
+    reveal: Option<usize>,
 }
 
 fn field_text(ctx: &egui::Context) -> String {
@@ -89,7 +91,10 @@ fn list(ui: &mut egui::Ui, b: &Bench, clicks: &mut usize) -> (egui::Rect, f32) {
                 ui.ctx().data_mut(|d| d.insert_temp(egui::Id::unique("bench field"), text));
             }
             for row in 0..b.rows {
-                let (_, r) = ui.allocate_exact_size(egui::vec2(180.0, ROWS_TALL), egui::Sense::click());
+                let (rect, r) = ui.allocate_exact_size(egui::vec2(180.0, ROWS_TALL), egui::Sense::click());
+                if b.reveal == Some(row) {
+                    ui.scroll_to_rect(rect, Some(egui::Align::TOP));
+                }
                 if b.claim_from.is_some_and(|from| row >= from) {
                     claim_middle(ui, &r);
                 }
@@ -163,6 +168,7 @@ impl Bench {
             field: false,
             claim_from: None,
             hidden: false,
+            reveal: None,
         };
         setup(&mut bench);
         // (the bar takes its strip from the frame after the one that
@@ -832,4 +838,167 @@ fn a_held_auto_scroll_goes_on_over_a_claiming_widget() {
     b.idle(5);
     assert!(b.offset > over, "it still scrolls over the claiming rows");
     b.button(egui::PointerButton::Middle, false);
+}
+
+/// The auto-scroll's speed is read with the context's lock taken once. Taken
+/// again inside, it hangs as soon as another thread waits to write, which
+/// froze the viewer on any scroll area (#6806).
+#[test]
+fn the_auto_scroll_speed_is_read_while_another_thread_writes() {
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    let (done, finished) = std::sync::mpsc::channel();
+    // on its own thread: a deadlock fails the test instead of hanging it
+    std::thread::spawn(move || {
+        let ctx = egui::Context::default();
+        let stop = Arc::new(AtomicBool::new(false));
+        let writer = std::thread::spawn({
+            let (ctx, stop) = (ctx.clone(), stop.clone());
+            move || {
+                while !stop.load(Ordering::Relaxed) {
+                    ctx.data_mut(|d| d.insert_temp(egui::Id::unique("bench writer"), 0_u8));
+                }
+            }
+        });
+        let output = ctx.run_ui(egui::RawInput::default(), |ui| {
+            for _ in 0..200_000 {
+                autoscroll_velocity(ui, egui::Id::unique("list"), &Bar::default());
+            }
+        });
+        crate::ui::login::test_output(output);
+        stop.store(true, Ordering::Relaxed);
+        if writer.join().is_ok() {
+            let _ = done.send(());
+        }
+    });
+    let finished = finished.recv_timeout(std::time::Duration::from_secs(60));
+    assert!(finished.is_ok(), "deadlock on the context's lock");
+}
+
+/// A page glide that reaches the bottom of a list stuck to its bottom
+/// (Script Debug, chat) while rows arrive leaves it stuck to the new
+/// bottom: it follows the next rows.
+#[test]
+fn a_glide_to_the_bottom_while_rows_arrive_keeps_following() {
+    let mut b = Bench::build(wide(), 30, |b| b.stick_to_bottom = true);
+    b.animated();
+    // up a page, then back down to the end with the glide
+    b.pointer = egui::pos2(b.bar_x(), b.inner.top() + 4.0);
+    b.frame(Vec::new());
+    b.button(egui::PointerButton::Primary, true);
+    b.button(egui::PointerButton::Primary, false);
+    b.idle(40);
+    b.pointer = egui::pos2(b.bar_x(), b.inner.bottom() - 4.0);
+    b.frame(Vec::new());
+    b.button(egui::PointerButton::Primary, true);
+    b.button(egui::PointerButton::Primary, false);
+    for _ in 0..40 {
+        b.rows += 1;
+        b.frame(Vec::new());
+    }
+    b.rows += 5;
+    b.idle(3);
+    assert_eq!(b.offset, b.rows as f32 * ROWS_TALL - VIEW, "at the bottom of the grown list");
+}
+
+/// A reveal the list asks for during a page glide (a section picked) wins:
+/// the glide does not carry on from where the reveal lands.
+#[test]
+fn a_reveal_during_a_glide_wins() {
+    let mut b = Bench::new(wide(), 200);
+    b.animated();
+    b.pointer = egui::pos2(b.bar_x(), b.inner.bottom() - 4.0);
+    b.frame(Vec::new());
+    b.button(egui::PointerButton::Primary, true);
+    b.button(egui::PointerButton::Primary, false);
+    b.reveal = Some(100);
+    b.frame(Vec::new());
+    b.reveal = None;
+    b.idle(40);
+    // (the reveal lands with egui's own scroll animation)
+    assert!((b.offset - 100.0 * ROWS_TALL).abs() < 10.0, "row 100 at the top: {}", b.offset);
+}
+
+/// Content that fills the room it is given never widens the area, whatever
+/// the scale and the margins around it (#7113). The three ways to show one,
+/// with Aurora's bars as in the viewer.
+#[test]
+fn content_as_wide_as_its_room_stays_in_the_area_at_every_scale() {
+    for percent in 75..=200 {
+        let ctx = Bench::build(ScrollBars::default(), 0, |_| {}).ctx;
+        ctx.set_zoom_factor(percent as f32 / 100.0);
+        for _ in 0..4 {
+            crate::ui::login::test_output(ctx.run_ui(egui::RawInput::default(), |ui| {
+                for way in 0..3 {
+                    let fill = |ui: &mut egui::Ui| {
+                        let size = egui::vec2(ui.available_width(), 500.0);
+                        ui.allocate_exact_size(size, egui::Sense::hover());
+                    };
+                    let room = egui::Rect::from_min_size(egui::pos2(15.0, 15.0), egui::vec2(333.0, 200.0));
+                    let taken = ui
+                        .scope_builder(egui::UiBuilder::new().max_rect(room), |ui| {
+                            let area = ScrollArea::vertical().id_salt(way).auto_shrink(false);
+                            match way {
+                                0 => _ = area.show(ui, fill),
+                                1 => _ = area.show_viewport(ui, |ui, _| fill(ui)),
+                                _ => _ = area.show_rows(ui, 20.0, 50, |ui, _| fill(ui)),
+                            }
+                            ui.min_rect().width()
+                        })
+                        .inner;
+                    assert!(taken <= room.width() + 0.01, "{percent} %, way {way}: {taken} in {}", room.width());
+                }
+            }));
+        }
+    }
+}
+
+/// A room narrower than the bar's strip leaves the view less than nothing:
+/// egui is never asked for a negative width, which it asserts against in the
+/// builds with debug assertions (the merge queue's).
+#[test]
+fn a_room_narrower_than_its_bar_is_drawn() {
+    let ctx = Bench::build(ScrollBars::default(), 0, |_| {}).ctx;
+    for _ in 0..4 {
+        crate::ui::login::test_output(ctx.run_ui(egui::RawInput::default(), |ui| {
+            for width in [0.0, 1.0, 4.0, 12.0] {
+                let room = egui::Rect::from_min_size(egui::pos2(15.0, 15.0), egui::vec2(width, 100.0));
+                ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| {
+                    ScrollArea::vertical().id_salt(width as u32).auto_shrink(false).show(ui, |ui| {
+                        assert!(ui.max_rect().width() >= 0.0, "{width}: {:?}", ui.max_rect());
+                        ui.allocate_exact_size(egui::vec2(1.0, 500.0), egui::Sense::hover());
+                    });
+                });
+            }
+        }));
+    }
+}
+
+/// `show_rows` draws the rows in view, one more under a cut one, and the
+/// last ones when the list got shorter than where it was scrolled to.
+#[test]
+fn show_rows_draws_the_rows_in_view() {
+    let ctx = egui::Context::default();
+    let frame = |total: usize, offset: f32| {
+        let mut shown = 0..0;
+        let mut height = 0.0;
+        crate::ui::login::test_output(ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.spacing_mut().item_spacing.y = 5.0;
+            let out = ScrollArea::vertical()
+                .max_height(100.0)
+                .vertical_scroll_offset(offset)
+                .show_rows(ui, 20.0, total, |ui, rows| {
+                    shown = rows.clone();
+                    for _ in rows {
+                        ui.allocate_space(egui::vec2(50.0, 20.0));
+                    }
+                });
+            height = out.content_size.y;
+        }));
+        (shown, height)
+    };
+    assert_eq!(frame(40, 0.0), (0..5, 995.0));
+    assert_eq!(frame(40, 260.0), (10..16, 995.0));
+    assert_eq!(frame(8, 260.0), (2..8, 195.0));
 }

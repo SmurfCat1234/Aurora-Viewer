@@ -1122,7 +1122,6 @@ import-suffix-games = Стандарт ігрових рушіїв
 import-suffix-words = Описові суфікси
 import-show-payment = Показувати плату за вивантаження
 import-preview-weights = Ваги шкіри
-import-preview-joints = Суглоби
 import-preview-overrides = Імпортовані позиції суглобів
 import-explode-hulls = Розсунути оболонки
 import-local-free = Безплатний локальний попередній перегляд
@@ -1375,7 +1374,6 @@ inventory-tile-small = Малі
 inventory-tile-medium = Середні
 inventory-tile-large = Великі
 inventory-folder-empty = Папка порожня.
-inventory-column-modified = Змінено
 inventory-pill-link = Посилання
 inventory-pill-protected = Заблоковано
 inventory-take-off = Зняти
@@ -3255,7 +3253,6 @@ ui-options-script-errors-to-channel = Також промовляти їх на 
 ui-options-script-errors-to-channel-hint = Кожна помилка скрипту також промовляється на каналі нижче, як «Об'єкт: помилка», для скрипту, який його слухає. Не більше кількох на секунду.
 ui-options-script-errors-channel-hint = Будь-який канал, зокрема від'ємний. 0 — це загальний чат: їх чують усі поруч із вами.
 ui-options-compact-automated-chat = Стискати повідомлення, що надходять не від людей
-ui-options-compact-automated-chat-hint = Те, що кажуть об'єкти та скрипти, і повідомлення переглядача займають один малий рядок зі значком свого типу; повний розмір зберігають лише повідомлення людей. Вони більше не вважаються непрочитаними й не сповіщають вас (звук ключового слова, блимання, системне сповіщення): це роблять лише повідомлення людей.
 ui-options-compact-im-system-lines = Стискати також системні рядки розмов
 ui-options-compact-im-system-lines-hint = Рядки переглядача в розмові (виклик почато чи завершено, надіслано автовідповідь) займають такий самий малий рядок зі своїм значком.
 ui-options-blocked-chat = Чат заблокованих мешканців
@@ -3710,18 +3707,7 @@ ui-options-toast-friends-seconds-hint = Як довго спливні спов�
 ui-options-toast-friends-seconds-aurora = Для спливних сповіщень класичного переглядача («Налаштування › Aurora › Сповіщення»): центр сповіщень Aurora має власний час
 ui-options-toast-gap = Проміжок між сповіщеннями
 ui-options-toast-gap-hint = Відстань між двома спливними сповіщеннями або картками сповіщень у стосі
-ui-options-friend-request-prompt = Пропозиції дружби посередині екрана
-ui-options-friend-request-prompt-hint = Велика картка із зображенням мешканця замість спливного сповіщення; «Пізніше» залишає пропозицію під дзвіночком
-ui-friend-prompt-wants = хоче стати вашим другом
-ui-friend-prompt-note = Ви зможете бачити, чи в мережі одне одного.
 ui-friend-prompt-later = Пізніше
-ui-friend-prompt-later-hint = Залишити пропозицію під дзвіночком і відповісти пізніше
-ui-friend-prompt-more = { $count ->
-    [one] Чекає ще { $count } пропозиція дружби
-    [few] Чекають ще { $count } пропозиції дружби
-    [many] Чекає ще { $count } пропозицій дружби
-   *[other] Чекає ще { $count } пропозиції дружби
-    }
 ui-options-region-message-prompt = Повідомлення регіону посередині екрана
 ui-options-region-message-prompt-hint = Картка, яку ви закриваєте кнопкою OK, замість спливного сповіщення; повідомлення все одно записується в чат поблизу
 ui-region-message-prompt-sent = надсилає повідомлення регіону
@@ -4072,7 +4058,6 @@ demo-aurora-viewer-developer = Розробник Aurora Viewer.
 common-water = Вода
 world-inventory-preview-water-haze-density-refraction-wave-scale-normal-texture = { "Вода\u000A\u000AЩільність серпанку: " }{ $value0 }{ "\u000AЗаломлення: " }{ $value1 }{ "\u000AМасштаб хвиль: " }{ $value2 }{ "\u000AТекстура нормалей: " }{ $value3 }
 demo-env-turquoise-water = Бірюзова вода
-ui-notifications-clear-notifications-that-are-not-awaiting-a-response = Очистити сповіщення, які не чекають відповіді
 common-clear = Очистити
 ui-places-clear-teleport-history = Очистити історію телепортів
 ui-places-history-time-zone = Часовий пояс
@@ -4854,7 +4839,6 @@ media-plugins-page-waiting = Завантаження медіаплагінів
 media-plugins-page-failed = Медіаплагіни ще не вдалося завантажити («Налаштування › Звук і голос › Медіа»)
 media-plugins-page-offer = Вебсторінкам і медіа потрібна підтримка вебу й медіа Aurora (близько { $size } МБ).
 media-plugins-consent-title = Завантажити підтримку вебу й медіа?
-media-plugins-consent = Вебсторінкам (профілі, пошук, вебпереглядач) і медіа на об'єктах потрібна підтримка вебу й медіа Aurora: близько { $size } МБ, які завантажуються один раз із GitHub і зберігаються на цьому комп'ютері.
 media-plugins-consent-later = Не зараз
 media-plugins-consent-later-hint = Ви можете завантажити її пізніше в «Налаштування › Звук і голос › Медіа» або там, де мала б з'явитися вебсторінка чи медіа.
 common-inventory = Інвентар
@@ -4932,7 +4916,6 @@ build-ui-contents-opening-items-inside-an-object-is-not-available-yet = Відк
 ui-profile-this-user-has-no-picks = У цього користувача немає добірок
 ui-profile-this-user-has-no-classified-listings = У цього користувача немає оголошень
 ui-inventory-controls-library = Бібліотека
-ui-options-camera-the-camera-can-move-beyond-the-draw-distance-below = Камера може виходити за межі дальності промальовування, опускатися під землю й наближатися до об'єктів
 ui-options-camera-after-a-teleport-in-the-region-the-camera-returns = Після телепорту в межах регіону камера повертається за ваш аватар. Якщо вимкнено, вона лишається на місці.
 ui-options-camera-the-camera-follows-your-avatar-with-a-slight-lag = Камера стежить за вашим аватаром із затримкою: більші значення рухають її плавніше й повільніше (за замовчуванням 1, 0 = без затримки)
 ui-options-camera-the-camera-follows-the-object-it-is-focused-on = Камера стежить за об'єктом, на якому сфокусована, коли той рухається
@@ -6376,7 +6359,6 @@ ui-options-private-edit-beam = Приховати промінь редагув�
 ui-options-private-edit-beam-help = Повністю приховує промінь під час редагування або захоплення об’єктів як на вашому екрані, так і для інших. Не впливає на підказки цілі вибору та промені передавання чи скидання предметів.
 ui-options-private-look-at-help = Інші бачать, що ви дивитеся прямо перед собою, а не туди, куди ви справді дивитеся
 ui-options-private-local-look-at = Не надсилати ціль узагалі, навіть собі
-ui-options-private-local-look-at-help = Голова й очі вашого аватара дивляться прямо перед собою, а не на те, на що дивитеся ви, і у вашому власному вигляді теж. Разом із налаштуванням вище не надсилається нічого
 ui-options-limit-look-at-distance = Обмежити відстань від голови
 ui-options-head-follows-mouse = Голова стежить за мишею
 ui-options-head-vertical-range = Вертикальний діапазон
@@ -6514,7 +6496,6 @@ camera-preset-lens-tip = Фокусна відстань, діафрагма й 
 camera-preset-looks = Фільтри
 camera-preset-looks-tip = Фільтри фото та їхні налаштування
 camera-preset-light = Світло
-camera-preset-light-tip = Вибране вами середовище (небо, вода, добовий цикл, особисте освітлення) і час доби
 camera-preset-save = Зберегти набір
 camera-preset-replace = Замінити набір
 camera-preset-delete = Видалити набір
@@ -6693,7 +6674,6 @@ ui-options-network = Мережа
 ui-options-maximum-bandwidth = Максимальна пропускна здатність
 ui-options-maximum-bandwidth-hint = Скільки можуть надсилати симулятори. З більшим значенням об'єкти, аватари та їхній одяг надходять швидше; коли пакети губляться, переглядач сам просить менше.
 ui-options-download-connections = З'єднання для завантаження
-ui-options-download-connections-hint = Скільки текстур і мешів завантажується одночасно. «Автоматично» підлаштовується під з'єднання; «Обмежено» допомагає, коли мережа обривається під час завантаження регіону. Якщо відомо, що мережевий адаптер втрачає зв'язок за великої кількості завантажень, їх завжди обмежено. Застосовується під час наступного запуску.
 ui-options-download-connections-detected = На цьому комп'ютері завантаження обмежено: знайдено { $adapter }.
 ui-options-download-connections-blocked = Недоступно на цьому комп'ютері: { $adapter } втрачає з'єднання, коли одночасно виконується забагато завантажень.
 ui-options-download-connections-automatic = Автоматично
@@ -6761,12 +6741,6 @@ appearance-xml-export-failed = Не вдалося зберегти файл з�
 appearance-xml-export-refused = Для експорту потрібен дозвіл на зміну цього предмета.
 appearance-xml-export-mine = Експортувати XML моєї зовнішності…
 appearance-xml-saved = Зовнішність збережено в { $file }.
-appearance-xml-left-out = { $count ->
-    [one] Пропущено { $count } вдягнутий предмет: для експорту потрібен дозвіл на його зміну.
-    [few] Пропущено { $count } вдягнуті предмети: для експорту потрібен дозвіл на їхню зміну.
-    [many] Пропущено { $count } вдягнутих предметів: для експорту потрібен дозвіл на їхню зміну.
-   *[other] Пропущено { $count } вдягнутого предмета: для експорту потрібен дозвіл на їхню зміну.
-    }
 common-unmute = Увімкнути звук
 ui-options-restore-default-shortcuts = Відновити комбінації клавіш за замовчуванням
 ui-options-restore-the-local-environment-selected-sky-water-and-day = Відновлювати локальне середовище (вибрані небо, воду й добовий цикл) під час наступного входу
@@ -7638,7 +7612,6 @@ login-photo-quality-off = Минулого разу Aurora неочікуван�
 login-photo-quality-off-ok = OK
 login-photo-quality-off-back-on = Увімкнути знову
 login-camera-limits-title = Обмеження камери знову ввімкнено
-login-camera-limits = Як і в класичному переглядачі, камера знову тримається в межах дальності промальовування й зупиняється перед стінами та об'єктами. Щоб знову вимкнути це: Налаштування › Камера › Поведінка, «Камера без обмежень» і «Вимкнути зіткнення камери».
 login-camera-limits-ok = OK
 login-camera-limits-preferences = Налаштування камери
 common-teleport-2 = Телепорт
@@ -7997,7 +7970,6 @@ photo-section-resolution = Роздільна здатність
 photo-section-destination = Призначення
 photo-section-in-image = На зображенні
 photo-section-camera = Камера
-photo-section-file = Файл і папка
 photo-aspect-window = Вікно
 photo-resolution-window = Вікно
 photo-resolution-custom = Власна
@@ -8478,7 +8450,6 @@ photo-vf-help-adjust = Налаштування, не відводячи пог�
 photo-vf-help-wheel = Коліщатко
 photo-vf-help-wheel-text = Масштаб камери, як і поза видошукачем (Ctrl або Shift окремо зберігають свої висоти камери)
 photo-vf-help-alt-shift-wheel = Alt + Shift + коліщатко
-photo-vf-help-alt-shift-wheel-text = Діафрагма (від f/1.4 до f/22)
 photo-vf-help-alt-wheel = Alt + коліщатко
 photo-vf-help-alt-wheel-text = Підкреслене значення нижньої панелі (спершу фокусна відстань). Клацання по значенню підкреслює його, перетягування або коліщатко над ним змінює його; відстань перемикає на ручне фокусування
 photo-vf-help-alt-ctrl-wheel = Alt + Ctrl + коліщатко
@@ -11390,8 +11361,6 @@ search-aurora-remind = Нагадати мені
 ui-context-do-not-show-again = Більше не показувати
 ui-options-confirm-teleports = Підтверджувати телепорти
 ui-options-ask-before-teleporting-to-a-landmark-a-history-entry = Питати перед телепортом до закладки, запису історії або за телепорт-посиланням
-ui-options-confirm-inventory-delete = Підтверджувати видалення предметів інвентарю
-ui-options-confirm-inventory-delete-help = Питати перед переміщенням предметів до Кошика. Остаточне видалення з Кошика завжди потребує підтвердження.
 ui-options-warn-hypergrid-suitcase = Попереджати про вдягнені предмети, що залишаться тут
 ui-options-warn-hypergrid-suitcase-help = Перед телепортом через Hypergrid показує вдягнені предмети, яких немає в My Suitcase: інший грід не зможе їх завантажити
 ui-hypergrid-suitcase-title = Частина того, що ви вдягнули, залишиться тут
@@ -14341,10 +14310,7 @@ blender-live-title = LiveMesh
 blender-live-invalid-source = Недійсний або повторюваний ідентифікатор живого об'єкта.
 blender-live-connection = З'єднання
 blender-live-objects = Об'єкти
-blender-live-plugins = Плагіни
-blender-shape-send = Додати скелет з моєю фігурою
 import-preview-bend = Тестовий згин (°)
-blender-shape-apply = Застосувати мою фігуру до вибраного скелета
 blender-shape-missing = Спочатку мають завантажитися вдягнута фігура та її дозволи в інвентарі.
 blender-shape-no-modify = Цю фігуру не можна змінювати в Second Life. Передавання недоступне.
 blender-shape-sending = Передавання фігури…
@@ -14352,9 +14318,7 @@ blender-shape-changed = Вдягнута фігура або її дозвіл �
 blender-shape-failed = Не вдалося передати фігуру: { $error }
 blender-shape-invalid = Ця фігура не містить дійсного придатного визначення аватара.
 blender-shape-too-large = Ця фігура перевищує ліміт передавання 8 МіБ.
-blender-live-bundled-version = Aurora LiveMesh { $version }
 blender-live-detect = Шукати Blender
-blender-live-choose-blender = Встановити в Blender…
 blender-live-choose-executable = Виберіть виконуваний файл Blender, щоб установити плагін
 blender-live-choosing = Виберіть виконуваний файл Blender…
 blender-live-checking = Перевірка вибраного Blender…
@@ -14379,7 +14343,6 @@ blender-live-invalid-executable = Виберіть виконуваний фай
 blender-live-installer-timeout = Blender не завершив роботу вчасно. Повторіть операцію. Під час установлення попередні файли зберігаються в резервній копії.
 blender-live-installer-no-report = Blender не зміг виконати цю операцію. Перевірте, чи цей виконуваний файл запускається нормально, і спробуйте ще раз.
 blender-live-empty = У цьому попередньому перегляді немає об'єктів.
-blender-live-visible = Показувати цей об'єкт на моєму аватарі
 blender-live-upload = Імпортувати
 blender-live-restore = Відновити вилучені об'єкти
 blender-live-upload-frozen = Знімок LiveMesh. Подальші живі зміни не впливають на цю чернетку. Щоб отримати новий знімок, знову натисніть «Імпортувати».
@@ -14406,7 +14369,6 @@ blender-live-invalid-color = Порожня поверхня або недійс
 blender-live-invalid-weights = Вершина без ваги, недійсна нормаль або недійсний індекс суглоба.
 blender-live-invalid-revision = У межах одного з'єднання ревізії мають зростати.
 blender-live-port = Порт
-blender-live-addon-outdated = Плагін Blender застарів і не може під'єднатися. Оновіть його на вкладці «Плагіни», а потім перезапустіть Blender.
 blender-live-stopped = Попередній перегляд вимкнено
 blender-live-start = Увімкнути попередній перегляд
 blender-live-stop = Зупинити й вилучити
@@ -14423,7 +14385,6 @@ blender-live-counts =
         [many] { $triangles } трикутників
        *[other] { $triangles } трикутника
     }
-blender-live-revision = Ревізія { $revision }
 blender-live-error = Попередній перегляд: { $error }
 blender-live-no-avatar = Ваш аватар ще недоступний. Надішліть знову, коли він з'явиться.
 blender-live-instructions = У Blender установіть Aurora LiveMesh, виберіть свої меші, а потім відкрийте Sidebar › Aurora › Connect to Aurora.
@@ -14487,23 +14448,6 @@ blender-live-invalid-link = Недійсна ієрархія живих об'є
 blender-object-root = { $name } (корінь)
 blender-object-child = { $name } — зв'язано з { $root }
 blender-object-child-frame = Положення й обертання відносно кореня: { $root }
-blender-live-linkset-counts =
-    { $objects ->
-        [one] { $objects } об'єкт
-        [few] { $objects } об'єкти
-        [many] { $objects } об'єктів
-       *[other] { $objects } об'єкта
-    } · { $prims ->
-        [one] { $prims } прим
-        [few] { $prims } прими
-        [many] { $prims } примів
-       *[other] { $prims } прима
-    } · { $triangles ->
-        [one] { $triangles } трикутник
-        [few] { $triangles } трикутники
-        [many] { $triangles } трикутників
-       *[other] { $triangles } трикутника
-    }
 blender-object-linkset = { $name } — корінь #1 · примів: { $prims }
 blender-object-linked-prim = #{ $number } · { $name }
 inventory-bulk-permissions = Масова зміна дозволів

@@ -1,16 +1,17 @@
 // Original copyright notices of the code this file ports or follows, from the
-// Second Life viewer and Firestorm sources (indra/):
-//   newview/fsfloatercontacts.cpp, newview/fsfloatercontacts.h
+// Firestorm sources (indra/):
+//   [Firestorm] newview/fsfloatercontacts.cpp, newview/fsfloatercontacts.h
 //     Copyright (C) 2013, The Phoenix Firestorm Project, Inc.
 //     originally LGPL 2.1 only
-//   newview/fsnearbychathub.cpp, newview/fsnearbychathub.h
+//   [Firestorm] newview/fsnearbychathub.cpp, newview/fsnearbychathub.h
 //     Copyright (C) 2010, Linden Research, Inc.
 //     Copyright (C) 2012, Zi Ree @ Second Life
 //     originally LGPL 2.1 only
-//   newview/llagent.cpp, newview/llagent.h, newview/llagentui.cpp,
-//   newview/llagentui.h, newview/llfloaterabout.cpp, newview/llfloaterabout.h,
-//   newview/llfloatergridstatus.cpp, newview/llfloatergridstatus.h,
-//   llui/llfloaterreg.cpp, llui/llfloaterreg.h, newview/llfloaterreporter.cpp,
+//   [Firestorm] newview/llagent.cpp, newview/llagent.h,
+//   newview/llagentui.cpp, newview/llagentui.h, newview/llfloaterabout.cpp,
+//   newview/llfloaterabout.h, newview/llfloatergridstatus.cpp,
+//   newview/llfloatergridstatus.h, llui/llfloaterreg.cpp, llui/llfloaterreg.h,
+//   newview/llfloaterreporter.cpp,
 //   newview/llfloaterreporter.h, newview/llfloaterworldmap.cpp,
 //   newview/llfloaterworldmap.h, newview/lllocationinputctrl.cpp,
 //   newview/lllocationinputctrl.h, newview/llstatusbar.cpp,
@@ -19,16 +20,20 @@
 //   llui/llurlregistry.h, newview/llviewermenu.cpp
 //     Copyright (C) 2010-2017, Linden Research, Inc.
 //     originally LGPL 2.1 only
-//     with changes by Liny Odell (Phoenix, quickjump) and Arrehn Oberlander
-//     (fly override)
-//   newview/rlvactions.cpp, newview/rlvactions.h
+//     with changes by Liny Odell (Phoenix, quickjump), Arrehn Oberlander
+//     (fly override), Ansariel Hiller (FS:Ansariel, FIRE-14482, frame rate in
+//     the status bar) and Beq Janus (its colors)
+//   [Firestorm] newview/rlvactions.cpp, newview/rlvactions.h
 //     Copyright (c) 2009-2020, Kitty Barnett
 //     originally LGPL 2.1
-//   newview/skins/default/xui/en/menu_viewer.xml
+//   [Firestorm] newview/skins/default/xui/en/menu_viewer.xml
 //     Copyright (C) Linden Research, Inc. and The Phoenix Firestorm Project, Inc.
 //     originally the sources' LICENSE (LGPL 2.1)
 //     with changes by Tonya Souther (auto reply modes) and PanteraPolnocy
 //     (refusal modes, ad-hoc conference options)
+//   [Firestorm] newview/skins/default/xui/en/panel_toolbar_view.xml
+//     Copyright (C) Linden Research, Inc. and The Phoenix Firestorm Project, Inc.
+//     originally the sources' LICENSE (LGPL 2.1)
 // Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
 // Project, Inc. Translated to Rust and modified by the Aurora Viewer
 // contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
@@ -328,10 +333,28 @@ pub struct IslandsLook {
     pub rights_text: bool,
 }
 
+/// The frame rate the frames are held to, for the frame rate's colour: the
+/// FPS limit when it is on, or the screen's rate under vsync when that is
+/// lower (FIRE-14482, LLStatusBar::refresh, indra/newview/llstatusbar.cpp).
+/// None when nothing holds them (#5982). Aurora adds the rate power saving
+/// lowers the frames to (`power`, its own limits of Preferences › Graphics,
+/// `power_saving::lowering`), which Firestorm has no setting for. Nothing
+/// else counts, as in Firestorm: the background cap, `--fps-limit`, another
+/// viewer in front and gaming mode slow the frames without changing the
+/// colour's target.
+pub fn fps_target(cap: bool, limit: u32, vsync: bool, screen_hz: f32, power: Option<u32>) -> Option<f32> {
+    let limit = (cap && limit > 0).then_some(limit as f32);
+    let screen = (vsync && screen_hz.is_finite() && screen_hz > 0.0).then_some(screen_hz);
+    let power = power.map(|fps| fps as f32);
+    [limit, screen, power].into_iter().flatten().reduce(f32::min)
+}
+
 pub struct StatusInfo<'a> {
     pub location_hidden: bool,
     pub show_bug_report: bool,
     pub show_huds: bool,
+    /// The keys of World › HUDs › Show HUDs.
+    pub hud_keys: String,
     pub hud_zoom: f32,
     pub region: &'a str,
     /// Parcel the agent stands on (may be empty).
@@ -464,6 +487,9 @@ pub struct StatusInfo<'a> {
     pub graphics_saved: Vec<(String, bool)>,
     pub fps_cap: bool,
     pub fps_limit: u32,
+    /// The frame rate the frames are held to (`fps_target`): the frame rate's
+    /// readout is teal once it reaches it.
+    pub fps_target: Option<f32>,
     pub camera_preset: crate::camera::CameraPreset,
     /// The interface hidden (an edge brought the islands back), and the
     /// keys of its shortcut.
@@ -1397,11 +1423,9 @@ fn main_menus(ui: &mut egui::Ui, p: &Palette, panels: &mut Panels, st: &StatusIn
         }
         menu::separator(ui, p);
         menu::command(ui, p, "-HUDs-").submenu("device-desktop-filled", "HUDs", true, |ui| {
-            let mut visible = st.show_huds;
-            if menu::identified(ui, "ui-bars-show-huds", |ui| {
-                flip(ui, p, "eye-filled", aurora_i18n::tr!("ui-bars-show-huds"), &mut visible, true)
-            }) {
-                *action = BarAction::ShowHuds(visible);
+            let label = aurora_i18n::tr!("ui-bars-show-huds");
+            if menu::command(ui, p, "ui-bars-show-huds").check_keys("eye-filled", label, st.show_huds, true, &st.hud_keys) {
+                *action = BarAction::ShowHuds(!st.show_huds);
             }
             for (zoom, icon, label) in [
                 (1.0, "restore", aurora_i18n::tr!("ui-bars-normal-size")),
@@ -2411,6 +2435,7 @@ pub(crate) fn collect_menu(ui: &mut egui::Ui, p: &Palette, panels: &mut Panels, 
             separator: false,
             enabled: command.ready,
             checked: None,
+            keys: String::new(),
         }));
     super::toolbar::commands::publish(ui.ctx(), catalogue);
 }
@@ -4174,6 +4199,24 @@ pub(crate) fn toolbar_row(
     row: &Row,
     action: &mut BarAction,
 ) -> Vec<egui::Rect> {
+    toolbar_row_dyn(ui, p, icons, buttons, &look, toolbar, panels, mic, row, action)
+}
+
+/// `toolbar_row` for every bar: one copy, not one per `look`
+/// (`widgets::dyn_body`).
+#[allow(clippy::too_many_arguments)]
+fn toolbar_row_dyn(
+    ui: &mut egui::Ui,
+    p: &Palette,
+    icons: &Icons,
+    buttons: &[crate::ui::skin::ToolButton],
+    look: &dyn Fn(&crate::ui::skin::ToolButton) -> ButtonLook,
+    toolbar: &mut super::toolbar::ToolbarUi,
+    panels: &mut Panels,
+    mic: &mut MicButton,
+    row: &Row,
+    action: &mut BarAction,
+) -> Vec<egui::Rect> {
     let ctx = ui.ctx().clone();
     let look = |button: &super::skin::ToolButton| {
         let mut resolved = look(button);
@@ -4249,14 +4292,30 @@ pub(crate) fn toolbar_row(
             let response = ui.interact(rect, tool_button_id(&b.command), egui::Sense::click_and_drag());
             reveal(ui, &b.command, rect);
             if row.editing || response.hovered() {
+                // The conversations' thumbnails may stand over the spacing
+                // (#3552): the glyph then goes to its end, above them.
+                let over = !row.bar.vertical()
+                    && ui
+                        .ctx()
+                        .data(|d| d.get_temp::<egui::Rect>(crate::ui::chat::thumbnails::strip_id()))
+                        .is_some_and(|strip| strip.intersects(rect));
+                let (painter, center) = if over {
+                    let layer = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("separator_glyph_over"));
+                    // (a layer that is no area: scaled with the bars)
+                    crate::ui::bar_scale::mark_local(ui.ctx(), layer);
+                    let painter = ui.ctx().layer_painter(layer).with_clip_rect(ui.clip_rect());
+                    (painter, egui::pos2(rect.right() - 6.0, rect.center().y))
+                } else {
+                    (ui.painter().clone(), rect.center())
+                };
                 super::widgets::paint_glyph(
-                    ui.painter(),
+                    &painter,
                     if row.bar.vertical() {
                         "separator-horizontal"
                     } else {
                         "separator-vertical"
                     },
-                    rect.center(),
+                    center,
                     10.0,
                     p.muted,
                 );
@@ -4771,9 +4830,27 @@ pub fn bottom_bar(
                 // the conversations' thumbnails beside the chat bar (#1134);
                 // the toolbar keeps a narrow button per command
                 let size = super::chat::thumbnails::BAR_SIZE;
-                let room = ui.available_width() - n * (MIN_BTN + 4.0) - 8.0;
+                // The chat as a block of the row, with "Scroll the thumbnails
+                // with arrows" on (#3552, #4026): the thumbnails
+                // never stand before the row, or the chat would move with
+                // every conversation (Firestorm's nearby chat bar keeps its
+                // place beside its chiclets: `chat_bar_layout_panel`,
+                // panel_toolbar_view.xml). They stand after the chat's
+                // block when the row leaves the chat where it is without them
+                // (`sizing::row_with_thumbnails`), else in the room the row
+                // leaves (`sizing::spare_beside_chat`,
+                // `sizing::room_beside_chat`), else at the top right.
+                let chat_block = sizing::chat_in_row(buttons, chat.thumbnails.scrolls());
+                // (beside a chat block they keep a gap and the islands'
+                // padding from the blocks around them)
+                let beside = if chat_block.is_some() { 4.0 + islands::PAD * 2.0 } else { 0.0 };
+                let room = ui.available_width() - n * (MIN_BTN + 4.0) - 8.0 - beside;
                 let thumbs = chat.thumbnails.bar_width(size, 0.0, room);
-                if thumbs > 0.0 {
+                let gaps: Vec<bool> = buttons
+                    .iter()
+                    .map(|button| super::toolbar::structure::is_separator(&button.command))
+                    .collect();
+                if thumbs > 0.0 && chat_block.is_none() {
                     let (rect, _) = ui.allocate_exact_size(Vec2::new(thumbs, size), egui::Sense::hover());
                     chat.thumbnails.reserve(rect, size, false, Some(ui.layer_id()));
                 }
@@ -4791,37 +4868,57 @@ pub fn bottom_bar(
                 } else {
                     32.0
                 };
-                let mut natural: Vec<f32> = buttons
+                let natural: Vec<f32> = buttons
                     .iter()
                     .map(|b| natural_width(ui.ctx(), b, style.mode, square, 16.0, square))
                     .collect();
-                // the place's name whole before stretch spaces share the rest
-                // (#5338), on this bar too
-                sizing::grow_navigation(ui.ctx(), buttons, &mut natural, remaining - 1.0, gap);
-                let widths = sizing::toolbar(ui.ctx(), buttons, &natural, style.sizing, labelled, remaining - 1.0, gap, MIN_BTN);
-                let mut widths: Vec<f32> = widths
-                    .into_iter()
-                    .zip(buttons)
-                    .map(|(w, button)| {
-                        if super::toolbar::structure::is_separator(&button.command)
-                            || super::toolbar::structure::is_divider(&button.command)
-                        {
-                            w
-                        } else {
-                            w.max(MIN_BTN)
-                        }
-                    })
-                    .collect();
-                let aligned = sizing::alignment(ui.ctx(), buttons, &mut widths, remaining - 1.0, gap, style);
-                let used = widths.iter().sum::<f32>() + gap * (n - 1.0);
-                let lead = aligned
-                    .unwrap_or_else(|| sizing::place(style.align, 0.0, remaining - 1.0, used))
-                    .max(0.0);
+                let ctx = ui.ctx().clone();
+                // laid out for a given room: the place's name grows whole
+                // before stretch spaces share the rest (#5338) within that
+                // same room, so a narrower layout beside the thumbnails
+                // never reuses a growth made for the full width
+                let layout = |room: f32| {
+                    let mut natural = natural.clone();
+                    sizing::grow_navigation(&ctx, buttons, &mut natural, room, gap);
+                    let widths = sizing::toolbar(&ctx, buttons, &natural, style.sizing, labelled, room, gap, MIN_BTN);
+                    let mut widths: Vec<f32> = widths
+                        .into_iter()
+                        .zip(buttons)
+                        .map(|(w, button)| {
+                            if super::toolbar::structure::is_separator(&button.command)
+                                || super::toolbar::structure::is_divider(&button.command)
+                            {
+                                w
+                            } else {
+                                w.max(MIN_BTN)
+                            }
+                        })
+                        .collect();
+                    let aligned = sizing::alignment(&ctx, buttons, &mut widths, room, gap, style);
+                    let used = widths.iter().sum::<f32>() + gap * (n - 1.0);
+                    let lead = aligned.unwrap_or_else(|| sizing::place(style.align, 0.0, room, used)).max(0.0);
+                    (widths, lead)
+                };
+                let (widths, lead) = match chat_block {
+                    Some((at, sep)) => sizing::row_with_thumbnails(
+                        layout,
+                        remaining - 1.0,
+                        gap,
+                        islands::PAD,
+                        at,
+                        sep,
+                        &gaps,
+                        |room| chat.thumbnails.bar_width(size, 0.0, room),
+                        |room| chat.thumbnails.lone_plus_n(size, 0.0, room),
+                        room,
+                    ),
+                    None => layout(remaining - 1.0),
+                };
                 let zone = egui::Rect::from_min_size(ui.cursor().min, Vec2::new(remaining.max(4.0), row_height));
                 let target = ui.interact(zone, egui::Id::unique("toolbar_background"), egui::Sense::click());
                 toolbar.context(&target, p, bar, style, None, toolbar_settings.locked);
                 let mut rects = Vec::new();
-                egui::ScrollArea::horizontal()
+                crate::ui::scroll_area::ScrollArea::horizontal()
                     .id_salt("toolbar_scroll")
                     .auto_shrink([false, false])
                     .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
@@ -4863,6 +4960,20 @@ pub fn bottom_bar(
                             rects = toolbar_row(ui, p, icons, buttons, look, toolbar, panels, mic, &row, &mut action);
                         });
                     });
+                if let Some((at, sep)) = chat_block.filter(|_| thumbs > 0.0) {
+                    let spans: Vec<(f32, f32)> = rects.iter().map(|rect| (rect.left(), rect.right())).collect();
+                    let spare = sizing::spare_beside_chat(&spans, &gaps, zone.left(), zone.right(), at, sep, gap, islands::PAD);
+                    let middle = rects.get(at).map_or(zone.center().y, |rect| rect.center().y);
+                    let strip = sizing::room_beside_chat(
+                        spare,
+                        |room| chat.thumbnails.bar_width(size, 0.0, room),
+                        |room| chat.thumbnails.lone_plus_n(size, 0.0, room),
+                    )
+                    .map(|(from, width)| egui::Rect::from_min_size(egui::pos2(from, middle - size / 2.0), Vec2::new(width, size)));
+                    if let Some(strip) = strip {
+                        chat.thumbnails.reserve(strip, size, false, Some(ui.layer_id()));
+                    }
+                }
                 toolbar.drop_bar(
                     &target,
                     bar,

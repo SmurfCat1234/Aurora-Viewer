@@ -1101,7 +1101,6 @@ import-suffix-games = Norma dos motores de jogo
 import-suffix-words = Sufixos descritivos
 import-show-payment = Mostrar os pagamentos de envio
 import-preview-weights = Pesos de pele
-import-preview-joints = Articulações
 import-preview-overrides = Posições das articulações importadas
 import-explode-hulls = Explodir os cascos
 import-local-free = Pré-visualização local gratuita
@@ -1350,7 +1349,6 @@ inventory-tile-small = Pequeno
 inventory-tile-medium = Médio
 inventory-tile-large = Grande
 inventory-folder-empty = A pasta está vazia.
-inventory-column-modified = Modificado
 inventory-pill-link = Ligação
 inventory-pill-protected = Bloqueado
 inventory-take-off = Tirar
@@ -3209,7 +3207,6 @@ ui-options-script-errors-to-channel = Dizê-los também num canal de chat
 ui-options-script-errors-to-channel-hint = Cada erro de script é também dito no canal abaixo, como «Objeto: erro», para um script que o escute. No máximo alguns por segundo.
 ui-options-script-errors-channel-hint = Qualquer canal, incluindo os negativos. 0 é o chat público: todos os que estão perto ouvem-nos.
 ui-options-compact-automated-chat = Compactar as mensagens que não vêm de uma pessoa
-ui-options-compact-automated-chat-hint = O que os objetos e os scripts dizem, e os avisos do viewer, ocupam uma pequena linha com um ícone do seu tipo; só as mensagens das pessoas mantêm o tamanho completo. Deixam de contar como não lidas e de o alertar (som de palavra-chave, intermitência, notificação do sistema): só as mensagens das pessoas o fazem.
 ui-options-compact-im-system-lines = Compactar também as linhas de sistema das conversas
 ui-options-compact-im-system-lines-hint = As linhas do viewer numa conversa (uma chamada iniciada ou terminada, uma resposta automática enviada) ocupam a mesma pequena linha, com o seu ícone.
 ui-options-blocked-chat = Chat de residentes bloqueados
@@ -3661,17 +3658,7 @@ ui-options-toast-friends-seconds-hint = Durante quanto tempo as notificações p
 ui-options-toast-friends-seconds-aurora = Para as notificações pop-up do Legacy Viewer (Preferências › Aurora › Notificações): o centro de notificações do Aurora mantém a sua própria duração
 ui-options-toast-gap = Espaço entre notificações pop-up
 ui-options-toast-gap-hint = O espaço entre duas notificações pop-up empilhadas e os cartões de notificação
-ui-options-friend-request-prompt = Ofertas de amizade no meio do ecrã
-ui-options-friend-request-prompt-hint = Um cartão grande com a imagem do residente em vez de uma notificação pop-up; Mais tarde deixa a oferta sob o sino
-ui-friend-prompt-wants = quer ser seu amigo
-ui-friend-prompt-note = Poderão ver o estado online um do outro.
 ui-friend-prompt-later = Mais tarde
-ui-friend-prompt-later-hint = Manter a oferta sob o sino e responder mais tarde
-ui-friend-prompt-more =
-    { $count ->
-        [one] Está à espera mais uma oferta de amizade
-       *[other] Estão à espera mais { $count } ofertas de amizade
-    }
 ui-options-region-message-prompt = Mensagens de região no meio do ecrã
 ui-options-region-message-prompt-hint = Um cartão que fecha com OK em vez de uma notificação pop-up; a mensagem continua a ser escrita no chat local
 ui-region-message-prompt-sent = enviou uma mensagem à região
@@ -4015,7 +4002,6 @@ demo-aurora-viewer-developer = Programador do Aurora Viewer.
 common-water = Água
 world-inventory-preview-water-haze-density-refraction-wave-scale-normal-texture = { "Água\u000A\u000ADensidade da neblina: " }{ $value0 }{ "\u000ARefração: " }{ $value1 }{ "\u000AEscala das ondas: " }{ $value2 }{ "\u000ATextura normal: " }{ $value3 }
 demo-env-turquoise-water = Água turquesa
-ui-notifications-clear-notifications-that-are-not-awaiting-a-response = Limpar as notificações que não aguardam resposta
 common-clear = Limpar
 ui-places-clear-teleport-history = Limpar o histórico de teleportes
 ui-places-history-time-zone = Fuso horário
@@ -4793,7 +4779,6 @@ media-plugins-page-waiting = A transferir os plugins multimédia: { $percent } %
 media-plugins-page-failed = Ainda não foi possível transferir os plugins multimédia (Preferências › Som e voz › Multimédia)
 media-plugins-page-offer = As páginas web e a multimédia precisam do suporte web e multimédia do Aurora (cerca de { $size } MB).
 media-plugins-consent-title = Transferir o suporte web e multimédia?
-media-plugins-consent = As páginas web (perfis, pesquisa, navegador web) e a multimédia nos objetos precisam do suporte web e multimédia do Aurora: cerca de { $size } MB, transferidos uma vez a partir do GitHub e guardados neste computador.
 media-plugins-consent-later = Agora não
 media-plugins-consent-later-hint = Pode transferi-lo mais tarde em Preferências › Som e voz › Multimédia, ou onde uma página web ou multimédia seria mostrada.
 common-inventory = Inventário
@@ -4871,7 +4856,6 @@ build-ui-contents-opening-items-inside-an-object-is-not-available-yet = Ainda n�
 ui-profile-this-user-has-no-picks = Este utilizador não tem destaques
 ui-profile-this-user-has-no-classified-listings = Este utilizador não tem anúncios classificados
 ui-inventory-controls-library = Biblioteca
-ui-options-camera-the-camera-can-move-beyond-the-draw-distance-below = A câmara pode mover-se para lá da distância de visão, abaixo do solo e mais perto dos objetos
 ui-options-camera-after-a-teleport-in-the-region-the-camera-returns = Após um teleporte dentro da região, a câmara volta para trás do seu avatar. Desativado, fica onde está.
 ui-options-camera-the-camera-follows-your-avatar-with-a-slight-lag = A câmara segue o seu avatar com atraso: valores mais altos movem-na de forma mais suave e lenta (1 por predefinição, 0 = nenhum)
 ui-options-camera-the-camera-follows-the-object-it-is-focused-on = A câmara segue o objeto em que está focada quando ele se move
@@ -6295,7 +6279,6 @@ ui-options-private-edit-beam = Ocultar feixe de edição
 ui-options-private-edit-beam-help = Oculta completamente o feixe ao editar ou agarrar objetos, tanto no seu ecrã como para os outros. Não altera as indicações do alvo nem os feixes ao dar ou largar objetos.
 ui-options-private-look-at-help = Os outros veem-no a olhar em frente em vez de para onde olha
 ui-options-private-local-look-at = Não enviar nenhum alvo, nem sequer para mim
-ui-options-private-local-look-at-help = A cabeça e os olhos do seu avatar olham em frente em vez de para o que olha, também na sua própria vista. Com a definição acima, nada é enviado
 ui-options-limit-look-at-distance = Limitar a distância à cabeça
 ui-options-head-follows-mouse = A cabeça segue o rato
 ui-options-head-vertical-range = Amplitude vertical
@@ -6431,7 +6414,6 @@ camera-preset-lens-tip = Distância focal, abertura e foco, exposição, inclina
 camera-preset-looks = Filtros
 camera-preset-looks-tip = Os filtros da fotografia e as respetivas definições
 camera-preset-light = Luz
-camera-preset-light-tip = O ambiente que escolheu (céu, água, ciclo diurno, iluminação pessoal) e a hora do dia
 camera-preset-save = Guardar a predefinição
 camera-preset-replace = Substituir a predefinição
 camera-preset-delete = Eliminar a predefinição
@@ -6608,7 +6590,6 @@ ui-options-network = Rede
 ui-options-maximum-bandwidth = Largura de banda máxima
 ui-options-maximum-bandwidth-hint = O que os simuladores podem enviar. Os objetos, os avatares e o que vestem chegam mais depressa com mais; é pedido menos automaticamente enquanto se perdem pacotes.
 ui-options-download-connections = Ligações de transferência
-ui-options-download-connections-hint = Quantas texturas e malhas são transferidas ao mesmo tempo. «Automático» segue a ligação; «Limitado» ajuda quando a rede cai enquanto uma região carrega. Com um adaptador de rede conhecido por perder a ligação com muitas transferências, ficam sempre limitadas. Aplica-se no próximo arranque.
 ui-options-download-connections-detected = Neste computador, as transferências ficam limitadas: foi encontrado { $adapter }.
 ui-options-download-connections-blocked = Não disponível neste computador: { $adapter } perde a ligação quando demasiadas transferências decorrem ao mesmo tempo.
 ui-options-download-connections-automatic = Automático
@@ -6670,10 +6651,6 @@ appearance-xml-export-failed = Não foi possível guardar o ficheiro de aparênc
 appearance-xml-export-refused = A exportação requer direitos de modificação sobre este item.
 appearance-xml-export-mine = Exportar o XML da minha aparência…
 appearance-xml-saved = Aparência guardada em { $file }.
-appearance-xml-left-out = { $count ->
-    [one] 1 item vestido foi deixado de fora: a exportação requer direitos de modificação sobre ele.
-   *[other] { $count } itens vestidos foram deixados de fora: a exportação requer direitos de modificação sobre eles.
-    }
 common-unmute = Reativar o som
 ui-options-restore-default-shortcuts = Restaurar os atalhos predefinidos
 ui-options-restore-the-local-environment-selected-sky-water-and-day = Restaurar o ambiente local (céu, água e ciclo diurno selecionados) no próximo início de sessão
@@ -7537,7 +7514,6 @@ login-photo-quality-off = O Aurora fechou inesperadamente da última vez, quando
 login-photo-quality-off-ok = OK
 login-photo-quality-off-back-on = Voltar a ativar
 login-camera-limits-title = Os limites da câmara estão de novo ativos
-login-camera-limits = Como no Legacy Viewer, a câmara volta a ficar dentro da distância de visão e para diante das paredes e dos objetos. Para voltar a desativar isto: Preferências › Câmara › Comportamento, «Câmara sem restrições» e «Desativar as colisões da câmara».
 login-camera-limits-ok = OK
 login-camera-limits-preferences = Preferências da câmara
 common-teleport-2 = Teleporte
@@ -7895,7 +7871,6 @@ photo-section-resolution = Resolução
 photo-section-destination = Destino
 photo-section-in-image = Na imagem
 photo-section-camera = Câmara
-photo-section-file = Ficheiro e pasta
 photo-aspect-window = Janela
 photo-resolution-window = Janela
 photo-resolution-custom = Personalizado
@@ -8374,7 +8349,6 @@ photo-vf-help-adjust = Ajuste sem desviar o olhar
 photo-vf-help-wheel = Roda
 photo-vf-help-wheel-text = O zoom da câmara, como fora do visor (Ctrl ou Shift sozinhos mantêm as suas alturas de câmara)
 photo-vf-help-alt-shift-wheel = Alt + Shift + roda
-photo-vf-help-alt-shift-wheel-text = Abertura (f/1,4 a f/22)
 photo-vf-help-alt-wheel = Alt + roda
 photo-vf-help-alt-wheel-text = O valor sublinhado da barra inferior (de início, a distância focal). Um clique num valor sublinha-o, arrastá-lo ou usar a roda sobre ele altera-o; a distância passa para focagem manual
 photo-vf-help-alt-ctrl-wheel = Alt + Ctrl + roda
@@ -11209,8 +11183,6 @@ search-aurora-remind = Lembrar-me
 ui-context-do-not-show-again = Não mostrar novamente
 ui-options-confirm-teleports = Confirmar os teleportes
 ui-options-ask-before-teleporting-to-a-landmark-a-history-entry = Perguntar antes de teleportar para uma landmark, uma entrada do histórico ou uma ligação de teleporte
-ui-options-confirm-inventory-delete = Confirmar a eliminação de itens do inventário
-ui-options-confirm-inventory-delete-help = Perguntar antes de mover itens para o Lixo. As eliminações definitivas a partir do Lixo perguntam sempre.
 ui-options-warn-hypergrid-suitcase = Avisar sobre itens vestidos deixados para trás
 ui-options-warn-hypergrid-suitcase-help = Antes de um teleporte Hypergrid, indicar os itens vestidos que não estão em A minha mala: o outro grid não os consegue carregar
 ui-hypergrid-suitcase-title = Parte do que veste fica aqui
@@ -14089,10 +14061,7 @@ blender-live-title = LiveMesh
 blender-live-invalid-source = Identificador de objeto em direto inválido ou duplicado.
 blender-live-connection = Ligação
 blender-live-objects = Objetos
-blender-live-plugins = Plugins
-blender-shape-send = Adicionar um esqueleto com a minha forma
 import-preview-bend = Testar a dobra (°)
-blender-shape-apply = Aplicar a minha forma ao esqueleto selecionado
 blender-shape-missing = A forma vestida e as suas permissões de inventário têm de ser carregadas primeiro.
 blender-shape-no-modify = Esta forma não pode ser modificada no Second Life. O envio não está disponível.
 blender-shape-sending = A enviar a forma…
@@ -14100,9 +14069,7 @@ blender-shape-changed = A forma vestida ou a sua permissão Modificar mudou. Env
 blender-shape-failed = O envio da forma falhou: { $error }
 blender-shape-invalid = Esta forma não contém uma definição de avatar válida e utilizável.
 blender-shape-too-large = Esta forma excede o limite de envio de 8 MiB.
-blender-live-bundled-version = Aurora LiveMesh { $version }
 blender-live-detect = Procurar o Blender
-blender-live-choose-blender = Instalar no Blender…
 blender-live-choose-executable = Escolha o executável do Blender para instalar o plug-in
 blender-live-choosing = A escolher o executável do Blender…
 blender-live-checking = A verificar o Blender selecionado…
@@ -14127,7 +14094,6 @@ blender-live-invalid-executable = Escolha o executável do Blender (blender.exe 
 blender-live-installer-timeout = O Blender não terminou a tempo. Repita a operação. Os ficheiros anteriores são salvaguardados durante a instalação.
 blender-live-installer-no-report = O Blender não conseguiu concluir esta operação. Verifique se este executável arranca normalmente e tente novamente.
 blender-live-empty = Nenhum objeto nesta pré-visualização.
-blender-live-visible = Mostrar este objeto no meu avatar
 blender-live-upload = Importar
 blender-live-restore = Restaurar objetos removidos
 blender-live-upload-frozen = Captura LiveMesh. As edições em direto seguintes não alteram este rascunho. Use Importar novamente para uma nova captura.
@@ -14154,7 +14120,6 @@ blender-live-invalid-color = Superfície vazia ou cor de material inválida.
 blender-live-invalid-weights = Vértice sem peso, normal inválida ou índice de articulação inválido.
 blender-live-invalid-revision = As revisões têm de aumentar dentro de uma ligação.
 blender-live-port = Porta
-blender-live-addon-outdated = O plug-in do Blender está desatualizado e não consegue ligar-se. Atualize-o no separador Plugins e reinicie o Blender.
 blender-live-stopped = Pré-visualização desativada
 blender-live-start = Ativar a pré-visualização
 blender-live-stop = Parar e remover
@@ -14167,7 +14132,6 @@ blender-live-counts =
         [one] { $triangles } triângulo
        *[other] { $triangles } triângulos
     }
-blender-live-revision = Revisão { $revision }
 blender-live-error = Pré-visualização: { $error }
 blender-live-no-avatar = O seu avatar ainda não está disponível. Envie novamente depois de ele aparecer.
 blender-live-instructions = No Blender, instale o Aurora LiveMesh, selecione as suas malhas e abra Sidebar › Aurora › Connect to Aurora.
@@ -14231,17 +14195,6 @@ blender-live-invalid-link = Parentesco de objeto em direto inválido.
 blender-object-root = { $name } (raiz)
 blender-object-child = { $name } — vinculado a { $root }
 blender-object-child-frame = Posição e rotação em relação à raiz: { $root }
-blender-live-linkset-counts =
-    { $objects ->
-        [one] { $objects } objeto
-       *[other] { $objects } objetos
-    } · { $prims ->
-        [one] { $prims } prim
-       *[other] { $prims } prims
-    } · { $triangles ->
-        [one] { $triangles } triângulo
-       *[other] { $triangles } triângulos
-    }
 blender-object-linkset = { $name } — raiz #1 · { $prims } prims
 blender-object-linked-prim = #{ $number } · { $name }
 inventory-bulk-permissions = Permissões em massa

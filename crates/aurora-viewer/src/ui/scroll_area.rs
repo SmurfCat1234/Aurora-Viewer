@@ -1,3 +1,27 @@
+// `ScrollArea::show_rows` is adapted from egui's own (`containers/scroll_area.rs`,
+// egui 0.37), MIT OR Apache-2.0, used here under MIT
+// (https://github.com/emilk/egui):
+//
+// Copyright (c) 2018-2021 Emil Ernerfeldt
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
 //! Aurora's scroll area: egui's `ScrollArea`, with the scroll bars of
 //! Preferences › Accessibility › Scrolling (`crate::scroll_bars`) drawn and
 //! driven here, on stock egui.
@@ -54,6 +78,8 @@ const AUTOSCROLL_DEAD_ZONE: f32 = 10.0;
 /// How far past its target the offset is set, for the explicit scroll of
 /// the same pass to bring it back (see the module comment).
 const NUDGE: f32 = 0.01;
+/// A scroll past any end, which egui clamps to the end of the content.
+const PAST_THE_END: f32 = 1.0e6;
 
 /// The scroll bars of a context, set by `install` from the theme.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -124,6 +150,11 @@ impl ScrollArea {
         self
     }
 
+    pub fn min_scrolled_width(mut self, min_scrolled_width: f32) -> Self {
+        self.inner = self.inner.min_scrolled_width(min_scrolled_width);
+        self
+    }
+
     pub fn min_scrolled_height(mut self, min_scrolled_height: f32) -> Self {
         self.inner = self.inner.min_scrolled_height(min_scrolled_height);
         self
@@ -181,20 +212,12 @@ impl ScrollArea {
     }
 
     pub fn show<R>(self, ui: &mut Ui, add_contents: impl FnOnce(&mut Ui) -> R) -> ScrollAreaOutput<R> {
-        let (inner, prepared) = self.prepare(ui);
-        let Some(prepared) = prepared else {
-            return inner.show(ui, add_contents);
-        };
-        let out = inner.show(ui, |ui| {
-            prepared.enter(ui);
-            let inner = add_contents(ui);
-            prepared.leave(ui);
-            inner
-        });
-        prepared.finish(ui, &out);
-        out
+        self.show_viewport(ui, |ui, _| add_contents(ui))
     }
 
+    /// Only the rows in view are drawn. Adapted from egui 0.37's
+    /// `ScrollArea::show_rows` (notice at the top of this file), which does
+    /// not say how wide the view is (`fit_view`).
     pub fn show_rows<R>(
         self,
         ui: &mut Ui,
@@ -202,27 +225,40 @@ impl ScrollArea {
         total_rows: usize,
         add_contents: impl FnOnce(&mut Ui, Range<usize>) -> R,
     ) -> ScrollAreaOutput<R> {
-        let (inner, prepared) = self.prepare(ui);
-        let Some(prepared) = prepared else {
-            return inner.show_rows(ui, row_height_sans_spacing, total_rows, add_contents);
-        };
-        let out = inner.show_rows(ui, row_height_sans_spacing, total_rows, |ui, rows| {
-            prepared.enter(ui);
-            let inner = add_contents(ui, rows);
-            prepared.leave(ui);
-            inner
-        });
-        prepared.finish(ui, &out);
-        out
+        let gap = ui.spacing().item_spacing.y;
+        let step = row_height_sans_spacing + gap;
+        self.show_viewport(ui, |ui, viewport| {
+            ui.set_height((step * total_rows as f32 - gap).max(0.0));
+            let mut first = (viewport.min.y / step).floor() as usize;
+            let mut end = (viewport.max.y / step).ceil() as usize + 1;
+            if end > total_rows {
+                // past the end (the list got shorter): the last rows
+                first = total_rows.saturating_sub(end.saturating_sub(first));
+                end = total_rows;
+            }
+            let top = ui.max_rect().top();
+            let rows = Rect::from_x_y_ranges(ui.max_rect().x_range(), top + first as f32 * step..=top + end as f32 * step);
+            ui.scope_builder(egui::UiBuilder::new().max_rect(rows), |ui| {
+                // (a row keeps its id while the list scrolls)
+                ui.skip_ahead_auto_ids(first);
+                add_contents(ui, first..end)
+            })
+            .inner
+        })
     }
 
     pub fn show_viewport<R>(self, ui: &mut Ui, add_contents: impl FnOnce(&mut Ui, Rect) -> R) -> ScrollAreaOutput<R> {
+        let enabled = self.enabled;
         let (inner, prepared) = self.prepare(ui);
         let Some(prepared) = prepared else {
-            return inner.show_viewport(ui, add_contents);
+            return inner.show_viewport(ui, |ui, viewport| {
+                fit_view(ui, viewport.size(), enabled);
+                add_contents(ui, viewport)
+            });
         };
         let out = inner.show_viewport(ui, |ui, viewport| {
             prepared.enter(ui);
+            fit_view(ui, viewport.size(), enabled);
             let inner = add_contents(ui, viewport);
             prepared.leave(ui);
             inner
@@ -265,6 +301,7 @@ impl ScrollArea {
         }
         let targets = bar.drive(ui, id, &config, offset, interactive);
         let mut nudge = Vec2::ZERO;
+        let mut to_end = [false; 2];
         for d in 0..2 {
             let Some(target) = targets[d] else { continue };
             if !self.enabled[d] || target == offset[d] || caller_moves[d] {
@@ -272,10 +309,14 @@ impl ScrollArea {
             }
             nudge[d] = NUDGE;
             // at an end, past it: egui clamps the offset to the end exactly,
-            // which is what it compares to keep a list stuck to its bottom
+            // which is what it compares to keep a list stuck to its bottom.
+            // The end is laid out where it was; the scroll after the content
+            // carries the offset past the end the content has now (a row that
+            // arrived this pass), so a list that follows its end goes on
             let max = bar.axes[d].geom.map_or(f32::INFINITY, |g| g.max_offset);
             let set = if target >= max - 0.5 {
-                max + 1.0
+                to_end[d] = true;
+                max
             } else if target <= 0.5 {
                 -1.0
             } else {
@@ -311,6 +352,7 @@ impl ScrollArea {
             config,
             saved,
             nudge,
+            to_end,
             enabled: self.enabled,
             interactive,
         };
@@ -318,35 +360,25 @@ impl ScrollArea {
     }
 }
 
-/// The offset part of the builder, for helpers that take egui's
-/// `ScrollArea` or this one while some windows still use egui's.
-pub trait Offsets: Sized {
-    fn animated(self, animated: bool) -> Self;
-    fn vertical_scroll_offset(self, offset: f32) -> Self;
-    fn horizontal_scroll_offset(self, offset: f32) -> Self;
-}
-
-impl Offsets for ScrollArea {
-    fn animated(self, animated: bool) -> Self {
-        ScrollArea::animated(self, animated)
+/// Keep the content's room within the view on an axis that does not scroll.
+///
+/// egui rounds both sides of that room to whole pixels, each on its own: at
+/// an interface scale where the window's margins are not whole pixels, it
+/// comes out up to a pixel wider than the view. Content that fills it (a
+/// wrapped script) then widens the area, and with it the window. While an
+/// edge of a window is dragged, `widgets::resize` takes a window wider than
+/// asked for one that reached its least width, and `Floater::show` puts it
+/// back on whole pixels: the next pass was again too wide, and the window
+/// grew for as long as the edge was held (#7113).
+fn fit_view(ui: &mut Ui, view: Vec2, enabled: Vec2b) {
+    // (below zero in a room narrower than the bar's strip)
+    let view = view.max(Vec2::ZERO);
+    let room = ui.max_rect().size();
+    if !enabled.x && room.x > view.x {
+        ui.set_max_width(view.x);
     }
-    fn vertical_scroll_offset(self, offset: f32) -> Self {
-        ScrollArea::vertical_scroll_offset(self, offset)
-    }
-    fn horizontal_scroll_offset(self, offset: f32) -> Self {
-        ScrollArea::horizontal_scroll_offset(self, offset)
-    }
-}
-
-impl Offsets for egui::ScrollArea {
-    fn animated(self, animated: bool) -> Self {
-        egui::ScrollArea::animated(self, animated)
-    }
-    fn vertical_scroll_offset(self, offset: f32) -> Self {
-        egui::ScrollArea::vertical_scroll_offset(self, offset)
-    }
-    fn horizontal_scroll_offset(self, offset: f32) -> Self {
-        egui::ScrollArea::horizontal_scroll_offset(self, offset)
+    if !enabled.y && room.y > view.y {
+        ui.set_max_height(view.y);
     }
 }
 
@@ -357,6 +389,8 @@ struct Prepared {
     /// The outer `Ui`'s style before egui's bar was hidden.
     saved: std::sync::Arc<egui::Style>,
     nudge: Vec2,
+    /// The move goes to the end of that axis.
+    to_end: [bool; 2],
     enabled: Vec2b,
     interactive: bool,
 }
@@ -370,7 +404,28 @@ impl Prepared {
     /// After the content, so that no area nested in it takes the scroll.
     fn leave(&self, ui: &Ui) {
         if self.nudge != Vec2::ZERO {
-            ui.scroll_with_delta_animation(self.nudge, egui::style::ScrollAnimation::none());
+            // (egui takes the delta from the offset, then clamps it to the
+            // content of this pass)
+            let delta = Vec2::new(
+                if self.to_end[0] { -PAST_THE_END } else { self.nudge.x },
+                if self.to_end[1] { -PAST_THE_END } else { self.nudge.y },
+            );
+            ui.scroll_with_delta_animation(delta, egui::style::ScrollAnimation::none());
+        }
+        // a reveal the content asked for this pass (a section or a row
+        // brought into view): a page glide gives way to it, instead of
+        // carrying on from where the reveal lands
+        let ctx = ui.ctx();
+        let reveal = ctx.viewport(|vp| vp.this_pass.scroll_target.clone().map(|t| t.is_some()));
+        if (0..2).any(|d| reveal[d] && self.enabled[d]) {
+            let mut bar = ctx.data(|d| d.get_temp::<Bar>(bar_key(self.id))).unwrap_or_default();
+            for d in 0..2 {
+                if reveal[d] && self.enabled[d] {
+                    bar.axes[d].glide = None;
+                    bar.axes[d].expect = None;
+                }
+            }
+            ctx.data_mut(|d| d.insert_temp(bar_key(self.id), bar));
         }
     }
 
@@ -511,6 +566,8 @@ struct Glide {
     to: f32,
     start: f64,
     end: f64,
+    /// It goes to the end: the end of the content as it grows.
+    to_end: bool,
 }
 
 /// The handle's span along the track for `offset`, out of a scroll range of
@@ -583,6 +640,7 @@ impl Bar {
                         to,
                         start: now,
                         end: now + f64::from(duration),
+                        to_end: to >= geom.max_offset - 0.5,
                     });
                 } else {
                     axis.glide = None;
@@ -692,6 +750,11 @@ impl Bar {
                         targets[d] = Some(target);
                     }
                 }
+            }
+            if let Some(glide) = &mut axis.glide
+                && glide.to_end
+            {
+                glide.to = geom.max_offset;
             }
             if let Some(glide) = axis.glide {
                 let t = if glide.end > glide.start {
@@ -965,8 +1028,11 @@ pub fn stop_autoscroll(ctx: &egui::Context) {
 fn autoscroll_velocity(ui: &Ui, id: Id, bar: &Bar) -> Option<Vec2> {
     let ctx = ui.ctx();
     let pass = ctx.cumulative_pass_nr_for(egui::ViewportId::ROOT);
+    // (as in `stop_autoscroll`: a second read while another thread waits to
+    // write never returns)
+    let key = autoscroll_key(ctx.viewport_id());
     let run = ctx
-        .data(|d| d.get_temp::<Autoscroll>(autoscroll_key(ctx.viewport_id())))
+        .data(|d| d.get_temp::<Autoscroll>(key))
         .filter(|a| !a.ended_by_input)
         .and_then(|a| a.run)
         .filter(|r| r.area == id && r.seen + 1 >= pass)?;
