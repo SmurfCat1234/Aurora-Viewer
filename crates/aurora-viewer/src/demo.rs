@@ -1696,7 +1696,7 @@ pub fn gifs_scenario() -> Option<Gifs> {
 }
 
 /// AURORA_DEMO_PASTE: pictures pasted with Ctrl+V (`paste_media.rs`), in a
-/// conversation's field or with nothing taking the keys.
+/// conversation's field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Paste {
     /// `1` / `chat`: three pasted into the friend's conversation, waiting
@@ -1708,8 +1708,6 @@ pub enum Paste {
     Send,
     /// `nohost`: no host chosen: the row says so, Send keeps the draft.
     NoHost,
-    /// `import`: pasted with nothing taking the keys: the import window.
-    Import,
     /// `net`: in the friend's conversation, with the real hosts and keys of
     /// Preferences (nothing answered here).
     Net,
@@ -1722,7 +1720,6 @@ pub fn paste_scenario() -> Option<Paste> {
         "nearby" => Some(Paste::Nearby),
         "send" => Some(Paste::Send),
         "nohost" => Some(Paste::NoHost),
-        "import" => Some(Paste::Import),
         "net" => Some(Paste::Net),
         other => {
             log::warn!("AURORA_DEMO_PASTE={other}: unknown");
@@ -1750,13 +1747,11 @@ impl Paste {
         self != Paste::Net
     }
 
-    /// The field that has the keys, if any: none (the nearby chat) or the
-    /// friend's conversation.
-    pub fn conversation(self) -> Option<Option<uuid::Uuid>> {
+    /// The conversation whose field has the keys: none for the nearby chat.
+    pub fn conversation(self) -> Option<uuid::Uuid> {
         match self {
-            Paste::Import => None,
-            Paste::Nearby => Some(None),
-            _ => Some(Some(DEMO_FRIEND)),
+            Paste::Nearby => None,
+            _ => Some(DEMO_FRIEND),
         }
     }
 }

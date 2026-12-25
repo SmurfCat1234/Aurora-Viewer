@@ -334,9 +334,7 @@ fn webm(b: &[u8]) -> Option<Vec<u8>> {
         if unknown {
             return None;
         }
-        let end = data
-            .checked_add(usize::try_from(size).ok()?)
-            .filter(|&e| e <= b.len())?;
+        let end = data.checked_add(usize::try_from(size).ok()?).filter(|&e| e <= b.len())?;
         match id {
             // Tags, Attachments, Chapters, Title, DateUTC, a track's Name,
             // the file names of linked segments, Void

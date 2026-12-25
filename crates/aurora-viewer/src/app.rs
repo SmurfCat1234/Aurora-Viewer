@@ -4093,7 +4093,7 @@ impl App {
             return;
         };
         match self.frame_count {
-            640 if mode.conversation().is_some() => self.chat_ui.conv_focus_request = true,
+            640 => self.chat_ui.conv_focus_request = true,
             650 => crate::paste_media::inject(&self.egui_ctx, crate::demo::paste_items()),
             700 if mode == crate::demo::Paste::Send => raw.events.push(egui::Event::Key {
                 key: egui::Key::Enter,
@@ -16091,13 +16091,8 @@ impl App {
         ui::chat::previews::clipboard_update(&ctx, &mut full.platform_output);
         self.inventory_ui.clipboard_output(&full.platform_output.commands);
         self.thumbnail_clipboard_output(&full.platform_output.commands, || gfx.egui_state.clipboard_text());
-        // a paste of pictures no conversation's field took (`paste_media.rs`):
-        // the import window's when nothing had the keys, else dropped
-        let keys_taken = ctx.memory(|m| m.focused().is_some());
-        let pasted = crate::paste_media::end_pass(&ctx, keys_taken);
-        if !pasted.is_empty() {
-            self.import_pasted(&ctx, pasted);
-        }
+        // a paste of pictures no conversation's field took is dropped
+        drop(crate::paste_media::take(&ctx));
         // AURORA_DEMO_INVENTORY=ime, AURORA_DEMO_CHAT_INPUT=os-ime: what the
         // viewer asks of the system's input method (scripts/test-ime-linux.py).
         // A drop of the composition lasts one frame: every one is counted, and
@@ -27047,11 +27042,9 @@ impl ApplicationHandler for App {
                 self.panels.people = false;
                 self.panels.inventory = false;
                 self.panels.perf = false;
-                if let Some(conversation) = mode.conversation() {
-                    self.panels.chat = true;
-                    self.chat_ui.selected = conversation;
-                    ui::widgets::place_floater(&self.egui_ctx, "conversations", egui::pos2(460.0, 230.0), egui::vec2(700.0, 560.0));
-                }
+                self.panels.chat = true;
+                self.chat_ui.selected = mode.conversation();
+                ui::widgets::place_floater(&self.egui_ctx, "conversations", egui::pos2(460.0, 230.0), egui::vec2(700.0, 560.0));
             }
             // AURORA_DEMO_OBJECT_CHAT=<style>|lines[:on]: the nearby chat in
             // the Conversations window of that style, or the lines above the

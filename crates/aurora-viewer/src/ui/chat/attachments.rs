@@ -830,7 +830,10 @@ mod tests {
         let (old, new) = (Uuid::from_u128(1), Uuid::from_u128(2));
         a.add(&ctx, Some(old), vec![pixels()]);
         settle(&mut a, &ctx);
-        let im = ConvAction::Im { to: old, text: String::new() };
+        let im = ConvAction::Im {
+            to: old,
+            text: String::new(),
+        };
         assert!(matches!(a.send(&ctx, Some(old), Some(im)), Sent::Held));
         a.rekey(old, new);
         let sent = a.poll(&ctx);

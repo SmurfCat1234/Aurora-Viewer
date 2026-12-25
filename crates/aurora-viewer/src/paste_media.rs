@@ -8,12 +8,9 @@
 //! animated GIF, a WebP or a video keeps its own bytes; pixels alone lose
 //! every frame but the first.
 //!
-//! Who takes them, in order:
-//! * the field of a conversation that has the keyboard: its attachments
-//!   (`ui/chat/attachments.rs`), shared as links;
-//! * else, with no field and no window taking the keys, the import
-//!   window, as textures to upload (`app/imports.rs`);
-//! * else nothing: a paste into another field stays that field's.
+//! The field of a conversation that has the keyboard takes them as its
+//! attachments (`ui/chat/attachments.rs`), shared as links. Otherwise they
+//! are dropped at the end of the pass, so that they never land later.
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -28,7 +25,7 @@ pub const MAX_FILE_BYTES: u64 = 200 * 1024 * 1024;
 pub enum Item {
     /// Pixels: a picture without a file.
     Pixels(Arc<egui::ColorImage>),
-    /// A file copied in a file manager, of a type some host or the importer
+    /// A file copied in a file manager, of a type some host
     /// takes (by its name here; by its bytes once read).
     File(PathBuf),
 }
@@ -127,15 +124,6 @@ pub fn take(ctx: &egui::Context) -> Vec<Item> {
     ctx.data_mut(|d| d.remove_temp::<Pasted>(id())).map(|p| p.items).unwrap_or_default()
 }
 
-/// After the pass that followed the key: what no one took, for the
-/// importer when nothing had the keyboard; dropped either way, so that it
-/// never lands later somewhere else. (The keys are read between passes:
-/// the pass that follows a paste is its only chance.)
-pub fn end_pass(ctx: &egui::Context, keyboard_taken: bool) -> Vec<Item> {
-    let items = take(ctx);
-    if keyboard_taken { Vec::new() } else { items }
-}
-
 /// A paste as if made with the key: the demo's scenario and the tests.
 pub fn inject(ctx: &egui::Context, items: Vec<Item>) {
     ctx.data_mut(|d| d.insert_temp(id(), Pasted { items }));
@@ -164,13 +152,5 @@ mod tests {
         assert_eq!(take(&ctx).len(), 1);
         assert!(!waiting(&ctx));
         assert!(take(&ctx).is_empty());
-        // nobody took it: the importer gets it when nothing had the keys
-        inject(&ctx, vec![Item::Pixels(image.clone())]);
-        assert_eq!(end_pass(&ctx, false).len(), 1);
-        assert!(!waiting(&ctx));
-        // another field had the keyboard: dropped
-        inject(&ctx, vec![Item::Pixels(image)]);
-        assert!(end_pass(&ctx, true).is_empty());
-        assert!(!waiting(&ctx));
     }
 }

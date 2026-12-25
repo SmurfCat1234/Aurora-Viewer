@@ -121,7 +121,20 @@ pub struct Format {
 fn is_video_brand(brand: &[u8]) -> bool {
     matches!(
         brand,
-        b"isom" | b"iso2" | b"iso4" | b"iso5" | b"iso6" | b"mp41" | b"mp42" | b"mp71" | b"avc1" | b"dash" | b"M4V " | b"qt  " | b"mmp4" | b"MSNV"
+        b"isom"
+            | b"iso2"
+            | b"iso4"
+            | b"iso5"
+            | b"iso6"
+            | b"mp41"
+            | b"mp42"
+            | b"mp71"
+            | b"avc1"
+            | b"dash"
+            | b"M4V "
+            | b"qt  "
+            | b"mmp4"
+            | b"MSNV"
     ) || brand.starts_with(b"3gp")
 }
 

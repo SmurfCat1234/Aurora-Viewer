@@ -205,7 +205,10 @@ fn a_webm_has_its_tags_title_and_date_voided() {
         file,
         ebml(&[0x10, 0x43, 0xA7, 0x70], SECRET),
         ebml(&[0xEC], SECRET),
-        ebml(&[0x16, 0x54, 0xAE, 0x6B], &ebml(&[0xAE], &[ebml(&[0x83], &[1]), ebml(&[0x53, 0x6E], SECRET)].concat())),
+        ebml(
+            &[0x16, 0x54, 0xAE, 0x6B],
+            &ebml(&[0xAE], &[ebml(&[0x83], &[1]), ebml(&[0x53, 0x6E], SECRET)].concat()),
+        ),
     ]
     .concat();
     let subtitles = [file.clone(), ebml(&[0x83], &[0x11])].concat();
