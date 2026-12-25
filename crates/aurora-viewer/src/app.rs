@@ -5653,10 +5653,13 @@ impl App {
                 self.restore_local_environment();
             }
             NetEvent::TeleportLocal { .. } => {
+                // a line held for its pictures is not said somewhere else
+                self.chat_ui.attachments.cancel(None);
                 self.scene.textures.start_arrival();
                 self.vr_rebase_after_travel();
             }
             NetEvent::TeleportStarted { .. } => {
+                self.chat_ui.attachments.cancel(None);
                 self.vr_rebase_after_travel();
             }
             NetEvent::TeleportFinished { .. } => {

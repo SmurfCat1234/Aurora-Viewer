@@ -118,7 +118,7 @@ fn each_host_gets_its_documented_request() {
 
 #[test]
 fn a_video_goes_only_where_it_is_taken_and_within_the_limit() {
-    let video = Upload::new(b"\0\0\0\x18ftypmp42\0\0\0\0".to_vec()).expect("an MP4");
+    let video = Upload::new(super::test_mp4()).expect("an MP4");
     assert_eq!(request(Service::ImgBb, "k", &video).err(), Some(Error::NotTaken(Service::ImgBb)));
     assert_eq!(request(Service::Gyazo, "k", &video).err(), Some(Error::NotTaken(Service::Gyazo)));
     let r = request(Service::Imgur, "k", &video).expect("imgur takes videos");

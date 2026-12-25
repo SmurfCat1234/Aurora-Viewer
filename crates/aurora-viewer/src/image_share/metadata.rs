@@ -51,7 +51,16 @@ fn jpeg(b: &[u8]) -> Option<Vec<u8>> {
                 let segment = b.get(at..at + 2 + len)?;
                 let data = &segment[4..];
                 let keep = match marker {
-                    0xE0 => data.starts_with(b"JFIF\0"),
+                    // JFIF without its thumbnail, which may show the picture
+                    // before it was cropped
+                    0xE0 => {
+                        if data.starts_with(b"JFIF\0") {
+                            body.extend_from_slice(b"\xFF\xE0\x00\x10");
+                            body.extend_from_slice(data.get(..12)?);
+                            body.extend_from_slice(&[0, 0]);
+                        }
+                        false
+                    }
                     0xE1 => {
                         orientation = orientation.or_else(|| exif_orientation(data));
                         false
@@ -192,7 +201,11 @@ fn webp(b: &[u8]) -> Option<Vec<u8>> {
         let chunk = file.get(at..(at + 8).checked_add(len)?.checked_add(len & 1)?)?;
         if matches!(name, b"VP8X" | b"VP8 " | b"VP8L" | b"ALPH" | b"ANIM" | b"ANMF" | b"ICCP") {
             let start = out.len();
-            out.extend_from_slice(chunk);
+            if name == b"ANMF" {
+                out.extend(webp_frame(chunk)?);
+            } else {
+                out.extend_from_slice(chunk);
+            }
             if name == b"VP8X" {
                 // no EXIF (0x08) nor XMP (0x04) any more
                 *out.get_mut(start + 8)? &= !0x0C;
@@ -205,23 +218,51 @@ fn webp(b: &[u8]) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// A BMP has no metadata; what follows the size it declares goes.
-fn bmp(b: &[u8]) -> Option<Vec<u8>> {
-    let size = u32::from_le_bytes(b.get(2..6)?.try_into().ok()?) as usize;
-    Some(b.get(..size).filter(|_| size >= 26).unwrap_or(b).to_vec())
-}
-
-/// Metadata boxes become empty `free` boxes and the dates zero, so that no
-/// byte moves and the sample offsets stay right. A track of timed metadata
-/// (the path an action camera records) lies among the pictures and cannot be
-/// cleared this way: such a file is refused.
-fn mp4(b: &[u8]) -> Option<Vec<u8>> {
-    let mut out = b.to_vec();
-    mp4_boxes(&mut out, 0)?;
+/// An animation's frame: its header and the picture's own chunks alone.
+fn webp_frame(chunk: &[u8]) -> Option<Vec<u8>> {
+    let len = u32::from_le_bytes(chunk.get(4..8)?.try_into().ok()?) as usize;
+    let data = chunk.get(8..8 + len)?;
+    let mut kept = data.get(..16)?.to_vec();
+    let mut at = 16;
+    while at < data.len() {
+        let size = u32::from_le_bytes(data.get(at + 4..at + 8)?.try_into().ok()?) as usize;
+        let sub = data.get(at..(at + 8).checked_add(size)?.checked_add(size & 1)?)?;
+        if matches!(sub.get(..4)?, b"ALPH" | b"VP8 " | b"VP8L") {
+            kept.extend_from_slice(sub);
+        }
+        at += sub.len();
+    }
+    let mut out = b"ANMF".to_vec();
+    out.extend_from_slice(&u32::try_from(kept.len()).ok()?.to_le_bytes());
+    out.extend_from_slice(&kept);
+    if kept.len() % 2 == 1 {
+        out.push(0);
+    }
     Some(out)
 }
 
-fn mp4_boxes(b: &mut [u8], depth: u8) -> Option<()> {
+/// A BMP has no metadata; what follows the size it declares goes, and a file
+/// that does not declare its size right is refused.
+fn bmp(b: &[u8]) -> Option<Vec<u8>> {
+    let size = u32::from_le_bytes(b.get(2..6)?.try_into().ok()?) as usize;
+    b.get(..size).filter(|_| size >= 26).map(<[u8]>::to_vec)
+}
+
+/// Only the boxes that play the video are kept; every other one (`udta`,
+/// `meta`, `uuid`, `free`, a camera's own) becomes an empty `free` box and the
+/// dates zero, so that no byte moves and the sample offsets stay right. A
+/// track that is neither picture nor sound (timed metadata, subtitles, a
+/// drone's GPS lines) lies among the pictures and cannot be cleared this way:
+/// such a file is refused.
+fn mp4(b: &[u8]) -> Option<Vec<u8>> {
+    let mut out = b.to_vec();
+    let mut video = false;
+    mp4_boxes(&mut out, b"", &mut video)?;
+    video.then_some(out)
+}
+
+/// The boxes of `b`, the content of a box of type `parent` (none: the file).
+fn mp4_boxes(b: &mut [u8], parent: &[u8], video: &mut bool) -> Option<()> {
     let mut at = 0;
     while at < b.len() {
         let short = u32::from_be_bytes(b.get(at..at + 4)?.try_into().ok()?) as u64;
@@ -233,35 +274,49 @@ fn mp4_boxes(b: &mut [u8], depth: u8) -> Option<()> {
         let size = usize::try_from(size).ok().filter(|&s| s >= header)?;
         let end = at.checked_add(size).filter(|&e| e <= b.len())?;
         let name: [u8; 4] = b.get(at + 4..at + 8)?.try_into().ok()?;
-        match &name {
-            b"udta" | b"meta" | b"uuid" => {
-                b[at + 4..at + 8].copy_from_slice(b"free");
-                b[at + header..end].fill(0);
+        // a compressed movie header, or a camera's index of GPS records kept
+        // among the data
+        if matches!(&name, b"cmov" | b"gps ") {
+            return None;
+        }
+        let kept: &[&[u8; 4]] = match parent {
+            b"" => &[b"ftyp", b"moov", b"mdat", b"moof", b"mfra", b"sidx", b"styp", b"pdin", b"wide"],
+            b"moov" => &[b"mvhd", b"trak", b"mvex", b"iods"],
+            b"trak" => &[b"tkhd", b"mdia", b"edts", b"tref", b"tapt", b"load"],
+            b"mdia" => &[b"mdhd", b"hdlr", b"minf", b"elng"],
+            b"moof" => &[b"mfhd", b"traf"],
+            _ => &[b"tfhd", b"tfdt", b"trun", b"sbgp", b"sgpd", b"saiz", b"saio", b"senc", b"subs"],
+        };
+        if !kept.contains(&&name) {
+            b[at + 4..at + 8].copy_from_slice(b"free");
+            b[at + header..end].fill(0);
+        } else if matches!(&name, b"moov" | b"trak" | b"mdia" | b"moof" | b"traf") {
+            mp4_boxes(&mut b[at + header..end], &name, video)?;
+        } else if matches!(&name, b"mvhd" | b"tkhd" | b"mdhd") {
+            // creation and modification times, after version and flags
+            let data = &mut b[at + header..end];
+            let width = if *data.first()? == 1 { 16 } else { 8 };
+            data.get_mut(4..4 + width)?.fill(0);
+        } else if &name == b"hdlr" {
+            let data = &mut b[at + header..end];
+            match data.get(8..12)? {
+                b"vide" => *video = true,
+                b"soun" => {}
+                _ => return None,
             }
-            b"moov" | b"trak" | b"mdia" | b"moof" | b"traf" if depth < 8 => {
-                mp4_boxes(&mut b[at + header..end], depth + 1)?;
+            // the handler's name, often the camera's
+            if let Some(rest) = data.get_mut(24..) {
+                rest.fill(0);
             }
-            b"mvhd" | b"tkhd" | b"mdhd" => {
-                // creation and modification times, after version and flags
-                let data = &mut b[at + header..end];
-                let width = if *data.first()? == 1 { 16 } else { 8 };
-                data.get_mut(4..4 + width)?.fill(0);
-            }
-            b"hdlr" => {
-                let kind = b.get(at + header + 8..at + header + 12)?;
-                if kind == b"meta" {
-                    return None;
-                }
-            }
-            _ => {}
         }
         at = end;
     }
     Some(())
 }
 
-/// Tags, attachments, the title and the date become EBML `Void` of the same
-/// size.
+/// Tags, attachments, chapters, names and dates become EBML `Void` of the
+/// same size, and what `Void` held is zeroed; a track that is neither picture
+/// nor sound is refused.
 fn webm(b: &[u8]) -> Option<Vec<u8>> {
     let mut out = b.to_vec();
     let mut at = 0;
@@ -270,19 +325,29 @@ fn webm(b: &[u8]) -> Option<Vec<u8>> {
         let (size, size_len) = vint(b, at + id_len, true)?;
         let data = at + id_len + size_len;
         let unknown = size == (1u64 << (7 * size_len)) - 1;
-        // Segment, Cluster and Info are walked into: their sizes may be
-        // unknown in a recording, and Info holds the title and date
-        if matches!(id, 0x1853_8067 | 0x1F43_B675 | 0x1549_A966) {
+        // Segment, Cluster, Info, Tracks and TrackEntry are walked into:
+        // their sizes may be unknown in a recording
+        if matches!(id, 0x1853_8067 | 0x1F43_B675 | 0x1549_A966 | 0x1654_AE6B | 0xAE) {
             at = data;
             continue;
         }
         if unknown {
             return None;
         }
-        let end = data.checked_add(usize::try_from(size).ok()?).filter(|&e| e <= b.len())?;
-        // Tags, Attachments, Title, DateUTC
-        if matches!(id, 0x1254_C367 | 0x1941_A469 | 0x7BA9 | 0x4461) {
-            void(&mut out[at..end])?;
+        let end = data
+            .checked_add(usize::try_from(size).ok()?)
+            .filter(|&e| e <= b.len())?;
+        match id {
+            // Tags, Attachments, Chapters, Title, DateUTC, a track's Name,
+            // the file names of linked segments, Void
+            0x1254_C367 | 0x1941_A469 | 0x1043_A770 | 0x7BA9 | 0x4461 | 0x536E | 0x7384 | 0x3C_83AB | 0x3E_B923 | 0x4444 | 0xEC => {
+                void(&mut out[at..end])?;
+            }
+            // MuxingApp and WritingApp must stay: emptied
+            0x4D80 | 0x5741 => out[data..end].fill(0),
+            // TrackType: video or audio
+            0x83 if !matches!(b.get(data..end)?, [1] | [2]) => return None,
+            _ => {}
         }
         at = end;
     }

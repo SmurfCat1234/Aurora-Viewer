@@ -7058,6 +7058,7 @@ ui-options-image-share-steps-imgur = Imgur : 1. connectez-vous, puis enregistrez
 ui-options-image-share-storage = Catbox ne demande aucun compte. Vos clés restent sur cet ordinateur, en clair dans settings.json, et ne sont jamais écrites dans une sauvegarde des réglages. Les images vont directement de ce viewer à l’hébergeur choisi. Les informations cachées des fichiers collés (comme le lieu d’une photo) sont retirées avant l’envoi. Toute personne ayant le lien peut voir l’image.
 image-share-open-settings = Choisir un hébergeur d’images
 image-share-remove = Retirer
+image-share-cancel = Annuler
 image-share-status-no-service = Les images sont partagées par lien : choisissez d’abord un hébergeur d’images. Rien n’est envoyé avant.
 image-share-status-uploading = Envoi { $done } sur { $total }…
 image-share-status-ready = { $count ->

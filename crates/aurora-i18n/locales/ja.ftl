@@ -6943,6 +6943,7 @@ ui-options-image-share-steps-imgur = Imgur：1. サインインして、匿名�
 ui-options-image-share-storage = Catboxはアカウント不要です。キーはこのＰＣのsettings.jsonに平文で保存され、設定のバックアップには書き込まれません。画像はこのビューアから選んだホストへ直接送られます。貼り付けたファイルの隠し情報（写真の撮影場所など）はアップロード前に削除されます。リンクを知っている人は誰でも画像を見られます。
 image-share-open-settings = 画像ホストを選択
 image-share-remove = 削除
+image-share-cancel = キャンセル
 image-share-status-no-service = 画像はリンクとして共有されます。先に画像ホストを選んでください。それまでは何もアップロードされません。
 image-share-status-uploading = アップロード中 { $done }／{ $total }…
 image-share-status-ready = 送信すると{ $count }枚の画像を{ $service }にアップロードし、リンクを送ります

@@ -7049,6 +7049,7 @@ ui-options-image-share-steps-imgur = Imgur: 1. sign in, then register an applica
 ui-options-image-share-storage = Catbox needs no account. Your keys stay on this computer, in plain text in settings.json, and are never written to a settings backup. Pictures go straight from this viewer to the host you chose. Hidden information in pasted files (such as where a photo was taken) is removed before the upload. Anyone who has a link can see the picture.
 image-share-open-settings = Choose an image host
 image-share-remove = Remove
+image-share-cancel = Cancel
 image-share-status-no-service = Pictures are shared as links: choose an image host first. Nothing is uploaded before.
 image-share-status-uploading = Uploading { $done } of { $total }…
 image-share-status-ready = { $count ->

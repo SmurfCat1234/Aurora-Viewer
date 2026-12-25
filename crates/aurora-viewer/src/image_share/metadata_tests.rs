@@ -135,13 +135,16 @@ fn an_mp4_loses_its_place_and_dates_without_moving_a_byte() {
         mp4_box(b"mvhd", &header),
         mp4_box(b"udta", &mp4_box(b"\xA9xyz", SECRET)),
         mp4_box(b"meta", SECRET),
-        mp4_box(b"trak", &handler(b"vide")),
+        mp4_box(b"inst", SECRET),
+        mp4_box(b"trak", &[handler(b"vide"), mp4_box(b"udta", SECRET)].concat()),
     ]
     .concat();
     let file = [
         mp4_box(b"ftyp", b"isom"),
         mp4_box(b"moov", &moov),
         mp4_box(b"uuid", SECRET),
+        mp4_box(b"free", SECRET),
+        mp4_box(b"sefd", SECRET),
         mp4_box(b"mdat", b"pictures"),
     ]
     .concat();
@@ -153,9 +156,29 @@ fn an_mp4_loses_its_place_and_dates_without_moving_a_byte() {
 }
 
 #[test]
-fn an_mp4_with_a_timed_metadata_track_is_refused() {
-    let file = [mp4_box(b"ftyp", b"isom"), mp4_box(b"moov", &mp4_box(b"trak", &handler(b"meta")))].concat();
-    assert_eq!(strip("mp4", &file), None);
+fn an_mp4_with_a_track_that_is_no_picture_or_sound_is_refused() {
+    for kind in [b"meta", b"text", b"sbtl", b"camm", b"tmcd"] {
+        let traks = [mp4_box(b"trak", &handler(b"vide")), mp4_box(b"trak", &handler(kind))].concat();
+        let file = [mp4_box(b"ftyp", b"isom"), mp4_box(b"moov", &traks)].concat();
+        assert_eq!(strip("mp4", &file), None);
+    }
+    let gps = [mp4_box(b"ftyp", b"isom"), mp4_box(b"moov", &mp4_box(b"gps ", SECRET))].concat();
+    assert_eq!(strip("mp4", &gps), None);
+}
+
+#[test]
+fn a_heic_picture_under_another_name_is_no_video() {
+    let file = [mp4_box(b"ftyp", b"heic\0\0\0\0mif1"), mp4_box(b"mdat", SECRET)].concat();
+    assert!(crate::image_share::sniff(&file).is_none());
+}
+
+#[test]
+fn a_bmp_is_cut_at_its_size_and_a_wrong_one_refused() {
+    let plain = pictured(image::ImageFormat::Bmp);
+    assert_eq!(strip("bmp", &[plain.as_slice(), SECRET].concat()), Some(plain.clone()));
+    let mut wrong = plain;
+    wrong[2..6].fill(0);
+    assert_eq!(strip("bmp", &wrong), None);
 }
 
 fn ebml(id: &[u8], data: &[u8]) -> Vec<u8> {
@@ -178,6 +201,15 @@ fn a_webm_has_its_tags_title_and_date_voided() {
         ebml(&[0x12, 0x54, 0xC3, 0x67], SECRET),
     ]
     .concat();
+    let file = [
+        file,
+        ebml(&[0x10, 0x43, 0xA7, 0x70], SECRET),
+        ebml(&[0xEC], SECRET),
+        ebml(&[0x16, 0x54, 0xAE, 0x6B], &ebml(&[0xAE], &[ebml(&[0x83], &[1]), ebml(&[0x53, 0x6E], SECRET)].concat())),
+    ]
+    .concat();
+    let subtitles = [file.clone(), ebml(&[0x83], &[0x11])].concat();
+    assert_eq!(strip("webm", &subtitles), None);
     let clean = strip("webm", &file).expect("cleans");
     assert_eq!(clean.len(), file.len());
     assert!(!has_secret(&clean));

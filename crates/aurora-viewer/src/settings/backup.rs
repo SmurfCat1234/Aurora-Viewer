@@ -348,9 +348,8 @@ impl Settings {
         self.gifs.giphy_key = current.gifs.giphy_key.clone();
         self.gifs.klipy_key = current.gifs.klipy_key.clone();
         self.gifs.customer_id = current.gifs.customer_id.clone();
-        self.image_share.imgbb_key = current.image_share.imgbb_key.clone();
-        self.image_share.gyazo_token = current.image_share.gyazo_token.clone();
-        self.image_share.imgur_client_id = current.image_share.imgur_client_id.clone();
+        // the hosts too: a backup never turns uploading on
+        self.image_share = current.image_share.clone();
         self.mfa_hash = current.mfa_hash.clone();
         self.mfa_hash_for = current.mfa_hash_for.clone();
         self.debug = current.debug;

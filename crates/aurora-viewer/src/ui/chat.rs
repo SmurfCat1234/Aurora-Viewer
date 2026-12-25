@@ -602,6 +602,7 @@ impl ChatUi {
         self.searches.remove(&Some(conversation));
         self.views.remove(&Some(conversation));
         self.drafts.remove(&Some(conversation));
+        self.attachments.forget(Some(conversation));
         self.input_history.remove(&Some(conversation));
         self.popped.remove(Some(conversation));
     }
@@ -631,6 +632,7 @@ impl ChatUi {
             self.picker_view = Some((new, contacts));
         }
         self.popped.rekey(from, to);
+        self.attachments.rekey(from, to);
         if let Some(draft) = self.drafts.remove(&old) {
             self.drafts.insert(new, draft);
         }

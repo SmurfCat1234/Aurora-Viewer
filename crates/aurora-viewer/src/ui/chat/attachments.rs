@@ -21,7 +21,7 @@ use crate::image_share::{self as share, Error, Kind, Upload};
 use crate::paste_media::Item;
 use crate::theme::Palette;
 use std::collections::HashMap;
-use std::sync::mpsc;
+use std::sync::{Arc, mpsc};
 
 /// Most pictures waiting in one field.
 pub const MAX: usize = 10;
@@ -40,15 +40,16 @@ pub type Key = Option<uuid::Uuid>;
 enum State {
     /// Being read: a file's bytes, a PNG made of pixels, the thumbnail.
     Reading,
-    Ready(Upload),
+    Ready(Arc<Upload>),
     /// Waiting for a free upload slot, then uploading.
-    Queued(Upload),
-    Uploading,
+    Queued(Arc<Upload>),
+    /// Its file kept for a Cancel; the task to abort then (none in the demo).
+    Uploading(Arc<Upload>, Option<tokio::task::AbortHandle>),
     /// Uploaded: its link waits for the others.
     Done(String),
     /// Refused, with the file when an upload failed (sent again on the
     /// next Send); none when it can never go (unreadable, no host takes it).
-    Failed(Error, Option<Upload>),
+    Failed(Error, Option<Arc<Upload>>),
 }
 
 struct Attachment {
@@ -74,7 +75,7 @@ enum Answer {
     },
     Uploaded {
         id: u64,
-        result: Result<String, (Error, Upload)>,
+        result: Result<String, Error>,
     },
 }
 
@@ -105,7 +106,6 @@ pub struct Attachments {
     /// Drafts given back after a failed upload, for their fields.
     returned: Vec<(Key, String)>,
     next_id: u64,
-    in_flight: usize,
     tx: Option<mpsc::Sender<Answer>>,
     rx: Option<mpsc::Receiver<Answer>>,
     runtime: Option<tokio::runtime::Runtime>,
@@ -120,7 +120,83 @@ impl std::fmt::Debug for Attachments {
     }
 }
 
+/// A logout or quit waits for no file being read.
+impl Drop for Attachments {
+    fn drop(&mut self) {
+        if let Some(rt) = self.runtime.take() {
+            rt.shutdown_background();
+        }
+    }
+}
+
 impl Attachments {
+    /// The conversation `key` is closed: its pictures, its held message and
+    /// its uploads go.
+    pub fn forget(&mut self, key: Key) {
+        for a in self.rows.remove(&key).unwrap_or_default() {
+            if let State::Uploading(_, Some(task)) = a.state {
+                task.abort();
+            }
+        }
+        self.owners.remove(&key);
+        self.held.retain(|h| h.key != key);
+        self.returned.retain(|(k, _)| *k != key);
+    }
+
+    /// The simulator gave a conference its permanent id.
+    pub fn rekey(&mut self, from: Uuid, to: Uuid) {
+        let (old, new) = (Some(from), Some(to));
+        if let Some(row) = self.rows.remove(&old) {
+            self.rows.insert(new, row);
+        }
+        if let Some(owner) = self.owners.remove(&old) {
+            self.owners.insert(new, owner);
+        }
+        for held in self.held.iter_mut().filter(|h| h.key == old) {
+            held.key = new;
+            if let ConvAction::Im { to: target, .. } = &mut held.action {
+                *target = to;
+            }
+        }
+        for returned in self.returned.iter_mut().filter(|(k, _)| *k == old) {
+            returned.0 = new;
+        }
+    }
+
+    /// Stops `key`'s send (the Cancel link, a teleport): nothing leaves, the
+    /// text goes back to its field and the pictures stay for another Send.
+    /// What a host already received stays there.
+    pub fn cancel(&mut self, key: Key) {
+        let Some(at) = self.held.iter().position(|h| h.key == key) else {
+            return;
+        };
+        let held = self.held.remove(at);
+        for a in self.rows.get_mut(&key).into_iter().flatten() {
+            a.state = match std::mem::replace(&mut a.state, State::Reading) {
+                State::Queued(up) => State::Ready(up),
+                State::Uploading(up, task) => {
+                    if let Some(task) = task {
+                        task.abort();
+                    }
+                    State::Ready(up)
+                }
+                other => other,
+            };
+        }
+        self.give_back(&held);
+    }
+
+    fn give_back(&mut self, held: &Held) {
+        let text = match &held.action {
+            ConvAction::Local(o) => &o.message,
+            ConvAction::Im { text, .. } => text,
+            _ => return,
+        };
+        if !text.is_empty() {
+            self.returned.push((held.key, text.clone()));
+        }
+    }
+
     /// Whether `key`'s field holds pictures.
     pub fn has(&self, key: Key) -> bool {
         self.rows.get(&key).is_some_and(|r| !r.is_empty())
@@ -257,58 +333,72 @@ impl Attachments {
 
     /// Starts queued uploads while slots are free.
     fn pump(&mut self, ctx: &egui::Context) {
+        let mut free = MAX_IN_FLIGHT.saturating_sub(
+            self.rows
+                .values()
+                .flatten()
+                .filter(|a| matches!(a.state, State::Uploading(..)))
+                .count(),
+        );
         let held: Vec<Key> = self.held.iter().map(|h| h.key).collect();
         for key in held {
             let Some(row) = self.rows.get_mut(&key) else { continue };
             let mut starts = Vec::new();
             for a in row.iter_mut() {
-                if self.in_flight + starts.len() >= MAX_IN_FLIGHT {
+                if free == 0 {
                     break;
                 }
-                if matches!(a.state, State::Queued(_))
-                    && let State::Queued(up) = std::mem::replace(&mut a.state, State::Uploading)
-                {
+                if let State::Queued(up) = &a.state {
+                    let up = Arc::clone(up);
+                    a.state = State::Uploading(Arc::clone(&up), None);
                     starts.push((a.id, up));
+                    free -= 1;
                 }
             }
             for (id, up) in starts {
-                self.in_flight += 1;
-                let route = self.settings.route(up.format.kind);
-                let tx = self.channel();
-                let wake = ctx.clone();
-                if self.demo {
-                    // the demo's link: a picture of the plaza's own server
-                    let result = match route {
-                        Ok((s, _)) => Ok(format!("https://demo.invalid/{}/{id}.{}", s.name(), up.format.extension)),
-                        Err(e) => Err((e, up)),
-                    };
-                    let _ = tx.send(Answer::Uploaded { id, result });
-                    continue;
+                let task = self.start(ctx, id, up);
+                if let Some(a) = self.rows.values_mut().flatten().find(|a| a.id == id)
+                    && let State::Uploading(_, slot) = &mut a.state
+                {
+                    *slot = task;
                 }
-                if self.client.is_none() {
-                    self.client = share::client();
-                }
-                let client = self.client.clone();
-                let Some(rt) = self.runtime() else {
-                    let service = route.map_or(share::Service::Catbox, |r| r.0);
-                    let _ = tx.send(Answer::Uploaded {
-                        id,
-                        result: Err((Error::Unavailable(service), up)),
-                    });
-                    continue;
-                };
-                rt.spawn(async move {
-                    let result = match (route, client) {
-                        (Ok((service, key)), Some(client)) => share::upload(&client, service, &key, &up).await,
-                        (Ok((service, _)), None) => Err(Error::Unavailable(service)),
-                        (Err(e), _) => Err(e),
-                    };
-                    let result = result.map_err(|e| (e, up));
-                    let _ = tx.send(Answer::Uploaded { id, result });
-                    wake.request_repaint();
-                });
             }
         }
+    }
+
+    /// One upload, off the frame; its task, to abort it.
+    fn start(&mut self, ctx: &egui::Context, id: u64, up: Arc<Upload>) -> Option<tokio::task::AbortHandle> {
+        let route = self.settings.route(up.format.kind);
+        let tx = self.channel();
+        let wake = ctx.clone();
+        if self.demo {
+            // the demo's link: a picture of the plaza's own server
+            let result = route.map(|(s, _)| format!("https://demo.invalid/{}/{id}.{}", s.name(), up.format.extension));
+            let _ = tx.send(Answer::Uploaded { id, result });
+            return None;
+        }
+        if self.client.is_none() {
+            self.client = share::client();
+        }
+        let client = self.client.clone();
+        let Some(rt) = self.runtime() else {
+            let service = route.map_or(share::Service::Catbox, |r| r.0);
+            let _ = tx.send(Answer::Uploaded {
+                id,
+                result: Err(Error::Unavailable(service)),
+            });
+            return None;
+        };
+        let task = rt.spawn(async move {
+            let result = match (route, client) {
+                (Ok((service, key)), Some(client)) => share::upload(&client, service, &key, &up).await,
+                (Ok((service, _)), None) => Err(Error::Unavailable(service)),
+                (Err(e), _) => Err(e),
+            };
+            let _ = tx.send(Answer::Uploaded { id, result });
+            wake.request_repaint();
+        });
+        Some(task.abort_handle())
     }
 
     /// Every frame: the answers of the workers, and the held messages that
@@ -316,34 +406,34 @@ impl Attachments {
     pub fn poll(&mut self, ctx: &egui::Context) -> Vec<ConvAction> {
         let answers: Vec<Answer> = self.rx.as_ref().map(|rx| rx.try_iter().collect()).unwrap_or_default();
         for answer in answers {
-            let (id, state, thumb, kind, bytes) = match answer {
+            match answer {
                 Answer::Read { id, result, thumb } => {
-                    let kind = result.as_ref().ok().map(|u| u.format.kind);
-                    let bytes = result.as_ref().map_or(0, |u| u.bytes.len());
-                    let state = match result {
-                        Ok(up) => State::Ready(up),
+                    // a picture removed meanwhile is forgotten
+                    let Some(a) = self.rows.values_mut().flatten().find(|a| a.id == id) else {
+                        continue;
+                    };
+                    a.kind = result.as_ref().ok().map(|u| u.format.kind);
+                    a.bytes = result.as_ref().map_or(0, |u| u.bytes.len());
+                    a.state = match result {
+                        Ok(up) => State::Ready(Arc::new(up)),
                         Err(e) => State::Failed(e, None),
                     };
-                    (id, state, thumb, kind, bytes)
+                    if let Some(image) = thumb {
+                        a.thumb = Some(ctx.load_texture(format!("attachment:{id}"), image, egui::TextureOptions::LINEAR));
+                    }
                 }
                 Answer::Uploaded { id, result } => {
-                    self.in_flight = self.in_flight.saturating_sub(1);
-                    let state = match result {
-                        Ok(link) => State::Done(link),
-                        Err((e, up)) => State::Failed(e, Some(up)),
+                    let Some(a) = self.rows.values_mut().flatten().find(|a| a.id == id) else {
+                        continue;
                     };
-                    (id, state, None, None, 0)
-                }
-            };
-            // a picture removed meanwhile is forgotten
-            if let Some(a) = self.rows.values_mut().flatten().find(|a| a.id == id) {
-                a.state = state;
-                if let Some(image) = thumb {
-                    a.thumb = Some(ctx.load_texture(format!("attachment:{id}"), image, egui::TextureOptions::LINEAR));
-                }
-                if kind.is_some() {
-                    a.kind = kind;
-                    a.bytes = bytes;
+                    // an answer that crossed a Cancel is dropped
+                    let State::Uploading(up, _) = &a.state else {
+                        continue;
+                    };
+                    a.state = match result {
+                        Ok(link) => State::Done(link),
+                        Err(e) => State::Failed(e, Some(Arc::clone(up))),
+                    };
                 }
             }
         }
@@ -355,7 +445,7 @@ impl Attachments {
             let row = self.rows.get(&key).map(Vec::as_slice).unwrap_or_default();
             let busy = row
                 .iter()
-                .any(|a| matches!(a.state, State::Queued(_) | State::Uploading | State::Reading));
+                .any(|a| matches!(a.state, State::Queued(_) | State::Uploading(..) | State::Reading));
             if busy {
                 i += 1;
                 continue;
@@ -365,14 +455,7 @@ impl Attachments {
             if failed {
                 // the text goes back to the field; the links stay for the
                 // next Send
-                let text = match &held.action {
-                    ConvAction::Local(o) => o.message.clone(),
-                    ConvAction::Im { text, .. } => text.clone(),
-                    _ => String::new(),
-                };
-                if !text.is_empty() {
-                    self.returned.push((key, text));
-                }
+                self.give_back(&held);
                 continue;
             }
             let links: Vec<String> = row
@@ -411,6 +494,7 @@ impl Attachments {
         let enabled = self.settings.enabled();
         let mut remove = None;
         let mut open_settings = false;
+        let mut cancel = false;
         let status = self.status(key);
         egui::Area::new(egui::Id::unique(("attachments", key)))
             .fade_in(false)
@@ -440,11 +524,17 @@ impl Attachments {
                         if !enabled && ui.link(aurora_i18n::tr!("image-share-open-settings")).clicked() {
                             open_settings = true;
                         }
+                        if sending && ui.link(aurora_i18n::tr!("image-share-cancel")).clicked() {
+                            cancel = true;
+                        }
                     });
                 });
             });
         if let Some(id) = remove {
             self.remove(key, id);
+        }
+        if cancel {
+            self.cancel(key);
         }
         self.open_settings |= open_settings;
     }
@@ -549,7 +639,7 @@ fn tile(ui: &mut egui::Ui, p: &Palette, a: &Attachment, removable: bool) -> bool
     }
     let mut tip = None;
     match &a.state {
-        State::Reading | State::Uploading | State::Queued(_) => {
+        State::Reading | State::Uploading(..) | State::Queued(_) => {
             ui.painter().rect_filled(rect, radius, p.panel.gamma_multiply(0.6));
             egui::Spinner::new()
                 .size(18.0)
@@ -715,6 +805,39 @@ mod tests {
     }
 
     #[test]
+    fn a_cancelled_or_closed_conversation_sends_nothing() {
+        let ctx = egui::Context::default();
+        let mut a = demo();
+        let to = Uuid::from_u128(7);
+        a.add(&ctx, Some(to), vec![pixels()]);
+        settle(&mut a, &ctx);
+        let im = |to| ConvAction::Im { to, text: "look".into() };
+        assert!(matches!(a.send(&ctx, Some(to), Some(im(to))), Sent::Held));
+        a.cancel(Some(to));
+        assert!(a.poll(&ctx).is_empty());
+        assert_eq!(a.returned_draft(Some(to)).as_deref(), Some("look"));
+        assert!(a.has(Some(to)));
+        assert!(matches!(a.send(&ctx, Some(to), Some(im(to))), Sent::Held));
+        a.forget(Some(to));
+        assert!(a.poll(&ctx).is_empty());
+        assert!(!a.has(Some(to)) && a.returned_draft(Some(to)).is_none());
+    }
+
+    #[test]
+    fn a_conference_rekey_carries_the_held_message() {
+        let ctx = egui::Context::default();
+        let mut a = demo();
+        let (old, new) = (Uuid::from_u128(1), Uuid::from_u128(2));
+        a.add(&ctx, Some(old), vec![pixels()]);
+        settle(&mut a, &ctx);
+        let im = ConvAction::Im { to: old, text: String::new() };
+        assert!(matches!(a.send(&ctx, Some(old), Some(im)), Sent::Held));
+        a.rekey(old, new);
+        let sent = a.poll(&ctx);
+        assert!(matches!(&sent[..], [ConvAction::Im { to, .. }] if *to == new));
+    }
+
+    #[test]
     fn nothing_leaves_before_a_host_is_chosen() {
         let ctx = egui::Context::default();
         let mut a = Attachments {
@@ -775,7 +898,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("aurora-attach-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&dir).expect("a folder");
         let clip = dir.join("clip.mp4");
-        std::fs::write(&clip, b"\0\0\0\x18ftypmp42\0\0\0\0").expect("a file");
+        std::fs::write(&clip, crate::image_share::test_mp4()).expect("a file");
         let mut a = demo();
         a.settings.still = Some(share::Service::Gyazo);
         a.settings.gyazo_token = "token".into();

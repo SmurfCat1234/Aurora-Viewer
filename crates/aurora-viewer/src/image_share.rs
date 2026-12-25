@@ -23,6 +23,15 @@ use serde::{Deserialize, Serialize};
 use std::time::Duration;
 
 mod metadata;
+
+/// The smallest MP4 the metadata cleaner takes: a brand and a video track.
+#[cfg(test)]
+pub(crate) fn test_mp4() -> Vec<u8> {
+    let atom = |name: &[u8], data: &[u8]| [&(data.len() as u32 + 8).to_be_bytes()[..], name, data].concat();
+    let hdlr = atom(b"hdlr", &[&[0u8; 8][..], b"vide", &[0; 12]].concat());
+    let moov = atom(b"moov", &atom(b"trak", &atom(b"mdia", &hdlr)));
+    [atom(b"ftyp", b"mp42\0\0\0\0"), moov].concat()
+}
 #[cfg(test)]
 mod tests;
 
@@ -109,6 +118,13 @@ pub struct Format {
     pub extension: &'static str,
 }
 
+fn is_video_brand(brand: &[u8]) -> bool {
+    matches!(
+        brand,
+        b"isom" | b"iso2" | b"iso4" | b"iso5" | b"iso6" | b"mp41" | b"mp42" | b"mp71" | b"avc1" | b"dash" | b"M4V " | b"qt  " | b"mmp4" | b"MSNV"
+    ) || brand.starts_with(b"3gp")
+}
+
 /// The type of `bytes`, or none for a file no host takes.
 pub fn sniff(bytes: &[u8]) -> Option<Format> {
     let f = |kind, mime, extension| Some(Format { kind, mime, extension });
@@ -130,7 +146,9 @@ pub fn sniff(bytes: &[u8]) -> Option<Format> {
     if bytes.starts_with(b"BM") && bytes.len() >= 26 {
         return f(Kind::Still, "image/bmp", "bmp");
     }
-    if bytes.len() >= 12 && &bytes[4..8] == b"ftyp" {
+    // a video's brand: HEIC and AVIF pictures are `ftyp` files too, and hold
+    // their EXIF among the data, where it cannot be removed
+    if bytes.len() >= 12 && &bytes[4..8] == b"ftyp" && is_video_brand(&bytes[8..12]) {
         return f(Kind::Video, "video/mp4", "mp4");
     }
     if bytes.starts_with(&[0x1A, 0x45, 0xDF, 0xA3]) {
