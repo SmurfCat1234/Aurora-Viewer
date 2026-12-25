@@ -1259,6 +1259,13 @@ pub mod particle_flags {
     /// LLVOPartGroup::getGeometry draws it: it does not turn to the camera,
     /// and does not fade where it lies on a surface.
     pub const RIBBON: u32 = 32;
+    /// Scripted blend factors other than the two the ordinary pipeline
+    /// draws (`particle_blend::flags`), in bits 16..24: drawn with their own
+    /// pipeline, the shader's colour straight (not premultiplied).
+    pub const BLEND_FUNC: u32 = 64;
+    /// With `BLEND_FUNC`: no alpha test, as LLDrawPoolAlpha::renderAlpha
+    /// when neither factor reads the source alpha.
+    pub const KEEP_ZERO_ALPHA: u32 = 128;
 }
 
 #[derive(Debug, Clone, Copy)]

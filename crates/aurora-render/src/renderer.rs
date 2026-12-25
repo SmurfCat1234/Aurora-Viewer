@@ -1385,6 +1385,9 @@ struct Pipelines {
     blend_under_depth_ss: SidedPipelines,
     blend_under_depth_msaa: Option<SidedPipelines>,
     particles: wgpu::RenderPipeline,
+    /// The particles with scripted blend factors, one pipeline a pair, made
+    /// on first use (particle_blend.rs).
+    particle_blends: crate::particle_blend::Pipelines,
     water_particles: wgpu::RenderPipeline,
     water_particles_under: wgpu::RenderPipeline,
     water_crest_mist: wgpu::RenderPipeline,
@@ -2957,6 +2960,8 @@ pub(crate) struct Backend {
     motion_kept: bool,
     cull_cpu: Vec<crate::occlusion::CullDraw>,
     particle_buffer: wgpu::Buffer,
+    /// The frame's particle draws, split where the blend changes.
+    particle_runs: crate::particle_blend::Runs,
     particle_backoff: crate::gpu_alloc::Backoff,
     timer: Option<GpuTimer>,
     /// Two threads that finish command encoders beside this one.
@@ -4869,6 +4874,45 @@ fn rain_constants() -> &'static [(&'static str, f64)] {
         };
         [("rain_debug", debug)]
     })
+}
+
+/// The pipeline of the particles with one pair of scripted blend factors
+/// (particle_blend.rs): the ordinary particles' (`make_pipelines`), with
+/// that pair's blend.
+fn particle_blend_pipeline(
+    device: &wgpu::Device,
+    module: &wgpu::ShaderModule,
+    layout: &wgpu::PipelineLayout,
+    samples: u32,
+    blend: wgpu::BlendState,
+) -> wgpu::RenderPipeline {
+    make_pipeline(
+        device,
+        module,
+        layout,
+        PipeDesc {
+            label: "particles (scripted blend)",
+            vs: "vs_particle",
+            fs: Some("fs_particle"),
+            vb: Vb::Particle,
+            cull: None,
+            blend: Some(blend),
+            write_mask: wgpu::ColorWrites::ALL,
+            depth_write: false,
+            depth_compare: wgpu::CompareFunction::Greater,
+            a2c: false,
+            samples,
+            format: Some(HDR_FORMAT),
+            gbuf: None,
+            albedo: false,
+            range: None,
+            depth_format: Some(DEPTH_FORMAT),
+            depth_bias: Default::default(),
+            constants: &[],
+            polygon_line: false,
+            unclipped_depth: false,
+        },
+    )
 }
 
 fn make_pipeline(device: &wgpu::Device, module: &wgpu::ShaderModule, layout: &wgpu::PipelineLayout, d: PipeDesc) -> wgpu::RenderPipeline {
@@ -7179,6 +7223,7 @@ impl Backend {
             motion_kept: false,
             cull_cpu: Vec::new(),
             particle_buffer,
+            particle_runs: crate::particle_blend::Runs::default(),
             particle_backoff: crate::gpu_alloc::Backoff::default(),
             timer,
             finishers: Helpers::new(2, "aurora-render-finish", finish_encoder),
@@ -9163,6 +9208,7 @@ impl Backend {
             blend_under_depth_ss: blend_under_depth_ss.resolve(&mut done),
             blend_under_depth_msaa: blend_under_depth_msaa.resolve(&mut done),
             particles: particles.resolve(&mut done),
+            particle_blends: crate::particle_blend::Pipelines::new(&module, &scene_layout, samples),
             water_particles: water_particles.resolve(&mut done),
             water_particles_under: water_particles_under.resolve(&mut done),
             water_crest_mist: water_crest_mist.resolve(&mut done),
@@ -15609,6 +15655,10 @@ impl Backend {
         } else {
             0
         };
+        self.particle_runs.plan(&lists.particles[..n_particles as usize]);
+        self.pipelines
+            .particle_blends
+            .ensure(&self.device, &self.particle_runs, particle_blend_pipeline);
 
         // ---- shadow caster culling per cascade (CPU lists: the terrain,
         // and every caster without the GPU lists). Each cascade keeps the
@@ -18828,9 +18878,18 @@ impl Backend {
             pass_mark(pass, MARK_RAIN_END);
             // particles last: they rebind vertex buffer 0
             if n_particles > 0 {
-                pass.set_pipeline(&self.pipelines.particles);
                 pass.set_vertex_buffer(0, self.particle_buffer.slice(..));
-                pass.draw(0..6, 0..n_particles);
+                for (range, pair) in &self.particle_runs.runs {
+                    let pipeline = match pair {
+                        None => &self.pipelines.particles,
+                        Some(pair) => match self.pipelines.particle_blends.get(*pair) {
+                            Some(p) => p,
+                            None => continue,
+                        },
+                    };
+                    pass.set_pipeline(pipeline);
+                    pass.draw(0..6, range.clone());
+                }
             }
         };
         // The moving water over the wet ground, ice or snow refracts a copy

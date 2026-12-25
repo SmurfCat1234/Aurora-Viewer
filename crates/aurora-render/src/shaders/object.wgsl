@@ -5080,6 +5080,8 @@ const PART_AXIS: u32 = 4u;
 const PART_FOLLOW_VELOCITY: u32 = 8u;
 const PART_LINE: u32 = 16u;
 const PART_RIBBON: u32 = 32u;
+const PART_BLEND_FUNC: u32 = 64u;
+const PART_KEEP_ZERO_ALPHA: u32 = 128u;
 
 struct PartIn {
     @location(0) pos: vec3<f32>,
@@ -5216,8 +5218,15 @@ fn fs_particle(in: PartOut) -> @location(0) vec4<f32> {
     } else {
         col = apply_fog_known(col, in.world_pos, in_water);
     }
-    if (alpha < 0.002) {
+    // scripted blend factors (particle_blend.rs): the pipeline blends the
+    // straight colour with the script's factors; some change the scene at
+    // zero alpha (LLDrawPoolAlpha::renderAlpha, minimum alpha 0)
+    let blend_func = (in.flags & PART_BLEND_FUNC) != 0u;
+    if (alpha < 0.002 && (in.flags & PART_KEEP_ZERO_ALPHA) == 0u) {
         discard;
+    }
+    if (blend_func) {
+        return vec4<f32>(col, alpha);
     }
     if (additive) {
         // premultiplied blend with zero alpha = additive

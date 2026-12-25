@@ -580,9 +580,13 @@ impl ParticleManager {
                 if p.is_emissive() {
                     flags |= particle_flags::EMISSIVE;
                 }
-                if p.blend_dst == ps::LL_PART_BF_ONE {
+                // LLDrawPoolAlpha::renderAlpha blends with the script's factors:
+                // the ordinary pair and source alpha + one (additive) in the
+                // one pipeline, any other with its own
+                if p.blend_src == ps::LL_PART_BF_SOURCE_ALPHA && p.blend_dst == ps::LL_PART_BF_ONE {
                     flags |= particle_flags::ADDITIVE;
                 }
+                flags |= aurora_render::particle_blend::flags(p.blend_src, p.blend_dst);
                 let Some(quad) = geometry(p) else {
                     continue;
                 };
