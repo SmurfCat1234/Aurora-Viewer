@@ -22,6 +22,7 @@
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
 
+mod metadata;
 #[cfg(test)]
 mod tests;
 
@@ -237,6 +238,8 @@ pub enum Error {
     Unavailable(Service),
     /// The file could not be read.
     Read,
+    /// Its hidden information could not all be removed: not uploaded.
+    Private,
 }
 
 impl Error {
@@ -252,6 +255,7 @@ impl Error {
             Error::RateLimited(s) => tr!("image-share-error-rate-limited", service = s.name()),
             Error::Unavailable(s) => tr!("image-share-error-unavailable", service = s.name()),
             Error::Read => tr!("image-share-error-read").to_owned(),
+            Error::Private => tr!("image-share-error-private").to_owned(),
         }
     }
 }
@@ -295,9 +299,11 @@ pub struct Upload {
 }
 
 impl Upload {
-    /// `bytes`, when they are a file some host takes.
+    /// `bytes`, when they are a file some host takes, without their
+    /// metadata (`metadata.rs`): every upload is made here.
     pub fn new(bytes: Vec<u8>) -> Result<Upload, Error> {
         let format = sniff(&bytes).ok_or(Error::Unsupported)?;
+        let bytes = metadata::strip(format.extension, &bytes).ok_or(Error::Private)?;
         Ok(Upload { bytes, format })
     }
 
