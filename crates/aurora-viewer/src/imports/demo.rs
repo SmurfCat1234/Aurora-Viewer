@@ -138,6 +138,16 @@ pub(super) fn fixtures(root: &Path) -> Result<(), String> {
     write("sound-demo.wav", &wav)
 }
 
+/// `AURORA_DEMO_IMPORTS=drop`: this launch's files, dropped as the system
+/// gives them, with a full path.
+pub fn drop_root() -> PathBuf {
+    std::env::current_dir()
+        .unwrap_or_default()
+        .join(".scratch")
+        .join("import-demo")
+        .join(format!("drop-{}", std::process::id()))
+}
+
 pub fn start(imports: &mut Imports, jobs: &crate::scene::jobs::Jobs, ctx: &egui::Context) {
     let Ok(mut mode) = std::env::var("AURORA_DEMO_IMPORTS") else {
         return;
@@ -151,6 +161,16 @@ pub fn start(imports: &mut Imports, jobs: &crate::scene::jobs::Jobs, ctx: &egui:
     if mode == "live" {
         imports.demo_mode = mode;
         imports.open = true;
+        return;
+    }
+    if mode == "drop" {
+        // the files the viewer's own drop of `app/file_drop.rs` takes
+        imports.demo_mode = mode;
+        jobs.execute(|| {
+            if let Err(reason) = fixtures(&drop_root()) {
+                log::warn!("import demo drop: {reason}");
+            }
+        });
         return;
     }
     if mode == "icon-bar" {
@@ -295,7 +315,9 @@ pub fn start(imports: &mut Imports, jobs: &crate::scene::jobs::Jobs, ctx: &egui:
                         ("animation-demo.bvh", Choice::Bulk),
                         ("material-demo.gltf", Choice::Bulk),
                     ],
-                    Choice::Bulk if mode == "bulk-mesh-denied" => &[("mesh-demo.dae", Choice::Bulk), ("texture-demo.png", Choice::Bulk)],
+                    Choice::Bulk if matches!(mode.as_str(), "bulk-mesh-denied" | "bulk-mesh-refused") => {
+                        &[("mesh-demo.dae", Choice::Bulk), ("texture-demo.png", Choice::Bulk)]
+                    }
                     Choice::Local if local_mesh => &[("mesh-demo.dae", Choice::Local)],
                     Choice::Local if mode.starts_with("local-material") => &[("material-demo.gltf", Choice::Local)],
                     Choice::Local if mode.starts_with("local-texture") => &[("texture-demo.png", Choice::Local)],
