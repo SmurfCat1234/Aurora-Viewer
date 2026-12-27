@@ -46,8 +46,36 @@ for phones and tablets and direct mobile VR.
    Copy-Item "$env:ANDROID_HOME\ndk\<version>\toolchains\llvm\prebuilt\windows-x86_64\sysroot\usr\lib\aarch64-linux-android\libc++_shared.so" "packaging\android\app\src\main\jniLibs\arm64-v8a\libc++_shared.so"
    ```
 
-   Then open `packaging/android/` in Android Studio (or run Gradle) to build
-   and install the APK.
+   Then open `packaging/android/` in Android Studio or run Gradle:
+
+   - **Google Play flavor (`play`, optional Firebase Crashlytics when `google-services.json` is present):**
+
+     ```powershell
+     .\packaging\android\gradlew.bat -p packaging/android assemblePlayDebug --no-daemon
+     ```
+
+   - **FOSS / F-Droid / alternative stores flavor (`foss`, zero Google/Firebase plugins or libraries, `dependenciesInfo` disabled, OLIViewer branding applied out of the box even without `brand.local.json`):**
+
+     ```powershell
+     .\packaging\android\gradlew.bat -p packaging/android assembleFossRelease -Pfoss=true --no-daemon
+     ```
+
+     Optional Gradle overrides for F-Droid recipes or downstream builds:
+     `-PappName="OLIViewer"`, `-PapplicationId="com.oliveiralands.oliviewer"`,
+     `-PversionCode=1`, `-PversionName="0.1.0"`.
+
+## Graphics backend default & mobile main menu
+
+- **OpenGL ES 3.0+ always default on Android:** Android starts directly on the
+  `glow` OpenGL ES 3.0 / 3.2 compatibility renderer by default
+  (`GraphicsBackend::platform_default()`, `AndroidManifest.xml`, and mobile
+  startup) for consistent stability across Mali, Adreno, and PowerVR GPUs.
+  Vulkan can still be forced explicitly for testing via `AURORA_BACKEND=vulkan`.
+- **Top-left mobile main menu (`ui/mobile_hud.rs`):** The collapsible mobile
+  top bar includes the touch-styled top-left brand menu button (mobile
+  counterpart of the desktop main menu), opening a responsive, searchable
+  drill-down drawer that respects safe insets, portrait/landscape/tablet sizes,
+  and the Android hardware/gesture Back button.
 
 ## Phased implementation plan
 

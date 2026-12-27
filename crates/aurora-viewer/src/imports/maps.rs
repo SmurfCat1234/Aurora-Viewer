@@ -20,6 +20,12 @@ pub fn ids(value: &PbrMaterial) -> [Option<Uuid>; 4] {
         value.emissive_texture,
     ]
 }
+/// The maps a material has: a slot with a local image, or an asset id
+/// whose picture may still be on its way, each slot once.
+pub fn assigned<T>(value: &PbrMaterial, images: &[Option<T>; 4]) -> usize {
+    let ids = ids(value);
+    (0..4).filter(|&slot| images[slot].is_some() || ids[slot].is_some()).count()
+}
 pub fn set(value: &mut PbrMaterial, slot: usize, asset: Option<Uuid>) {
     match slot {
         0 => value.base_color_texture = asset,
@@ -138,6 +144,7 @@ impl Imports {
                     pixels: pixels.clone(),
                     asset: None,
                     empty_alpha: entry.empty_alpha,
+                    from_group: false,
                 })
             });
         if let Some(entry) = self.entries.iter_mut().find(|e| e.id == id)
@@ -177,9 +184,13 @@ impl Imports {
             }
         }
     }
+    /// `name` is what the map is called on screen: the caller asks the shared
+    /// rule ([`crate::world::inventory::actions::asset_label`]), never the UUID
+    /// of a texture the agent may not see.
     pub fn request_remote_map(
         &mut self,
         asset: Uuid,
+        name: String,
         pixels: Arc<crate::scene::jobs::SculptMap>,
         jobs: &crate::scene::jobs::Jobs,
         ctx: &egui::Context,
@@ -200,7 +211,7 @@ impl Imports {
                 path: None,
                 empty_alpha: false,
                 key: asset,
-                name: asset.to_string(),
+                name,
                 asset: Some(asset),
                 pixels: Arc::new(DecodedImage {
                     width: pixels.width,
@@ -209,6 +220,7 @@ impl Imports {
                     data,
                     discard: 0,
                 }),
+                from_group: false,
             };
             let _ = tx.send(Worker::Remote(asset, image));
             wake.request_repaint();
@@ -219,6 +231,21 @@ impl Imports {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A map counts once whether its picture is here, its asset id only
+    /// (its picture still on its way), or both.
+    #[test]
+    fn assigned_maps_count_ids_and_pictures_once() {
+        let mut value = PbrMaterial::default();
+        let mut images: [Option<u8>; 4] = [None; 4];
+        assert_eq!(assigned(&value, &images), 0);
+        set(&mut value, 1, Some(Uuid::from_u128(1)));
+        assert_eq!(assigned(&value, &images), 1, "an id whose picture is not here yet");
+        images[1] = Some(0);
+        assert_eq!(assigned(&value, &images), 1, "its picture came: still one");
+        images[2] = Some(0);
+        assert_eq!(assigned(&value, &images), 2, "a local picture");
+    }
 
     #[test]
     fn material_map_picker_accepts_local_pixels_without_an_asset_reference() {
@@ -281,6 +308,7 @@ mod tests {
             pixels: pixels.clone(),
             asset: None,
             empty_alpha: false,
+            from_group: false,
         };
         let mut images = Box::new(std::array::from_fn(|_| None));
         images[1] = Some(image);

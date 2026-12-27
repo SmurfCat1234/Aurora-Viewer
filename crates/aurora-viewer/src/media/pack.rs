@@ -101,10 +101,26 @@ fn settled(consent: Consent, had_pack: bool) -> Consent {
 impl PluginPack {
     pub fn new(root: PathBuf, consent: Consent) -> Self {
         let (tx, rx) = crossbeam_channel::unbounded();
-        let dir = media_pack::installed(&root, &PACK);
-        let consent = settled(consent, dir.is_some() || any_pack_installed(&root));
+        let supported = media_pack::supported();
+        let dir = if supported {
+            media_pack::installed(&root, &PACK)
+        } else {
+            None
+        };
+        let consent = if supported {
+            settled(consent, dir.is_some() || any_pack_installed(&root))
+        } else {
+            Consent::Declined
+        };
+        let state = if !supported {
+            PackState::Failed(Failure::Unsupported)
+        } else if dir.is_some() {
+            PackState::Ready
+        } else {
+            PackState::Idle
+        };
         let mut this = Self {
-            state: if dir.is_some() { PackState::Ready } else { PackState::Idle },
+            state,
             root,
             dir,
             source: Source::default(),
@@ -114,8 +130,9 @@ impl PluginPack {
             failures: 0,
             retry_at: None,
             // the isolated update tests have their own local feed, and unit
-            // tests no network at all
-            automatic: !cfg!(test) && aurora_updater::test_environment().is_none(),
+            // tests no network at all; mobile platforms never download desktop
+            // SLPlugin packs
+            automatic: supported && !cfg!(test) && aurora_updater::test_environment().is_none(),
             consent,
             wanted: false,
             demo_card: false,
@@ -171,6 +188,9 @@ impl PluginPack {
     /// The consent card is due: the pack is needed, missing, and the user
     /// was never asked.
     pub fn asks(&self) -> bool {
+        if !media_pack::supported() {
+            return false;
+        }
         self.demo_card || (self.automatic && self.wanted && self.consent == Consent::Unasked && matches!(self.state, PackState::Idle))
     }
 
@@ -178,6 +198,9 @@ impl PluginPack {
     /// answer to keep in the settings; a state that is only shown keeps
     /// nothing.
     pub fn answer(&mut self, download: bool, runtime: &tokio::runtime::Handle) -> Option<Consent> {
+        if !media_pack::supported() {
+            return None;
+        }
         self.demo_card = false;
         if !download {
             log::info!("media: plugins pack not downloaded (Not now)");
@@ -207,6 +230,9 @@ impl PluginPack {
     /// when the pack has just been installed. Downloads by itself only once
     /// the user agreed.
     pub fn poll(&mut self, wanted: bool, runtime: &tokio::runtime::Handle) -> bool {
+        if !media_pack::supported() {
+            return false;
+        }
         self.wanted = wanted;
         let mut installed = false;
         while let Ok(event) = self.rx.try_recv() {
@@ -242,6 +268,9 @@ impl PluginPack {
     }
 
     fn start(&mut self, runtime: &tokio::runtime::Handle) {
+        if !media_pack::supported() {
+            return;
+        }
         log::info!(
             "media: downloading the plugins pack {} ({} MB) to {}",
             PACK.version,

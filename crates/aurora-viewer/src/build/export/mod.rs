@@ -18,29 +18,33 @@
 // is distributed here under GPL-3.0-or-later.
 // See NOTICE.md.
 
-//! Object › Save as › Collada / OBJ: the selected objects written to a 3D
-//! file for an outside tool, with their textures beside it. Port of the
-//! Legacy Viewer's Collada export (ColladaExportFloater and DAESaver,
-//! indra/newview/daeexport.cpp, Latif Khalifa and Cinder Biscuits; its
-//! rights, FSExportPermsCheck, indra/newview/fsexportperms.cpp, Cinder
-//! Biscuits; LGPL 2.1). OBJ is Aurora's own, from the same model.
+//! Object › Save as: the selected objects written to a 3D file for an
+//! outside tool, with their textures beside it where the format carries
+//! them. Port of the Legacy Viewer's Collada export (ColladaExportFloater
+//! and DAESaver, indra/newview/daeexport.cpp, Latif Khalifa and Cinder
+//! Biscuits; its rights, FSExportPermsCheck,
+//! indra/newview/fsexportperms.cpp, Cinder Biscuits; LGPL 2.1). OBJ, STL
+//! and 3MF are Aurora's own, from the same model.
 //!
 //! - `rights.rs`: which prims and textures may be written.
 //! - `gather.rs`: the selection's prims, their facts and geometry, read from
 //!   the world and the scene.
 //! - `model.rs`: the faces gathered per prim, with materials and options.
-//! - `collada.rs`, `obj.rs`: the file formats.
+//! - `collada.rs`, `obj.rs`, `stl.rs`, `threemf.rs`: the file formats.
 //! - `textures.rs`: the texture files beside the model.
 //!
 //! The window is `build/ui/export.rs`, the steps on the app's side
 //! `app/object_export.rs`.
 
+pub mod avatar;
 pub mod collada;
 pub mod gather;
 pub mod model;
 pub mod obj;
 pub mod rights;
+pub mod stl;
 pub mod textures;
+pub mod threemf;
 
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -52,6 +56,10 @@ pub enum Format {
     #[default]
     Collada,
     Obj,
+    /// Binary STL, for a slicer.
+    Stl,
+    /// 3MF, for a slicer.
+    ThreeMf,
 }
 
 impl Format {
@@ -59,7 +67,15 @@ impl Format {
         match self {
             Format::Collada => "dae",
             Format::Obj => "obj",
+            Format::Stl => "stl",
+            Format::ThreeMf => "3mf",
         }
+    }
+
+    /// Whether the format writes texture files beside the model
+    /// (Collada, OBJ) or none (STL, 3MF: colours at most).
+    pub fn loose_textures(self) -> bool {
+        matches!(self, Format::Collada | Format::Obj)
     }
 }
 

@@ -195,8 +195,6 @@ impl LibraryUi {
             if let Some(editor) = &mut window.editor {
                 editor.shape = if mode.ends_with("cube") {
                     crate::imports::preview::MaterialShape::Cube
-                } else if mode.ends_with("aurora") {
-                    crate::imports::preview::MaterialShape::Aurora
                 } else {
                     crate::imports::preview::MaterialShape::Sphere
                 };
@@ -581,7 +579,7 @@ impl LibraryUi {
             self.wanted_images.extend(editor.show_picker(ctx, p, world, images));
             if editor.confirm_close {
                 widgets::Modal::new(egui::Id::unique(("material_close", item.id))).show(ctx, |ui| {
-                    ui.label(aurora_i18n::tr!("ui-inventory-dialogs-this-document-has-unsaved-changes"));
+                    crate::ui::widgets::dialog_text(ui, aurora_i18n::tr!("ui-inventory-dialogs-this-document-has-unsaved-changes"));
                     ui.horizontal(|ui| {
                         if widgets::default_button(ui.add_enabled(
                             material_editor::can_edit(world, &item) && editor.dirty() && editor.saving.is_none(),

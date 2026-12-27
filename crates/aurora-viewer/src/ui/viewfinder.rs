@@ -180,6 +180,11 @@ pub struct Frame<'a> {
     pub posing: bool,
     /// The session's photos (`ui::photo_reel`).
     pub reel: &'a crate::ui::photo_reel::ReelView<'a>,
+    /// AR camera background filter availability and state.
+    pub ar_supported: bool,
+    pub ar_active: bool,
+    pub ar_permission_denied: bool,
+    pub ar_distance: f32,
 }
 
 /// The keys the help and the hints name.
@@ -218,6 +223,12 @@ pub enum Out {
     Poser,
     /// The reel's stack or quick view.
     Reel(crate::ui::photo_reel::ReelAction),
+    /// Toggle AR camera background filter (real-world camera + avatars).
+    ArToggle,
+    /// Recenter AR anchor in front of the current device orientation.
+    ArRecenter,
+    /// Adjust virtual camera distance offset in AR mode (meters).
+    ArDistance(f32),
     /// Out of the photo mode.
     Exit,
 }
@@ -690,6 +701,9 @@ impl Viewfinder {
             self.presets_panel(ctx, p, screen, f, &mut out);
         } else {
             self.preset_form.picking = false;
+        }
+        if f.ar_active {
+            self.ar_bar(ctx, p, screen, f, &mut out);
         }
         // the shutter's blackout: black at once, then gone in 0.18 s
         if let Some(t) = self.flash_at {
@@ -1640,14 +1654,22 @@ impl Viewfinder {
         f: &Frame,
         out: &mut Vec<Out>,
     ) {
+        let max_dock_h = (screen.height() - 40.0).max(160.0);
         egui::Area::new(Id::unique("vf_dock"))
             .order(Order::Foreground)
             .fade_in(false)
             .pivot(Align2::RIGHT_CENTER)
             .fixed_pos(Pos2::new(screen.right() - 20.0, screen.center().y))
             .show(ctx, |ui| {
-                ui.vertical_centered(|ui| {
-                    ui.spacing_mut().item_spacing.y = 10.0;
+                let either_axis = std::mem::replace(&mut ui.style_mut().always_scroll_the_only_direction, true);
+                let scroll = egui::ScrollArea::vertical()
+                    .id_salt("vf_dock_scroll")
+                    .max_height(max_dock_h)
+                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                    .scroll_source(egui::scroll_area::ScrollSource::ALL)
+                    .show(ui, |ui| {
+                        ui.vertical_centered(|ui| {
+                            ui.spacing_mut().item_spacing.y = 10.0;
                     if dock_button(
                         ui,
                         p,
@@ -1766,6 +1788,19 @@ impl Viewfinder {
                     if dock_button(ui, p, Face::Icon("wand"), aurora_i18n::tr!("photo-vf-poser-tip"), f.posing) {
                         out.push(Out::Poser);
                     }
+                    let ar_tip = if f.ar_supported {
+                        aurora_i18n::tr!("photo-ar-tip")
+                    } else {
+                        aurora_i18n::tr!("photo-ar-unsupported-tip")
+                    };
+                    let ar_clicked = ui
+                        .add_enabled_ui(f.ar_supported, |ui| {
+                            dock_button(ui, p, Face::Text("AR"), ar_tip, f.ar_active)
+                        })
+                        .inner;
+                    if ar_clicked && f.ar_supported {
+                        out.push(Out::ArToggle);
+                    }
                     if dock_button(ui, p, Face::Text("?"), aurora_i18n::tr!("photo-vf-help-tip"), self.help) {
                         self.help = !self.help;
                         self.menu = false;
@@ -1773,7 +1808,33 @@ impl Viewfinder {
                     if dock_button(ui, p, Face::Icon("x"), aurora_i18n::tr!("photo-vf-exit-tip"), false) {
                         out.push(Out::Exit);
                     }
-                });
+                        });
+                    });
+                ui.style_mut().always_scroll_the_only_direction = either_axis;
+                let view = scroll.inner_rect;
+                let max_scroll = (scroll.content_size.y - view.height()).max(0.0);
+                if max_scroll > 1.0 {
+                    let offset_y = scroll.state.clamped_offset().y;
+                    let painter = ui.painter();
+                    if offset_y > 1.0 {
+                        painter.text(
+                            Pos2::new(view.center().x, view.top() + 4.0),
+                            Align2::CENTER_TOP,
+                            "▲",
+                            regular(10.0),
+                            p.ink.gamma_multiply(0.7),
+                        );
+                    }
+                    if offset_y < max_scroll - 1.0 {
+                        painter.text(
+                            Pos2::new(view.center().x, view.bottom() - 4.0),
+                            Align2::CENTER_BOTTOM,
+                            "▼",
+                            regular(10.0),
+                            p.ink.gamma_multiply(0.7),
+                        );
+                    }
+                }
             });
     }
 
@@ -2318,6 +2379,57 @@ pub(crate) fn dock_frame(p: &Palette, visuals: &egui::Visuals, margin: i8) -> eg
         .stroke(Stroke::new(1.0, p.ink.gamma_multiply(0.16)))
         .corner_radius(visuals.window_corner_radius)
         .inner_margin(egui::Margin::same(margin))
+}
+
+impl Viewfinder {
+    fn ar_bar(&self, ctx: &egui::Context, p: &Palette, screen: Rect, f: &Frame, out: &mut Vec<Out>) {
+        egui::Area::new(Id::unique("vf_ar_bar"))
+            .order(Order::Foreground)
+            .fade_in(false)
+            .pivot(Align2::CENTER_TOP)
+            .fixed_pos(Pos2::new(screen.center().x, screen.top() + 56.0))
+            .show(ctx, |ui| {
+                widgets::overlay(ui, p, egui::Margin::symmetric(12, 8), |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = 10.0;
+                        if f.ar_permission_denied {
+                            ui.label(
+                                egui::RichText::new(aurora_i18n::tr!("photo-ar-permission-denied"))
+                                    .font(regular(12.0))
+                                    .color(p.ink),
+                            );
+                        } else {
+                            if widgets::action_button(
+                                ui,
+                                p,
+                                "refresh",
+                                aurora_i18n::tr!("photo-ar-recenter"),
+                                widgets::ActionKind::Flat,
+                                Vec2::new(96.0, 28.0),
+                            )
+                            .clicked()
+                            {
+                                out.push(Out::ArRecenter);
+                            }
+                            ui.label(
+                                egui::RichText::new(aurora_i18n::tr!("photo-ar-distance"))
+                                    .font(regular(12.0))
+                                    .color(p.muted),
+                            );
+                            let mut dist = f.ar_distance;
+                            let slider = ui.add(
+                                egui::Slider::new(&mut dist, -6.0..=6.0)
+                                    .step_by(0.1)
+                                    .suffix(" m"),
+                            );
+                            if slider.changed() {
+                                out.push(Out::ArDistance(dist));
+                            }
+                        }
+                    });
+                });
+            });
+    }
 }
 
 /// A 44-point button of the dock; true when clicked.

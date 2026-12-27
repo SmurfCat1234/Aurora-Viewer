@@ -765,6 +765,123 @@ pub extern "C" fn Java_org_auroraviewer_aurora_AuroraActivity_nativeOnBackPresse
     }
 }
 
+fn call_activity_void(method: &str) {
+    let Some(app) = ANDROID_APP.get() else {
+        return;
+    };
+    let vm_ptr = app.vm_as_ptr();
+    let activity = app.activity_as_ptr();
+    if vm_ptr.is_null() || activity.is_null() {
+        return;
+    }
+    let vm = unsafe { jni::JavaVM::from_raw(vm_ptr as *mut jni::sys::JavaVM) };
+    let res = vm.attach_current_thread(|env| -> jni::errors::Result<()> {
+        let obj = unsafe { jni::objects::JObject::from_raw(env, activity as jni::sys::jobject) };
+        let name = jni::strings::JNIString::from(method);
+        env.call_method(&obj, name, jni::jni_sig!("()V"), &[])?;
+        Ok(())
+    });
+    if let Err(err) = res {
+        log::warn!("Android call_activity_void({method}) failed: {err}");
+    }
+}
+
+pub(crate) fn start_ar_camera() {
+    call_activity_void("startArCamera");
+}
+
+pub(crate) fn stop_ar_camera() {
+    call_activity_void("stopArCamera");
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_org_auroraviewer_aurora_AuroraActivity_nativeOnArCapability(
+    _env: *mut c_void,
+    _class: *mut c_void,
+    supported: u8,
+) {
+    crate::ar_camera::set_supported(supported != 0);
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_org_auroraviewer_aurora_AuroraActivity_nativeOnCameraPermissionResult(
+    _env: *mut c_void,
+    _class: *mut c_void,
+    granted: u8,
+) {
+    crate::ar_camera::on_camera_permission_result(granted != 0);
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_org_auroraviewer_aurora_AuroraActivity_nativeOnArRotation(
+    _env: *mut c_void,
+    _class: *mut c_void,
+    fx: f32,
+    fy: f32,
+    fz: f32,
+    ux: f32,
+    uy: f32,
+    uz: f32,
+) {
+    crate::ar_camera::push_orientation(glam::Vec3::new(fx, fy, fz), glam::Vec3::new(ux, uy, uz));
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_org_auroraviewer_aurora_AuroraActivity_nativeOnCameraYuv(
+    env: *mut jni::sys::JNIEnv,
+    _class: *mut c_void,
+    width: i32,
+    height: i32,
+    rotation_deg: i32,
+    y_arr: jni::sys::jbyteArray,
+    y_row_stride: i32,
+    u_arr: jni::sys::jbyteArray,
+    v_arr: jni::sys::jbyteArray,
+    uv_row_stride: i32,
+    uv_pixel_stride: i32,
+) {
+    if !crate::ar_camera::is_active() || env.is_null() || width <= 0 || height <= 0 || y_arr.is_null() || u_arr.is_null() || v_arr.is_null() {
+        return;
+    }
+    let mut env_wrap = unsafe { jni::EnvUnowned::from_raw(env) };
+    let jni::Outcome::Ok(Some((rw, rh, rgba))) = env_wrap.with_env(|env| -> jni::errors::Result<Option<(u32, u32, Vec<u8>)>> {
+        let y_obj = unsafe { jni::objects::JByteArray::from_raw(env, y_arr) };
+        let u_obj = unsafe { jni::objects::JByteArray::from_raw(env, u_arr) };
+        let v_obj = unsafe { jni::objects::JByteArray::from_raw(env, v_arr) };
+
+        let y_len = y_obj.len(env)?;
+        let u_len = u_obj.len(env)?;
+        let v_len = v_obj.len(env)?;
+
+        let mut y_buf = vec![0i8; y_len];
+        let mut u_buf = vec![0i8; u_len];
+        let mut v_buf = vec![0i8; v_len];
+
+        y_obj.get_region(env, 0, &mut y_buf)?;
+        u_obj.get_region(env, 0, &mut u_buf)?;
+        v_obj.get_region(env, 0, &mut v_buf)?;
+
+        let y_u8 = unsafe { std::slice::from_raw_parts(y_buf.as_ptr() as *const u8, y_len) };
+        let u_u8 = unsafe { std::slice::from_raw_parts(u_buf.as_ptr() as *const u8, u_len) };
+        let v_u8 = unsafe { std::slice::from_raw_parts(v_buf.as_ptr() as *const u8, v_len) };
+
+        Ok(crate::ar_camera::yuv420_to_rgba_rotated(
+            width as usize,
+            height as usize,
+            rotation_deg,
+            y_u8,
+            y_row_stride.max(0) as usize,
+            u_u8,
+            v_u8,
+            uv_row_stride.max(0) as usize,
+            uv_pixel_stride.max(1) as usize,
+        ))
+    }).into_outcome() else {
+        return;
+    };
+    crate::ar_camera::push_frame(rw, rh, rgba);
+}
+
 fn init_tls_platform_verifier(app: &AndroidApp) {
     let vm_ptr = app.vm_as_ptr();
     let activity = app.activity_as_ptr();
