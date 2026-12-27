@@ -28,6 +28,7 @@ pub struct GlowInfo {
     pub max_texture_size: u32,
     pub is_gles: bool,
     pub has_color_buffer_float: bool,
+    pub is_adreno: bool,
 }
 
 /// Owns the `glutin` OpenGL context, window surface, and `glow::Context`.
@@ -108,8 +109,10 @@ impl GlowContext {
                 || exts.contains("EXT_color_buffer_float")
                 || exts.contains("GL_EXT_color_buffer_half_float")
                 || exts.contains("EXT_color_buffer_half_float");
+            let is_adreno = renderer.to_ascii_lowercase().contains("adreno")
+                || vendor.to_ascii_lowercase().contains("qualcomm");
             log::info!(
-                "OpenGL probed: renderer='{renderer}', vendor='{vendor}', version='{version}', max_tex={max_tex}, gles={is_gles}, hdr_fbo={has_color_buffer_float}, color={:?}, srgb={}",
+                "OpenGL probed: renderer='{renderer}', vendor='{vendor}', version='{version}', max_tex={max_tex}, gles={is_gles}, hdr_fbo={has_color_buffer_float}, adreno={is_adreno}, color={:?}, srgb={}",
                 config.color_buffer_type(),
                 config.srgb_capable(),
             );
@@ -120,6 +123,7 @@ impl GlowContext {
                 max_texture_size: max_tex,
                 is_gles,
                 has_color_buffer_float,
+                is_adreno,
             }
         };
 

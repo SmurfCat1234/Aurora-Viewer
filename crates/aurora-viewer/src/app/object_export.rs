@@ -20,18 +20,20 @@
 // is distributed here under GPL-3.0-or-later.
 // See NOTICE.md.
 
-//! Object › Save as › Collada / OBJ on the app's side: the window opened on
-//! the menu's selection, the rights read again as properties, shapes and
-//! texture comments arrive, then Save as: the file dialog, the shapes
-//! gathered and the file written on a worker, the textures beside it.
-//! Port of ColladaExportFloater (indra/newview/daeexport.cpp, Latif Khalifa
-//! and Cinder Biscuits, LGPL 2.1); the rules are in `build/export/`.
+//! Object › Save as (Collada, OBJ, STL, 3MF) on the app's side: the
+//! window opened on the menu's selection, the rights read again as
+//! properties, shapes and texture comments arrive, then Save as: the
+//! file dialog, the shapes gathered and the file written on a worker,
+//! the textures beside it where the format has them. Port of
+//! ColladaExportFloater (indra/newview/daeexport.cpp, Latif Khalifa and
+//! Cinder Biscuits, LGPL 2.1); the rules are in `build/export/`.
 
 use super::App;
+use crate::build::export::avatar as avatar_export;
 use crate::build::export::gather::{self, PrimInput, Waiting};
 use crate::build::export::rights::{self, Context};
 use crate::build::export::textures::TextureSaver;
-use crate::build::export::{Format, Settings, TextureFiles, collada, model, obj};
+use crate::build::export::{Format, Settings, TextureFiles, collada, model, obj, stl, threemf};
 use crate::build::ui::export::{Action, Progress, Summary};
 use crate::world::inventory::actions::ExportGrid;
 use crate::world::objects::ObjKey;
@@ -53,6 +55,8 @@ const SHAPES_WAIT: Duration = Duration::from_secs(30);
 /// The export's state on the app's side.
 #[derive(Default)]
 pub(super) struct Job {
+    /// Non-nil when exporting an avatar (its system body + posed attachments).
+    avatar: Option<ObjKey>,
     /// The prims of the menu's selection, the first root first.
     prims: Vec<ObjKey>,
     /// Those the rights allow, as of the last refresh.
@@ -122,16 +126,37 @@ impl App {
             crate::ui::widgets::open_floater(&self.egui_ctx, crate::build::ui::export::WINDOW, &mut self.object_export.open);
             return;
         }
-        let prims = gather::prims_of(&self.build, &self.world, idx);
-        let root = prims
-            .first()
-            .and_then(|k| self.world.objects.index_of(k))
-            .and_then(|i| self.world.objects.get(i));
-        let name = root
-            .and_then(|o| self.object_export_props(o.full_id))
-            .map(|p| p.name)
-            .unwrap_or_default();
+        let is_avatar = self.world.objects.get(idx).is_some_and(|o| o.is_avatar());
+        let (avatar, prims, name) = if let Some(o) = self.world.objects.get(idx).filter(|o| o.is_avatar()) {
+            let key = o.key;
+            let prims = avatar_export::attachment_prims(&self.world, &self.scene, key);
+            let name = if o.full_id == self.world.agent_id {
+                Some(self.world.own_name()).filter(|n| !n.is_empty()).unwrap_or_else(|| "Avatar".into())
+            } else {
+                self.world
+                    .social
+                    .names
+                    .get(&o.full_id)
+                    .cloned()
+                    .filter(|n| !n.is_empty())
+                    .unwrap_or_else(|| "Avatar".into())
+            };
+            (Some(key), prims, name)
+        } else {
+            let prims = gather::prims_of(&self.build, &self.world, idx);
+            let root = prims
+                .first()
+                .and_then(|k| self.world.objects.index_of(k))
+                .and_then(|i| self.world.objects.get(i));
+            let name = root
+                .and_then(|o| self.object_export_props(o.full_id))
+                .map(|p| p.name)
+                .unwrap_or_default();
+            (None, prims, name)
+        };
+        let _ = is_avatar;
         self.object_export_job = Job {
+            avatar,
             prims,
             ..Default::default()
         };
@@ -284,9 +309,15 @@ impl App {
                 files.push((*id, name));
             }
         }
+        let system_body_count = usize::from(
+            self.object_export_job
+                .avatar
+                .and_then(|k| avatar_export::capture_body(&self.world, &mut self.scene, k, now))
+                .is_some_and(|b| !b.visible_parts.is_empty()),
+        );
         let summary = Summary {
-            total,
-            allowed: allowed.len(),
+            total: total + system_body_count,
+            allowed: allowed.len() + system_body_count,
             waiting,
             textures_total: textures.len(),
             textures: {
@@ -403,7 +434,7 @@ impl App {
 
     /// onClickExport: the file dialog, off the frame thread.
     fn object_export_choose_file(&mut self, ctx: &egui::Context) {
-        if !matches!(self.object_export_job.stage, Stage::Idle) || self.object_export_job.allowed.is_empty() {
+        if !matches!(self.object_export_job.stage, Stage::Idle) || self.object_export.summary.allowed == 0 {
             return;
         }
         let format = self.settings.build.export.format;
@@ -414,6 +445,8 @@ impl App {
                 aurora_i18n::tr!("object-export-collada"),
             ),
             Format::Obj => (aurora_i18n::tr!("object-export-obj-files"), aurora_i18n::tr!("object-export-obj")),
+            Format::Stl => (aurora_i18n::tr!("object-export-stl-files"), aurora_i18n::tr!("object-export-stl")),
+            Format::ThreeMf => (aurora_i18n::tr!("object-export-3mf-files"), aurora_i18n::tr!("object-export-3mf")),
         };
         let (filter, title) = (filter.to_owned(), title.to_owned());
         let (tx, rx) = crossbeam_channel::bounded(1);
@@ -533,13 +566,20 @@ impl App {
             .filter(|n| !n.is_empty())
             .unwrap_or_else(|| "Unknown".into());
         let date = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%S").to_string();
-        let textures = (settings.textures && !files.names.is_empty()).then(|| TextureSaver::new(&files, &path, format));
+        // loose texture files only where the format has them (Collada, OBJ)
+        let textures = (settings.textures && settings.format.loose_textures() && !files.names.is_empty())
+            .then(|| TextureSaver::new(&files, &path, format));
         let (tx, rx) = crossbeam_channel::bounded(1);
         let wake = ctx.clone();
         let target = path.clone();
+        let body = self
+            .object_export_job
+            .avatar
+            .and_then(|k| avatar_export::capture_body(&self.world, &mut self.scene, k, Instant::now()));
         let spawned = std::thread::Builder::new().name("object-export".into()).spawn(move || {
             use rayon::prelude::*;
-            let prims: Vec<model::SourcePrim> = ordered.into_par_iter().map(gather::generate).collect();
+            let mut prims: Vec<model::SourcePrim> = body.map(avatar_export::generate_body).unwrap_or_default();
+            prims.extend(ordered.into_par_iter().map(gather::generate).collect::<Vec<_>>());
             let model = model::build(&prims, &settings);
             let result = match settings.format {
                 Format::Collada => {
@@ -553,6 +593,14 @@ impl App {
                     crate::atomic_file::write(&mtl, obj::write_mtl(&model, &files, &settings, &tool).as_bytes())
                         .and_then(|()| crate::atomic_file::write(&target, obj::write_obj(&model, &mtl_name, &tool).as_bytes()))
                 }
+                Format::Stl => {
+                    let bytes = stl::write_stl(&model, &tool);
+                    crate::atomic_file::write(&target, &bytes)
+                }
+                Format::ThreeMf => match threemf::write_3mf(&model, &tool) {
+                    Ok(bytes) => crate::atomic_file::write(&target, &bytes),
+                    Err(reason) => Err(std::io::Error::other(reason)),
+                },
             };
             log::info!(
                 "object export: {} prims, {} triangles, {} materials",
@@ -635,7 +683,12 @@ impl App {
                 log::info!("demo object export: lamp at {at:?}");
             }
             700 => {
-                let format = if mode == "obj" { Format::Obj } else { Format::Collada };
+                let format = match mode {
+                    "obj" => Format::Obj,
+                    "stl" => Format::Stl,
+                    "3mf" => Format::ThreeMf,
+                    _ => Format::Collada,
+                };
                 self.open_object_export(root, format);
             }
             900 => {

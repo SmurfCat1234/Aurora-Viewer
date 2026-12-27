@@ -1,13 +1,33 @@
 package org.auroraviewer.aurora;
 
+import android.Manifest;
+import android.app.ActivityManager;
 import android.app.Dialog;
 import android.app.NativeActivity;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.ImageFormat;
 import android.graphics.Insets;
 import android.graphics.Typeface;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CameraManager;
+import android.hardware.camera2.CaptureRequest;
+import android.hardware.camera2.params.StreamConfigurationMap;
+import android.media.Image;
+import android.media.ImageReader;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.util.Size;
 import android.util.TypedValue;
 import android.view.DisplayCutout;
 import android.view.Gravity;
@@ -15,6 +35,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
+import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -27,6 +48,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import java.nio.ByteBuffer;
+import java.util.Collections;
 import java.util.List;
 
 public class AuroraActivity extends NativeActivity {
@@ -39,6 +62,37 @@ public class AuroraActivity extends NativeActivity {
     private static native boolean nativeOnBackPressed();
     private static native void nativeOnWindowInsets(int top, int bottom, int left, int right, int imeBottom);
     private static native void nativeOnPermissionsResult(int requestCode);
+    private static native void nativeOnArCapability(boolean supported);
+    private static native void nativeOnCameraPermissionResult(boolean granted);
+    private static native void nativeOnCameraYuv(
+            int width,
+            int height,
+            int rotationDeg,
+            byte[] y,
+            int yRowStride,
+            byte[] u,
+            byte[] v,
+            int uvRowStride,
+            int uvPixelStride);
+    private static native void nativeOnArRotation(float fx, float fy, float fz, float ux, float uy, float uz);
+
+    private static final int REQ_CAMERA_PERMISSION = 1002;
+    private static final long MIN_AR_RAM_BYTES = 2500L * 1024L * 1024L;
+
+    private HandlerThread arCameraThread;
+    private Handler arCameraHandler;
+    private CameraDevice arCameraDevice;
+    private CameraCaptureSession arCaptureSession;
+    private ImageReader arImageReader;
+    private int arSensorOrientation;
+    private boolean arCameraActive;
+    private SensorManager arSensorManager;
+    private SensorEventListener arSensorListener;
+    private final float[] arRotMatrix = new float[9];
+    private final float[] arRemappedMatrix = new float[9];
+    private byte[] arYBytes;
+    private byte[] arUBytes;
+    private byte[] arVBytes;
 
     private Dialog loadingDialog;
     private FrameLayout loadingOverlay;
@@ -113,6 +167,7 @@ public class AuroraActivity extends NativeActivity {
         crashlyticsSetKey("device_hardware", Build.HARDWARE + " / " + Build.BOARD);
         crashlyticsSetKey("android_sdk", String.valueOf(Build.VERSION.SDK_INT));
         crashlyticsLog("AuroraActivity.onCreate");
+        nativeOnArCapability(isArCameraSupported());
     }
 
     private void installWindowInsetsBridge() {
@@ -351,7 +406,14 @@ public class AuroraActivity extends NativeActivity {
     }
 
     @Override
+    protected void onPause() {
+        stopArCamera();
+        super.onPause();
+    }
+
+    @Override
     protected void onDestroy() {
+        stopArCamera();
         if (loadingDialog != null && loadingDialog.isShowing()) {
             try {
                 loadingDialog.dismiss();
@@ -365,7 +427,353 @@ public class AuroraActivity extends NativeActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_CAMERA_PERMISSION) {
+            boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+            nativeOnCameraPermissionResult(granted);
+            if (granted) {
+                startArCamera();
+            }
+            return;
+        }
         nativeOnPermissionsResult(requestCode);
+    }
+
+    public boolean isArCameraSupported() {
+        PackageManager pm = getPackageManager();
+        if (pm == null || !pm.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
+            return false;
+        }
+        ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+        if (am != null) {
+            if (am.isLowRamDevice()) {
+                return false;
+            }
+            ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+            am.getMemoryInfo(mi);
+            if (mi.totalMem > 0 && mi.totalMem < MIN_AR_RAM_BYTES) {
+                return false;
+            }
+        }
+        SensorManager sm = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        if (sm == null) {
+            return false;
+        }
+        boolean hasRotation = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) != null
+                || sm.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR) != null;
+        if (!hasRotation) {
+            return false;
+        }
+        CameraManager cm = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
+        if (cm == null) {
+            return false;
+        }
+        try {
+            return cm.getCameraIdList().length > 0;
+        } catch (CameraAccessException e) {
+            return false;
+        }
+    }
+
+    public void startArCamera() {
+        runOnUiThread(() -> {
+            if (!isArCameraSupported()) {
+                android.util.Log.w("AuroraArCamera", "AR not supported on this device");
+                nativeOnArCapability(false);
+                return;
+            }
+            if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                android.util.Log.i("AuroraArCamera", "Requesting CAMERA permission");
+                requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA_PERMISSION);
+                return;
+            }
+            if (arCameraActive) {
+                return;
+            }
+            android.util.Log.i("AuroraArCamera", "Starting AR camera & sensors");
+            arCameraActive = true;
+            startArSensors();
+            openArCameraDevice();
+        });
+    }
+
+    public void stopArCamera() {
+        runOnUiThread(() -> {
+            arCameraActive = false;
+            stopArSensors();
+            if (arCaptureSession != null) {
+                try {
+                    arCaptureSession.close();
+                } catch (Exception ignored) {
+                }
+                arCaptureSession = null;
+            }
+            if (arCameraDevice != null) {
+                try {
+                    arCameraDevice.close();
+                } catch (Exception ignored) {
+                }
+                arCameraDevice = null;
+            }
+            if (arImageReader != null) {
+                try {
+                    arImageReader.close();
+                } catch (Exception ignored) {
+                }
+                arImageReader = null;
+            }
+            if (arCameraThread != null) {
+                arCameraThread.quitSafely();
+                arCameraThread = null;
+                arCameraHandler = null;
+            }
+        });
+    }
+
+    private void startArSensors() {
+        if (arSensorManager == null) {
+            arSensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        }
+        if (arSensorManager == null || arSensorListener != null) {
+            return;
+        }
+        Sensor sensor = arSensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+        if (sensor == null) {
+            sensor = arSensorManager.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR);
+        }
+        if (sensor == null) {
+            return;
+        }
+        arSensorListener = new SensorEventListener() {
+            @Override
+            public void onSensorChanged(SensorEvent event) {
+                if (!arCameraActive) {
+                    return;
+                }
+                SensorManager.getRotationMatrixFromVector(arRotMatrix, event.values);
+                int rotation = getDisplayRotation();
+                int axisX = SensorManager.AXIS_X;
+                int axisY = SensorManager.AXIS_Y;
+                switch (rotation) {
+                    case Surface.ROTATION_90:
+                        axisX = SensorManager.AXIS_Y;
+                        axisY = SensorManager.AXIS_MINUS_X;
+                        break;
+                    case Surface.ROTATION_180:
+                        axisX = SensorManager.AXIS_MINUS_X;
+                        axisY = SensorManager.AXIS_MINUS_Y;
+                        break;
+                    case Surface.ROTATION_270:
+                        axisX = SensorManager.AXIS_MINUS_Y;
+                        axisY = SensorManager.AXIS_X;
+                        break;
+                    default:
+                        break;
+                }
+                SensorManager.remapCoordinateSystem(arRotMatrix, axisX, axisY, arRemappedMatrix);
+                // Camera looks along -Z in Android remapped coordinates, up is +Y.
+                float fx = -arRemappedMatrix[2];
+                float fy = -arRemappedMatrix[5];
+                float fz = -arRemappedMatrix[8];
+                float ux = arRemappedMatrix[1];
+                float uy = arRemappedMatrix[4];
+                float uz = arRemappedMatrix[7];
+                nativeOnArRotation(fx, fy, fz, ux, uy, uz);
+            }
+
+            @Override
+            public void onAccuracyChanged(Sensor sensor, int accuracy) {
+            }
+        };
+        arSensorManager.registerListener(arSensorListener, sensor, SensorManager.SENSOR_DELAY_GAME);
+    }
+
+    private void stopArSensors() {
+        if (arSensorManager != null && arSensorListener != null) {
+            arSensorManager.unregisterListener(arSensorListener);
+        }
+        arSensorListener = null;
+    }
+
+    @SuppressWarnings("deprecation")
+    private int getDisplayRotation() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && getDisplay() != null) {
+            return getDisplay().getRotation();
+        }
+        WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+        return wm != null && wm.getDefaultDisplay() != null
+                ? wm.getDefaultDisplay().getRotation()
+                : Surface.ROTATION_0;
+    }
+
+    private int computeCameraToDisplayRotationDeg() {
+        int displayDeg;
+        switch (getDisplayRotation()) {
+            case Surface.ROTATION_90:
+                displayDeg = 90;
+                break;
+            case Surface.ROTATION_180:
+                displayDeg = 180;
+                break;
+            case Surface.ROTATION_270:
+                displayDeg = 270;
+                break;
+            default:
+                displayDeg = 0;
+                break;
+        }
+        return (arSensorOrientation - displayDeg + 360) % 360;
+    }
+
+    private void openArCameraDevice() {
+        CameraManager cm = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
+        if (cm == null) {
+            arCameraActive = false;
+            return;
+        }
+        try {
+            String chosenId = null;
+            for (String id : cm.getCameraIdList()) {
+                CameraCharacteristics chars = cm.getCameraCharacteristics(id);
+                Integer facing = chars.get(CameraCharacteristics.LENS_FACING);
+                if (facing != null && facing == CameraCharacteristics.LENS_FACING_BACK) {
+                    chosenId = id;
+                    break;
+                }
+                if (chosenId == null) {
+                    chosenId = id;
+                }
+            }
+            if (chosenId == null) {
+                arCameraActive = false;
+                return;
+            }
+            CameraCharacteristics chars = cm.getCameraCharacteristics(chosenId);
+            Integer sensorOrient = chars.get(CameraCharacteristics.SENSOR_ORIENTATION);
+            arSensorOrientation = sensorOrient != null ? sensorOrient : 90;
+            StreamConfigurationMap map = chars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
+            Size chosenSize = new Size(1280, 720);
+            if (map != null) {
+                Size[] sizes = map.getOutputSizes(ImageFormat.YUV_420_888);
+                if (sizes != null && sizes.length > 0) {
+                    Size best = null;
+                    for (Size s : sizes) {
+                        if (s.getWidth() <= 1280 && s.getHeight() <= 960) {
+                            if (best == null || (s.getWidth() * s.getHeight() > best.getWidth() * best.getHeight())) {
+                                best = s;
+                            }
+                        }
+                    }
+                    if (best != null) {
+                        chosenSize = best;
+                    } else {
+                        chosenSize = sizes[sizes.length - 1];
+                    }
+                }
+            }
+            arCameraThread = new HandlerThread("AuroraArCamera");
+            arCameraThread.start();
+            arCameraHandler = new Handler(arCameraThread.getLooper());
+            arImageReader = ImageReader.newInstance(chosenSize.getWidth(), chosenSize.getHeight(), ImageFormat.YUV_420_888, 2);
+            arImageReader.setOnImageAvailableListener(reader -> {
+                Image image = null;
+                try {
+                    image = reader.acquireLatestImage();
+                    if (image == null || !arCameraActive) {
+                        return;
+                    }
+                    Image.Plane[] planes = image.getPlanes();
+                    if (planes.length < 3) {
+                        return;
+                    }
+                    ByteBuffer yBuf = planes[0].getBuffer();
+                    ByteBuffer uBuf = planes[1].getBuffer();
+                    ByteBuffer vBuf = planes[2].getBuffer();
+                    int yLen = yBuf.remaining();
+                    int uLen = uBuf.remaining();
+                    int vLen = vBuf.remaining();
+                    if (arYBytes == null || arYBytes.length != yLen) {
+                        arYBytes = new byte[yLen];
+                    }
+                    if (arUBytes == null || arUBytes.length != uLen) {
+                        arUBytes = new byte[uLen];
+                    }
+                    if (arVBytes == null || arVBytes.length != vLen) {
+                        arVBytes = new byte[vLen];
+                    }
+                    yBuf.get(arYBytes);
+                    uBuf.get(arUBytes);
+                    vBuf.get(arVBytes);
+                    nativeOnCameraYuv(
+                            image.getWidth(),
+                            image.getHeight(),
+                            computeCameraToDisplayRotationDeg(),
+                            arYBytes,
+                            planes[0].getRowStride(),
+                            arUBytes,
+                            arVBytes,
+                            planes[1].getRowStride(),
+                            planes[1].getPixelStride());
+                } catch (Exception ignored) {
+                } finally {
+                    if (image != null) {
+                        image.close();
+                    }
+                }
+            }, arCameraHandler);
+            cm.openCamera(chosenId, new CameraDevice.StateCallback() {
+                @Override
+                public void onOpened(CameraDevice camera) {
+                    if (!arCameraActive) {
+                        camera.close();
+                        return;
+                    }
+                    arCameraDevice = camera;
+                    try {
+                        Surface target = arImageReader.getSurface();
+                        CaptureRequest.Builder req = camera.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+                        req.addTarget(target);
+                        req.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
+                        camera.createCaptureSession(Collections.singletonList(target), new CameraCaptureSession.StateCallback() {
+                            @Override
+                            public void onConfigured(CameraCaptureSession session) {
+                                if (!arCameraActive || arCameraDevice == null) {
+                                    session.close();
+                                    return;
+                                }
+                                arCaptureSession = session;
+                                try {
+                                    session.setRepeatingRequest(req.build(), null, arCameraHandler);
+                                } catch (CameraAccessException ignored) {
+                                }
+                            }
+
+                            @Override
+                            public void onConfigureFailed(CameraCaptureSession session) {
+                                arCameraActive = false;
+                            }
+                        }, arCameraHandler);
+                    } catch (CameraAccessException e) {
+                        arCameraActive = false;
+                    }
+                }
+
+                @Override
+                public void onDisconnected(CameraDevice camera) {
+                    camera.close();
+                    arCameraDevice = null;
+                    arCameraActive = false;
+                }
+
+                @Override
+                public void onError(CameraDevice camera, int error) {
+                    camera.close();
+                    arCameraDevice = null;
+                    arCameraActive = false;
+                }
+            }, arCameraHandler);
+        } catch (CameraAccessException | SecurityException e) {
+            arCameraActive = false;
+        }
     }
 
     @Override

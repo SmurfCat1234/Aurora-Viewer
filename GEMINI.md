@@ -19,9 +19,11 @@ These rules apply to all work in this repository (OliveiraLands / OLIViewer) alo
 
 ## 2. Merging Upstream (`upstream/main`)
 
-- Never drop OliViewer-specific implementations during an upstream merge (Android target and `lib.rs` entry point, OpenGL/GLES `glow_backend` compatibility renderer, mobile/touch UI layouts, branding, `README.md`, and mobile defaults/optimizations).
+- **Always prioritize our project's changes when pulling and merging from upstream:** when resolving conflicts with `upstream/main`, favor OLIViewer's local changes over upstream and adapt/integrate upstream updates around them rather than overwriting our code.
+- **Strictly preserve mobile and OpenGL functionality:** never drop or break OLIViewer-specific implementations during an upstream pull or merge — especially mobile support (Android target, `lib.rs` entry point, mobile/touch UI layouts, and mobile defaults/optimizations) and OpenGL/GLES support (`glow_backend` compatibility renderer), as well as branding and `README.md`.
 - After resolving conflicts, run the UI branding check on `crates/aurora-i18n/locales/*.ftl`, verify `cargo check --workspace` and `cargo test -p aurora-i18n`, and do not commit unless explicitly requested by the user.
 
-## 3. Update `README.md` Before Committing & Pushing
+## 3. Document New Features in `README.md`
 
-- Before every `git commit` / `git push`, review whether the changes introduce relevant user-facing features, backend capabilities, controls, or packaging updates, and update `README.md` accordingly in the same commit.
+- **Whenever adding new features, document them in `README.md` if they are relevant** (user-facing features, backend capabilities, controls, build flavors, or packaging updates).
+- Before every `git commit` / `git push`, review whether the changes introduce relevant additions and update `README.md` (and platform docs such as `docs/ANDROID.md` when applicable) in the same commit.

@@ -37,16 +37,29 @@ impl GraphicsBackend {
         }
     }
 
-    /// Reads the backend preference from `AURORA_BACKEND`, defaulting to `Auto`.
+    /// Platform default backend when `AURORA_BACKEND` is unset or `auto`.
+    /// Android defaults to OpenGL ES (`glow`) always for consistent driver stability.
+    pub const fn platform_default() -> Self {
+        if cfg!(target_os = "android") {
+            Self::OpenGl
+        } else {
+            Self::Auto
+        }
+    }
+
+    /// Reads the backend preference from `AURORA_BACKEND`, defaulting to
+    /// [`Self::platform_default`] (`OpenGl` on Android, `Auto` elsewhere).
     pub fn from_env() -> Self {
+        let default = Self::platform_default();
         let Ok(raw) = std::env::var(ENV_VAR) else {
-            return Self::Auto;
+            return default;
         };
         match Self::parse(&raw) {
+            Some(Self::Auto) => default,
             Some(backend) => backend,
             None => {
-                log::warn!("{ENV_VAR}={raw}: unknown backend (expected auto, vulkan, metal, gl); using auto");
-                Self::Auto
+                log::warn!("{ENV_VAR}={raw}: unknown backend (expected auto, vulkan, metal, gl); using {default:?}");
+                default
             }
         }
     }
@@ -253,5 +266,15 @@ mod tests {
         let d = decide(GraphicsBackend::OpenGl, ActiveBackend::Vulkan, NativeProbeOutcome::Ready, true).unwrap();
         assert_eq!(d.selected, ActiveBackend::OpenGl);
         assert_eq!(d.fallback, FallbackReason::None);
+    }
+
+    #[test]
+    fn platform_default_matches_target() {
+        let expected = if cfg!(target_os = "android") {
+            GraphicsBackend::OpenGl
+        } else {
+            GraphicsBackend::Auto
+        };
+        assert_eq!(GraphicsBackend::platform_default(), expected);
     }
 }

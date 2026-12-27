@@ -1,8 +1,9 @@
 # Building OliViewer with Codemagic (Android & iOS)
 
-This repository includes [codemagic.yaml](../codemagic.yaml) with two release workflows:
+This repository includes [codemagic.yaml](../codemagic.yaml) with three release workflows:
 
-- `android-release` — compiles `libaurora_viewer.so` (`arm64-v8a`) on Linux and packages a signed `.aab` + `.apk`.
+- `android-release` — compiles `libaurora_viewer.so` (`arm64-v8a`), strips debug symbols (keeping unstripped symbols for Crashlytics), and packages a signed Play Store `.aab` + `.apk`.
+- `android-foss` — compiles and packages the signed FOSS `.apk` (`assembleFossRelease -Pfoss=true`, without Google Play Services).
 - `ios-release` — compiles `libaurora_viewer.a` (`aarch64-apple-ios`) on an Apple Silicon macOS runner (`mac_mini_m2`), generates the Xcode project from [packaging/ios/project.yml](../packaging/ios/project.yml), and exports a signed `.ipa`.
 
 ---

@@ -17,6 +17,7 @@ mod allocator;
 mod alt_codes;
 #[cfg(target_os = "android")]
 mod android;
+mod ar_camera;
 mod ao;
 mod app;
 mod atomic_file;
@@ -66,6 +67,7 @@ mod disk_io;
 mod dof;
 mod editor_sync;
 mod external_url;
+mod far_terrain;
 mod fast_hash;
 mod file_dialog;
 mod film_sound;
@@ -123,6 +125,8 @@ mod overlay_hooks;
 mod own_motion;
 mod physics_editor;
 mod pose_stand;
+mod power_saving;
+mod power_state;
 mod proxy;
 mod raw_mouse;
 mod recorder;
@@ -130,7 +134,12 @@ mod report_abuse;
 mod save_retry;
 mod saves;
 mod scene;
+mod screen_info;
+#[cfg(any(target_os = "linux", test))]
+mod screen_power;
 mod screen_rate;
+#[cfg(target_os = "linux")]
+mod session_lock;
 mod settings;
 mod shape_editor;
 mod slapp;
@@ -149,15 +158,20 @@ mod tolerant;
 mod touch;
 mod ui;
 mod ui_sound;
+mod ui_steady;
 mod uninstall;
 mod updater;
 mod url_scheme;
+mod vehicle_hud;
 mod voice;
+#[cfg(target_os = "linux")]
+mod wayland_queue;
 mod wearable_editor;
 mod weather;
 #[cfg(any(windows, test))]
 mod wide_chars;
 mod window_display;
+mod window_hidden;
 mod window_hold;
 mod window_show;
 mod world;

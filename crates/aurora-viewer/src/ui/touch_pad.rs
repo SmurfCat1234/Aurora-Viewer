@@ -61,8 +61,8 @@ pub struct TouchPadState {
     down_held: bool,
     jump_finger: Option<u64>,
     down_finger: Option<u64>,
-    last_primary_rect: Option<Rect>,
-    last_down_rect: Option<Rect>,
+    pub last_primary_rect: Option<Rect>,
+    pub last_down_rect: Option<Rect>,
     last_sitting: bool,
 }
 

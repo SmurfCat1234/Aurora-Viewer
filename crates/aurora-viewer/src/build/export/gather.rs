@@ -22,6 +22,7 @@
 //! (`rights::PrimFacts`), and their geometry, copied on the frame thread
 //! then generated on a worker (`generate`).
 
+use super::avatar::{RiggedMeshInput, capture_rigged_mesh, generate_rigged_mesh};
 use super::model::{SourceFace, SourcePrim};
 use super::rights::{PrimFacts, Shape};
 use crate::build::BuildTool;
@@ -123,6 +124,7 @@ pub enum Geometry {
     Volume(VolumeParams),
     Sculpt(VolumeParams, Arc<SculptMap>),
     Mesh(MeshView),
+    RiggedMesh(RiggedMeshInput),
 }
 
 /// What `generate` needs of a prim.
@@ -161,14 +163,27 @@ pub fn input(world: &World, scene: &mut Scene, key: ObjKey, now: Instant) -> Res
     };
     let te = o.te.clone();
     let count = match &geometry {
-        Geometry::Mesh(_) => aurora_prim::te::MAX_TES,
+        Geometry::Mesh(_) | Geometry::RiggedMesh(_) => aurora_prim::te::MAX_TES,
         _ => aurora_prim::volume::num_faces(&volume).max(1),
+    };
+    let faces: Vec<TextureFace> = (0..count).map(|i| te.as_ref().map(|te| *te.face(i)).unwrap_or_default()).collect();
+    let geometry = match geometry {
+        Geometry::Mesh(view) => {
+            if let Some(skin) = view.skin.clone().filter(|s| !s.joint_names.is_empty())
+                && let Some(rigged) = capture_rigged_mesh(world, scene, key, view.clone(), skin, faces.clone(), now)
+            {
+                Geometry::RiggedMesh(rigged)
+            } else {
+                Geometry::Mesh(view)
+            }
+        }
+        other => other,
     };
     Ok(PrimInput {
         position,
         rotation,
         scale: o.scale,
-        faces: (0..count).map(|i| te.as_ref().map(|te| *te.face(i)).unwrap_or_default()).collect(),
+        faces,
         geometry,
     })
 }
@@ -184,6 +199,7 @@ pub fn generate(input: PrimInput) -> SourcePrim {
             aurora_prim::generate_sculpt(params, detail, map.width, map.height, map.components, &map.pixels),
             &te,
         ),
+        Geometry::RiggedMesh(rigged) => return generate_rigged_mesh(rigged),
         Geometry::Mesh(view) => match view.lod_section(3).map(aurora_assets::mesh::decode_mesh_lod) {
             Some(Ok(faces)) => faces
                 .into_iter()
