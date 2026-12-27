@@ -1505,9 +1505,9 @@ pull request here). They follow section 11: its `## Review` heading, its
   review with findings takes the room it needs.
 - Close with what was checked and what could not be (grid-only behaviour,
   real Android GPUs, macOS), and the verdict.
-- Problems in lines the pull request did not touch are listed apart as
-  pre-existing and never block it: main already has some formatting and
-  clippy warnings.
+- Problems in lines the pull request did not touch, including formatting
+  or clippy failures already on main, are listed apart as pre-existing and
+  never block it.
 
 ### Android (OliViewer)
 - Keep what the README promises working: OpenGL ES 3.0+ is the Android
