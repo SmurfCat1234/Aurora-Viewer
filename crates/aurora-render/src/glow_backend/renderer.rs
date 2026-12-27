@@ -22,6 +22,12 @@ pub struct GlowRenderer {
     skin_binds: Vec<SkinBind>,
     palettes_dirty: bool,
     skin_binds_dirty: bool,
+    ar_bg_tex: Option<glow::Texture>,
+    ar_bg_program: Option<glow::Program>,
+    ar_bg_vao: Option<glow::VertexArray>,
+    ar_bg_uv_rect_loc: Option<glow::UniformLocation>,
+    ar_bg_size: (u32, u32),
+    ar_bg_active: bool,
     /// Keeps the native window alive until after `context` and `painter` drop.
     _window: Arc<dyn Any + Send + Sync>,
 }
@@ -51,6 +57,12 @@ impl GlowRenderer {
             skin_binds: Vec::new(),
             palettes_dirty: false,
             skin_binds_dirty: false,
+            ar_bg_tex: None,
+            ar_bg_program: None,
+            ar_bg_vao: None,
+            ar_bg_uv_rect_loc: None,
+            ar_bg_size: (0, 0),
+            ar_bg_active: false,
             _window: keep_alive,
         })
     }
@@ -82,6 +94,106 @@ impl GlowRenderer {
 
     pub fn info(&self) -> &super::context::GlowInfo {
         &self.context.info
+    }
+
+    pub fn set_ar_background(&mut self, width: u32, height: u32, rgba: &[u8]) {
+        if width == 0 || height == 0 || rgba.len() < width as usize * height as usize * 4 {
+            return;
+        }
+        if self.context.make_current().is_err() {
+            return;
+        }
+        let gl = &self.context.gl;
+        unsafe {
+            if self.ar_bg_program.is_none() {
+                let header = if self.context.info.is_gles {
+                    "#version 300 es\nprecision mediump float;\n"
+                } else {
+                    "#version 330 core\n"
+                };
+                let vs_src = format!(
+                    "{header}
+                    out vec2 v_uv;
+                    void main() {{
+                        vec2 pos = vec2((gl_VertexID == 1) ? 3.0 : -1.0, (gl_VertexID == 2) ? 3.0 : -1.0);
+                        v_uv = vec2(pos.x * 0.5 + 0.5, 0.5 - pos.y * 0.5);
+                        gl_Position = vec4(pos, 0.0, 1.0);
+                    }}"
+                );
+                let fs_src = format!(
+                    "{header}
+                    in vec2 v_uv;
+                    uniform sampler2D u_tex;
+                    uniform vec4 u_uv_rect;
+                    out vec4 frag_color;
+                    void main() {{
+                        vec2 uv = u_uv_rect.xy + v_uv * u_uv_rect.zw;
+                        frag_color = vec4(texture(u_tex, uv).rgb, 1.0);
+                    }}"
+                );
+                if let Ok(prog) = compile_ar_bg_program(gl, &vs_src, &fs_src) {
+                    self.ar_bg_uv_rect_loc = gl.get_uniform_location(prog, "u_uv_rect");
+                    if let Some(loc) = gl.get_uniform_location(prog, "u_tex") {
+                        gl.use_program(Some(prog));
+                        gl.uniform_1_i32(Some(&loc), 0);
+                        gl.use_program(None);
+                    }
+                    self.ar_bg_program = Some(prog);
+                }
+            }
+            if self.ar_bg_vao.is_none() {
+                self.ar_bg_vao = gl.create_vertex_array().ok();
+            }
+            let tex = match self.ar_bg_tex {
+                Some(t) => t,
+                None => {
+                    let Ok(t) = gl.create_texture() else {
+                        return;
+                    };
+                    gl.bind_texture(glow::TEXTURE_2D, Some(t));
+                    gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_MIN_FILTER, glow::LINEAR as i32);
+                    gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_MAG_FILTER, glow::LINEAR as i32);
+                    gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_S, glow::CLAMP_TO_EDGE as i32);
+                    gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_T, glow::CLAMP_TO_EDGE as i32);
+                    self.ar_bg_tex = Some(t);
+                    t
+                }
+            };
+            gl.bind_texture(glow::TEXTURE_2D, Some(tex));
+            gl.pixel_store_i32(glow::UNPACK_ALIGNMENT, 1);
+            if self.ar_bg_size != (width, height) {
+                gl.tex_image_2d(
+                    glow::TEXTURE_2D,
+                    0,
+                    glow::RGBA8 as i32,
+                    width as i32,
+                    height as i32,
+                    0,
+                    glow::RGBA,
+                    glow::UNSIGNED_BYTE,
+                    glow::PixelUnpackData::Slice(Some(&rgba[..width as usize * height as usize * 4])),
+                );
+                self.ar_bg_size = (width, height);
+            } else {
+                gl.tex_sub_image_2d(
+                    glow::TEXTURE_2D,
+                    0,
+                    0,
+                    0,
+                    width as i32,
+                    height as i32,
+                    glow::RGBA,
+                    glow::UNSIGNED_BYTE,
+                    glow::PixelUnpackData::Slice(Some(&rgba[..width as usize * height as usize * 4])),
+                );
+            }
+            gl.bind_texture(glow::TEXTURE_2D, None);
+            self.ar_bg_active = true;
+        }
+    }
+
+    pub fn clear_ar_background(&mut self) {
+        self.ar_bg_active = false;
     }
 
     pub fn resize(&mut self, width: u32, height: u32) {
@@ -151,6 +263,36 @@ impl GlowRenderer {
             // Aurora uses Reverse-Z (near = 1.0, far = 0.0).
             gl.clear_depth_f32(0.0);
             gl.clear(glow::COLOR_BUFFER_BIT | glow::DEPTH_BUFFER_BIT);
+            if self.ar_bg_active
+                && let (Some(prog), Some(tex), Some(vao)) = (self.ar_bg_program, self.ar_bg_tex, self.ar_bg_vao)
+                && self.ar_bg_size.0 > 0
+                && self.ar_bg_size.1 > 0
+            {
+                let view_aspect = w as f32 / h.max(1) as f32;
+                let cam_aspect = self.ar_bg_size.0 as f32 / self.ar_bg_size.1 as f32;
+                let (ux, uy, uw, uh) = if cam_aspect > view_aspect {
+                    let s = view_aspect / cam_aspect;
+                    ((1.0 - s) * 0.5, 0.0, s, 1.0)
+                } else {
+                    let s = cam_aspect / view_aspect;
+                    (0.0, (1.0 - s) * 0.5, 1.0, s)
+                };
+                gl.disable(glow::DEPTH_TEST);
+                gl.disable(glow::BLEND);
+                gl.depth_mask(false);
+                gl.use_program(Some(prog));
+                if let Some(loc) = &self.ar_bg_uv_rect_loc {
+                    gl.uniform_4_f32(Some(loc), ux, uy, uw, uh);
+                }
+                gl.active_texture(glow::TEXTURE0);
+                gl.bind_texture(glow::TEXTURE_2D, Some(tex));
+                gl.bind_vertex_array(Some(vao));
+                gl.draw_arrays(glow::TRIANGLES, 0, 3);
+                gl.bind_vertex_array(None);
+                gl.bind_texture(glow::TEXTURE_2D, None);
+                gl.use_program(None);
+                gl.depth_mask(true);
+            }
         }
 
         let palettes_dirty = std::mem::take(&mut self.palettes_dirty);
@@ -171,6 +313,7 @@ impl GlowRenderer {
             picks,
             mobile_stereo,
             second_view,
+            self.ar_bg_active,
         );
         let mut stats = RenderStats {
             draws,
@@ -212,9 +355,58 @@ impl GlowRenderer {
 impl Drop for GlowRenderer {
     fn drop(&mut self) {
         if self.context.make_current().is_ok() {
+            unsafe {
+                if let Some(tex) = self.ar_bg_tex.take() {
+                    self.context.gl.delete_texture(tex);
+                }
+                if let Some(prog) = self.ar_bg_program.take() {
+                    self.context.gl.delete_program(prog);
+                }
+                if let Some(vao) = self.ar_bg_vao.take() {
+                    self.context.gl.delete_vertex_array(vao);
+                }
+            }
             self.painter.destroy();
         }
     }
+}
+
+unsafe fn compile_ar_bg_program(gl: &glow::Context, vs_src: &str, fs_src: &str) -> Result<glow::Program, String> {
+    let vs = unsafe { gl.create_shader(glow::VERTEX_SHADER)? };
+    unsafe {
+        gl.shader_source(vs, vs_src);
+        gl.compile_shader(vs);
+        if !gl.get_shader_compile_status(vs) {
+            let log = gl.get_shader_info_log(vs);
+            gl.delete_shader(vs);
+            return Err(log);
+        }
+    }
+    let fs = unsafe { gl.create_shader(glow::FRAGMENT_SHADER)? };
+    unsafe {
+        gl.shader_source(fs, fs_src);
+        gl.compile_shader(fs);
+        if !gl.get_shader_compile_status(fs) {
+            let log = gl.get_shader_info_log(fs);
+            gl.delete_shader(vs);
+            gl.delete_shader(fs);
+            return Err(log);
+        }
+    }
+    let prog = unsafe { gl.create_program()? };
+    unsafe {
+        gl.attach_shader(prog, vs);
+        gl.attach_shader(prog, fs);
+        gl.link_program(prog);
+        gl.delete_shader(vs);
+        gl.delete_shader(fs);
+        if !gl.get_program_link_status(prog) {
+            let log = gl.get_program_info_log(prog);
+            gl.delete_program(prog);
+            return Err(log);
+        }
+    }
+    Ok(prog)
 }
 
 fn readback_rgba(gl: &glow::Context, width: u32, height: u32) -> (u32, u32, Vec<u8>) {

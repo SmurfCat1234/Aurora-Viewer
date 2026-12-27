@@ -263,8 +263,9 @@ pub struct GlowScene {
     palettes_tex: glow::Texture,
     skin_binds_tex: glow::Texture,
 
-    // Fullscreen empty VAO (for sky, bloom, post)
+    // Fullscreen VAO/VBO (avoids attribute-less VAO + gl_VertexID quirks on Adreno GLES)
     fs_vao: glow::VertexArray,
+    fs_vbo: glow::Buffer,
 
     // Dynamic particle VAO/VBO
     particle_vao: glow::VertexArray,
@@ -468,8 +469,16 @@ impl GlowScene {
             gl.bind_buffer(glow::ELEMENT_ARRAY_BUFFER, Some(ibo));
             gl.bind_vertex_array(None);
 
-            // Fullscreen VAO
+            // Fullscreen VAO + static 3-vertex triangle VBO
             let fs_vao = gl.create_vertex_array().map_err(|e| format!("create fs VAO: {e}"))?;
+            let fs_vbo = gl.create_buffer().map_err(|e| format!("create fs VBO: {e}"))?;
+            gl.bind_vertex_array(Some(fs_vao));
+            gl.bind_buffer(glow::ARRAY_BUFFER, Some(fs_vbo));
+            let fs_verts: [f32; 6] = [-1.0, -1.0, 3.0, -1.0, -1.0, 3.0];
+            gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, bytemuck::cast_slice(&fs_verts), glow::STATIC_DRAW);
+            gl.enable_vertex_attrib_array(0);
+            gl.vertex_attrib_pointer_f32(0, 2, glow::FLOAT, false, 8, 0);
+            gl.bind_vertex_array(None);
 
             // Dynamic particle VAO
             let particle_vao = gl.create_vertex_array().map_err(|e| format!("create particle VAO: {e}"))?;
@@ -627,6 +636,7 @@ impl GlowScene {
                 palettes_tex,
                 skin_binds_tex,
                 fs_vao,
+                fs_vbo,
                 particle_vao,
                 particle_vbo,
                 particle_cap: 0,
@@ -684,6 +694,7 @@ impl GlowScene {
         picks: &[(u64, u32, u32)],
         mobile_stereo: bool,
         second_view: Option<crate::second_view::SecondViewJob>,
+        ar_bg_active: bool,
     ) -> (u32, Option<Vec3>, Vec<(u64, Option<Vec3>)>) {
         let stereo_right = if mobile_stereo { second_view } else { None };
         let eye_w = if stereo_right.is_some() {
@@ -739,6 +750,7 @@ impl GlowScene {
             shadow_dist,
             if stereo_right.is_some() { None } else { hover },
             if stereo_right.is_some() { &[] } else { picks },
+            ar_bg_active,
         );
         draws += eye_draws;
 
@@ -767,6 +779,7 @@ impl GlowScene {
                 shadow_dist,
                 None,
                 &[],
+                ar_bg_active,
             );
             draws += r_draws;
         }
@@ -789,6 +802,19 @@ impl GlowScene {
                 gl.clear(glow::DEPTH_BUFFER_BIT);
                 gl.use_program(Some(self.obj_prog));
                 gl.uniform_matrix_4_f32_slice(self.obj_u_vp.as_ref(), false, &hud_view.matrix().to_cols_array());
+                gl.uniform_1_i32(self.obj_u_tex_base.as_ref(), 0);
+                gl.uniform_1_i32(self.obj_u_tex_normal.as_ref(), 1);
+                gl.uniform_1_i32(self.obj_u_tex_mr.as_ref(), 2);
+                gl.uniform_1_i32(self.obj_u_tex_emissive.as_ref(), 3);
+                gl.active_texture(glow::TEXTURE4);
+                gl.bind_texture(glow::TEXTURE_2D, Some(self.palettes_tex));
+                gl.uniform_1_i32(self.obj_u_palettes.as_ref(), 4);
+                gl.active_texture(glow::TEXTURE5);
+                gl.bind_texture(glow::TEXTURE_2D, Some(self.skin_binds_tex));
+                gl.uniform_1_i32(self.obj_u_skin_binds.as_ref(), 5);
+                gl.active_texture(glow::TEXTURE6);
+                gl.bind_texture(glow::TEXTURE_2D, Some(self.fallback_white));
+                gl.uniform_1_i32(self.obj_common.shadow_map.as_ref(), 6);
                 gl.disable(glow::CULL_FACE);
                 gl.disable(glow::BLEND);
                 draws += self.draw_objects(&lists.hud_opaque, records, palettes, 0.0, true, false);
@@ -808,6 +834,7 @@ impl GlowScene {
             gl.active_texture(glow::TEXTURE0);
             gl.bind_vertex_array(None);
             gl.use_program(None);
+            check_gl_error(&gl, "draw_end");
         }
 
         (draws, hover_hit, pick_hits)
@@ -832,6 +859,7 @@ impl GlowScene {
         shadow_dist: f32,
         hover: Option<(u32, u32)>,
         picks: &[(u64, u32, u32)],
+        ar_bg_active: bool,
     ) -> (u32, Option<Vec3>, Vec<(u64, Option<Vec3>)>) {
         let vp = params.proj * params.view;
         let inv_vp = vp.inverse();
@@ -859,8 +887,12 @@ impl GlowScene {
             gl.disable(glow::SCISSOR_TEST);
             gl.color_mask(true, true, true, true);
             gl.depth_mask(true);
-            let clear = params.clear_color.to_array();
-            gl.clear_color(clear[0], clear[1], clear[2], 0.0);
+            if params.cutout {
+                gl.clear_color(0.0, 0.0, 0.0, 0.0);
+            } else {
+                let clear = params.clear_color.to_array();
+                gl.clear_color(clear[0], clear[1], clear[2], 0.0);
+            }
             gl.clear_depth_f32(0.0);
             gl.clear(glow::COLOR_BUFFER_BIT | glow::DEPTH_BUFFER_BIT);
             gl.front_face(glow::CCW);
@@ -1082,7 +1114,7 @@ impl GlowScene {
 
             // 9. Bloom/Glow + Unified Post-Processing Pass to default framebuffer (0)
             if let Some(targets) = &self.targets {
-                self.render_post_process(targets, out_x, out_y, out_w, out_h, params);
+                self.render_post_process(targets, out_x, out_y, out_w, out_h, params, ar_bg_active);
             }
         }
 
@@ -1123,6 +1155,7 @@ impl GlowScene {
             gl.bind_texture(glow::TEXTURE_2D, Some(self.skin_binds_tex));
             gl.uniform_1_i32(self.shadow_u_skin_binds.as_ref(), 2);
             gl.active_texture(glow::TEXTURE0);
+            gl.bind_texture(glow::TEXTURE_2D, Some(self.fallback_white));
             gl.uniform_1_i32(self.shadow_u_tex.as_ref(), 0);
 
             for caster in lists.shadow_casters.iter().chain(lists.terrain_shadow_casters.iter()) {
@@ -1492,6 +1525,7 @@ impl GlowScene {
         out_w: u32,
         out_h: u32,
         params: &FrameParams,
+        ar_bg_active: bool,
     ) {
         let gl = &self.gl;
         let exposure = params.exposure.max(0.05);
@@ -1539,6 +1573,12 @@ impl GlowScene {
             // 4. Final Tonemap + sRGB encode -> Default Framebuffer (0)
             gl.bind_framebuffer(glow::FRAMEBUFFER, None);
             gl.viewport(out_x, out_y, out_w.max(1) as i32, out_h.max(1) as i32);
+            if ar_bg_active {
+                gl.enable(glow::BLEND);
+                gl.blend_func(glow::SRC_ALPHA, glow::ONE_MINUS_SRC_ALPHA);
+            } else {
+                gl.disable(glow::BLEND);
+            }
             gl.use_program(Some(self.post_prog));
             gl.active_texture(glow::TEXTURE0);
             gl.bind_texture(glow::TEXTURE_2D, Some(targets.scene_color));
@@ -1550,8 +1590,11 @@ impl GlowScene {
             gl.uniform_1_f32(self.post_u_tonemapper.as_ref(), tonemapper);
             gl.uniform_1_f32(self.post_u_tonemap_mix.as_ref(), params.tonemap_mix.clamp(0.0, 1.0));
             gl.uniform_1_f32(self.post_u_legacy_gamma.as_ref(), legacy_gamma);
-            gl.uniform_1_f32(self.post_u_has_bloom.as_ref(), if use_bloom { 1.0 } else { 0.0 });
+            gl.uniform_1_f32(self.post_u_has_bloom.as_ref(), if use_bloom && !ar_bg_active { 1.0 } else { 0.0 });
             gl.draw_arrays(glow::TRIANGLES, 0, 3);
+            if ar_bg_active {
+                gl.disable(glow::BLEND);
+            }
         }
     }
 
@@ -1690,6 +1733,7 @@ impl Drop for GlowScene {
             self.gl.delete_texture(self.skin_binds_tex);
             self.gl.delete_vertex_array(self.vao);
             self.gl.delete_vertex_array(self.fs_vao);
+            self.gl.delete_buffer(self.fs_vbo);
             self.gl.delete_vertex_array(self.particle_vao);
             self.gl.delete_buffer(self.vbo);
             self.gl.delete_buffer(self.skin_vbo);
@@ -1797,6 +1841,21 @@ pub(crate) fn compute_sun_shadow_vp(camera_pos: Vec3, sun_dir: Vec3, radius: f32
         glam::Vec4::new(0.0, 0.0, -(far + near) * inv_nf, 1.0),
     );
     proj * view
+}
+
+unsafe fn check_gl_error(gl: &glow::Context, stage: &str) {
+    #[cfg(debug_assertions)]
+    unsafe {
+        loop {
+            let err = gl.get_error();
+            if err == glow::NO_ERROR {
+                break;
+            }
+            log::warn!("OpenGL error at {stage}: 0x{err:04x}");
+        }
+    }
+    #[cfg(not(debug_assertions))]
+    let _ = (gl, stage);
 }
 
 unsafe fn compile_shader(gl: &glow::Context, name: &str, kind: u32, src: &str) -> Result<glow::Shader, String> {

@@ -306,11 +306,13 @@ unsafe fn create_depth_tex(gl: &glow::Context, width: u32, height: u32) -> Resul
     unsafe {
         let tex = gl.create_texture().map_err(|e| format!("create depth tex: {e}"))?;
         gl.bind_texture(glow::TEXTURE_2D, Some(tex));
-        // GLES 3.0 requires NEAREST filtering on non-comparison depth textures.
+        // GLES 3.0 requires NEAREST filtering and explicit NONE compare mode on
+        // non-comparison sampler2D depth textures.
         gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_MIN_FILTER, glow::NEAREST as i32);
         gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_MAG_FILTER, glow::NEAREST as i32);
         gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_S, glow::CLAMP_TO_EDGE as i32);
         gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_T, glow::CLAMP_TO_EDGE as i32);
+        gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_COMPARE_MODE, glow::NONE as i32);
         gl.tex_image_2d(
             glow::TEXTURE_2D,
             0,

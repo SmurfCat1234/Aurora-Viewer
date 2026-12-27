@@ -83,7 +83,12 @@ fn load_from_disk() -> MobilePrefs {
     let Ok(bytes) = std::fs::read(prefs_path()) else {
         return MobilePrefs::default();
     };
-    serde_json::from_slice(&bytes).unwrap_or_default()
+    let mut prefs: MobilePrefs = serde_json::from_slice(&bytes).unwrap_or_default();
+    // Android always defaults to OpenGL ES for maximum driver stability.
+    if cfg!(target_os = "android") {
+        prefs.graphics_backend = MobileBackend::OpenGlEs;
+    }
+    prefs
 }
 
 fn save_to_disk(prefs: MobilePrefs) {
@@ -187,7 +192,7 @@ pub fn show_panel(ui: &mut egui::Ui, p: &Palette, settings: &mut Settings, setti
         widgets::divider(ui, p);
         ui.label(RichText::new("Mobile Graphics Backend").size(15.0).strong().color(p.ink));
         ui.label(
-            RichText::new("Applies on next launch. OpenGL ES is the default on Android; Vulkan is optional and falls back to OpenGL ES on GPU loss.")
+            RichText::new("Android always uses OpenGL ES by default for maximum stability across mobile GPUs.")
                 .size(12.5)
                 .color(p.muted),
         );

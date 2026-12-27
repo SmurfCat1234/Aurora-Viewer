@@ -557,14 +557,11 @@ mat4 compute_skin_model(mat4 base_model, vec4 joints, vec4 weights) {
 // =========================================================================
 
 pub const SKY_VERTEX_BODY: &str = r#"
+layout(location = 0) in vec2 a_pos;
 out vec2 v_ndc;
 void main() {
-    vec2 pos = vec2(
-        (gl_VertexID == 1) ? 3.0 : -1.0,
-        (gl_VertexID == 2) ? 3.0 : -1.0
-    );
-    v_ndc = pos;
-    gl_Position = vec4(pos, 0.9999, 1.0);
+    v_ndc = a_pos;
+    gl_Position = vec4(a_pos, 0.9999, 1.0);
 }
 "#;
 
@@ -874,29 +871,47 @@ vec2 terrain_layer_uv(vec2 p, int idx) {
     return vec2(raw_tc.x, 1.0 - raw_tc.y);
 }
 
-vec4 sample_layer_triplanar(int idx, vec3 p, vec3 n, vec3 planes) {
+vec2 terrain_layer_grad(vec2 dp, int idx) {
+    vec4 st = u_layer_uv[idx];
+    vec2 v = dp * st.xy;
+    float rot = u_layer_params[idx].x;
+    float c = cos(rot);
+    float s = sin(rot);
+    vec2 rv = vec2(c * v.x - s * v.y, s * v.x + c * v.y);
+    return vec2(rv.x, -rv.y);
+}
+
+vec4 sample_layer_triplanar(int idx, vec3 p, vec3 dpdx, vec3 dpdy, vec3 n, vec3 planes) {
     vec2 uv_z = terrain_layer_uv(p.xy, idx);
-    vec2 uv_x = terrain_layer_uv(p.yz * vec2(n.x >= 0.0 ? 1.0 : -1.0, 1.0), idx);
-    vec2 uv_y = terrain_layer_uv(p.xz * vec2(n.y >= 0.0 ? 1.0 : -1.0, 1.0), idx);
+    vec2 dx_z = terrain_layer_grad(dpdx.xy, idx);
+    vec2 dy_z = terrain_layer_grad(dpdy.xy, idx);
+    float sx = (n.x >= 0.0) ? 1.0 : -1.0;
+    vec2 uv_x = terrain_layer_uv(p.yz * vec2(sx, 1.0), idx);
+    vec2 dx_x = terrain_layer_grad(dpdx.yz * vec2(sx, 1.0), idx);
+    vec2 dy_x = terrain_layer_grad(dpdy.yz * vec2(sx, 1.0), idx);
+    float sy = (n.y >= 0.0) ? 1.0 : -1.0;
+    vec2 uv_y = terrain_layer_uv(p.xz * vec2(sy, 1.0), idx);
+    vec2 dx_y = terrain_layer_grad(dpdx.xz * vec2(sy, 1.0), idx);
+    vec2 dy_y = terrain_layer_grad(dpdy.xz * vec2(sy, 1.0), idx);
     vec4 cz = vec4(0.0);
     vec4 cx = vec4(0.0);
     vec4 cy = vec4(0.0);
     if (idx == 0) {
-        if (planes.z > 0.0) cz = texture(u_layer_albedo0, uv_z);
-        if (planes.x > 0.0) cx = texture(u_layer_albedo0, uv_x);
-        if (planes.y > 0.0) cy = texture(u_layer_albedo0, uv_y);
+        if (planes.z > 0.0) cz = textureGrad(u_layer_albedo0, uv_z, dx_z, dy_z);
+        if (planes.x > 0.0) cx = textureGrad(u_layer_albedo0, uv_x, dx_x, dy_x);
+        if (planes.y > 0.0) cy = textureGrad(u_layer_albedo0, uv_y, dx_y, dy_y);
     } else if (idx == 1) {
-        if (planes.z > 0.0) cz = texture(u_layer_albedo1, uv_z);
-        if (planes.x > 0.0) cx = texture(u_layer_albedo1, uv_x);
-        if (planes.y > 0.0) cy = texture(u_layer_albedo1, uv_y);
+        if (planes.z > 0.0) cz = textureGrad(u_layer_albedo1, uv_z, dx_z, dy_z);
+        if (planes.x > 0.0) cx = textureGrad(u_layer_albedo1, uv_x, dx_x, dy_x);
+        if (planes.y > 0.0) cy = textureGrad(u_layer_albedo1, uv_y, dx_y, dy_y);
     } else if (idx == 2) {
-        if (planes.z > 0.0) cz = texture(u_layer_albedo2, uv_z);
-        if (planes.x > 0.0) cx = texture(u_layer_albedo2, uv_x);
-        if (planes.y > 0.0) cy = texture(u_layer_albedo2, uv_y);
+        if (planes.z > 0.0) cz = textureGrad(u_layer_albedo2, uv_z, dx_z, dy_z);
+        if (planes.x > 0.0) cx = textureGrad(u_layer_albedo2, uv_x, dx_x, dy_x);
+        if (planes.y > 0.0) cy = textureGrad(u_layer_albedo2, uv_y, dx_y, dy_y);
     } else {
-        if (planes.z > 0.0) cz = texture(u_layer_albedo3, uv_z);
-        if (planes.x > 0.0) cx = texture(u_layer_albedo3, uv_x);
-        if (planes.y > 0.0) cy = texture(u_layer_albedo3, uv_y);
+        if (planes.z > 0.0) cz = textureGrad(u_layer_albedo3, uv_z, dx_z, dy_z);
+        if (planes.x > 0.0) cx = textureGrad(u_layer_albedo3, uv_x, dx_x, dy_x);
+        if (planes.y > 0.0) cy = textureGrad(u_layer_albedo3, uv_y, dx_y, dy_y);
     }
     vec4 c = vec4(srgb_to_linear(cx.rgb), cx.a) * planes.x
            + vec4(srgb_to_linear(cy.rgb), cy.a) * planes.y
@@ -905,6 +920,10 @@ vec4 sample_layer_triplanar(int idx, vec3 p, vec3 n, vec3 planes) {
 }
 
 void main() {
+    // Precompute screen-space derivatives in uniform control flow before any
+    // dynamic branching/continue inside the triplanar layer loop (Adreno GLES).
+    vec3 dpdx = dFdx(v_region_pos);
+    vec3 dpdy = dFdy(v_region_pos);
     vec3 n = normalize(v_normal);
     vec4 weights;
     if (u_has_paintmap != 0) {
@@ -935,7 +954,7 @@ void main() {
     for (int i = 0; i < 4; i++) {
         float wi = weights[i];
         if (wi <= 0.0) { continue; }
-        color += sample_layer_triplanar(i, v_region_pos, n, planes) * wi;
+        color += sample_layer_triplanar(i, v_region_pos, dpdx, dpdy, n, planes) * wi;
         metallic += u_layer_params[i].y * wi;
         roughness += u_layer_params[i].z * wi;
         emissive += u_layer_emissive[i].rgb * wi;
@@ -1088,11 +1107,16 @@ uniform sampler2D u_tex_emissive;
 
 out vec4 f_color;
 
-vec3 perturb_normal(vec3 n, vec3 p, vec2 uv, vec3 vt, float vt_sign, vec3 map_rgb) {
-    vec3 dp1 = dFdx(p);
-    vec3 dp2 = dFdy(p);
-    vec2 duv1 = dFdx(uv);
-    vec2 duv2 = dFdy(uv);
+vec3 perturb_normal(
+    vec3 n,
+    vec3 dp1,
+    vec3 dp2,
+    vec2 duv1,
+    vec2 duv2,
+    vec3 vt,
+    float vt_sign,
+    vec3 map_rgb
+) {
     vec3 mv = map_rgb * 2.0 - vec3(1.0);
     if (dot(vt, vt) > 0.1) {
         float f = gl_FrontFacing ? 1.0 : -1.0;
@@ -1113,6 +1137,17 @@ vec3 perturb_normal(vec3 n, vec3 p, vec2 uv, vec3 vt, float vt_sign, vec3 map_rg
 }
 
 void main() {
+    // Compute derivatives in uniform control flow before any per-fragment discard/return.
+    vec3 dp1 = vec3(0.0);
+    vec3 dp2 = vec3(0.0);
+    vec2 duv1 = vec2(0.0);
+    vec2 duv2 = vec2(0.0);
+    if (u_legacy_extra.y > 0.5) {
+        dp1 = dFdx(v_world_pos);
+        dp2 = dFdy(v_world_pos);
+        duv1 = dFdx(v_norm_uv);
+        duv2 = dFdy(v_norm_uv);
+    }
     vec4 tex = texture(u_tex_base, v_uv);
     vec3 tex_lin = srgb_to_linear(tex.rgb);
     bool is_emissive_mask = (u_flags & 512) != 0;
@@ -1145,7 +1180,7 @@ void main() {
     }
     if (u_legacy_extra.y > 0.5) {
         vec3 nmap = texture(u_tex_normal, v_norm_uv).rgb;
-        n = perturb_normal(n, v_world_pos, v_norm_uv, v_tangent, v_tangent_sign, nmap);
+        n = perturb_normal(n, dp1, dp2, duv1, duv2, v_tangent, v_tangent_sign, nmap);
     }
 
     vec3 v = normalize(u_camera_pos - v_world_pos);
@@ -1458,14 +1493,11 @@ void main() {
 // =========================================================================
 
 pub const POST_VERTEX_BODY: &str = r#"
+layout(location = 0) in vec2 a_pos;
 out vec2 v_uv;
 void main() {
-    vec2 pos = vec2(
-        (gl_VertexID == 1) ? 3.0 : -1.0,
-        (gl_VertexID == 2) ? 3.0 : -1.0
-    );
-    v_uv = pos * 0.5 + vec2(0.5);
-    gl_Position = vec4(pos, 0.0, 1.0);
+    v_uv = a_pos * 0.5 + vec2(0.5);
+    gl_Position = vec4(a_pos, 0.0, 1.0);
 }
 "#;
 
@@ -1552,7 +1584,8 @@ vec3 linear_to_srgb_post(vec3 c) {
 }
 
 void main() {
-    vec3 lit = max(texture(u_scene_tex, v_uv).rgb, vec3(0.0));
+    vec4 scene_px = texture(u_scene_tex, v_uv);
+    vec3 lit = max(scene_px.rgb, vec3(0.0));
     if (u_has_bloom > 0.5) {
         lit += texture(u_bloom_tex, v_uv).rgb * 0.75;
     }
@@ -1567,6 +1600,6 @@ void main() {
     if (abs(u_legacy_gamma - 1.0) > 1e-4) {
         srgb = vec3(1.0) - pow(max(vec3(1.0) - srgb, vec3(0.0)), vec3(u_legacy_gamma));
     }
-    f_color = vec4(clamp(srgb, vec3(0.0), vec3(1.0)), 1.0);
+    f_color = vec4(clamp(srgb, vec3(0.0), vec3(1.0)), scene_px.a);
 }
 "#;

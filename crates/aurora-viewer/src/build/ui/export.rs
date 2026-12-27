@@ -17,13 +17,14 @@
 // is distributed here under GPL-3.0-or-later.
 // See NOTICE.md.
 
-//! Object › Save as › Collada / OBJ: the export window
-//! (ColladaExportFloater, floater_export_collada.xml,
-//! indra/newview/daeexport.cpp, Latif Khalifa and Cinder Biscuits, LGPL
-//! 2.1) in the Aurora skin. The object's name and how many of its prims and
-//! textures may be written, the options, the textures that will be saved,
-//! then Save as. The format (Collada or OBJ) is chosen here too: the Legacy
-//! Viewer has Collada only. The work is `app/object_export.rs`.
+//! Object › Save as: the export window (ColladaExportFloater,
+//! floater_export_collada.xml, indra/newview/daeexport.cpp, Latif Khalifa
+//! and Cinder Biscuits, LGPL 2.1) in the Aurora skin. The object's name
+//! and how many of its prims and textures may be written, the options,
+//! the textures that will be saved, then Save as. The format (Collada,
+//! OBJ, STL or 3MF) is chosen here too: the Legacy Viewer has Collada
+//! only, and STL/3MF — the slicers' formats — carry no texture files.
+//! The work is `app/object_export.rs`.
 
 use super::common::{self, combo, label, section};
 use crate::build::export::{Format, ImageFormat, Settings};
@@ -128,7 +129,7 @@ impl ExportWindow {
             .show(ui, |ui| {
                 ui.add_enabled_ui(!busy, |ui| {
                     section(ui, p, aurora_i18n::tr!("object-export-format"));
-                    ui.horizontal(|ui| {
+                    ui.horizontal_wrapped(|ui| {
                         widgets::radio_value(
                             ui,
                             p,
@@ -138,39 +139,61 @@ impl ExportWindow {
                         );
                         ui.add_space(12.0);
                         widgets::radio_value(ui, p, &mut settings.format, Format::Obj, aurora_i18n::tr!("object-export-obj"));
+                        ui.add_space(12.0);
+                        widgets::radio_value(ui, p, &mut settings.format, Format::Stl, aurora_i18n::tr!("object-export-stl"));
+                        ui.add_space(12.0);
+                        widgets::radio_value(ui, p, &mut settings.format, Format::ThreeMf, aurora_i18n::tr!("object-export-3mf"));
                     });
+                    // whether the format writes texture files beside the model
+                    let loose_textures = settings.format.loose_textures();
+                    if !loose_textures {
+                        common::small(ui, p, aurora_i18n::tr!("object-export-print-note"));
+                    }
                     ui.add_space(8.0);
                     section(ui, p, aurora_i18n::tr!("object-export-object-info"));
                     common::text(ui, p, &aurora_i18n::tr!("object-export-prims", count = s.allowed, total = s.total));
-                    common::text(
-                        ui,
-                        p,
-                        &aurora_i18n::tr!("object-export-textures", count = s.textures.len(), total = s.textures_total),
-                    );
-                    if s.waiting {
-                        common::small(ui, p, aurora_i18n::tr!("object-export-waiting"));
-                    } else if s.allowed == 0 {
-                        ui.add(egui::Label::new(RichText::new(aurora_i18n::tr!("object-export-nothing")).size(11.0).color(p.muted)).wrap());
+                    if !s.waiting && s.total > 0 && s.allowed < s.total {
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(aurora_i18n::tr!("object-export-incomplete-warning"))
+                                    .size(11.5)
+                                    .color(p.warn),
+                            )
+                            .wrap(),
+                        );
+                    }
+                    if loose_textures {
+                        common::text(
+                            ui,
+                            p,
+                            &aurora_i18n::tr!("object-export-textures", count = s.textures.len(), total = s.textures_total),
+                        );
                     }
                     ui.add_space(8.0);
                     section(ui, p, aurora_i18n::tr!("object-export-options"));
                     let textures = !s.textures.is_empty();
-                    ui.add_enabled_ui(textures, |ui| {
+                    ui.add_enabled_ui(textures && loose_textures, |ui| {
                         widgets::checkbox(ui, p, &mut settings.textures, aurora_i18n::tr!("object-export-save-textures"));
                     });
-                    widgets::checkbox(ui, p, &mut settings.consolidate, aurora_i18n::tr!("object-export-consolidate"));
+                    // STL has no materials to consolidate
+                    ui.add_enabled_ui(settings.format != Format::Stl, |ui| {
+                        widgets::checkbox(ui, p, &mut settings.consolidate, aurora_i18n::tr!("object-export-consolidate"));
+                    });
                     widgets::checkbox(
                         ui,
                         p,
                         &mut settings.skip_transparent,
                         aurora_i18n::tr!("object-export-skip-transparent"),
                     );
-                    widgets::checkbox(
-                        ui,
-                        p,
-                        &mut settings.texture_params,
-                        aurora_i18n::tr!("object-export-texture-params"),
-                    );
+                    // texture params move UVs, which only Collada and OBJ write
+                    ui.add_enabled_ui(loose_textures, |ui| {
+                        widgets::checkbox(
+                            ui,
+                            p,
+                            &mut settings.texture_params,
+                            aurora_i18n::tr!("object-export-texture-params"),
+                        );
+                    });
                     ui.add_enabled_ui(settings.format == Format::Collada, |ui| {
                         widgets::checkbox(ui, p, &mut settings.single_uv_map, aurora_i18n::tr!("object-export-single-uv"))
                             .on_hover_text(aurora_i18n::tr!("object-export-single-uv-tip"));
@@ -184,12 +207,12 @@ impl ExportWindow {
                             Some(settings.texture_format),
                             &formats,
                             120.0,
-                            textures && settings.textures,
+                            textures && settings.textures && loose_textures,
                         ) {
                             settings.texture_format = f;
                         }
                     });
-                    if textures && settings.textures {
+                    if textures && settings.textures && loose_textures {
                         ui.add_space(8.0);
                         section(ui, p, aurora_i18n::tr!("object-export-texture-list"));
                         self.previews(ui, p, images);

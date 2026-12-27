@@ -100,6 +100,15 @@ pub fn skip_face(settings: &Settings, te: &TextureFace) -> bool {
     settings.skip_transparent && (te.color[3] < 0.01 || te.texture == TRANSPARENT_TEXTURE)
 }
 
+/// A placed point in a print file's space (STL, 3MF): the grid is
+/// left-handed and in metres, a slicer reads millimetres in a right-handed
+/// space, so (x, y, z) becomes (1000x, -1000y, 1000z); `+ 0.0` writes no
+/// "-0". The mirror reverses the winding, so a print writer swaps a
+/// triangle's last two vertices to keep its outward side out.
+pub fn print_space(p: Vec3) -> [f32; 3] {
+    [(p.x + 0.0) * 1000.0, (-p.y + 0.0) * 1000.0, (p.z + 0.0) * 1000.0]
+}
+
 /// Gather `prims` (the first is the root the file is centred on).
 pub fn build(prims: &[SourcePrim], settings: &Settings) -> Model {
     let mut model = Model::default();

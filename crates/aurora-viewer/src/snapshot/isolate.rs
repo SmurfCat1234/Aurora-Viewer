@@ -40,6 +40,9 @@ pub enum Mode {
     /// Everything but the other avatars (and what they wear): the outfit
     /// portrait in its region (`snapshot::portrait`).
     OthersHidden,
+    /// All avatars and what they wear, hiding the rest of the world
+    /// (AR camera background filter).
+    AllAvatars,
 }
 
 /// The isolation of the photo session.
@@ -119,6 +122,7 @@ impl Isolation {
             Mode::Own => *root == self.own,
             Mode::Chosen => self.chosen.contains(root),
             Mode::OthersHidden => !avatar || *root == self.own,
+            Mode::AllAvatars => avatar,
         }
     }
 

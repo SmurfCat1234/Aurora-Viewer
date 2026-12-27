@@ -23,13 +23,26 @@ val brandMap: Map<String, Any?> = if (brandFile.isFile) {
     emptyMap()
 }
 
-val brandAppName: String = (brandMap["app_name"] as? String)?.takeIf { it.isNotBlank() } ?: "Aurora Viewer"
-val brandPackage: String = (brandMap["android_package"] as? String)?.takeIf { it.isNotBlank() } ?: "org.auroraviewer.aurora"
+val gradleAppName: String? = providers.gradleProperty("appName").orNull?.takeIf { it.isNotBlank() }
+val gradlePackage: String? = providers.gradleProperty("applicationId").orNull?.takeIf { it.isNotBlank() }
+val gradleVersionCode: Int? = providers.gradleProperty("versionCode").orNull?.toIntOrNull()
+val gradleVersionName: String? = providers.gradleProperty("versionName").orNull?.takeIf { it.isNotBlank() }
+
+val brandAppName: String = gradleAppName
+    ?: (brandMap["app_name"] as? String)?.takeIf { it.isNotBlank() }
+    ?: "OLIViewer"
+val brandPackage: String = gradlePackage
+    ?: (brandMap["android_package"] as? String)?.takeIf { it.isNotBlank() }
+    ?: "com.oliveiralands.oliviewer"
+
+val isFossBuild: Boolean = providers.gradleProperty("foss").orNull?.equals("true", ignoreCase = true) == true
+    || gradle.startParameter.taskNames.any { it.contains("Foss", ignoreCase = true) }
 
 val hasGoogleServices: Boolean = file("google-services.json").takeIf { it.isFile }
     ?.readText()
     ?.contains("\"$brandPackage\"") == true
-if (hasGoogleServices) {
+val enableGoogleServices: Boolean = !isFossBuild && hasGoogleServices
+if (enableGoogleServices) {
     apply(plugin = "com.google.gms.google-services")
     apply(plugin = "com.google.firebase.crashlytics")
 }
@@ -43,6 +56,7 @@ val brandAndroidResDir: File? = (brandIcons["android_res_dir"] as? String)
         if (f.isAbsolute) f else repoRoot.resolve(raw)
     }
     ?.takeIf { it.isDirectory }
+    ?: repoRoot.resolve("assets/branding/android/res").takeIf { it.isDirectory }
 
 val keyPropsFile: File = rootProject.file("key.properties")
 val keyProps = Properties()
@@ -73,8 +87,8 @@ android {
         applicationId = brandPackage
         minSdk = 26
         targetSdk = 36
-        versionCode = ciBuildNumber ?: 1
-        versionName = if (ciBuildNumber != null) "0.1.$ciBuildNumber" else "0.1.0"
+        versionCode = gradleVersionCode ?: ciBuildNumber ?: 1
+        versionName = gradleVersionName ?: if (ciBuildNumber != null) "0.1.$ciBuildNumber" else "0.1.0"
 
         resValue("string", "app_name", brandAppName)
         manifestPlaceholders["appIcon"] = if (brandAndroidResDir != null) {
@@ -86,6 +100,34 @@ android {
         ndk {
             abiFilters += "arm64-v8a"
         }
+    }
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("foss") {
+            dimension = "distribution"
+            // F-Droid / alternative stores build: fully branded for OLIViewer out of the
+            // box (even without gitignored brand.local.json) and free of Google libraries.
+            applicationId = brandPackage
+            resValue("string", "app_name", brandAppName)
+            manifestPlaceholders["appIcon"] = if (brandAndroidResDir != null) {
+                "@mipmap/ic_launcher_brand"
+            } else {
+                "@mipmap/ic_launcher"
+            }
+        }
+        create("play") {
+            dimension = "distribution"
+            applicationId = brandPackage
+            resValue("string", "app_name", brandAppName)
+        }
+    }
+
+    dependenciesInfo {
+        // F-Droid and alternative stores reject Google Play's proprietary
+        // encrypted dependency metadata block inside the APK signing block.
+        includeInApk = !isFossBuild
+        includeInBundle = !isFossBuild
     }
 
     signingConfigs {
@@ -108,15 +150,29 @@ android {
                 "proguard-rules.pro",
             )
             ndk {
-                debugSymbolLevel = "SYMBOL_TABLE"
+                debugSymbolLevel = "FULL"
             }
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            if (hasGoogleServices) {
-                extensions.findByType(com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension::class.java)?.apply {
-                    nativeSymbolUploadEnabled = true
-                    unstrippedNativeLibsDir = file("src/main/jniLibs")
+            if (enableGoogleServices) {
+                extensions.findByName("firebaseCrashlytics")?.let { ext ->
+                    val unstrippedDir = file("build/unstripped-jniLibs").takeIf { it.isDirectory }
+                        ?: file("src/main/jniLibs")
+                    ext.javaClass.methods
+                        .firstOrNull { it.name == "setNativeSymbolUploadEnabled" && it.parameterCount == 1 }
+                        ?.invoke(ext, true)
+                        ?: ext.javaClass.methods
+                            .firstOrNull { it.name == "getNativeSymbolUploadEnabled" && it.parameterCount == 0 }
+                            ?.invoke(ext)
+                            ?.let { prop ->
+                                prop.javaClass.methods
+                                    .firstOrNull { it.name == "set" && it.parameterCount == 1 }
+                                    ?.invoke(prop, true)
+                            }
+                    ext.javaClass.methods
+                        .firstOrNull { it.name == "setUnstrippedNativeLibsDir" && it.parameterCount == 1 }
+                        ?.invoke(ext, unstrippedDir)
                 }
             }
         }
@@ -135,9 +191,9 @@ android {
 dependencies {
     implementation("org.rustls:rustls-platform-verifier:0.2.0")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.1.0")
-    if (hasGoogleServices) {
-        implementation(platform("com.google.firebase:firebase-bom:33.10.0"))
-        implementation("com.google.firebase:firebase-crashlytics")
-        implementation("com.google.firebase:firebase-crashlytics-ndk")
+    if (enableGoogleServices) {
+        add("playImplementation", platform("com.google.firebase:firebase-bom:33.10.0"))
+        add("playImplementation", "com.google.firebase:firebase-crashlytics")
+        add("playImplementation", "com.google.firebase:firebase-crashlytics-ndk")
     }
 }
