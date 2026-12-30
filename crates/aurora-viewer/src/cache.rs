@@ -1,6 +1,8 @@
 //! Rolling disk cache: textures, meshes, materials, animations, sounds and
-//! environment settings (shared by every region, keyed by asset id),
-//! per-region object caches, the inventory cache and copied pictures. A background thread
+//! environment settings (shared by every region of a grid, keyed by asset id),
+//! per-region object caches, the inventory cache and copied pictures. Another
+//! grid has a store of its own for its assets ([`grid_store`]): the same id
+//! can be another asset there. A background thread
 //! keeps the total under the size limit by evicting the least recently used
 //! files. The directories are only walked at startup, when that limit changes or
 //! the bytes written since push the estimate over it, and every 30 minutes (cheap
@@ -18,7 +20,7 @@ mod names;
 #[path = "cache_pack.rs"]
 mod packs;
 use names::NAMES;
-pub use packs::{flush as flush_packs, meshes as mesh_pack};
+pub use packs::{flush as flush_packs, forget_texture, meshes as mesh_pack, textures as texture_pack};
 
 /// Sub-directories managed by the cache. Every folder written through
 /// [`write`] belongs here, or the walks never see it: never trimmed, never
@@ -40,6 +42,88 @@ pub const DIRS: [&str; 10] = [
 /// explorer (`ui/chat/previews/clipboard.rs`): plain files, in the store
 /// like the rest so that its size limit and Clear Cache take them too.
 pub const CLIPBOARD_IMAGES: &str = "clipboard-images";
+
+/// The folders of [`DIRS`] whose files are named by an asset id alone: each
+/// grid has its own ([`grid_store`]). The others say themselves whose they
+/// are (a region, an agent) or come from no grid.
+const PER_GRID: [&str; 6] = ["tex", "mesh", "mat", "anim", "sound", "settings"];
+
+/// Where the stores of the other grids are, inside the store: one folder per
+/// grid, with the folders of [`PER_GRID`].
+const GRIDS: &str = "grids";
+
+/// The folder of [`GRIDS`] for Second Life's sounds (a grid's is 32
+/// hexadecimal digits).
+const SECOND_LIFE: &str = "second-life";
+
+/// The store of a grid's assets: `root` itself for Second Life, a folder of
+/// its own inside it for any other.
+///
+/// An asset id names one asset on one grid only. OpenSim ships its own
+/// recordings under the ids of Second Life's interface sounds
+/// (bin/assets/SoundsAssetSet), so with one store for all, the grid that
+/// downloaded a sound first was heard on every other one for good (#7068).
+/// The Second Life viewer, Firestorm and Alchemy name their cache files by
+/// the id alone (LLDiskCache::metaDataToFilepath). Firestorm's OpenSim build
+/// has a cache folder apart from its Second Life one
+/// (LLDir::buildSLOSCacheDir), but the grids used in one build share theirs.
+/// This is a deliberate difference, nothing here follows their code.
+///
+/// Second Life keeps the folder it always had, and only its sounds are
+/// fetched again ([`sound_store`]). Its two grids share it: Aditi's assets
+/// are copies of the main grid's. The address itself is neither in the path
+/// nor logged.
+pub fn grid_store(root: &Path, choice: &crate::settings::GridChoice, login_uri: &str) -> PathBuf {
+    use sha2::{Digest, Sha256};
+    if crate::login_accounts::second_life(choice, login_uri) {
+        return root.to_path_buf();
+    }
+    let address = aurora_net::login::login_target(login_uri);
+    let name: String = Sha256::digest(address.as_bytes())[..16]
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    root.join(GRIDS).join(name)
+}
+
+/// Where the sounds of a grid's store ([`grid_store`]) are: the store itself,
+/// but a folder apart for Second Life's.
+///
+/// The `sound` folder of the root holds what the versions before #7068 kept,
+/// any grid's under the same ids, and one of them started again still adds to
+/// it. So it is never read: it stays counted in the size limit until the
+/// eviction takes its files, and Second Life's sounds are fetched again as
+/// they are played. The textures and the rest stay where they were: they are
+/// most of the store, and only the few built-in ones share their ids between
+/// grids.
+pub fn sound_store(store: &Path) -> PathBuf {
+    if other_grid(store).is_some() {
+        store.to_path_buf()
+    } else {
+        store.join(GRIDS).join(SECOND_LIFE)
+    }
+}
+
+/// The folder in [`GRIDS`] of a store of another grid than Second Life
+/// ([`grid_store`]): what tells the grids apart in a pack, which has the assets
+/// of all of them. None: Second Life's.
+pub fn other_grid(store: &Path) -> Option<&std::ffi::OsStr> {
+    store
+        .file_name()
+        .filter(|_| store.parent().and_then(Path::file_name).is_some_and(|folder| folder == GRIDS))
+}
+
+/// The store itself, from a grid's ([`grid_store`]): where the folders of
+/// [`DIRS`] that no grid has of its own ([`PER_GRID`]) are.
+pub fn shared_store(store: &Path) -> &Path {
+    let shared = other_grid(store).and_then(|_| store.parent()?.parent());
+    shared.unwrap_or(store)
+}
+
+/// The same for the store that `file` is in.
+pub fn other_grid_of(file: &Path) -> Option<&std::ffi::OsStr> {
+    other_grid(file.parent()?.parent()?)
+}
 
 /// Bytes written to the cache since the last walk.
 static WRITTEN: AtomicU64 = AtomicU64::new(0);
@@ -83,22 +167,6 @@ pub(crate) fn write_queued(path: &Path, data: &[u8]) -> std::io::Result<()> {
     }
 }
 
-/// A separate thread for each queue of derived files. Producers never
-/// wait for disk space or I/O. If the queue is full the next visit will
-/// regenerate the file. The byte limit includes the file being written.
-#[derive(Clone)]
-pub(crate) struct Writer {
-    tx: crossbeam_channel::Sender<Publication>,
-    queued: Arc<AtomicU64>,
-    limit: u64,
-}
-
-enum Publication {
-    Save(PathBuf, Vec<u8>, Reservation),
-    Remove(PathBuf, crossbeam_channel::Sender<std::io::Result<()>>),
-    Fence(crossbeam_channel::Sender<()>),
-}
-
 /// A producer may reserve space before building a large file. The charge
 /// follows the file until the worker has finished with it, including on
 /// errors or when the producer abandons an incomplete result.
@@ -124,77 +192,6 @@ impl Reservation {
             queued: queued.clone(),
             size,
         })
-    }
-}
-
-impl Writer {
-    pub fn start(name: &'static str, limit: u64) -> Option<Self> {
-        // Bound path and channel storage even for tiny texture markers.
-        let (tx, rx) = crossbeam_channel::bounded::<Publication>(4096);
-        let queued = Arc::new(AtomicU64::new(0));
-        let spawned = std::thread::Builder::new().name(name.into()).spawn(move || {
-            crate::scene::jobs::background_pool_thread();
-            for command in rx {
-                match command {
-                    Publication::Save(path, file, _charge) => {
-                        let _ = write_queued(&path, &file);
-                    }
-                    Publication::Remove(path, result) => {
-                        let _ = result.send(remove(path));
-                    }
-                    Publication::Fence(done) => {
-                        let _ = done.send(());
-                    }
-                }
-            }
-        });
-        match spawned {
-            Ok(_) => Some(Self { tx, queued, limit }),
-            Err(e) => {
-                log::warn!("{name}: cache writer thread: {e}");
-                None
-            }
-        }
-    }
-
-    pub fn reserve(&self, size: usize) -> Option<Reservation> {
-        Reservation::claim(&self.queued, size, self.limit)
-    }
-
-    pub fn write_reserved(&self, path: PathBuf, file: Vec<u8>, charge: Reservation) {
-        debug_assert!(Arc::ptr_eq(&charge.queued, &self.queued));
-        if file.capacity() <= charge.size {
-            let _ = self.tx.try_send(Publication::Save(path, file, charge));
-        }
-    }
-
-    /// Only a cache worker may wait. A guarded texture cannot queue
-    /// another derived file until the worker has checked the old one.
-    pub fn wait_for_writes(&self) -> std::io::Result<()> {
-        let (done, reply) = crossbeam_channel::bounded(1);
-        if self.tx.send(Publication::Fence(done)).is_ok() {
-            reply.recv().map_err(std::io::Error::other)?;
-        }
-        Ok(())
-    }
-
-    /// Only on a background worker during a refresh. A decode may have
-    /// finished while its publication is still sitting in this FIFO.
-    pub fn remove_after_writes(&self, path: &Path) -> std::io::Result<()> {
-        let (done, reply) = crossbeam_channel::bounded(1);
-        if self.tx.send(Publication::Remove(path.to_owned(), done)).is_ok()
-            && let Ok(result) = reply.recv()
-        {
-            return result;
-        }
-        // The writer is gone, so there is no publication left to race.
-        remove(path)
-    }
-
-    pub fn write(&self, path: PathBuf, file: Vec<u8>) {
-        if let Some(charge) = self.reserve(file.capacity()) {
-            self.write_reserved(path, file, charge);
-        }
     }
 }
 
@@ -297,6 +294,23 @@ fn look<T>(path: &Path, search: impl FnOnce() -> std::io::Result<T>) -> std::io:
         return Err(std::io::ErrorKind::NotFound.into());
     }
     search()
+}
+
+/// The store `dir` is known to hold none of the files of `id` in `folder`
+/// that end in one of `exts`. From memory: the frame may ask.
+pub fn lacks(dir: &Path, folder: &str, id: &uuid::Uuid, exts: &[&str]) -> bool {
+    #[cfg(test)]
+    if KNOWN_EMPTY.get() {
+        return true;
+    }
+    NAMES.lacks(dir, folder, &file_name(id), exts) && RENAMES.0.lock().is_none()
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Said by a test: its store was listed, and nothing is there. ([`NAMES`]
+    /// follows one store, and each test has its own.)
+    pub static KNOWN_EMPTY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 /// A cache file's size on disk, without reading it.
@@ -668,6 +682,7 @@ impl Kept {
 }
 
 pub struct DiskCache {
+    root: PathBuf,
     limit: Arc<AtomicU64>,
     usage: Arc<AtomicU64>,
     /// Bytes of each folder of [`DIRS`] at the last walk.
@@ -676,6 +691,41 @@ pub struct DiskCache {
     last_trim: Arc<parking_lot::Mutex<Option<(SystemTime, usize, u64)>>>,
     clearing: Arc<AtomicBool>,
     tx: crossbeam_channel::Sender<Cmd>,
+}
+
+/// How long after its last write a temporary file is taken for one its
+/// viewer never finished (a crash, a kill): no write lasts that long.
+const TEMPORARY_FOR: Duration = Duration::from_secs(60 * 60);
+
+/// Delete the temporary files (`atomic_file`) left in `dir` by viewers that
+/// ended while they wrote them: each write takes a new name, so nothing
+/// replaces them, and neither the cache's size nor its limit counts them.
+/// The bytes freed.
+fn sweep_temporary(dir: &Path, now: SystemTime) -> u64 {
+    let Ok(entries) = std::fs::read_dir(dir) else { return 0 };
+    let mut freed = 0;
+    for entry in entries.flatten() {
+        // (of the entry itself: a link is never followed)
+        let Ok(meta) = entry.metadata() else { continue };
+        if meta.is_dir() {
+            freed += sweep_temporary(&entry.path(), now);
+        } else if crate::atomic_file::is_temporary(&entry.file_name())
+            && !crate::atomic_file::is_own_temporary(&entry.file_name())
+            && meta
+                .modified()
+                .is_ok_and(|written| now.duration_since(written).is_ok_and(|age| age > TEMPORARY_FOR))
+            && std::fs::remove_file(entry.path()).is_ok()
+        {
+            freed += meta.len();
+        }
+    }
+    freed
+}
+
+/// The same over the whole cache, the other grids' folders included.
+fn sweep_store(root: &Path, now: SystemTime) -> u64 {
+    let folders = DIRS.into_iter().chain([GRIDS]);
+    folders.map(|d| sweep_temporary(&root.join(d), now)).sum()
 }
 
 /// The files of `dir` and of its folders. False: some of it could not be read, and
@@ -706,22 +756,31 @@ fn walk(dir: &Path, out: &mut Vec<(PathBuf, u64, SystemTime)>) -> bool {
 /// What a walk of the cache found.
 struct Scan {
     files: Vec<(PathBuf, u64, SystemTime)>,
-    /// The bytes of each folder of [`DIRS`].
+    /// The bytes of each folder of [`DIRS`], over all the grids.
     sizes: [u64; DIRS.len()],
-    /// The folders that could not be read whole.
+    /// The folders that could not be read whole, on one grid at least.
     unread: Vec<&'static str>,
 }
 
-/// Every file of the cache.
+/// Every file of the cache, the other grids' included.
 fn scan(root: &Path) -> Scan {
     let mut found = Scan {
         files: Vec::new(),
         sizes: [0; DIRS.len()],
         unread: Vec::new(),
     };
+    let grids: Vec<PathBuf> = std::fs::read_dir(root.join(GRIDS))
+        .map(|dir| dir.flatten().map(|e| e.path()).collect())
+        .unwrap_or_default();
     for (i, d) in DIRS.into_iter().enumerate() {
         let start = found.files.len();
-        if !walk(&root.join(d), &mut found.files) {
+        let mut whole = walk(&root.join(d), &mut found.files);
+        if PER_GRID.contains(&d) {
+            for grid in &grids {
+                whole &= walk(&grid.join(d), &mut found.files);
+            }
+        }
+        if !whole {
             found.unread.push(d);
         }
         found.sizes[i] = found.files[start..].iter().map(|f| f.1).sum();
@@ -770,6 +829,13 @@ fn since(total: u64, mut sizes: [u64; DIRS.len()], written: u64, moved: u64) -> 
     ((total + written).saturating_sub(moved), sizes)
 }
 
+/// Those that the packs share with, out of what [`since`] says.
+fn shared(total: u64, sizes: &[u64; DIRS.len()]) -> packs::Files {
+    let meshes = sizes[MESHES];
+    let others = total.saturating_sub(apart_bytes(sizes.iter().copied()) + meshes);
+    packs::Files { meshes, others }
+}
+
 /// Which of `files` (sorted least recently used first) a trim removes: the
 /// shared folders' down to 85 % of the room of all once they are over it, and
 /// each folder kept apart down to 85 % of its own limit (to avoid churn). Of the
@@ -811,9 +877,31 @@ fn evictions(root: &Path, files: &[(PathBuf, u64, SystemTime)], room: packs::Roo
     out
 }
 
-/// The folder of [`DIRS`] a cache file is in.
+/// Files (sorted like those of [`evictions`]) that held the textures ready to
+/// show, one each, before their pack (`cache_pack.rs`). An older Aurora may
+/// still be in use here: those that it read in the last two weeks stay. A walk
+/// takes some of them, for a Clear not to wait.
+fn outdated(files: &[(PathBuf, u64, SystemTime)], now: SystemTime) -> impl Iterator<Item = usize> {
+    const UNUSED: Duration = Duration::from_secs(14 * 24 * 3600);
+    const A_WALK: usize = 10_000;
+    let old = move |used: SystemTime| now.duration_since(used).is_ok_and(|since| since > UNUSED);
+    files
+        .iter()
+        .enumerate()
+        .take_while(move |(_, file)| old(file.2))
+        .filter(|(_, file)| file.0.extension().is_some_and(|ext| ext == "bc7"))
+        .map(|(i, _)| i)
+        .take(A_WALK)
+}
+
+/// The folder of [`DIRS`] a cache file is in, in the store or in another
+/// grid's.
 fn dir_index(root: &Path, path: &Path) -> Option<usize> {
-    let first = path.strip_prefix(root).ok()?.components().next()?;
+    let mut parts = path.strip_prefix(root).ok()?.components();
+    let mut first = parts.next()?;
+    if first.as_os_str() == GRIDS {
+        first = parts.nth(1)?;
+    }
     DIRS.iter().position(|d| first.as_os_str() == *d)
 }
 
@@ -856,9 +944,10 @@ impl DiskCache {
                             let (estimate, sizes) = since(usage.load(Ordering::Relaxed), sizes, written, moved);
                             usage.store(estimate, Ordering::Relaxed);
                             store_sizes(&by_dir, &sizes);
-                            packs::share_out(kept.limit);
+                            let files = shared(estimate, &sizes);
+                            packs::share_out(kept.limit, files);
                             // (the folders kept apart count apart)
-                            let room = packs::room(kept.limit).all + apart_bytes(sizes.iter().copied());
+                            let room = packs::room(kept.limit, files).all + apart_bytes(sizes.iter().copied());
                             let settling = kept.changed.is_some();
                             if settling || estimate <= room && last_walk.elapsed() < Duration::from_secs(1800) {
                                 continue;
@@ -867,6 +956,10 @@ impl DiskCache {
                         }
                         Err(crossbeam_channel::RecvTimeoutError::Disconnected) => return,
                     };
+                    let left = sweep_store(&root, SystemTime::now());
+                    if left > 0 {
+                        log::info!("cache: {} KB of unfinished files removed", left / 1024);
+                    }
                     match cmd {
                         // (seen to above)
                         Cmd::Limit => {}
@@ -874,6 +967,9 @@ impl DiskCache {
                             listed(&root);
                         }
                         Cmd::Clear => {
+                            // (a region's file being written is let finish,
+                            // so that it goes with the others)
+                            crate::far_terrain::kept_settled();
                             packs::clear();
                             let mut freed = 0u64;
                             for (path, len, _) in scan(&root).files {
@@ -899,7 +995,10 @@ impl DiskCache {
                             let mut total: u64 = files.iter().map(|f| f.1).sum();
                             // least recently used first
                             files.sort_by_key(|f| f.2);
-                            let gone = evictions(&root, &files, packs::room(kept.limit));
+                            let mut gone = evictions(&root, &files, packs::room(kept.limit, shared(total, &sizes)));
+                            gone.extend(outdated(&files, SystemTime::now()));
+                            gone.sort_unstable();
+                            gone.dedup();
                             if !gone.is_empty() {
                                 let before = total;
                                 let mut removed = 0usize;
@@ -916,7 +1015,7 @@ impl DiskCache {
                                 log::info!("cache trimmed: {removed} files evicted, {} MB used", total / (1024 * 1024));
                                 *last_trim.lock() = Some((SystemTime::now(), removed, before - total));
                             }
-                            packs::share_out(kept.limit);
+                            packs::share_out(kept.limit, shared(total, &sizes));
                             usage.store(total, Ordering::Relaxed);
                             store_sizes(&by_dir, &sizes);
                             kept.done(Instant::now());
@@ -926,6 +1025,7 @@ impl DiskCache {
             });
         }
         let cache = DiskCache {
+            root,
             limit,
             usage,
             by_dir,
@@ -944,7 +1044,8 @@ impl DiskCache {
         }
     }
 
-    /// Opens the pack of the store, that of its meshes (cache_pack.rs).
+    /// Opens the packs of the store, of its textures and of its meshes
+    /// (cache_pack.rs).
     pub fn open_packs(&self, root: &Path) {
         packs::open(root, self.limit());
     }
@@ -964,10 +1065,17 @@ impl DiskCache {
         }
     }
 
-    /// Delete every cached file (in the background).
+    /// Delete every cached file (in the background). What the far terrain
+    /// and the maps' pictures had queued for writing is not written after
+    /// it; what they hold is let go by `App::far_cache_cleared`, until
+    /// `is_clearing` is over.
     pub fn clear(&self) {
+        crate::far_terrain::kept_cleared(&self.root);
         self.clearing.store(true, Ordering::Release);
-        let _ = self.tx.send(Cmd::Clear);
+        if self.tx.send(Cmd::Clear).is_err() {
+            // (no thread to clear it: nothing would ever end it)
+            self.clearing.store(false, Ordering::Release);
+        }
     }
 
     pub fn is_clearing(&self) -> bool {
@@ -985,8 +1093,8 @@ impl DiskCache {
     }
 
     /// Bytes of each folder of [`DIRS`] at the last walk (the files
-    /// written since are only in [`DiskCache::usage`]). That of the meshes has
-    /// their pack too.
+    /// written since are only in [`DiskCache::usage`]). Those of the textures
+    /// and of the meshes have their pack too.
     pub fn usage_by_dir(&self) -> [u64; DIRS.len()] {
         std::array::from_fn(|i| self.by_dir[i].load(Ordering::Relaxed) + packs::bytes_of(DIRS[i]))
     }
@@ -1001,6 +1109,51 @@ impl DiskCache {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A viewer that crashed in a write leaves its temporary file; the one
+    /// of a write under way, and the cache's own files, stay.
+    #[test]
+    fn unfinished_files_of_an_ended_viewer_are_swept() {
+        let root = std::env::temp_dir().join(format!("aurora-sweep-{}", uuid::Uuid::new_v4()));
+        let sub = root.join("a");
+        std::fs::create_dir_all(&sub).unwrap();
+        // (an earlier launch may have had this one's process id)
+        let left = sub.join(format!(".aurora-{}-{}.tmp", std::process::id(), uuid::Uuid::new_v4()));
+        let own = sub.join(crate::atomic_file::own_temporary());
+        for path in [&left, &own, &sub.join("texture"), &sub.join("other.tmp")] {
+            std::fs::write(path, [1; 10]).unwrap();
+        }
+        let now = SystemTime::now();
+        assert_eq!(sweep_temporary(&root, now), 0, "written a moment ago");
+        assert_eq!(sweep_temporary(&root, now + TEMPORARY_FOR * 2), 10);
+        assert!(own.exists(), "a write of this viewer");
+        assert!(!left.exists() && sub.join("texture").exists() && sub.join("other.tmp").exists());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// Those of another grid's store go too.
+    #[test]
+    fn unfinished_files_are_swept_on_every_grid() {
+        let root = std::env::temp_dir().join(format!("aurora-sweep-{}", uuid::Uuid::new_v4()));
+        let grids = root.join(GRIDS);
+        let left = [
+            root.join("tex"),
+            grids.join("ab").join("tex"),
+            grids.join("ab").join("mesh"),
+            grids.join(SECOND_LIFE).join("sound"),
+        ]
+        .map(|folder| {
+            std::fs::create_dir_all(&folder).unwrap();
+            let file = folder.join(format!(".aurora-{}-{}.tmp", std::process::id(), uuid::Uuid::new_v4()));
+            std::fs::write(&file, [1; 10]).unwrap();
+            file
+        });
+        let kept = grids.join("ab").join("tex").join("texture");
+        std::fs::write(&kept, [1; 10]).unwrap();
+        assert_eq!(sweep_store(&root, SystemTime::now() + TEMPORARY_FOR * 2), 40);
+        assert!(left.iter().all(|file| !file.exists()) && kept.exists());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 
     /// The region objects of the versions that filed them by the region id
     /// alone go, whatever their name; the present ones and the avatars' looks
@@ -1033,48 +1186,21 @@ mod tests {
     }
 
     #[test]
-    fn a_refresh_removes_even_the_last_queued_publication() {
-        let writer = Writer::start("test-cache-refresh", 2 << 20).unwrap();
-        let path = std::env::temp_dir().join(format!("aurora-{}.bc7", uuid::Uuid::new_v4()));
-        writer.write(path.clone(), vec![3; 1 << 20]);
-        writer.write(path.clone(), vec![4; 4]);
-        writer.remove_after_writes(&path).unwrap();
-        assert!(!path.exists());
-        assert_eq!(writer.queued.load(Ordering::Relaxed), 0);
-    }
-
-    #[test]
-    fn cache_writers_share_one_byte_limit_and_refund_failed_sends() {
-        // Keep the receiver idle so no bytes can leave during the test.
-        let (tx, rx) = crossbeam_channel::bounded(3);
-        let writer = Writer {
-            tx,
-            queued: Arc::default(),
-            limit: 10,
-        };
-        // Spare capacity counts too, including a file supplied directly
-        // by another cache using this writer.
-        writer.write(PathBuf::new(), Vec::with_capacity(11));
-        assert!(rx.is_empty());
-        let charge = writer.reserve(9).unwrap();
-        assert!(writer.reserve(2).is_none());
+    fn reservations_share_one_byte_limit_and_give_their_bytes_back() {
+        let held = Arc::new(AtomicU64::new(0));
+        let claim = |size| Reservation::claim(&held, size, 10);
+        assert!(claim(11).is_none());
+        let charge = claim(9).unwrap();
+        assert!(claim(2).is_none() && claim(usize::MAX).is_none());
         drop(charge);
-        std::thread::scope(|scope| {
-            for _ in 0..8 {
-                let sender = writer.clone();
-                scope.spawn(move || sender.write(PathBuf::new(), vec![0; 3]));
-            }
+        let kept = std::thread::scope(|scope| {
+            let claims: Vec<_> = (0..8).map(|_| scope.spawn(|| claim(3))).collect();
+            claims.into_iter().filter_map(|c| c.join().unwrap()).collect::<Vec<_>>()
         });
-        assert_eq!(rx.len(), 3);
-        assert_eq!(writer.queued.load(Ordering::Relaxed), 9);
-        writer.write(PathBuf::new(), vec![0]);
-        assert_eq!(writer.queued.load(Ordering::Relaxed), 9);
-        for file in rx.try_iter() {
-            drop(file);
-        }
-        drop(rx);
-        writer.write(PathBuf::new(), vec![0]);
-        assert_eq!(writer.queued.load(Ordering::Relaxed), 0);
+        assert_eq!((kept.len(), held.load(Ordering::Relaxed)), (3, 9));
+        assert!(kept.iter().all(|charge| charge.size == 3));
+        drop(kept);
+        assert_eq!(held.load(Ordering::Relaxed), 0);
     }
 
     /// What a walk could not read may be there all the same.
@@ -1107,6 +1233,8 @@ mod tests {
         assert_eq!(origin_of(&root.join("anim").join("x")), Origin::Other);
         assert_eq!(origin_of(&root.join("sound").join("x.ogg")), Origin::Other);
         assert_eq!(origin_of(&root.join("settings").join("x.settings")), Origin::Other);
+        // another grid's store
+        assert_eq!(origin_of(&root.join(GRIDS).join("ab").join("tex").join("x.j2c")), Origin::Textures);
         // a file named like a folder is not one
         assert_eq!(origin_of(&root.join("tex")), Origin::Other);
     }
@@ -1303,6 +1431,21 @@ mod tests {
         assert_eq!(rounds, [30, 60, 90]);
     }
 
+    #[test]
+    fn files_that_no_aurora_has_read_for_two_weeks_make_room_for_the_pack() {
+        let day = Duration::from_secs(24 * 3600);
+        let now = SystemTime::UNIX_EPOCH + day * 1000;
+        let file = |name: &str, days: u32| (PathBuf::from("/cache/tex").join(name), 10, now - day * days);
+        let files = [
+            file("a.bc7", 40),
+            file("a.j2c", 40),
+            file("b.bc7", 15),
+            file("c.bc7", 13),
+            file("d.bc7", 0),
+        ];
+        assert_eq!(outdated(&files, now).collect::<Vec<_>>(), [0, 2]);
+    }
+
     /// Files as a walk finds them, all of the same age: the first one is the first
     /// to go.
     fn found(files: &[(&str, u64)]) -> Vec<(PathBuf, u64, SystemTime)> {
@@ -1327,15 +1470,21 @@ mod tests {
     }
 
     #[test]
-    fn a_mesh_that_goes_to_the_pack_is_among_the_files_no_more() {
+    fn the_folders_that_a_pack_shares_with_are_the_meshes_and_the_others() {
         let mut sizes = [10; DIRS.len()];
         sizes[MESHES] = 500;
-        // (what was written since the walk is in no folder before the next one)
+        let files = |total: u64, sizes| {
+            let files = shared(total, &sizes);
+            (files.meshes, files.others)
+        };
+        // (the far terrain's regions apart)
+        assert_eq!(files(590, sizes), (500, 80));
+        // what was written since the walk is no mesh, and what moved is one no more
         let (total, sizes) = since(590, sizes, 70, 200);
-        assert_eq!((total, sizes[MESHES], sizes[0]), (460, 300, 10));
+        assert_eq!((total, files(total, sizes)), (460, (300, 150)));
         // (a file that came and went since)
         let (total, sizes) = since(20, sizes, 0, 400);
-        assert_eq!((total, sizes[MESHES], sizes[0]), (0, 0, 10));
+        assert_eq!((total, files(total, sizes)), (0, (0, 0)));
     }
 
     #[test]
@@ -1373,6 +1522,105 @@ mod tests {
             file("tex", "new", 600 * 1024),
         ];
         assert_eq!(evictions(&files, 1024 * 1024), vec![0, 1]);
+    }
+
+    /// #7068: a sound of an OpenSim grid was heard on Second Life, whose id
+    /// it has.
+    #[test]
+    fn each_grid_has_its_own_store_and_second_life_keeps_the_first() {
+        use crate::settings::GridChoice::{Custom, SecondLife, SecondLifeBeta};
+        let root = Path::new("store");
+        let main = aurora_net::login::SL_MAIN_GRID;
+        assert_eq!(grid_store(root, &SecondLife, main), root);
+        assert_eq!(grid_store(root, &SecondLifeBeta, aurora_net::login::SL_BETA_GRID), root);
+        assert_eq!(grid_store(root, &Custom, main), root, "Second Life's address typed by hand");
+
+        let osgrid = grid_store(root, &Custom, "http://login.example.org/");
+        let other = grid_store(root, &Custom, "http://login.example.net:8002/");
+        assert!(osgrid.starts_with(root.join(GRIDS)) && other.starts_with(root.join(GRIDS)));
+        assert_ne!(osgrid, other);
+        assert_ne!(osgrid, root.join(GRIDS).join(SECOND_LIFE));
+        assert!(!osgrid.to_string_lossy().contains("example"), "the address is not in the path");
+        for same in ["http://login.example.org", " HTTP://Login.Example.org/ "] {
+            assert_eq!(grid_store(root, &Custom, same), osgrid, "{same}");
+        }
+        let at = |address| grid_store(root, &Custom, address);
+        assert_eq!(at("http://Example.org/Grid"), at("http://example.org:80/Grid"));
+        // whatever the login request tells apart can be another grid
+        for (one, other) in [
+            ("http://example.org/Grid", "http://example.org/grid"),
+            ("http://example.org/Grid", "http://example.org/Grid/"),
+            ("http://example.org?grid=A", "http://example.org?grid=a"),
+            ("http://example.org/?grid=A", "http://example.org/"),
+            ("http://example.org:8002", "http://example.org:8003"),
+        ] {
+            assert_ne!(at(one), at(other), "{one} {other}");
+        }
+
+        let id = uuid::Uuid::from_u128(7);
+        assert_ne!(path(root, "sound", &id, "ogg"), path(&osgrid, "sound", &id, "ogg"));
+    }
+
+    #[test]
+    fn the_other_grids_share_the_limit_the_count_and_the_clearing() {
+        let root = std::env::temp_dir().join(format!("aurora-cache-test-{}", uuid::Uuid::new_v4()));
+        let grid = root.join(GRIDS).join("ab");
+        let cache = DiskCache::new(root.clone(), 1);
+        // 1200 KB against 1 MB over both stores: the oldest file goes
+        let files = [
+            (grid.join("tex").join("old"), 400),
+            (root.join("tex").join("a"), 400),
+            (grid.join("sound").join("b.ogg"), 400),
+        ];
+        for (i, (file, kb)) in files.iter().enumerate() {
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(file, vec![0u8; kb * 1024]).unwrap();
+            let t = SystemTime::now() - Duration::from_secs(100 - i as u64 * 10);
+            std::fs::File::options().append(true).open(file).unwrap().set_modified(t).unwrap();
+        }
+        let until = |done: &dyn Fn() -> bool| {
+            let deadline = Instant::now() + Duration::from_secs(5);
+            while !done() && Instant::now() < deadline {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            assert!(done(), "in time");
+        };
+        cache.trim();
+        let at = |d: &str| DIRS.iter().position(|x| *x == d).unwrap();
+        until(&|| {
+            let by_dir = cache.usage_by_dir();
+            by_dir[at("tex")] == 400 * 1024 && by_dir[at("sound")] == 400 * 1024
+        });
+        assert_eq!(cache.usage(), 800 * 1024);
+        assert!(!files[0].0.exists() && files[1].0.exists() && files[2].0.exists());
+        cache.clear();
+        until(&|| !cache.is_clearing());
+        assert!(files.iter().all(|(file, _)| !file.exists()), "cleared on every grid");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// The sounds the versions before #7068 kept, or keep, can be any grid's.
+    #[test]
+    fn the_sounds_an_older_version_keeps_are_never_read_but_stay_counted() {
+        use crate::settings::GridChoice::{Custom, SecondLife};
+        let root = std::env::temp_dir().join(format!("aurora-cache-test-{}", uuid::Uuid::new_v4()));
+        let id = uuid::Uuid::from_u128(7);
+        let sound = |store: &Path| path(&sound_store(store), "sound", &id, "ogg");
+        let second_life = grid_store(&root, &SecondLife, aurora_net::login::SL_MAIN_GRID);
+        let other = grid_store(&root, &Custom, "http://login.example.org/");
+        // where such a version writes every grid's
+        let mixed = path(&root, "sound", &id, "ogg");
+        let files = [&mixed, &sound(&second_life), &sound(&other)];
+        assert!(files[1] != files[0] && files[2] != files[0] && files[1] != files[2]);
+        assert_eq!(files[2], &path(&other, "sound", &id, "ogg"), "in the store of its grid");
+        for file in files {
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(file, b"1234").unwrap();
+        }
+        let Scan { files: found, sizes, .. } = scan(&root);
+        assert_eq!(found.len(), 3);
+        assert_eq!(sizes[DIRS.iter().position(|d| *d == "sound").unwrap()], 12);
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
