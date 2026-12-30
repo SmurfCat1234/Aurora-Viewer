@@ -12,7 +12,7 @@ avatar-studio-title = Avatar Studio
 avatar-studio-pose = Pose
 avatar-studio-pose-animated = AO / di dunia
 avatar-studio-pose-t = T-pose
-avatar-studio-pose-a = A-Pose
+avatar-studio-pose-a = A-pose
 avatar-studio-lighting = Pencahayaan
 avatar-studio-lighting-studio = Studio
 avatar-studio-lighting-environment = Lingkungan saat ini
@@ -20,7 +20,7 @@ avatar-studio-hover-height = Hover · { $height } m
 avatar-studio-hover-height-hint = Angkat avatar yang ditampilkan di atas panggung tanpa mengubah animasinya.
 avatar-studio-hover-height-suffix = { " m" }
 avatar-studio-hover-you = Anda
-avatar-studio-rotate-tip = Tahan tombol kiri tetikus dan seret untuk memutar sekitar avatar Anda; seret ke atas atau ke bawah untuk melihatnya dari bawah atau atas.
+avatar-studio-rotate-tip = Tahan tombol kiri tetikus dan seret untuk berputar mengelilingi avatar Anda; seret ke atas atau ke bawah untuk melihatnya dari bawah atau atas.
 avatar-studio-focus-tip = Tahan tombol kanan tetikus dan seret ke atas atau ke bawah untuk mengatur tinggi fokus.
 avatar-studio-pan-tip = Tahan tombol tetikus tengah dan seret untuk memindahkan tampilan.
 avatar-studio-zoom-tip = Gulir roda tetikus untuk memperbesar atau memperkecil.
@@ -34,10 +34,15 @@ avatar-studio-reset-animation-action = Reset animasi
 avatar-studio-animation-editor = Penyunting animasi
 avatar-studio-animation-editor-close = Tutup penyunting animasi
 avatar-studio-animation-editor-short = Animasikan
-avatar-studio-animation-editor-close-short = Tutup editor
+avatar-studio-animation-editor-close-short = Tutup penyunting
 avatar-studio-animation-timeline = Garis waktu animasi
 avatar-studio-animation-timeline-short = Garis waktu
 avatar-studio-animation-timeline-show = Tampilkan garis waktu animasi
+avatar-studio-lights-tip = Pasang lampu Anda sendiri di sekitar avatar: bohlam, lampu sorot, dan softbox.
+avatar-studio-lights-empty = Lampu Anda sendiri, di sekeliling panggung. Hanya Anda yang melihatnya. Lampu ini ada setiap kali Anda membuka Avatar Studio, sampai Anda logout, atau seterusnya dengan Tetap menyala.
+avatar-studio-lights-only-hint = Mematikan lampu bawaan panggung dan cahaya siang. Dengan Lingkungan saat ini, matahari dan langit tetap ada.
+avatar-studio-lights-bulb-tip = Bersinar ke segala arah, tanpa bayangan.
+avatar-studio-lights-no-shadows = Tanpa bayangan: bayangan dimatikan di Preferensi.
 anim-timeline-readout = { $frame } / { $end } · { $seconds } s
 anim-timeline-readout-hint = Bingkai { $frame } dari { $end } pada { $fps } fps. Anak panah Kiri dan Kanan melangkah satu bingkai.
 anim-timeline-prev-key = Keyframe sebelumnya
@@ -90,7 +95,7 @@ anim-couple-left = Kiri
 anim-couple-up = Atas
 anim-couple-turn = Putar
 anim-couple-face = Berhadapan
-anim-couple-face-tip = Berdirikan Orang B setengah meter di depan Anda, menghadap Anda.
+anim-couple-face-tip = Posisikan Orang B berdiri setengah meter di depan Anda, menghadap Anda.
 anim-couple-reset-place = Reset tempat
 anim-timeline-keys-selected =
     { $count ->
@@ -111,28 +116,28 @@ anim-edit-interpolation-stepped = Bertahap
 anim-edit-interpolation-curve = Kurva kustom
 anim-edit-curve-editor = Kurva easing · { $bone }
 anim-edit-curve-start = Perlahan masuk
-anim-edit-curve-end = Perlahan-lahan keluar
+anim-edit-curve-end = Perlahan keluar
 joystick-title = Joystick dan tetikus 3D
 joystick-enabled = Aktifkan input joystick
 joystick-enable-hint = Pindahkan avatar atau flycam dengan joystick atau SpaceMouse.
 joystick-device = Perangkat input
 joystick-input-gamepad = Kontroler input
 joystick-enable-gamepad = Aktifkan input kontroler
-joystick-enable-gamepad-hint = Gunakan gamepad yang dikenali untuk gerakan avatar dan kontrol kamera.
-joystick-gamepad-sensitivity-hint = Atur kecepatan pandang pengontrol untuk mode kamera ini.
+joystick-enable-gamepad-hint = Gunakan kontroler yang dikenali untuk gerakan avatar dan kontrol kamera.
+joystick-gamepad-sensitivity-hint = Atur kecepatan pandang kontroler untuk mode kamera ini.
 joystick-first-device = Perangkat pertama yang terhubung
 joystick-disconnected = Tidak ada perangkat yang dipilih terhubung
 joystick-monitor = Input langsung
 joystick-center-hint = Pusatkan kendali dan lepaskan semua tombol setelah mengubah pengaturan, beralih mode atau kembali ke jendela ini.
 joystick-buttons-live = Tombol: { $buttons }
 joystick-backend-error = Sebuah perangkat tidak dapat dibuka
-joystick-preset = Praset sumbu
-joystick-preset-hint = Terapkan titik awal, lalu klik pengaturan sumbu dan gerakkan tongkat atau pemicu yang sesuai.
+joystick-preset = Preset sumbu
+joystick-preset-hint = Terapkan titik awal, lalu klik pengaturan sumbu dan gerakkan stik atau pemicu yang sesuai.
 joystick-custom-mapping = Kustom
 joystick-camera-horizontal-sensitivity = Sensitivitas kamera horizontal
 joystick-camera-vertical-sensitivity = Sensitivitas vertikal kamera
 joystick-gamepad = Kontroler
-ui-options-about-gamepad = Konfigurasikan pemetaan gamepad dan kontrol kamera.
+ui-options-about-gamepad = Konfigurasikan pemetaan kontroler dan kontrol kamera.
 joystick-map-controls = Petakan kontrol
 joystick-gamepad-settings = Pengaturan
 joystick-avatar-zoom-in = Perbesar
@@ -147,12 +152,12 @@ joystick-avatar-mode = Mode avatar
 joystick-first-person-mode = Mode orang pertama
 joystick-first-person-sensitivity-hint = Atur kecepatan pandangan orang pertama secara independen dari mode Avatar dan Flycam.
 joystick-flycam-section = Flycam
-joystick-flycam-travel-speed = Kecepatan perjalanan
+joystick-flycam-travel-speed = Kecepatan jelajah
 joystick-flycam-travel-speed-hint = Tetapkan kecepatan jelajah flycam default. Pemicu untuk sementara memperlambat atau mempercepat selama ditahan.
 joystick-gamepad-flycam-slowdown-speed = Kecepatan minimum perlambatan
 joystick-gamepad-flycam-speedup-speed = Kecepatan maksimum percepatan
 joystick-gamepad-flycam-speed-hint = Tekanan pemicu mengubah kecepatan secara mulus dari kecepatan jelajah default hingga batas ini.
-joystick-controller-style = Gaya Kontroler
+joystick-controller-style = Gaya kontroler
 joystick-controller-xbox = Xbox
 joystick-controller-playstation = PlayStation
 joystick-controller-generic = Umum
@@ -170,7 +175,7 @@ joystick-control-flycam-up = Flycam naik
 joystick-control-flycam-down = Flycam turun
 joystick-control-travel-slowdown = Perlambatan perjalanan
 joystick-control-travel-speedup = Percepatan perjalanan
-joystick-control-mapping-hint = Pilih input pengontrol yang terhubung untuk aksi ini.
+joystick-control-mapping-hint = Pilih input kontroler yang terhubung untuk aksi ini.
 joystick-left-stick = Stik kiri
 joystick-right-stick = Stik kanan
 joystick-button-south-xbox = A
@@ -206,7 +211,7 @@ joystick-button-right-trigger = Pemicu kanan
 joystick-gamepad-invert-horizontal = Balikkan pergerakan kamera horizontal
 joystick-gamepad-invert-horizontal-hint = Balikkan arah kiri dan kanan untuk mengorbit dan mengemudi.
 joystick-gamepad-invert-vertical = Balikkan pergerakan kamera vertikal
-joystick-gamepad-invert-vertical-hint = Balikkan elevasi kamera saat menggerakkan tongkat kanan ke atas atau ke bawah.
+joystick-gamepad-invert-vertical-hint = Balikkan elevasi kamera saat menggerakkan stik kanan ke atas atau ke bawah.
 joystick-spacemouse = SpaceMouse
 joystick-avatar-enabled = Kendalikan avatar
 joystick-flycam-enabled = Izinkan flycam
@@ -218,7 +223,7 @@ joystick-flycam-button = Tombol alih flycam
 joystick-jump-button = Tombol lompat / mendarat
 joystick-rise-button = Tombol naik
 joystick-fall-button = Tombol turun / jongkok
-joystick-button-hint = Klik untuk menetapkan, lalu tekan tombol pada pengontrol Anda. Tidak ada menonaktifkan perintah; Esc membatalkan. Tahan Lompat untuk mulai terbang.
+joystick-button-hint = Klik untuk menetapkan, lalu tekan tombol pada kontroler Anda. “Tidak ada” menonaktifkan perintah; Esc membatalkan. Tahan Lompat untuk mulai terbang.
 joystick-button-assign = Tetapkan…
 joystick-button-press = Tekan tombol…
 joystick-button-value = Tombol { $button }
@@ -230,13 +235,13 @@ joystick-feather-hint = Nilai yang lebih tinggi mengikuti masukan lebih cepat; 0
 joystick-auto-level = Jaga flycam tetap rata
 joystick-auto-level-hint = Aktifkan agar kamera kembali datar secara bertahap. Nonaktifkan agar kamera bebas berguling.
 joystick-mouselook-yaw = Kirim kontrol putaran dalam mouselook
-joystick-mouselook-yaw-hint = Aktifkan untuk kendaraan yang skripnya menangkap kontrol putaran dalam pandangan orang pertama.
+joystick-mouselook-yaw-hint = Aktifkan untuk kendaraan yang skripnya menangkap kontrol putaran dalam mouselook.
 joystick-direct-zoom = Zoom mutlak
-joystick-direct-zoom-hint = Zum absolut menggunakan nilai kontrol sebagai offset dari bidang pandang acuan; kembali ke posisi diam memulihkan pandangan acuan itu. Jika tidak, kontrol mengatur kecepatan zum. Reset relatif: tekan kedua tombol zum bersamaan, tekan dua kali tombol penyesuaian, atau beri sumbu langsung dua impuls cepat dengan kembali ke posisi diam di antaranya.
+joystick-direct-zoom-hint = Zoom mutlak menggunakan nilai kontrol sebagai offset dari bidang pandang acuan; kembali ke posisi diam memulihkan pandangan acuan itu. Jika tidak, kontrol mengatur kecepatan zoom. Reset relatif: tekan kedua tombol zoom bersamaan, tekan dua kali tombol penyesuaian, atau beri sumbu langsung dua impuls cepat dengan kembali ke posisi diam di antaranya.
 joystick-axes = Pemetaan sumbu dan sensitivitas
 joystick-forward = Maju / mundur
 joystick-slide = Geser kiri / kanan
-joystick-up = Atas / Bawah
+joystick-up = Atas / bawah
 joystick-roll = Roll
 joystick-pitch = Pitch
 joystick-yaw = Yaw
@@ -250,16 +255,16 @@ joystick-zoom-mode-hold-axis = Tahan tombol + sumbu
 joystick-zoom-in-button = Tombol perbesar
 joystick-zoom-out-button = Tombol perkecil
 joystick-zoom-hold-button = Tombol pengaturan zoom
-joystick-zoom-button-hint = Lepaskan kendali, klik untuk menetapkan, lalu tekan tombol atau pemicu. Dalam mode relatif, tahan untuk zum dan lepaskan untuk berhenti; tekan kedua kendali bersama-sama untuk kembali ke bidang pandang acuan. Dalam mode absolut, tekanan pemicu mengatur offset zum.
+joystick-zoom-button-hint = Lepaskan kendali, klik untuk menetapkan, lalu tekan tombol atau pemicu. Dalam mode relatif, tahan untuk zoom dan lepaskan untuk berhenti; tekan kedua kendali bersama-sama untuk kembali ke bidang pandang acuan. Dalam mode mutlak, tekanan pemicu mengatur offset zoom.
 joystick-zoom-press = Tekan kontrol…
 joystick-axis-button-value = Sumbu { $axis } ({ $direction })
-joystick-zoom-hold-hint = Tetapkan tombol atau pemicu, lalu tahan saat menggerakkan sumbu zum. Aksi kamera lainnya pada sumbu itu terhenti; pusatkan setelah dilepaskan untuk melanjutkannya. Dalam mode relatif, melepaskannya mempertahankan zum dan tekan dua kali cepat mengembalikan bidang pandang referensi.
+joystick-zoom-hold-hint = Tetapkan tombol atau pemicu, lalu tahan saat menggerakkan sumbu zoom. Aksi kamera lainnya pada sumbu itu terhenti; pusatkan setelah dilepaskan untuk melanjutkannya. Dalam mode relatif, melepaskannya mempertahankan zoom dan tekan dua kali cepat mengembalikan bidang pandang acuan.
 joystick-zoom-speed = Kecepatan zoom tombol
-joystick-zoom-speed-hint = Atur kecepatan zum yang digunakan saat tombol zum ditahan. Nilai yang lebih tinggi mengubah bidang pandang lebih cepat.
+joystick-zoom-speed-hint = Atur kecepatan zoom yang digunakan saat tombol zoom ditahan. Nilai yang lebih tinggi mengubah bidang pandang lebih cepat.
 joystick-zoom-strength = Rentang zoom mutlak
-joystick-zoom-strength-hint = Tetapkan offset maksimum dari bidang pandang acuan selama kendali zum ditahan. Tekanan pemicu mengatur offset secara terus-menerus; melepaskannya mengembalikan pandangan acuan.
-joystick-zoom-hint = Ubah bidang pandang flycam saja. Menetapkan sumbu akan mengaktifkan zum dengan gain Kamera 1 jika sebelumnya 0. Gain 0 menonaktifkannya.
-joystick-axis-hint = Klik untuk menetapkan, lalu gerakkan sebuah sumbu. Gerakan dominan yang dipilih; lepaskan dan coba lagi jika gerakannya tetap diagonal. Tidak ada menonaktifkannya; Esc membatalkan. Balik membalikkan arah untuk Avatar dan Kamera. Masing-masing memiliki gain sendiri (0 menonaktifkannya) dan zona mati di sekitar pusat (0 sampai 1).
+joystick-zoom-strength-hint = Tetapkan offset maksimum dari bidang pandang acuan selama kendali zoom ditahan. Tekanan pemicu mengatur offset secara terus-menerus; melepaskannya mengembalikan pandangan acuan.
+joystick-zoom-hint = Ubah bidang pandang flycam saja. Menetapkan sumbu akan mengaktifkan zoom dengan penguatan Kamera 1 jika sebelumnya 0. Penguatan 0 menonaktifkannya.
+joystick-axis-hint = Klik untuk menetapkan, lalu gerakkan sebuah sumbu. Gerakan dominan yang dipilih; lepaskan dan coba lagi jika gerakannya tetap diagonal. “Tidak ada” menonaktifkannya; Esc membatalkan. “Balikkan” membalikkan arah untuk Avatar dan Kamera. Masing-masing memiliki penguatan sendiri (0 menonaktifkannya) dan zona mati di sekitar pusat (0 sampai 1).
 joystick-axis-move = Gerakkan sebuah sumbu…
 joystick-axis-value = Sumbu { $axis }
 joystick-axis-invert = Balikkan
@@ -277,7 +282,7 @@ beacons-touch = Objek berskrip dengan sentuhan
 beacons-physical = Objek fisik
 beacons-sound = Sumber suara
 beacons-particles = Sumber partikel
-beacons-media = Sumber Media
+beacons-media = Sumber media
 beacons-light-boxes = Kotak batas untuk cahaya di adegan
 beacons-region-corners = Sudut wilayah
 beacons-chat-spheres = Bola rentang obrolan
@@ -286,7 +291,7 @@ world-property-lines = Garis batas properti
 common-show-boundaries = Tampilkan batas
 world-land-owners = Pemilik parcel
 world-hide-particles = Sembunyikan partikel
-render-types-menu = Tipe Render
+render-types-menu = Tipe rendering
 render-types-terrain = Medan
 render-types-water = Air
 render-types-sky = Langit
@@ -307,7 +312,7 @@ keybinds-render-water = Tipe rendering: Air
 keybinds-render-objects = Tipe rendering: Objek
 keybinds-render-grass = Tipe rendering: Rumput
 keybinds-render-clouds = Tipe rendering: Awan
-render-features-menu = Fitur Render
+render-features-menu = Fitur rendering
 render-features-ui = Antarmuka
 owned-land-title = Tanah saya
 linden-home-menu = Linden Home saya…
@@ -331,8 +336,8 @@ toolbar-in-bottom = Di bar bawah
 toolbar-in-left = Di bar kiri
 toolbar-in-right = Di bar kanan
 toolbar-bar-dock = Dock bawah
-toolbar-bar-bottom = Bar Bawah
-toolbar-bar-left = Bar Kiri
+toolbar-bar-bottom = Bar bawah
+toolbar-bar-left = Bar kiri
 toolbar-bar-right = Bar kanan
 toolbar-seg-icons = Ikon
 toolbar-seg-icons-text = Ikon dan teks
@@ -372,7 +377,7 @@ toolbar-command-block-list = Daftar blokir
 toolbar-command-contact-sets = Set kontak
 toolbar-command-avatar = Paket sambutan avatar
 toolbar-command-destinations = Destinasi
-toolbar-command-picks = Picks
+toolbar-command-picks = Pilihan
 toolbar-command-poser = Poser
 toolbar-command-flickr = Flickr
 toolbar-command-primfeed = Primfeed
@@ -383,8 +388,6 @@ toolbar-command-quickprefs = Preferensi cepat
 toolbar-command-web-browser = Penjelajah Web
 toolbar-command-chat-bar = Bar Chat
 toolbar-command-area-search = Pencarian area
-
-# Area Search (issue #930).
 area-search-refresh = Segarkan
 area-search-scope-heading = Di mana
 area-search-scope-parcel = Parcel
@@ -410,7 +413,6 @@ area-search-empty = Tidak ada objek yang cocok dengan filter ini.
 area-search-sit = Duduk
 area-search-filter-mine = Filter objek saya
 area-search-clear-selection = Batalkan pilihan
-
 toolbar-command-debug-settings = Pengaturan Debug
 toolbar-command-statistics = Statistik
 toolbar-command-sound-explorer = Penjelajah suara
@@ -426,7 +428,7 @@ ui-context-block-worn-sounds = Blokir suara benda yang dikenakan
 ui-context-block-rezzed-sounds = Blokir suara objek yang di-rez
 ui-context-block-gesture-sounds = Blokir suara gestur
 sound-explorer-worn = Suara benda yang dikenakan
-sound-explorer-rezzed = Suara Rezzed
+sound-explorer-rezzed = Suara objek yang di-rez
 sound-explorer-gestures = Suara gestur
 sound-explorer-playing = Sedang diputar
 sound-explorer-ago = { $minutes } menit lalu
@@ -452,7 +454,7 @@ animation-explorer-seconds-ago =
 animation-explorer-unknown-priority = Tidak diketahui
 animation-explorer-stop-revoke = Hentikan dan cabut izin
 animation-explorer-blacklist = Masukkan animasi ke daftar hitam
-animation-explorer-no-owned = Tidak ada animasi yang dimiliki
+animation-explorer-no-owned = Tanpa animasi milik sendiri
 animation-explorer-no-owned-help = Sembunyikan animasi yang dimainkan oleh avatar Anda sendiri, seperti overrider animasi atau animasi default.
 animation-explorer-empty = Belum ada animasi. Animasi muncul di sini ketika objek atau penduduk memainkannya pada avatar Anda.
 toolbar-command-asset-blacklist = Daftar hitam aset
@@ -475,10 +477,9 @@ pose-stand-arms-upward-legs-together = Lengan ke atas, kaki rapat
 toolbar-command-snapshot-to-disk = Simpan foto ke disk
 toolbar-command-photo-roll = Roll foto
 toolbar-command-director = Sutradara
-# Director — capture and animations
 director-capture = Jalur secara manual
 director-capture-start = Rekam jalur saya
-director-capture-start-tip = Terbangkan kamera seperti yang ingin Anda filmkan (alt-kamera, kamera bebas atau flycam): pandangan direkam dua puluh kali per detik, dan Stop mengubahnya menjadi keyframe dengan tempo terbang Anda.
+director-capture-start-tip = Terbangkan kamera seperti yang ingin Anda filmkan (alt-kamera, kamera bebas atau flycam): pandangan direkam dua puluh kali per detik, dan Hentikan mengubahnya menjadi keyframe dengan tempo terbang Anda.
 director-capture-taking = Merekam jalur Anda: { $time }, { $views ->
     [one] { $views } tampilan
    *[other] { $views } tampilan
@@ -531,7 +532,7 @@ director-tab-library = Pustaka
 director-tab-filters = Filter
 director-filters-note = Filter dan LUT jendela Foto: satu tumpukan untuk foto dan film. Trek direkam dan dirender dengannya.
 director-freeze-world-tip = Seperti pada jendela Foto: avatar, animasi dan segala sesuatu yang bergerak tetap diam, kamera tetap bebas. Sebuah trek yang dimainkan melalui dunia beku berputar di sekitar momen diam.
-director-thumb-missing-tip = Belum ada gambar dari tampilan ini: gambar ini diambil ketika keyframe diletakkan atau diperbarui, pada Go to, dan saat trek dimainkan melaluinya.
+director-thumb-missing-tip = Belum ada gambar dari tampilan ini: gambar ini diambil ketika keyframe diletakkan atau diperbarui, pada Pergi ke, dan saat trek dimainkan melaluinya.
 director-camera = Kamera
 director-lens = Sudut pandang
 director-roll = Roll
@@ -560,7 +561,7 @@ director-show-path = Tampilkan jalur di dunia
 director-summary =
     { $count ->
         [one] { $count } keyframe
-       *[other] { $count } keyframes
+       *[other] { $count } keyframe
     } · { $seconds } s · { $meters } m
 director-playback = Pemutaran
 director-start-delay = Penundaan mulai
@@ -578,7 +579,7 @@ director-clear-confirm-text =
 director-clear-action = Kosongkan
 director-environment = Lingkungan
 director-rewind = Kembali ke awal
-director-play = Putar trek. Antarmuka tersembunyi; Escape berhenti.
+director-play = Putar trek. Antarmuka tersembunyi; Esc menghentikannya.
 director-play-needs-keys = Tambahkan setidaknya dua keyframe untuk memainkan trek.
 director-restricted = RLVa membatasi kamera: trek tidak dapat dimainkan dan tampilan tidak dapat dikunci.
 director-add-keyframe = Keyframe
@@ -591,12 +592,12 @@ director-starts-in =
     }
 director-stop-hint = Tekan Esc untuk berhenti.
 director-key-time-tip = Tetapkan kapan kamera mencapai keyframe ini. Mengubah waktu ini hanya memindahkan keyframe ini, dalam rentang yang dibatasi keyframe di sebelahnya.
-director-span-time = Durasi Segmen
+director-span-time = Durasi segmen
 director-span-time-tip = Atur waktu yang dibutuhkan kamera dari keyframe sebelumnya ke keyframe ini. Keyframe setelahnya bergerak bersama dengannya, sehingga segmen lain mempertahankan temponya sendiri.
-director-span-speed = Kecepatan Segmen
+director-span-speed = Kecepatan segmen
 director-span-speed-tip = Atur kecepatan rata-rata kamera dari keyframe sebelumnya ke keyframe ini. Kecepatan baru mengubah durasi segmen; keyframe setelahnya ikut bergeser.
 director-span-speed-still = Kamera tidak bergerak pada segmen ini: hanya berputar atau memperbesar. Tetapkan durasinya sebagai gantinya.
-director-duration = Total durasi
+director-duration = Durasi total
 director-duration-tip = Panjangkan atau pendekkan setiap segmen secara merata: seluruh trek menjadi lebih lambat atau lebih cepat.
 director-keyframe-hint = Seret untuk memindahkannya dalam waktu. Shift+seret untuk ikut memindahkan keyframe setelahnya. Klik ganda untuk menuju ke sana.
 director-keyframe-pick-hint = Ctrl+klik untuk menambahkannya ke pilihan atau mengeluarkannya. Shift+klik untuk memilih setiap keyframe sampai keyframe ini.
@@ -608,7 +609,7 @@ director-key-lock-tip = Kunci milik keyframe ini sendiri, apa pun kunci keyframe
 director-key-aim = Melihat
 director-key-aim-tip = Tetapkan apa yang dilihat tampilan ketika trek memainkan keyframe ini. Di antara dua keyframe, tampilan berputar mulus dari sasaran yang satu ke sasaran berikutnya.
 director-key-aim-lock-on = Target kunci: { $target }
-director-key-aim-lock-off = Di mana kameranya diletakkan (ia mengikuti kunci, yang dimatikan)
+director-key-aim-lock-off = Ke arah kameranya diposisikan (mengikuti kunci, yang nonaktif)
 director-key-aim-free = Ke arah kameranya diposisikan
 director-aim-joint = { $target } · { $joint }
 director-key-aim-take = Gunakan target kunci
@@ -642,6 +643,28 @@ director-thirds = Aturan sepertiga
 director-delete-tip = Hapus keyframe yang dipilih (Delete).
 director-undo = Batalkan (Ctrl+Z)
 director-redo = Ulangi (Ctrl+Y)
+director-light-change = Perubahan cahaya
+director-light-number = Perubahan cahaya { $number }
+director-light-start = Awal
+director-light-start-line = Awal: kondisi lampu saat film dimulai
+director-light-change-tip = Ubah lampu studio mulai dari posisi playhead. Pertama kali, track menyalin lampu di sekitar Anda.
+director-light-full = Maksimal { $most } perubahan cahaya.
+director-light-at = { $name }, pada { $time }
+director-light-at-fade = { $name }, pada { $time }, selama { $fade } dtk
+director-light-sets = { $light }: { $values }
+director-light-values = { $strength }, { $color }
+director-light-hint = Seret untuk memindahkannya dalam waktu, atau seret ujung batangnya untuk mengatur fade. Shift+seret juga memindahkan perubahan sesudahnya.
+director-light-past = Setelah akhir track: tidak diputar.
+director-light-cut = Track berakhir sebelum fade ini selesai.
+director-light-none = Tidak ada perubahan cahaya yang dipilih. Pilih satu di garis waktu, atau tambahkan di posisi playhead.
+director-light-nothing = Belum ada yang berubah. Sesuaikan lampu di jendela Lampu studio.
+director-light-fade = Fade
+director-light-fade-tip = Lamanya lampu berubah. Pada 0 dtk, lampu berubah seketika.
+director-light-delete-tip = Hapus perubahan cahaya yang dipilih (Delete).
+director-light-start-last = Awal dihapus paling akhir: hapus perubahan cahaya lainnya terlebih dahulu.
+director-light-remove-all = Hapus lampu track
+director-light-remove-all-tip = Semua perubahan cahaya dihapus. Lampu Anda sendiri tetap seperti semula. Urungkan akan mengembalikan perubahan.
+director-clear-lights = Lampunya juga dihapus.
 director-isolate-empty = Latar belakang kosong
 director-isolate-empty-tip = Gunakan latar belakang polos untuk memisahkan subjek dari film: tanpa langit, tanah, air atau awan di sekitar apa yang ditampilkan.
 director-key-color = Warna latar belakang
@@ -674,6 +697,7 @@ director-record-unavailable = ffmpeg diperlukan untuk merekam: lihat Rekaman di 
 director-record-recording = Merekam { $time }…
 director-record-finishing = Menyelesaikan berkas…
 director-record-saved = Film disimpan: { $name }
+director-record-memory-full = Perekaman berhenti karena memori video penuh terlalu lama.
 director-record-failed = Film ini tidak bisa ditulis: { $why }
 director-record-reveal = Tampilkan dalam foldernya
 director-record-no-encoder = Versi ffmpeg ini tidak mendukung penulisan ke format tersebut. Pilih format lain.
@@ -697,7 +721,6 @@ director-track-saved = Disimpan: { $name }
 director-track-loaded = Dimuat: { $name }
 director-track-failed = Berkas trek tidak dapat digunakan: { $why }
 director-track-bad-name = Beri nama trek terlebih dahulu.
-# Director — shots
 director-shots = Adegan
 director-shot = Adegan
 director-shot-orbit = Orbit
@@ -767,7 +790,6 @@ director-key-dolly-zoom-tip = Ubah lensa seiring jarak dalam perjalanan ke keyfr
 director-key-travel = Bergerak bersama targetnya
 director-key-travel-tip = Pertahankan keyframe ini pada posisi yang sama relatif terhadap target di sepanjang sumbu dunia saat target bergerak. Gunakan Update untuk merekam posisinya lagi dari tampilan saat ini.
 director-key-travel-none = Keyframe ini tidak melihat target: beri target kunci terlebih dahulu.
-# Director — montage and tracks
 director-zoom-in-tip = Perbesar garis waktu (Ctrl+roda tetikus).
 director-zoom-out-tip = Perkecil (Ctrl+roda tetikus). Tidak tersedia: seluruh trek sudah ditampilkan.
 director-zoom-fit-tip = Tampilkan seluruh trek. Tidak tersedia: sudah ditampilkan.
@@ -856,7 +878,6 @@ director-ffmpeg-pack-download = Unduh
 director-ffmpeg-pack-progress = { $done } dari { $total } MB
 director-ffmpeg-pack-preparing = Memeriksa dan memasang…
 director-ffmpeg-pack-failed = Unduhan gagal atau berkasnya tidak sesuai yang diharapkan: tidak ada yang dipasang.
-# Director — render, fades and titles
 director-output-live = Langsung
 director-output-render = Render
 director-output-more = Lebih banyak pilihan
@@ -1087,7 +1108,6 @@ login-accounts-password-needed = Masukkan kata sandi Anda
 login-accounts-forget-password = Lupakan kata sandi
 login-accounts-remove = Hapus akun
 login-accounts-confirm = Ini hanya memengaruhi { $name }. Konfirmasi?
-
 import-title = Impor aset
 import-open-inventory = Tampilkan dalam inventaris
 import-lod-high = Tinggi
@@ -1418,7 +1438,6 @@ import-preview-male-upper = Tubuh bagian atas pria
 import-preview-male-lower = Tubuh bawah pria
 import-preview-skirt = Rok
 import-preview-sculpt = Prim yang diukir
-
 inventory-move-to = Pindahkan ke…
 inventory-move-filter = Saring folder berdasarkan nama…
 inventory-move-selection-name = Pindahkan “{ $name }”
@@ -1931,6 +1950,9 @@ script-saved-not-compiled = Skrip disimpan. Grid ini mengompilasi skrip saat skr
 script-compile-failed = Sumber disimpan, tetapi kompilasi gagal. Perbaiki kesalahan di bawah ini.
 script-save-hint = Simpan dan kompilasi skrip (Ctrl+S).
 script-running = Berjalan
+script-running-requested = Permintaan jalankan dikirim
+script-stopped-requested = Permintaan henti dikirim
+script-run-after-compile = Jalankan setelah kompilasi berhasil
 script-target-mono = LSL pada Mono
 script-target-lsl2 = LSL Legacy
 script-target-lsl-luau = LSL pada Lua
@@ -2165,9 +2187,6 @@ language-file-too-large = ukuran berkas melebihi batas
 language-file-not-text = berkas tidak menggunakan pengodean UTF-8
 language-file-empty = berkas tidak berisi teks antarmuka
 language-item-count = { $count } item
-
-# Viewer interface and notifications
-
 ui-inventory-failed = { "  (gagal)" }
 cmdline-dice-exploded = { "  ^-- Meledak" }
 cmdline-dice-penetrated = { "  ^-- Tembus" }
@@ -2226,6 +2245,7 @@ ui-land-dialogs-warning-clicking-sell-to-anyone-makes-your-land-available = { "P
 build-land-lower = Turunkan
 build-ui-floaters-abandon = Tinggalkan
 build-ui-floaters-abandon-this-parcel-it-will-return-to-the-region = Tinggalkan parcel ini? Parcel akan kembali ke pemilik wilayah.
+build-ui-tools-abandon-whole-parcel = Hanya parcel utuh milik Anda yang dapat dilepaskan: pilih seluruhnya, atau berdirilah di atasnya tanpa lahan yang dipilih. Untuk melepaskan sebagian, bagi parcel terlebih dahulu.
 common-abandon-land = Tinggalkan tanah
 ui-inventory-dialogs-discard-changes = Buang perubahan
 common-away = Tidak di tempat
@@ -2623,13 +2643,14 @@ ui-options-far-terrain-distance-help = Jangkauan medan jauh, dalam kilometer. Ja
 ui-options-far-objects = Objek di medan jauh
 ui-options-far-objects-help = Menampilkan replika sederhana bangunan dan objek besar lain dari wilayah yang pernah Anda kunjungi, hingga sekitar 2.5 km dan dibatasi jangkauan medan jauh. Replika disimpan di komputer ini saat Anda berada di wilayah tersebut sehingga mungkin sudah tidak mutakhir. Replika tidak bisa diklik. Berbeda dari Firestorm
 ui-options-far-regions = Wilayah tersimpan
-ui-options-far-regions-help = Wilayah di grid saat ini yang medan dan objeknya disimpan di komputer ini untuk tampilan medan jauh, beserta waktu terakhir terlihat dan ruang penyimpanannya. Hapus data wilayah untuk mengosongkan ruang. Data akan disimpan lagi pada kunjungan berikutnya
+ui-options-far-regions-maps-help = Wilayah yang disimpan PC ini untuk medan jauh dan peta rinci, di grid tempat Anda berada: kapan masing-masing dilihat dan seberapa besar ruang yang dipakai. Klik Hapus pada salah satu wilayah untuk menghapus datanya; jika salah satu dari keduanya aktif, wilayah itu disimpan lagi selama Anda di sana, atau pada kunjungan berikutnya
 ui-options-far-regions-open = Tampilkan
 far-regions-title = Wilayah tersimpan
-far-regions-help = Wilayah di grid ini yang disimpan di komputer untuk tampilan medan jauh, diurutkan dari yang terakhir terlihat. Pilih Hapus untuk menghapus data wilayah, misalnya jika wilayah tersimpan sebelum selesai dimuat. Data disimpan lagi pada kunjungan berikutnya.
+far-regions-maps-help = Wilayah yang disimpan PC ini untuk medan jauh dan peta rinci di grid ini, yang terakhir dilihat lebih dulu. Tombol Hapus membuang data yang disimpan tentang suatu wilayah, misalnya yang disimpan saat masih dimuat; jika salah satu dari keduanya aktif, wilayah itu disimpan lagi selama Anda di sana, atau saat Anda mengunjunginya lagi.
 far-regions-offline = Masuk untuk melihat wilayah yang tersimpan untuk grid tersebut.
+far-regions-unsure = Wilayah tempat Anda berada belum menyatakan grid asalnya, jadi tidak ada wilayah tersimpan yang ditampilkan.
 far-regions-reading = Membaca data wilayah tersimpan…
-far-regions-none = Belum ada data untuk { $grid }. Wilayah disimpan saat dikunjungi dengan opsi medan jauh aktif.
+far-regions-maps-none = Belum ada yang disimpan untuk { $grid }. Wilayah disimpan saat Anda mengunjunginya dengan medan jauh atau peta rinci aktif.
 far-regions-summary = { $count ->
     [one] 1 wilayah, { $size }
    *[other] { $count } wilayah, { $size }
@@ -2988,6 +3009,7 @@ app-gpu-software-dismiss = Mengerti
 app-gpu-recovered-title = Kartu grafis telah diset ulang
 app-gpu-recovered = Driver kartu grafis telah direset (sebuah gambar terlalu lama digambar, memori videonya penuh, atau program lain mengambil alih kartu). Aurora membuka kembali jendelanya pada kartu: Anda tetap login, dan dunia dimuat ulang sebentar lagi.
 app-gpu-recovered-safe = Driver kartu grafis direset lagi dalam beberapa menit. Aurora membuka kembali jendelanya dengan grafis aman (tingkat Kentang) agar hal ini tidak terulang: Anda tetap masuk. Pengaturan grafis Anda disimpan: layar masuk menawarkannya kembali.
+app-gpu-recovered-photo-quality-off = Kartu grafis direset dua kali, jadi Kualitas foto dimatikan. Anda dapat menyalakannya lagi.
 app-vr-runtime-closed-title = Perangkat lunak VR ditutup
 app-vr-runtime-closed = Perangkat lunak VR Anda (SteamVR, misalnya) telah ditutup. Aurora membuka kembali jendelanya tanpa perangkat lunak tersebut: Anda tetap dalam keadaan masuk, dan dunia akan dimuat ulang sebentar lagi. VR akan kembali saat Aurora dijalankan berikutnya.
 app-vr-runtime-closed-at-start = Perangkat lunak VR Anda (SteamVR, misalnya) telah ditutup. Aurora membuka kembali jendelanya tanpa perangkat lunak tersebut: Anda tetap dalam keadaan masuk, dan dunia akan dimuat ulang sebentar lagi. VR akan kembali saat Aurora dijalankan berikutnya. Aurora memuat perangkat lunak VR setiap kali dimulai: untuk menghentikannya, matikan Preferensi › Kamera › VR › Atur VR pada permulaan.
@@ -3125,7 +3147,6 @@ ui-login-grid-link-text = Tautan yang dibuka dari luar Aurora meminta untuk masu
 ui-login-grid-link-switch = Ganti grid
 ui-login-grid-link-add = Tambahkan ke manajer grid…
 ui-login-grid-link-add-hint = Grid yang hanya menjawab melalui http tidak dapat dicapai dari sebuah tautan: tambahkan sekali dalam manajer grid, lalu buka tautan lagi.
-
 grids-manage = Kelola grid
 grids-remove-question = Buang { $name } dari daftar grid?
 grids-list = Grid
@@ -3159,7 +3180,6 @@ grids-error-network = Informasi grid tidak dapat diperoleh. Anda dapat memasukka
 grids-error-size = Balasan informasi grid terlalu besar.
 grids-error-protected = Second Life dan Aditi adalah grid tertanam dan tidak dapat diganti.
 grids-error-cross-grid = Tujuan ini berada di grid lain. Perjalanan Hypergrid memerlukan sesi OpenSim.
-
 common-others = Lain-lain
 common-other-commands = Perintah Lain
 ui-options-to-blocked-people = Untuk orang-orang yang terblokir:
@@ -3831,6 +3851,8 @@ ui-options-show-you = Tampilkan "(Anda)" sebagai ganti nama Anda
 ui-options-show-you-hint = Tandai pesan Anda sendiri dalam percakapan sebagai “(Anda)” dan awali emote Anda dengannya. Baris dari riwayat obrolan tetap memakai nama Anda, dan orang lain selalu melihat nama Anda.
 ui-options-system-brackets = Taruh pesan sistem dalam tanda kurung
 ui-options-system-brackets-hint = Tampilkan pesan dari viewer dan server dalam percakapan di antara kurung siku, seperti tawaran teleport yang dikirim: [Tawaran teleport dikirim ke …].
+ui-options-plain-text-chat = Pesan teks biasa
+ui-options-plain-text-chat-hint = Tulis setiap pesan sebagai satu baris teks, “[12:34] Nama: pesan”, bukan di bawah header dengan gambar pengirim, di obrolan sekitar dan setiap percakapan. Gaya Baris (Legacy).
 common-copy = Salin
 build-ui-features-copy-attributes = Salin atribut
 build-ui-object-copy-object-settings-to-clipboard = Salin pengaturan objek
@@ -3904,7 +3926,7 @@ build-ui-tools-create-ctrl-4 = Buat prim (Ctrl+4)
 ui-places-create-folder = Buat folder…
 ui-inventory-context-create-folder-from-selection = Folder baru dari pilihan…
 common-create-favorite = Buat Favorit
-ui-profile-create-place = Buat tempat
+ui-profile-create-pick = Buat pilihan
 ui-contacts-create-a-new-contact-set-named = Buat set kontak baru bernama
 ui-places-create-landmark = Buat landmark
 landmark-create-here = Buat landmark…
@@ -4104,7 +4126,6 @@ ui-options-show-own-tag = Tampilkan tag nama saya
 ui-options-show-own-tag-help = Tersembunyi bersama yang lain saat kedua sakelar di bawah nonaktif, seperti Avatar Name Tags pada Off di Legacy Viewer.
 ui-options-show-friend-tags = Tampilkan tag nama teman
 ui-options-show-other-tags = Tampilkan tag nama penduduk lain
-# Quick preferences: the name tags row (AvatarNameTagMode)
 quickprefs-name-tags-off = Mati
 quickprefs-name-tags-on = Aktif
 quickprefs-name-tags-brief = Sebentar
@@ -4141,6 +4162,10 @@ ui-options-temporary-tags = Tampilkan tag nama secara singkat
 ui-options-temporary-tags-help = Berlaku untuk plakat Aurora dan tag nama klasik. Timer dimulai ulang ketika avatar kembali terlihat.
 ui-options-tag-show-time = Durasi tampil
 ui-options-tag-show-time-help = Memudar selama detik terakhir, seperti dalam Legacy Viewer.
+ui-options-tag-declutter = Geser tag nama yang saling tumpang tindih
+ui-options-tag-declutter-help = Tag nama yang saling menutupi akan bergeser terpisah.
+ui-options-tag-keep-on-screen = Jaga tag nama tetap di dalam layar
+ui-options-tag-keep-on-screen-help = Tag nama di dekat tepi tampilan tetap utuh, tidak terpotong.
 ui-minimap-far = Jauh
 build-ui-floaters-divide = Bagi
 build-ui-floaters-divide-land-the-selection-will-become-a-new-parcel = Bagi tanah? Area yang dipilih akan menjadi parcel baru.
@@ -4765,7 +4790,7 @@ inventory-operations-save-rejected-http = { "Tidak dapat menyimpan: permintaan t
 common-save = Simpan
 ui-appearance-save-what-i-am-wearing-as-a-new-outfit = Simpan apa yang saya pakai sebagai pakaian baru:
 ui-appearance-gallery-save-to-this-outfit = Simpan ke pakaian ini
-ui-profile-save-location = Simpan Lokasi
+ui-profile-save-pick = Simpan pilihan
 ui-inventory-dialogs-save-changes = Simpan perubahan?
 common-save-as = Simpan sebagai…
 ui-appearance-save-as = Simpan Sebagai…
@@ -4824,6 +4849,12 @@ ui-land-experiences-blocked-experiences = Pengalaman terblokir:
 ui-land-access-export-completed-and-saved-to = { "Ekspor selesai dan disimpan ke " }{ $path }.
 ui-land-access-export = Ekspor
 ui-options-exposure = Eksposur
+ui-options-exposure-steady-dark = Kecerahan stabil di ruangan redup
+ui-options-exposure-steady-dark-help = Ruangan redup mempertahankan kecerahannya saat Anda berputar dan lampunya keluar dari tampilan. Hanya tempat yang hampir tanpa cahaya sama sekali yang ditampilkan gelap.
+ui-options-local-exposure = Eksposur lokal
+ui-options-local-exposure-help = Menyeimbangkan tampilan yang memiliki bagian gelap dan terang: ruangan redup mempertahankan kecerahannya ketika pintu yang terang masuk ke tampilan, dan area terang kecil sedikit diredam. Tempat yang pencahayaannya merata tidak berubah.
+ui-options-local-exposure-strength = Kekuatan eksposur lokal
+ui-options-local-exposure-strength-help = Seberapa besar penyeimbangan yang diterapkan. Bawaannya 100%.
 ui-context-eject = Keluarkan dari parcel
 ui-inventory-properties-experience = Pengalaman:
 demo-land-aurora-experience = Pengalaman Aurora
@@ -4876,7 +4907,6 @@ voice-controls-sort-recent = Urutkan menurut pembicara terbaru
 build-ui-tools-rotate-ctrl-shift = Putar (Ctrl+Shift)
 build-ui-tools-orbit-camera-ctrl = Kamera orbit (Ctrl)
 build-ui-tools-pan-camera-ctrl-shift = Geser kamera (Ctrl+Shift)
-ui-profile-let-other-residents-know-your-favorite-places-in-second = Biarkan penduduk lain tahu tempat favorit Anda di Second Life.
 build-ui-tools-drag-to-move-ctrl-to-lift-ctrl-shift-to = Seret untuk pindah, Ctrl untuk angkat, Ctrl+Shift untuk memutar
 ui-places-drag-a-landmark-here-to-add-it-to-your = Seret sebuah landmark ke sini untuk menambahkannya ke Favorit Anda.
 demo-family = Keluarga
@@ -5192,7 +5222,6 @@ app-outfit-hd-sending = Mengunggah gambar HD (L${ $cost })…
 app-outfit-hd-saved = Gambar HD disimpan dalam pakaian (L${ $cost }).
 app-outfit-hd-failed = Tidak dapat mengunggah gambar HD: { $error }
 app-outfit-hd-outfit-gone = Tidak dapat mengunggah gambar HD: pakaian sudah tidak ada.
-app-outfit-hd-price-changed = Biaya unggah berubah menjadi L${ $cost }: gunakan gambar HD lagi untuk mengonfirmasinya.
 app-outfit-hd-unknown = Hasil unggahan gambar HD tidak diketahui: periksa folder pakaian sebelum mencoba lagi.
 app-outfit-hd-refused = Tidak dapat mengunggah gambar HD: server tidak menerimanya.
 ui-appearance-batch-title = Potret pakaian
@@ -5808,7 +5837,7 @@ ui-inventory-dialogs-the-selection-can-no-longer-be-purged = Item yang dipilih t
 outfits-the-outfit-was-sent-but-could-not-be-read = Pakaian telah dikirim, tetapi tidak dapat dibaca kembali. Segarkan sebelum mencoba lagi.
 world-appearance-the-current-outfit-cannot-be-deleted = Pakaian saat ini tidak dapat dihapus.
 world-appearance-an-outfit-holding-worn-or-locked-items-cannot-be-deleted = Pakaian ini berisi item yang sedang dikenakan atau terkunci dan tidak dapat dihapus.
-world-appearance-the-outfit-exceeds-the-38-attachment-limit = Pakaian ini melebihi batas 38 lampiran.
+world-appearance-outfit-exceeds-attachment-limit = Pakaian ini melebihi batas { $limit } lampiran.
 world-appearance-the-outfit-exceeds-the-limit-of-60-layers-per = Pakaian melebihi batas 60 lapisan per jenis pakaian.
 world-appearance-clothing-layers-full = Semua 60 lapisan pakaian sedang digunakan. Buang satu lapisan sebelum memakai item ini.
 common-boreal-lagoon = Boreal Lagoon
@@ -6076,13 +6105,31 @@ ui-options-gpu-recovery = Buka kembali setelah reset kartu grafis
 ui-options-gpu-recovery-tip = Jika driver kartu grafis disetel ulang, misalnya karena kartu sibuk dipakai program lain, Aurora membuka kembali jendelanya dengan kartu tersebut dan sesi Anda tetap aktif. Jika terjadi lagi dalam beberapa menit, Aurora membuka jendela dengan pengaturan grafis aman. Pada kejadian ketiga Aurora ditutup. Jika opsi ini nonaktif, Aurora ditutup dengan pesan “Kartu grafis terputus”. Aktif secara bawaan.
 busy-pause-window-title = { $title } — Dijeda
 video-memory-full-notice = Memori video penuh dan dunia tidak dapat digambar. Tutup program yang menggunakan kartu grafis: ia akan kembali sendiri.
+ray-tracing-aside-title = Ray tracing dijeda
+ray-tracing-aside-hint = Memori video penuh, jadi untuk sementara dunia digambar tanpa ray tracing. Ray tracing akan kembali dengan sendirinya setelah ada ruang. { $hint } Pengaturan Anda tetap seperti semula.
+ray-tracing-aside-close = Untuk memberi ruang, tutup program lain yang menggunakan kartu grafis.
+ray-tracing-aside-lower = Untuk memberi ruang, tutup program lain yang menggunakan kartu grafis, atau turunkan { $setting }.
+ray-tracing-aside-lower-either = Untuk memberi ruang, tutup program lain yang menggunakan kartu grafis, atau turunkan { $setting } atau { $other }.
+ray-tracing-aside-mode = Untuk memberi ruang, tutup program lain yang menggunakan kartu grafis, atau pilih { $mode } yang lebih rendah.
+ray-tracing-aside-mode-or = Untuk memberi ruang, tutup program lain yang menggunakan kartu grafis, atau pilih { $mode } yang lebih rendah atau turunkan { $other }.
+ray-tracing-aside-open = Buka preferensi grafis
+ray-tracing-aside-photo = Diambil tanpa ray tracing: memori video penuh. Pengaturan Anda tetap seperti semula.
+ray-tracing-aside-film = Film ini dibuat tanpa ray tracing: memori video penuh. Pengaturan Anda tetap seperti semula.
+ray-tracing-back-title = Ray tracing kembali
+ray-tracing-back = Memori video sudah memiliki ruang lagi.
 shader-notice-compiling = Mengompilasi shader
 shader-notice-loading = Memuat shader
 video-memory-full-window-title = { $title } — Memori video penuh
+picture-order-title = Memori video penuh
+picture-order-photo = Diambil dengan urutan permukaan transparan Standar: memori video penuh. Pengaturan Anda tetap seperti semula.
+picture-order-film = Film ini dibuat dengan urutan permukaan transparan Standar: memori video penuh. Pengaturan Anda tetap seperti semula.
+picture-order-without-ray-tracing-photo = Diambil tanpa ray tracing dan dengan urutan permukaan transparan Standar: memori video penuh. Pengaturan Anda tetap seperti semula.
+picture-order-without-ray-tracing-film = Film ini dibuat tanpa ray tracing dan dengan urutan permukaan transparan Standar: memori video penuh. Pengaturan Anda tetap seperti semula.
 busy-pause-forced-notice = Render dihentikan dari Dev Toolbox (R13). Tekan R13 lagi untuk melanjutkan.
 toolbar-command-gaming-mode = Mode permainan
 gaming-mode-notice = Mode permainan: Aurora beristirahat saat Anda bermain. Kembali ke jendela untuk melanjutkan.
 gaming-mode-notice-button = Mode permainan: Aurora beristirahat saat Anda bermain. Tekan Mode permainan lagi untuk melanjutkan.
+gaming-mode-after-recording = Mode game dimulai setelah perekaman selesai.
 gaming-mode-window-title = { $title } — Mode permainan
 ui-options-gaming-mode-leave-on-focus = Keluar dari mode permainan ketika Aurora kembali ke depan
 ui-options-gaming-mode-leave-on-focus-tip = Mode permainan (sebuah tombol toolbar) berhenti menggambar dunia dan memperlambat Aurora agar game mendapatkan kartu grafis, sementara Anda tetap masuk. Jika opsi ini aktif, mode tersebut berakhir begitu Anda kembali ke jendela; jika nonaktif, hanya tombolnya yang mengakhirinya. Aktif secara bawaan.
@@ -6272,6 +6319,7 @@ world-groups-session-error-not-a-mod = Anda bukan moderator sesi.
 world-groups-session-error-muted = Seorang moderator grup menonaktifkan obrolan teks Anda.
 world-groups-session-error-removed = Anda telah dikeluarkan dari grup.
 world-groups-session-error-close-on-no-ability = Anda tidak lagi memiliki kemampuan untuk berada dalam sesi obrolan.
+world-groups-session-error-initialization-timed-out = Sesi tidak dimulai tepat waktu.
 ui-sound-private-message-received = Pesan pribadi diterima
 ui-options-messages = Pesan
 ui-options-group-messages = Pesan grup
@@ -6481,6 +6529,7 @@ ui-options-probe-range-help = Seberapa jauh di sekitar Anda adegan mendapatkan p
 ui-options-probe-refresh = Laju penyegaran probe
 ui-options-probe-refresh-help = Jumlah sisi probe yang direkam ulang per detik setelah setiap probe memiliki rekamannya. Nilai lebih rendah menghemat waktu grafis; refleksi mengikuti perubahan adegan lebih lambat. Probe baru direkam seketika, berapa pun lajunya.
 ui-options-probe-refresh-suffix = { " /s" }
+ui-options-share-suffix = { "%" }
 ui-options-maximum-pages-videos-loaded-at-once-plugininstancestotal = Maksimum halaman / video yang dimuat sekaligus (PluginInstancesTotal)
 ui-options-maximum-particles-0-disabled = Partikel maksimum (0 = dimatikan)
 ui-options-names = Nama
@@ -6571,6 +6620,11 @@ ui-options-objects-and-culling = Objek dan culling
 ui-land-general-objects-included-in-sale = Objek yang termasuk dalam penjualan
 ui-land-general-objects-not-included-in-sale = Objek tidak termasuk dalam penjualan
 ui-minimap-physical-objects = Objek fisik
+ui-minimap-own-pictures = Peta rinci (termasuk mesh)
+ui-minimap-own-pictures-tip = Menggambar peta dari apa yang telah Anda lihat di sekitar Anda, termasuk mesh dan objek, sedangkan peta grid tidak menampilkan mesh. Hanya disimpan di komputer ini.
+ui-map-detail-pictured = Peta rinci: { $percent }% tergambar
+ui-minimap-marks-see-through-tiles = Seberapa tembus pandang tanda objek, di atas peta grid
+ui-minimap-marks-see-through-pictures = Seberapa tembus pandang tanda objek, di atas peta rinci
 ui-inventory-controls-coalesced-objects-only = Hanya objek tergabung
 ui-minimap-scripted-objects = Objek berskrip
 ui-minimap-temporary-objects = Objek sementara
@@ -6602,11 +6656,15 @@ ui-options-rt-shadow-lamps-help = Berapa banyak cahaya terdekat yang melemparkan
 ui-options-ray-traced-indirect = Cahaya tak langsung dengan ray tracing
 ui-options-ray-traced-indirect-help = Cahaya yang terpantul oleh permukaan di sekitarnya, dilacak melampaui apa yang ditampilkan layar, sebagai ganti cahaya tidak langsung dari GTAO
 ui-options-gi-probes = Probe untuk pencahayaan global
-ui-options-gi-probes-help = Probe yang tersebar di adegan menyimpan cahaya dari beberapa pantulan dan langit yang terlihat olehnya: ruangan tertutup tetap gelap, cahaya membelok di sudut. Sekitar 0,8 md pada kartu grafis.
+ui-options-gi-probes-bounces-help = Probe yang tersebar di seluruh adegan menyimpan cahaya dari beberapa pantulan: cahaya dapat berbelok di sudut. Sekitar 0,8 ms pada kartu grafis.
+ui-options-gi-sky-kept = Cahaya langit dipertahankan di ruangan tertutup
+ui-options-gi-sky-kept-help = Seberapa banyak cahaya ambien langit yang dipertahankan ruangan di tempat probe mendapati langit tersembunyi. Pada 100%, seterang tanpa ray tracing, sesuai dengan cara sebagian besar tempat dibangun. Pada 0%, ruangan hanya diterangi oleh lampunya, permukaannya yang bercahaya, dan cahaya yang masuk: gelap kecuali memang diberi pencahayaan.
+ui-options-gi-sky-kept-note = Bawaannya 100%: ruangan tertutup seterang tanpa ray tracing. Turunkan untuk ruangan yang hanya diterangi lampunya sendiri dan cahaya yang masuk.
 ui-options-ray-traced-reflections = Refleksi dengan ray tracing
 ui-options-ray-traced-reflections-help = Refleksi dari apa yang tidak ditampilkan layar, sebagai ganti refleksi ruang layar, yang harus diaktifkan
 ui-options-ray-tracing-unsupported = Kartu grafis ini atau drivernya tidak memiliki ray tracing
 ui-options-ray-tracing-vr = Tidak tersedia dalam sesi yang dimulai untuk VR
+ui-options-ray-tracing-aside = Dijeda selama memori video penuh. Akan kembali dengan sendirinya setelah ada ruang.
 ui-options-tab-ray-tracing = Ray tracing
 ui-options-mesh-optimization = Pengoptimalan mesh
 ui-options-lod-test-bar = Tampilkan bilah uji pengoptimalan
@@ -6805,6 +6863,7 @@ ui-chat-copy-message = Salin pesan
 ui-chat-quote-message = Kutip
 ui-chat-drop-to-give = Lepas di sini untuk memberikan kepada { $name }
 ui-chat-give-from-inventory = Berikan item inventaris…
+ui-chat-share-drag-here = Untuk memberikan item, seret item dari inventaris Anda ke sini.
 ui-chat-channel = Saluran
 ui-chat-channel-tip = Saluran obrolan (/n sebelum teks)
 ui-chat-channel-reset = Kembali ke saluran 0
@@ -6858,6 +6917,7 @@ ui-pay-missing = Kurang { $amount }
 ui-pay-missing-help = Beli, lalu bayar.
 ui-pay-buy-currency = Beli L$
 ui-pay-failed = Pembayarannya tidak berhasil.
+ui-pay-unanswered = Belum ada jawaban dari server. Pembayaran sebesar { $amount } mungkin sudah dilakukan: periksa saldo Anda sebelum membayar lagi.
 ui-pay-confirm = Bayar { $amount } kepada { $name }?
 ui-pay-confirm-help = Dikonfirmasi untuk jumlah di atas { $amount } (Preferensi).
 ui-pay-sent = { $amount } dikirim ke { $name }
@@ -6967,7 +7027,7 @@ common-worn = Dikenakan
 ui-appearance-items-worn-on = { "Dikenakan pada " }{ $value0 }{ $name }
 build-ui-features-range = Jarak
 ui-minimap-chat-range = Jarak obrolan
-ui-appearance-worn-38-attachments = Dikenakan ({ $count }/38 lampiran)
+ui-appearance-worn-attachments = Dikenakan ({ $count }/{ $limit } lampiran)
 ui-worldmap-position = Posisi
 build-ui-object-position-meters = Posisi (meter)
 ui-options-camera-camera-position = Posisi kamera
@@ -7466,6 +7526,10 @@ camera-preset-choose-object = Pilih objek yang diikuti kamera.
 camera-preset-object-gone = Objek itu tidak lagi ada di adegan.
 camera-preset-object-away = { $name } tidak ada di dekatnya: kamera tetap di tempatnya.
 camera-preset-too-far = Tempat "{ $name }" adalah { $meters } m jauhnya: kamera tetap di tempatnya.
+camera-preset-lights-left-out = { $count ->
+    [one] { $count } lampu studio dari preset tidak disertakan: maksimal { $most } di sekitar Anda.
+   *[other] { $count } lampu studio dari preset tidak disertakan: maksimal { $most } di sekitar Anda.
+    }
 camera-preset-no-region = Belum berada di wilayah.
 camera-preset-locked = Preset kamera terkunci oleh RLVa.
 controls-use-preset = Gunakan preset
@@ -8043,7 +8107,6 @@ build-mod-deletion-requested-object-s-owned-by-others-likely-to = Penghapusan di
 ui-options-deleting = Menghapus…
 ui-contacts-remove-this-resident-s-display-name = Hapus nama tampilan penduduk ini
 common-delete = Hapus
-ui-profile-delete-this-favorite = Hapus Favorit ini?
 ui-contacts-remove-this-resident-from-the-selected-contact-set = Buang penduduk ini dari set kontak yang dipilih
 common-remove-this-friend = Hapus teman
 ui-profile-delete-this-classified = Hapus iklan baris ini?
@@ -8262,6 +8325,16 @@ ui-options-camera-show-interface = Tampilkan antarmuka dalam mouselook
 ui-options-camera-show-avatar-mouselook = Tampilkan avatar saya dalam mouselook
 ui-options-camera-follow-eyes = Taruh kamera di antara mata
 ui-options-camera-follow-eyes-tip = Dalam mouselook, ikuti posisi animasi di antara mata Anda. Tetikus mempertahankan kendali arah pandangan. Dimatikan secara default.
+ui-options-camera-over-the-shoulder = Tampilan dari balik bahu
+ui-options-camera-over-the-shoulder-tip = Mouselook (M) melihat dari balik bahu avatar Anda, bukan melalui matanya. Mouse membidik dan mengarahkan seperti dalam mouselook, dan avatar Anda tetap ditampilkan. Zoom ke dalam kepala Anda tetap sudut pandang orang pertama. Nonaktif secara bawaan.
+ui-options-camera-ots-distance = Jarak di belakang
+ui-options-camera-ots-distance-tip = Seberapa jauh kamera berada di belakang avatar Anda
+ui-options-camera-ots-side = Sisi
+ui-options-camera-ots-side-tip = Di bawah nol, kamera melihat dari balik bahu kanan; di atas nol, dari balik bahu kiri
+ui-options-camera-ots-height = Tinggi
+ui-options-camera-ots-height-tip = Seberapa tinggi kamera berada di atas pusat avatar Anda saat Anda melihat lurus ke depan. Kamera ikut berputar mengikuti bidikan Anda.
+ui-options-camera-ots-focus = Jarak bidik
+ui-options-camera-ots-focus-tip = Seberapa jauh di depan avatar Anda tampilan bertemu dengan yang Anda bidik
 ui-options-camera-follow-joint = Ikuti bagian tubuh
 ui-options-camera-follow-joint-tip = Dalam pandangan orang ketiga, gerakkan kamera dan fokus dengan bagian tubuh animasi ini sambil mempertahankan bingkai kamera saat ini. Dimatikan secara default.
 ui-options-camera-follow-intensity = Intensitas mengikuti
@@ -8483,7 +8556,7 @@ ui-options-crash-github-hint = Melupakan otorisasi GitHub yang disimpan pada kom
 ui-options-crash-github-forget = Lupakan
 ui-options-your-data = Data Anda
 ui-options-privacy-policy = Kebijakan Privasi
-ui-options-privacy-policy-hint = Apa yang dikirim Aurora Viewer, kepada siapa, dan apa yang disimpannya di komputer ini, di aurora-viewer.org.
+ui-options-privacy-policy-hint = Apa yang dikirim Aurora Viewer, kepada siapa, dan apa yang disimpannya di komputer ini, di auroraviewer.com.
 ui-options-privacy-policy-open = Baca
 ui-options-bars = Bar
 ui-options-at-startup = Saat mulai
@@ -9037,7 +9110,10 @@ photo-placed-title = Lampu studio
 photo-placed-none = Lampu Anda sendiri, untuk foto. Hanya Anda yang melihatnya, dan tidak ada yang di-rez.
 photo-placed-count = { $count } dari { $most }
 photo-placed-add = Tambahkan lampu
-photo-placed-add-tip = Tambahkan lampu di posisi kamera, paling jauh 5 m dari subjek. Lampu diarahkan ke subjek yang difokuskan, atau ke avatar Anda jika tidak ada.
+studio-lights-add-tip = Tambahkan lampu tepat di depan kamera, paling jauh 10 m dari subjek. Lampu diarahkan ke subjek yang terfokus, atau ke avatar Anda jika tidak ada.
+studio-lights-settings = Pengaturan cahaya: lampu sekitar dan bayangan
+photo-placed-only = Hanya lampu studio
+photo-placed-only-hint = Mengabaikan lampu milik tempat dan lampu yang dikenakan. Matahari, bulan, dan langit tetap ada.
 photo-placed-most = Maksimal { $most } lampu. Hapus satu untuk menambah yang lain.
 photo-placed-number = Lampu { $number }
 photo-placed-switch-off = Matikan lampu { $number }
@@ -9050,10 +9126,25 @@ photo-placed-spot = Lampu sorot
 photo-placed-spot-tip = Berkas cahaya bulat yang menghasilkan bayangan. Pilihan yang lebih baik di dalam ruangan.
 photo-placed-softbox = Softbox
 photo-placed-softbox-tip = Lampu lebar dengan ukuran sendiri, yang bayangannya lembut. Bagus untuk potret.
+photo-placed-bokeh = Bokeh
+photo-placed-bokeh-tip = Kumpulan lampu kecil di belakang subjek, yang diubah kedalaman bidang menjadi cakram. Tidak menerangi avatar Anda.
+photo-placed-cloud-plain = Untuk cakram yang terang, naikkan Sorotan di Semua pengaturan › Kedalaman bidang.
+photo-placed-cloud-off = Titik-titiknya hanya berupa noktah kecil: kedalaman bidang nonaktif. Aktifkan di Semua pengaturan › Kedalaman bidang.
+photo-placed-cloud-away = Titik-titik ini hanya berupa noktah kecil di sini. Kedalaman bidang pada mode foto mengubahnya menjadi cakram.
+photo-placed-cloud-cut-out = Tidak ada dalam foto ini: latar belakangnya transparan.
+photo-placed-cloud-mix = Campuran warna
+photo-placed-cloud-mix-tip = Seberapa jauh warna titik boleh berbeda dari warna lampu. Pada 0% semuanya berwarna sama dengan lampu, pada 100% berwarna apa saja.
+photo-placed-cloud-count = Titik
+photo-placed-cloud-spread = Sebaran
+photo-placed-cloud-point = Ukuran titik
+photo-placed-behind = Pindahkan ke belakang subjek
+photo-placed-behind-tip = Bawa kumpulan lampu ke belakang subjek yang terfokus sebagaimana dilihat kamera, atau ke belakang avatar Anda jika tidak ada. Jaraknya tetap sama.
 photo-placed-no-shadows = Tanpa bayangan: kualitas bayangan foto dimatikan.
 photo-placed-brightness = Kecerahan
+photo-placed-brightness-tip = Di bawah 0%, lampu menggelapkan apa yang dikenainya.
+photo-placed-shade-color-tip = Di bawah 0%, lampu mengurangi semua warna secara merata.
 photo-placed-color = Warna
-photo-placed-warmth = Dari hangat ke dingin: { $kelvin } K
+studio-lights-warmth-tip = Dari hangat ke dingin. Menggesernya akan mengganti warna yang Anda pilih.
 photo-placed-color-tip = Pilih warna apa pun
 photo-placed-reach = Jangkauan
 photo-placed-size = Ukuran
@@ -9062,7 +9153,7 @@ photo-placed-tilt = Sudut, atas/bawah
 photo-placed-turn = Sudut, kiri/kanan
 photo-placed-texture = Tekstur
 photo-placed-texture-none = Tidak ada: berkas cahaya bulat
-photo-placed-texture-tip = Proyeksikan gambar, seperti kerai atau daun: tekstur atau snapshot yang dapat Anda salin, atau gambar dari komputer Anda. Preset kamera tidak menyimpan gambar dari komputer Anda.
+studio-lights-texture-tip = Proyeksikan gambar: gobo bawaan Aurora, tekstur atau foto yang dapat Anda salin, atau gambar dari komputer Anda. Preset kamera dan Tetap menyala tidak menyimpan gambar dari komputer Anda.
 photo-placed-texture-title = Tekstur lampu { $number }
 photo-placed-roll = Rotasi tekstur
 photo-placed-blur = Keburaman tekstur
@@ -9071,10 +9162,43 @@ photo-placed-around = Keliling
 photo-placed-height = Tinggi
 photo-placed-distance = Jarak
 photo-placed-to-camera = Pindahkan ke kamera
-photo-placed-to-camera-tip = Bawa lampu ke posisi kamera, paling jauh 5 m dari subjek, diarahkan ke subjek yang difokuskan, atau ke avatar Anda jika tidak ada.
+studio-lights-to-camera-tip = Bawa lampu tepat di depan kamera, paling jauh 10 m dari subjek, diarahkan ke subjek yang terfokus, atau ke avatar Anda jika tidak ada.
 photo-placed-aim = Arahkan ke subjek
 photo-placed-aim-tip = Arahkan lurus ke subjek yang difokuskan, atau ke avatar Anda jika tidak ada. Lampu tetap di tempatnya, dan sudutnya kembali ke 0.
 photo-placed-remove = Hapus lampu ini
+studio-lights-none = Lampu Anda sendiri, di sekitar Anda. Hanya Anda yang melihatnya. Lampu menyala selama jendela ini atau mode foto terbuka, dan kapan saja dengan Tetap menyala.
+studio-lights-nearest = Ada lebih dari { $most } lampu di sekitar: dari yang dinyalakan, { $most } yang terdekat akan bersinar.
+studio-lights-elsewhere = { $count ->
+    [one] { $count } lampu di tempat lain
+   *[other] { $count } lampu di tempat lain
+    }
+studio-lights-elsewhere-remove = Hapus lampu tersebut
+studio-lights-elsewhere-ask = { $count ->
+    [one] Hapus { $count } lampu di tempat lain?
+   *[other] Hapus { $count } lampu di tempat lain?
+    }
+studio-lights-elsewhere-text = Lampu yang tetap menyala juga dihapus. Tindakan ini tidak dapat diurungkan. Lampu di sekitar Anda tetap ada.
+studio-lights-keep = Tetap menyala
+studio-lights-keep-anytime-hint = Bersinar kapan saja, kecuali saat Sutradara menampilkan track dengan lampunya sendiri, dan kembali ada setelah Anda login lagi.
+studio-lights-keep-hint-studio = Masih ada di sini setelah Anda login lagi.
+studio-lights-keep-most = Maksimal { $most } lampu yang dapat tetap menyala.
+studio-lights-stays = Tetap bersama
+studio-lights-stays-place = Tempat ini
+studio-lights-stays-place-tip = Lampu tetap di tempatnya saat Anda pergi.
+studio-lights-stays-avatar = Avatar saya
+studio-lights-stays-avatar-tip = Lampu bergerak dan berputar bersama avatar Anda, di dunia dan di Avatar Studio.
+studio-lights-stays-studio-tip = Lampu tetap di sekeliling podium, setiap kali Anda membuka Avatar Studio.
+studio-lights-softbox-plain = Bayangannya sederhana di sini, agar tetap cepat. Bayangannya lembut di mode foto dan Avatar Studio, atau dengan lampu ray tracing.
+studio-lights-no-projector-shadows = Tanpa bayangan: bayangan proyektor dimatikan di Preferensi.
+studio-lights-track-view = Lampu track pada posisi playhead. Tambahkan perubahan cahaya untuk menyesuaikannya.
+studio-lights-track-whole = Sisanya berlaku untuk seluruh track.
+studio-lights-track-unset = Biarkan seperti sebelumnya
+studio-lights-track-add-tip = Satu lampu lagi di track, mati sampai perubahan ini.
+studio-lights-track-remove = Keluarkan dari seluruh track
+studio-lights-track-empty = Tidak ada lampu di track ini.
+studio-lights-track-lacking = Lampu Anda sendiri di sekitar yang tidak ada di track: { $count }
+studio-lights-track-take = Ambil milik saya
+studio-lights-track-take-tip = Salin lampu tersebut ke track. Lampu Anda tetap seperti semula.
 photo-dof-enable = Kedalaman bidang
 photo-dof-enable-hint = Ketika jendela ini terbuka; Preferensi › Grafik menyimpan pengaturannya sendiri.
 photo-dof-enable-short = Hanya dalam mode foto
@@ -9085,6 +9209,14 @@ photo-dof-focus-click = Klik
 photo-dof-focus-pointer = Penunjuk
 photo-dof-focus-manual = Manual
 photo-dof-distance = Jarak
+photo-dof-bokeh = Bokeh
+photo-dof-highlights = Sorotan
+photo-dof-highlights-tip = Lampu kecil di luar fokus menjadi cakram terang, sebesar yang ditentukan oleh Apertur dan Blur terbesar. Pada 0, lampu memudar ke dalam blur.
+photo-dof-shape = Bentuk
+photo-dof-shape-round = Bulat
+photo-dof-shape-tip = Bentuk cakram: bulat, atau dengan jumlah sisi ini, seperti lensa yang tertutup sebagian.
+photo-dof-rim = Tepi
+photo-dof-rim-tip = Tepi cakram: lembut di bawah 0, cincin terang di atasnya.
 photo-profile-caption = Keterangan
 photo-profile-caption-hint = Katakan sesuatu tentang foto ini…
 photo-profile-location = Sertakan lokasi
@@ -9124,7 +9256,6 @@ photo-cannot-afford = Anda butuh L$ { $cost } untuk menyimpan foto ke inventaris
 photo-encoding = Mempersiapkan tekstur…
 photo-uploading = Mengunggah ke inventaris…
 photo-uploaded = Tersimpan di Album Foto.
-photo-upload-price-changed = Harga unggah berubah menjadi L$ { $cost }: coba lagi untuk mengonfirmasinya.
 photo-upload-unknown = Hasil unggahan tidak diketahui: periksa Album Foto Anda sebelum mencoba lagi.
 photo-upload-refused = Server menolak foto itu.
 photo-upload-failed = Foto tidak diunggah: { $error }
@@ -9145,7 +9276,7 @@ photo-quality-warning-ok = Tetap aktifkan
 photo-quality-loading = Memuat detail… ({ $count } tekstur)
 photo-quality-capped = Kualitas foto dibatasi agar memori video tetap tersedia
 photo-quality-off-after-crash = Matikan kualitas foto setelah crash
-photo-quality-off-after-crash-help = Ketika Aurora crash atau dihentikan saat kualitas foto aktif, peluncuran berikutnya mematikannya dan memberitahukannya di layar login.
+photo-quality-off-after-trouble-help = Jika Aurora crash atau dihentikan saat Kualitas foto aktif, pada saat dijalankan berikutnya fitur ini dinonaktifkan dan diberitahukan di layar login. Jika kartu grafis direset dua kali dalam beberapa menit, Kualitas foto langsung dinonaktifkan, meskipun pengaturan ini mati.
 photo-freeze-hint = Diambil sekarang dan tetap ditampilkan di layar sampai disimpan
 photo-freeze-short = Diambil sekarang, disimpan sampai Anda menyimpannya
 photo-freeze-world = Bekukan dunia
@@ -9158,7 +9289,9 @@ photo-focal = Jarak Fokal
 photo-focal-hint = Setara dengan bingkai penuh, menentukan bidang pandang
 photo-vf-menu = Menu Cepat
 photo-vf-menu-tip = Menu Cepat ({ $key })
-photo-vf-menu-hint = Klik untuk mengganti nilai · Tekan { $key } atau Esc untuk menutup
+photo-vf-menu-close = { $key } atau Esc untuk menutup
+photo-vf-menu-scene = Adegan
+photo-vf-menu-viewfinder = Jendela bidik
 photo-vf-drawer = Semua pengaturan
 photo-vf-drawer-tip = Semua pengaturan foto
 photo-vf-light-tip = Cahaya foto: langit, air dan matahari
@@ -9413,23 +9546,16 @@ photo-vf-area-manual = Manual
 photo-vf-guide = Panduan
 photo-vf-guide-none = Tidak ada panduan
 photo-vf-guide-tip = Panduan Komposisi (G)
-photo-vf-first-person = Mouselook
+photo-vf-first-person = Orang pertama
 photo-vf-third-person = Di belakang avatar
 photo-vf-view = Tampilan
 photo-vf-sky-current = Langit saat ini
 photo-vf-time = Waktu dalam sehari
-photo-vf-clouds = Awan
 photo-vf-clouds-frozen = Awan membeku
 photo-vf-world-frozen = Dunia membeku
-photo-vf-clouds-moving = Bergerak
-photo-vf-clouds-still = Beku
 photo-vf-lights-off = Lampu yang dikenakan mati
-photo-vf-lights-on = Nyala
-photo-vf-lights-out = Mati
-photo-vf-on = Nyala
+photo-vf-world-lights-off = Lampu dunia mati
 photo-vf-off = Mati
-photo-vf-visible = Tampak
-photo-vf-hidden = Tersembunyi
 photo-vf-peaking = Peaking (MF)
 photo-vf-peaking-white = Putih
 photo-vf-peaking-red = Merah
@@ -9454,6 +9580,11 @@ photo-vf-inventory-tip = Inventaris: ganti yang Anda kenakan atau tambahkan item
 photo-vf-inventory-blocked-tip = Inventaris Anda dikunci oleh pembatasan (RLVa)
 photo-vf-edit-tip = Edit: pindahkan objek dan yang Anda kenakan tanpa keluar dari viewfinder
 photo-vf-edit-blocked-tip = Pengeditan dikunci oleh pembatasan (RLVa)
+photo-vf-dock-display = Tampilan
+photo-vf-dock-pad = Pad kamera
+photo-vf-dock-inventory = Inventaris
+photo-vf-dock-edit = Sunting
+photo-vf-dock-show-all = Tampilkan semua
 photo-vf-window-waits = Dibuka di balik mode foto: Anda akan melihatnya saat keluar
 photo-vf-time-tip = Waktu hari untuk foto: klik untuk selanjutnya
 photo-vf-dof-off-tip = Kedalaman medan dimatikan: klik untuk menyalakan
@@ -9479,8 +9610,8 @@ photo-vf-cam-orbit = Orbit
 photo-vf-cam-orbit-tip = Kamera berputar di sekitar titik yang dibidik
 photo-vf-cam-free = Bebas
 photo-vf-cam-free-tip = Kamera bebas: avatar tetap, kamera terbang
-photo-vf-cam-first = Mouselook
-photo-vf-cam-first-tip = Pemandangan dari mata avatar (M)
+photo-vf-cam-first = Orang pertama
+photo-vf-cam-first-eyes-tip = Pandangan dari mata avatar
 photo-vf-pad-turn = Putar
 photo-vf-pad-turn-tip = Dorong: kamera berputar (seperti Ctrl + Alt + seret di viewfinder)
 photo-vf-pad-look = Lihat
@@ -9588,14 +9719,14 @@ photo-vf-help-disp-text = Tampilan: Penuh → Penting → Tersembunyi
 photo-vf-help-guide-text = Panduan: pertiga, rasio emas, diagonal, pusat
 photo-vf-help-menu-text = Menu cepat: format, ukuran, tujuan, cahaya, suara…
 photo-vf-help-first-person-text = Beralih ke mouselook dan kembali
+photo-vf-help-dock = Klik kanan pada dock
+photo-vf-help-dock-text = Pilih tombol mana yang ditampilkan; tombol rana dan Keluar selalu tampil
 photo-vf-help-h = H atau F1
 photo-vf-help-h-text = Bantuan ini
 photo-vf-help-escape = Esc
 photo-vf-help-escape-order = Menutup menu, pilihan, Edit atau inventaris, lalu keluar dari mode foto
 photo-vf-help-free-camera = Kamera bebas: tombol gerak, tombol kanan ditahan untuk melihat. Viewfinder tidak menggunakan tombol ini.
 photo-vf-hints = Daftar kontrol
-photo-vf-shown = Ditampilkan
-photo-vf-hidden-one = Tersembunyi
 photo-vf-keep-framing = Pertahankan pembingkaian
 photo-vf-keep-framing-tip = Mode foto dibuka lagi pada tampilan saat ditutup (klik untuk beralih)
 photo-vf-dial-focal = jarak fokal
@@ -9641,7 +9772,6 @@ photo-look-intensity-hint = Seberapa jauh kepala berputar ke kamera; mata melaku
 photo-look-intensity-short = 100% menghadap kamera
 photo-turn-to-camera = Putar ke kamera
 photo-turn-to-camera-tip = Avatar Anda berputar sekali untuk menghadap kamera
-photo-turn-now = Berbalik sekarang
 photo-base-name = Nama berkas
 photo-timestamp = Tanggal dan waktu dalam nama
 photo-folder = Folder
@@ -9941,6 +10071,7 @@ login-next-server-refused = Server login meminta untuk melanjutkan login Anda ta
 login-server-error = Server masuk tidak dapat menyelesaikan proses masuk (HTTP { $status }). Biasanya masalah ada di sisi grid. Coba lagi dalam beberapa menit dan periksa halaman status grid untuk melihat gangguan yang diketahui. Jika masih terjadi, periksa pengaturan jaringan dan firewall Anda.
 login-not-a-login-server = Alamat ini menjawab, tetapi bukan sebagai server login: ia mengirimkan halaman web atau sesuatu yang lain daripada jawaban login. Periksa URI login grid (seringkali berbeda dengan alamat situs web grid), lalu coba lagi.
 login-timed-out = Server masuk tidak merespons dalam { $seconds } detik. Periksa koneksi jaringan, misalnya apakah VPN atau proksi diaktifkan atau dinonaktifkan saat proses masuk, lalu coba lagi. Jika terus terjadi, periksa halaman status grid untuk mengetahui apakah ada gangguan.
+login-not-https = Server ini tidak menggunakan https pada port tersebut, jadi tidak ada yang dikirim. Gunakan URI login persis seperti yang diberikan grid: alamat http:// dengan port (sering :8002), atau alamat https://, yang biasanya tanpa port.
 build-ui-floaters-transfer = transfer
 fetch-transport-error = Galat transport
 ui-debug-overlay-too-small = terlalu kecil
@@ -10043,7 +10174,6 @@ world-region-message-title = Pesan wilayah dari { $name }
 world-region-message-line = Pesan wilayah dari { $name }: { $message }
 app-was-unblocked-because-you-sent-them-an-im = { $name }{ " tidak lagi diblokir karena Anda mengirim IM kepadanya." }
 ui-contacts-is-already-your-friend = { $name }{ " sudah menjadi teman Anda." }
-# { $ending } is the agreement of the French participle: nothing in English
 ui-appearance-not-worn =
     { $name } tidak dipakai{ $ending ->
        *[other] { "" }
@@ -10239,6 +10369,9 @@ ui-options-balance-change-above-which-received-spent-l-sounds-are = Perubahan sa
 keybinds-esc = Esc
 ui-options-camera-esc-keeps-the-camera-direction-and-turns-the-avatar = Esc menjaga arah kamera dan memutar avatar ke arahnya
 ui-options-camera-esc-turns-avatar = Esc memutar avatar
+build-material-loading = Memuat material Blinn-Phong untuk face ini…
+build-material-loading-wait = Tidak ada yang diubah: material Blinn-Phong dari face yang dipilih masih dimuat. Coba lagi sebentar lagi.
+build-material-loading-left = Material Blinn-Phong dari sebuah face masih dimuat: dibiarkan apa adanya.
 build-materials-send-failed = { "Tidak dapat mengirim perubahan: " }{ $e }
 world-mod-teleport-failed = { "Teleport gagal: " }{ $reason }
 world-mod-teleport-completed-from = Teleport selesai dari { $slurl }
@@ -10521,8 +10654,6 @@ cli-usage-text = { "Aurora Viewer\u000A\u000APenggunaan: aurora-viewer [--title 
 demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>Aurora media</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='Clicked!'\" style='font-size:48px;padding:10px 40px'>Click</button><br><input placeholder='Type here' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
 demo-nearby-media-page-cinema = { "data:text/html;charset=utf-8,<html><head><title>Plaza cinema</title></head><body style='margin:0;height:100vh;background:%23402060;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Cinema</h1></body></html>" }
 demo-nearby-media-page-next-door = { "data:text/html;charset=utf-8,<html><head><title>Parcel next door</title></head><body style='margin:0;height:100vh;background:%23205040;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Next door</h1></body></html>" }
-
-# Secondary labels and status messages
 status-none-touch-touch = NONE / TOUCH: touch
 status-close = × Tutup
 status-back = « Kembali
@@ -10580,8 +10711,6 @@ status-other = (lainnya)
 status-none-2 = (tidak ada)
 status-cmd-x-y-z-name = cmd <x, y, z> | name
 status-jeans-substance-textures-and-accessories-in = JEANS_SUBSTANCE — Tekstur dan aksesori di folder aslinya
-
-# Counts use Fluent plural rules
 contents-count =
     { $count ->
         [0] Isi (tidak ada item)
@@ -11092,8 +11221,6 @@ monitor-media-face = Sisi media · { $what }
 monitor-media-search = Halaman pencarian
 monitor-media-marketplace = Marketplace
 monitor-media-profile = Halaman web profil
-
-# Independent crash recovery window
 crash-title = Aurora Viewer — Laporan Kegagalan
 crash-heading = Aurora Viewer berhenti tanpa diduga
 crash-explanation = Sesi Anda telah berakhir. Rincian di bawah ini dapat membantu mengidentifikasi masalah.
@@ -11142,7 +11269,6 @@ crash-report-actual = Aurora Viewer berhenti tanpa diduga.
 crash-report-reason = Tipe kegagalan
 crash-report-exit-code = Kode keluar proses
 bug-log-native = pengecualian native
-## Viewer update
 update-demo-badge = PRATINJAU · VERSI DEMONSTRASI
 update-title = Pembaruan tersedia
 update-downloading-title = Mengunduh pembaruan
@@ -11286,7 +11412,6 @@ inventory-permissions-allowed = diizinkan
 inventory-permissions-denied = ditolak
 inventory-permissions-detail = { $right }: { $state }
 inventory-permissions-unavailable = Izin item asli tidak tersedia (tautan rusak atau belum dimuat).
-
 script-menu-file = Berkas
 script-menu-edit = Sunting
 script-menu-help = Bantuan
@@ -11391,7 +11516,6 @@ script-color-compound = Konstanta gabungan
 script-color-control = Alur kontrol
 script-color-preprocessor = Praprosesor
 script-color-variable = Variabel
-
 script-preproc-processing = Praproses skrip…
 script-error-in-include = (di { $file }, baris { $line })
 script-preproc-failed = Tidak dapat melakukan pra-pemrosesan skrip. Sumber Anda tetap dipertahankan.
@@ -11406,11 +11530,9 @@ script-preproc-include-no-transfer = Skrip include tidak dapat ditransfer, dan A
 script-preproc-include-timeout = Waktu habis saat memuat skrip include.
 script-preproc-cancelled = Praproses dibatalkan.
 script-preproc-lsl-extension = Sintaks tidak valid dalam pernyataan switch atau daftar lazy.
-
 script-debug-title = Debug skrip
 script-debug-all = Semua Objek
 script-debug-clear = Bersihkan
-
 script-help-forward = Berikutnya
 replace-button = Ganti prim ini
 replace-button-short = Ganti
@@ -11486,8 +11608,6 @@ replace-timeout = Server tidak mengonfirmasi “{ $stage }” dalam 30 detik.
 replace-restored-after-error = { $reason } Konfigurasi asli dan keadaan skrip telah dipulihkan. Salinan sementara apa pun telah disimpan dalam inventaris.
 replace-stopped-before-unlink = { $reason } Tidak ada bagian yang dilepas tautannya. Keadaan skrip asli telah dipulihkan dan semua salinan sementara telah disimpan dalam inventaris.
 replace-recovery-incomplete = Pemulihan tidak lengkap: { $reason } Periksa bagian-bagian di adegan dan skrip mana pun yang masih berhenti.
-
-# Compact build workspace
 build-compact-title = Bangun
 build-workspace-title = Bangun
 build-workspace-object = OBJEK
@@ -11571,6 +11691,8 @@ build-selection-wireframe-unavailable = Perangkat grafis ini hanya mendukung gar
 build-options-menu = Opsi
 build-options-locked-only = Pilih hanya objek terkunci
 build-options-copyable-only = Pilih hanya objek yang dapat disalin
+build-options-invisible = Pilih objek tak terlihat
+build-options-invisible-tip = Selama jendela Bangun terbuka, klik, pembuatan, pipet, dan fokus kamera juga mengenai face tak terlihat dan bagian tekstur yang tembus pandang.
 build-options-group-owned = Sertakan objek milik grup
 build-options-hidden-selection = Tampilkan pilihan tersembunyi
 build-options-light-radius = Tampilkan radius cahaya untuk pilihan
@@ -11679,17 +11801,13 @@ build-compact-copy-hint = Shift+seret: salin
 build-compact-create-hint = Klik: buat
 build-compact-land-hint = Tahan: cat
 build-compact-drag-hint = Seret di dunia.
-
-# Compact build inspector, C3
 build-c3-remaining = { $remaining } tersedia
 build-c3-emission-options = Emisi dan opsi
 build-c3-maps-tints = Peta dan warna
 build-c3-texture-transform = Transformasi tekstur
 build-c3-material-assigned = Material PBR diterapkan
 build-c3-choose = Pilih…
-
 workspace-inventory-selected = { $count } terpilih
-
 workspace-land-identity = Identitas dan kepemilikan
 workspace-land-sale = Penjualan dan informasi
 workspace-land-actions = Aksi parcel
@@ -11699,7 +11817,6 @@ workspace-outfit-items =
         [one] { $count } item
        *[other] { $count } item
     }
-
 ui-inventory-received-purchases = Item yang diterima
 ui-inventory-no-received-purchases = Belum ada item yang diterima.
 import-local-settings = Pengaturan pemuatan mesh
@@ -11709,7 +11826,6 @@ ui-context-save-collada = Collada
 ui-context-save-obj = OBJ
 ui-context-save-gltf = glTF
 ui-context-remove-from-display-exceptions = Hapus dari pengecualian tampilan
-
 script-color-hint = Warna yang mungkin: klik untuk membuka pemilih warna.
 script-edit-line-comment = Alihkan komentar baris (Ctrl+K atau Ctrl+/)
 script-edit-block-comment = Alihkan komentar blok (Ctrl+Shift+K)
@@ -12083,7 +12199,7 @@ ui-options-aurora-people-help = Baris dengan gambar, lencana dan jarak, atau tab
 ui-options-aurora-people-rows = Baris terperinci
 ui-options-aurora-people-table = Tabel (Legacy)
 ui-options-aurora-profiles = Profil
-ui-options-aurora-profiles-help = Header dengan gambar, lencana, dan tindakan, dengan isi dalam kartu, atau jendela bergaya Legacy Viewer dengan tab seperti Second Life, Feed, dan Favorit. Kedua gaya berlaku untuk avatar dan grup.
+ui-options-aurora-profiles-styles-help = Header dengan gambar, lencana, dan tindakan, dengan konten dalam kartu, atau jendela dengan tab seperti Second Life, Feed, dan Pilihan, seperti Firestorm. Kedua gaya berlaku untuk avatar dan grup.
 ui-options-aurora-profiles-aurora = Aurora
 ui-options-aurora-profiles-classic = Jendela Klasik (Legacy)
 ui-options-aurora-profiles-rights = Hak persahabatan
@@ -12400,6 +12516,7 @@ search-page = Halaman { $page }
 search-next-page = Berikutnya
 search-previous-page = Kembali
 search-no-results = Tidak ada hasil
+search-results-list = Hasil pencarian
 search-searching = Mencari…
 search-not-found = '{ $text }' tidak ditemukan
 search-too-short = Kata kunci pencarian Anda terlalu pendek sehingga tidak ada pencarian yang dilakukan.
@@ -13609,6 +13726,7 @@ ui-land-manage-lock-preview = Anda melihat parcel sebagai pengunjung: tidak ada 
 ui-land-manage-lock-public = Anda melihat pengaturan tanpa dapat mengubahnya: tanah publik dikelola oleh Linden Lab.
 ui-land-manage-lock-group = Anda melihat pengaturan tanpa dapat mengubahnya: hanya pengurus { $group } dengan izin yang sesuai yang bisa.
 ui-land-manage-lock-owner = Anda melihat pengaturan tanpa dapat mengubahnya: hanya pemilik parcel yang bisa.
+ui-land-manage-lock-but-ownership = Yang masih dapat Anda lakukan dengan parcel ini ada di bawah “{ $section }”.
 ui-land-manage-missing-power = Hanya baca: ini memerlukan kemampuan grup “{ $power }”.
 ui-land-manage-access-estate = Estate tidak mengizinkan parcel membatasi aksesnya.
 ui-land-manage-set-by-estate = Diwajibkan oleh estate.
@@ -14074,8 +14192,6 @@ group-ability-experience-admin = Admin pengalaman
 group-ability-experience-admin-help = Anggota dalam peran dengan kemampuan ini dapat mengedit meta-data untuk pengalaman.
 group-ability-experience-contributor = Kontributor pengalaman
 group-ability-experience-contributor-help = Anggota dalam peran dengan kemampuan ini dapat menyumbangkan skrip untuk pengalaman.
-
-## Buying L$
 currency-title = Beli L$
 currency-region-helper = Wilayah ini menggunakan layanan mata uangnya sendiri, pada { $host }. Pembelian yang dilakukan di sini adalah antara Anda dan layanan tersebut, yang juga menerima sesi Anda (dan sandi Anda jika diminta): beli hanya jika Anda mempercayainya.
 currency-service = Layanan mata uang: { $host }
@@ -14159,8 +14275,6 @@ currency-confirm-password = Silakan masukkan lagi sandi Anda dan klik OK.
 currency-bought = { "Terima kasih atas pembayaran Anda!\u000A\u000ASaldo L$ Anda akan diperbarui setelah pemrosesan selesai. Jika prosesnya memakan waktu lebih dari 20 menit, transaksi mungkin dibatalkan. Jika dibatalkan, jumlah pembelian akan dikreditkan ke saldo US$ Anda.\u000A\u000AAnda dapat melihat status pembayaran di halaman Riwayat Transaksi akun Anda." }
 demo-currency-refused = Simulasi penolakan layanan pembelian L$ (demo).
 demo-pay-message = Terima kasih untuk konser ✨
-
-## Buying land
 buy-land-title = Beli Tanah
 buy-land-help = Beli tanah yang dipilih: apa yang akan dilakukan pembelian ini, perjanjian estate, lalu pembeliannya.
 buy-land-purchase = Beli
@@ -14232,7 +14346,6 @@ demo-buy-land-plan-annual = Premium, US$ 99.00/tahun, dibayar tahunan
 demo-buy-land-land-use-up = Meningkatkan biaya penggunaan tanah bulanan Anda ke US$ 15.00 / bulan.
 demo-buy-land-land-use-same = Biaya penggunaan tanah Anda tidak berubah.
 demo-buy-land-bought = Simulasi pembelian tanah: parcel ini milik Anda (demo).
-
 import-permissions-sharing = Berbagi
 import-preview-enlarge = Perbesar pratinjau
 import-preview-enlarged = Pratinjau yang diperbesar — { $name }
@@ -14244,8 +14357,6 @@ import-alpha-cutoff-short = Ambang
 import-mesh-account-denied = Akun ini tidak diizinkan mengunggah mesh.
 import-fix-errors-before-upload = Perbaiki kesalahan berkas sebelum mengunggah.
 import-price-pending = Harga unggah tidak tersedia untuk jenis aset ini.
-
-# Gesture manager and editor
 gesture-title = Gesture
 gesture-trigger = Pemicu
 gesture-key = Tombol
@@ -14382,8 +14493,6 @@ gesture-builtin-wink-hollywood = Kedipan mata (Hollywood)
 gesture-builtin-express-worry = Khawatir
 gesture-builtin-yes-happy = Ya (Senang)
 gesture-builtin-yes-head = Ya
-
-# Shape editor
 shape-title = Edit Bentuk
 shape-less = Kurang
 shape-more = Lebih
@@ -14674,8 +14783,6 @@ shape-param-880-max = Sudut ke atas
 shape-param-11001-label = Melayang
 shape-param-11001-min = Lebih rendah
 shape-param-11001-max = Lebih tinggi
-
-# Physics wearable editor (LLPanelEditWearable, panel_edit_physics.xml)
 physics-title = Sunting Fisika
 physics-help = Atur bagaimana payudara, perut, dan pantat Anda memantul dan berayun saat bergerak, amati avatar Anda, lalu simpan lapisan fisika ke inventaris.
 physics-group-breasts-bounce = Pantulan payudara
@@ -14718,8 +14825,6 @@ physics-other-editor = Simpan atau buang perubahan penyunting yang terbuka terle
 physics-new-name = Fisika Baru
 physics-creating = Membuat lapisan fisika…
 physics-demo-name = Aurora Physics
-
-# Compact texture and material library
 texture-library-title = Pustaka
 resource-preview-fit = Sesuai dengan jendela
 resource-preview-custom-ratio = Rasio kustom
@@ -14745,6 +14850,19 @@ resource-preview-map-rights = Tekstur pengganti memerlukan izin salin dan transf
 resource-preview-map-protected = Tekstur terlindungi
 resource-preview-local-maps = Material ini memakai tekstur lokal. Tekstur tersebut tetap lokal setelah disimpan dan muncul pada objek di viewer ini.
 resource-preview-upload-map = Unggah tekstur lokal. Tinjau biayanya di Impor; peta ini diganti setelah unggahan selesai.
+material-variants-title = Varian
+material-variants-count = { $count ->
+    [one] { $count } varian
+   *[other] { $count } varian
+    }
+material-variants-original = { $name } (Asli)
+material-variants-add = Varian baru: salinan dari yang asli, dibuka di sini
+material-variants-new = Varian
+material-variants-duplicate = Gandakan varian ini, beserta perubahan yang belum disimpan
+material-variants-delete = Pindahkan varian ini ke Sampah
+material-variants-locked = Simpan atau batalkan perubahan Anda untuk berganti varian.
+material-variants-elsewhere = Varian disimpan di sebelah yang asli: salin material ini ke inventaris Anda terlebih dahulu.
+material-variants-failed = { $name }: { $reason }
 texture-library-side = Tampilkan di samping
 texture-library-bottom = Tampilkan di bawah
 texture-library-empty = Letakkan sumber daya di #Aurora/Aurora Library atau subfolder mana pun di dalamnya.
@@ -14781,21 +14899,16 @@ texture-library-demo-oak = Oak alami
 texture-library-demo-marble = Marmer Calacatta
 texture-library-demo-brass = Kuningan sikat
 texture-library-demo-linen = Linen alami
-
 texture-library-demo-sources = Material demo
 texture-library-folder-error = Beberapa folder tidak dapat dimuat.
 texture-library-manage = Atur dalam inventaris
 texture-library-content-hint = Nama folder adalah konvensi: setiap tipe yang didukung dapat disimpan di mana saja dalam Aurora Library.
 texture-library-demo-polished = Dipoles
-
 texture-library-click-hint = Klik untuk menerapkan pada sisi yang dipilih dalam mode Sunting.
 texture-library-no-copy-multiple = Tekstur atau material no-copy hanya dapat diterapkan pada satu objek pada satu waktu.
 texture-library-wait-selection = Memuat isi objek. Klik sumber daya lagi setelah pemuatan selesai.
-
 texture-library-material-drag = Seret
 texture-library-material-drag-hint = Seret gagang ini ke sebuah sisi untuk menerapkan material. Seret pratinjaunya sendiri untuk memutarnya.
-
-# Object editor presentation
 build-compact-general = Umum
 build-compact-select-face = Pilih sisi
 build-compact-grab = Pindah
@@ -14836,7 +14949,6 @@ voice-show-self = Tampilkan visualisasi suara saya sendiri
 voice-show-dot = Tampilkan titik suara di atas avatar
 voice-show-in-calls = Tampilkan indikator dalam dunia dan sinkronisasi bibir selama panggilan
 voice-show-conversation = Tampilkan status suara pada tab percakapan
-
 movelock-title = Kunci posisi
 movement-title = Perbaikan pergerakan (EKSPERIMENTAL)
 movement-running = Tingkatkan lari
@@ -14962,13 +15074,8 @@ bridge-request-http = Simulator menolak permintaan jembatan (HTTP { $status }). 
 bridge-request-gone = Alamat jembatan berubah seiring pergantian wilayah. Menyambung kembali.
 bridge-request-response = Jembatan mengembalikan status yang tidak terbaca atau tidak lengkap. Mencoba lagi.
 bridge-request-sequence = Balasan jembatan tidak sesuai dengan perintah yang dikirim. Mencoba lagi.
-
-
-# Integrated AO movement tab.
 ao-movement-help = Bantuan pergerakan dikonfigurasikan secara independen dari animasi AO lainnya.
 movement-pass-enable = Melewati rintangan
-
-# Authenticated read-only Aurora bridge queries.
 radar-opt-bridge = Memperbaiki ketinggian yang hilang dengan jembatan Aurora
 bridge-script-info-loading = Mendapatkan informasi skrip melalui jembatan Aurora…
 bridge-script-info-region = Informasi skrip hanya tersedia untuk objek di wilayah saat ini.
@@ -15019,15 +15126,11 @@ ao-duplicate-native =
        *[other] Ditemukan folder lain: #Aurora/{ $folder }. Jumlah set: { $count }. Gabungkan ke folder AO aktif?
     }
 ao-native-already-exists = Folder AO asli Aurora sudah ada. Pilih folder itu di jendela AO, jangan bermigrasi lagi.
-
-# Guided AO editor
 ao-combine-title = Gabungkan animasi
 ao-combine-existing = Pindahkan animasi ke sini dari { $state }
 ao-combine-existing-help = Animasi yang dicentang akan dihapus dari daftar utama.
 ao-combine-empty = Tambahkan animasi di sini.
 ao-combine-group-choice = Mainkan beberapa animasi bersama-sama
-
-# Construction inspector and resource picker
 numeric-increase = Naikkan
 numeric-decrease = Kurangi
 build-status-no-mod = Tidak dapat diubah
@@ -15038,12 +15141,33 @@ build-linked-previous = Prim terhubung sebelumnya
 picker-inventory-tab = Inventaris
 picker-local-tab = Lokal
 picker-aurora-tab = Pustaka Aurora
+picker-gobos-tab = Gobo
+picker-gobos-hint = Gambar untuk cahaya lampu sorot. Disertakan bersama Aurora.
+picker-gobos-filter = Saring gobo
+picker-gobos-none = Tidak ada gobo yang cocok dengan filter.
+gobo-sharp-circle = Lingkaran tajam
+gobo-soft-circle = Lingkaran lembut
+gobo-window = Jendela
+gobo-window-blinds = Kerai jendela
+gobo-sixteen-panes = Enam belas kaca
+gobo-georgian-window = Kaca gaya Georgia
+gobo-dappled-leaves = Bayang dedaunan
+gobo-bare-branches = Ranting gundul
+gobo-clouds = Awan
+gobo-water-ripples = Riak air
+gobo-flames = Api
+gobo-bark = Kulit kayu
+gobo-dots = Titik-titik
+gobo-grain = Butiran
+gobo-art-deco = Art deco
+gobo-moroccan-tiles = Ubin Maroko
+gobo-honeycomb = Sarang lebah
+gobo-star = Bintang
+gobo-beauty-dish = Beauty dish
+gobo-strip-light = Lampu strip
 picker-empty-library = Belum ada item di Aurora Library.
-
 build-link-pending = Permintaan penautan dikirim. Menunggu server…
 build-link-unconfirmed = Server tidak mengonfirmasi penautan.
-
-# Local visual water
 water-effects-title = Air
 water-effects-enabled = Efek air yang ditingkatkan
 water-effects-help = Efek ini mengubah tampilan air wilayah. Server wilayah tetap menangani fisika objek dan avatar.
@@ -15059,15 +15183,10 @@ water-effects-splashes = Cipratan dan percikan
 water-effects-bubbles = Gelembung bawah air
 water-effects-wet-avatars = Avatar basah
 water-effects-wet-avatars-help = Bagian avatar yang terendam air tetap basah, lebih gelap, dan mengilap. Bagian itu mengering dalam waktu sekitar satu menit.
-
 water-effects-medium = Menengah
-
 water-effects-absorption = Warna kedalaman dan kabut bawah air
 water-effects-fresnel = Refleksi mengikuti sudut pandang
-
 water-effects-wet-ground = Tanah basah di sepanjang pantai
-
-# Unified inventory library type filter
 texture-library-animations = Animasi
 texture-library-sounds = Bunyi
 texture-library-notecards = Notecard
@@ -15077,8 +15196,6 @@ texture-library-types-all = Semua tipe
 texture-library-types-none = Kosongkan tipe
 texture-library-types-count = { $count } tipe
 texture-library-open-hint = Klik dua kali untuk membuka. Seret ke dalam isi objek, atau Ctrl-seret pada sebuah objek.
-
-# Import inspector layout and actual model diagnostics.
 import-preview-settings = Opsi pratinjau
 import-section-avatar = Avatar
 import-section-journal = Jurnal
@@ -15104,13 +15221,8 @@ import-log-loaded =
 import-log-calculating = Menghitung data model.
 import-log-lod-ready = LOD{ $level }: { $triangles } segitiga siap.
 import-log-model-detail = Model { $model }, LOD{ $level }: { $vertices } verteks, { $faces } sisi.
-
 import-collision-analyzing = Menganalisis…
-
 import-fill-mode = Mode isian
-
-# Local skeletal authoring
-# Local photo poser
 poser-title = Poser
 poser-new-name = Pose baru
 poser-local-hint = Atur pose avatar Anda secara lokal. Simpan .anim berulang atau siapkan pratinjau impornya.
@@ -15326,6 +15438,8 @@ poser-sensitivity-hint = Sesuaikan sensitivitas seret untuk trackball serta pega
 poser-fine-adjustment = Tahan Shift saat menyeret untuk rotasi 10x lebih halus. Rotasi numerik disesuaikan dalam langkah 0.01°; posisi disesuaikan pada langkah 1 mm.
 poser-unlock-pelvis = Buka kunci pelvis di .bvh
 poser-overwrite = Tanya sebelum menimpa pose
+poser-replace-ask = Ganti yang sudah ada di sana?
+poser-replace = Ganti
 poser-file-filter = Pose Aurora atau Legacy Viewer, animasi asli, atau BVH
 poser-import-legacy = Impor pose Legacy Viewer atau Alchemy…
 poser-import-legacy-title = Folder pose Legacy Viewer atau Alchemy
@@ -15333,6 +15447,7 @@ poser-legacy-invalid = Berkas ini bukan pose Legacy Viewer atau Alchemy.
 poser-imported = Pose yang ditambahkan ke pustaka: { $added }. Sudah ada, dipertahankan: { $kept }. Tidak dapat dibaca: { $unreadable }.
 poser-saved-to = Pose disimpan ke { $path }.
 poser-saved-with-bvh = Pose disimpan ke { $path } dan berkas .bvh ke { $bvh }.
+poser-save-not-undone = Penyimpanan yang gagal tidak dapat mengembalikan { $path } seperti semula. Tetap tersimpan di disk: { $kept }
 poser-export-shown = Sendi yang Anda ubah kini menampilkan isi hasil ekspor: perubahan Anda tanpa animasi yang sedang diputar sebelumnya.
 poser-lock-needs-export = Opsi “Sertakan .bvh” aktif. Sendi dapat dikunci setelah setiap sendi yang tertekuk akibat penguncian menampilkan isi hasil ekspor. Putar sendi ini terlebih dahulu: { $joints }.
 poser-save-as = Simpan Sebagai…
@@ -15433,7 +15548,6 @@ poser-more-people =
     [one] { $count } orang lagi
    *[other] { $count } orang lagi
     }
-
 ik-edit-title = IK Edit
 ik-edit-gizmo-hint = Seret panah/bidang untuk memindahkan. Tahan Ctrl untuk cincin rotasi atau Shift untuk menyeret titik secara bebas. Alt: kamera.
 ik-edit-move = Pindah
@@ -15471,14 +15585,10 @@ ik-edit-reset-bone = Reset sendi
 ik-edit-reset-all = Reset pose
 ik-edit-error = Jarak target: { $distance } mm. Sesuaikan rantai atau gunakan gerakan langsung.
 ik-edit-root = Akar rantai IK
-
 ik-edit-enable-limbs = Aktifkan setiap anggota tubuh
 ik-edit-enabled = Terapkan batasan ini
 ik-edit-weight = Kekuatan target
-
-
 ik-edit-copy-config = Salin skrip IK lengkap
-
 ik-edit-set-body = Torso / kepala
 ik-edit-set-spine = Tulang belakang tambahan
 ik-edit-set-face = Wajah
@@ -15494,7 +15604,6 @@ ik-edit-visibility-hint = Sembunyikan/tunjukkan hanya kendali; ikatan tetap akti
 ik-edit-show-all = Semua
 ik-edit-show-none = Tidak ada
 ik-edit-body-preset = Manusia
-
 ik-edit-tab-pose = Pose
 ik-edit-tab-animations = Animasi
 ik-edit-tab-visible = Tampilan
@@ -15513,8 +15622,6 @@ ik-edit-animation-inventory-hint = Folder Animations dimuat di sini. Buka folder
 ik-edit-animation-frame = Bingkai (30 fps)
 ik-edit-animation-demo-first = Menoleh
 ik-edit-animation-demo-second = Kemiringan kepala
-
-
 anim-edit-title = Penyunting animasi
 anim-edit-new-name = Animasi baru
 anim-edit-imported-name = Animasi yang diimpor
@@ -15587,15 +15694,10 @@ anim-picker-hands = Tangan
 anim-picker-face = Wajah
 anim-picker-right = R
 anim-picker-left = L
-
-
 ik-edit-selected = Sendi yang dipilih: { $bone }
 ik-edit-options = Opsi
-
-
 ao-underwater-swimming = Berenang di bawah air
 ao-underwater-swimming-fallback = Menggunakan daftar berenang permukaan sampai animasi ditetapkan di sini.
-
 ao-quick-manager = Pengaturan
 ao-mini-title = Jendela AO mini
 ao-quick-pin = Buka jendela mini AO
@@ -15608,8 +15710,6 @@ ao-category-ground = Tanah
 ao-category-jumping = Lompat
 ao-category-flight = Terbang
 ao-category-water = Berenang
-
-# Experimental received inventory filing.
 received-filing-title = Item yang diterima
 received-filing-enabled = Urutkan pengiriman baru menurut pengirim
 received-filing-help = Arsipkan item dan folder baru di #Aurora/Received items/<legacy name>, menggantikan tujuan biasa berdasarkan jenis. Kiriman dari skrip memakai pemilik objek. Kiriman yang diterima saat offline diarsipkan setelah login. Folder pengirim yang kosong dipindahkan ke Sampah. Item yang sudah ada tetap di tempatnya.
@@ -15679,11 +15779,8 @@ anti-spam-blocked-burst =
     [one] Anti-spam memblokir { $count } sumber selama sesi ini ({ $kinds }). Kelola pemblokiran di Preferensi › Perlindungan › Anti-spam.
    *[other] Anti-spam memblokir { $count } sumber selama sesi ini ({ $kinds }). Kelola pemblokiran di Preferensi › Perlindungan › Anti-spam.
     }
-
-# IK Edit animation layers
 ik-profile-drag-animation = Seret untuk menyusun ulang
 ik-project-replace-animation = Ganti animasi yang hilang (pertahankan frame dan urutannya)
-
 rlva-title = RLVa — Pembatasan skrip
 rlva-hidden-region = (Wilayah tersembunyi)
 rlva-hidden-parcel = (Parcel tersembunyi)
@@ -15807,7 +15904,6 @@ rlva-read-at-login = Perubahan akan berlaku pada login berikutnya.
 rlva-debug-commands-chat = Setiap perintah juga mendapatkan sebuah baris di obrolan sekitar, di bawah nama objek: apa yang dilakukannya, apa yang gagal dan mengapa, apa yang menunggu login.
 rlva-blocked-start-im = Tidak dapat memulai sesi IM dengan { $recipient } karena pembatasan RLV
 rlva-blocked-start-conference = Tidak dapat memulai konferensi dengan [RECIPIENT] karena pembatasan RLV
-# RLVa privacy parity: names
 rlva-anonym-waiting = (Memuat...)
 rlva-anonym-unknown = (Tidak diketahui)
 rlva-blocked-teleport = Tidak dapat memulai teleport karena pembatasan RLV
@@ -15818,8 +15914,6 @@ rlva-blocked-view-script = Tidak dapat membuka skrip karena pembatasan RLVa.
 rlva-blocked-view-texture = Tidak dapat membuka tekstur karena pembatasan RLVa.
 rlva-debug-explicit-point = Abaikan nama titik lampiran pada item inventaris dan folder
 rlva-debug-explicit-point-hint = Ketika titik lampiran terkunci, Kenakan dan Tambahkan mengirimkan sebuah objek ke titik defaultnya bukan ke titik yang disebutkan oleh namanya atau nama foldernya (belum lengkap).
-
-# Contact-set visual overrides (#408)
 contact-visual-priority = Prioritas { $rank } dari { $total }
 contact-visual-higher = Naikkan prioritas
 contact-visual-lower = Turunkan prioritas
@@ -15962,8 +16056,6 @@ quick-sort-skip = Lewati
 quick-sort-done-title = Semua orang telah dilihat
 quick-sort-done = { $placed } dari { $total } teman dimasukkan ke set. Yang lain tetap di “Tidak dalam set”.
 quick-sort-again = Mulai lagi
-
-# Personal construction layout
 build-layout-settings = Pengaturan Konstruksi
 build-layout-ruler = Pengaturan penggaris
 build-layout-distances = Batas jarak
@@ -16006,8 +16098,6 @@ build-layout-button-both = Ikon dan label
 build-detach-shown = Dalam jendelanya sendiri: klik untuk menyembunyikannya. Seret jendela itu pada judulnya ke dalam jendela Bangun untuk meletakkannya kembali.
 build-detach-hidden = Dalam jendelanya sendiri, tersembunyi: klik untuk menampilkannya.
 build-layout-export = Ekspor
-
-# Compact material layout
 build-material-diffuse-tint = Warna diffuse
 build-material-specular-tint = Warna spekular
 build-material-base-tint = Warna dasar
@@ -16020,7 +16110,6 @@ build-material-new-material = Material Baru
 build-material-save-not-allowed = Menyimpan memerlukan material PBR pada setiap sisi yang dipilih, hak salinan dan modifikasi pada objek, dan salinan material di inventaris Anda dengan hak salin dan modifikasi.
 build-material-saved = Material "{ $name }" disimpan ke inventaris Anda.
 build-material-save-failed = Material tidak dapat disimpan ke inventaris Anda.
-
 blender-live-title = LiveMesh
 blender-live-invalid-source = Pengenal objek live tidak valid atau duplikat.
 blender-live-connection = Sambungan
@@ -16126,7 +16215,6 @@ blender-object-rez = Rez
 blender-object-drop = Jatuhkan ke tanah
 blender-object-derez = Derez
 blender-live-local-only = Hanya Anda yang dapat melihat pratinjau ini. Tidak ada unggah aset. Menutup jendela ini membuatnya tetap aktif; Stop menghilangkannya.
-
 inventory-menu-new = Baru…
 inventory-menu-demo-group = Tindakan saya
 inventory-menu-favorites = Favorit
@@ -16159,7 +16247,6 @@ inventory-menu-remove-separator = Hapus pemisah
 inventory-menu-add-separator = Tambahkan pemisah
 inventory-menu-separator-above = Tambahkan pemisah di atas
 inventory-menu-separator-below = Tambahkan pemisah di bawah
-
 inventory-menu-export-notecard = Simpan ke notecard
 inventory-menu-load-notecard = Muat ulang dari notecard
 inventory-menu-notecard-name = Menu konteks inventaris
@@ -16176,12 +16263,10 @@ inventory-menu-editor-open = Buka / Teleport
 inventory-menu-editor-gesture = Aktifkan / Nonaktifkan gestur
 inventory-menu-editor-protect = Kunci / Buka kunci folder
 inventory-menu-editor-detach = Tanggalkan / Lepaskan
-
 blender-live-invalid-link = Relasi induk objek live tidak valid.
 blender-object-root = { $name } (root)
 blender-object-child = { $name } — terhubung ke { $root }
 blender-object-child-frame = Posisi dan rotasi relatif terhadap root: { $root }
-
 blender-object-linkset = { $name } — root #1 · { $prims } prim
 blender-object-linked-prim = #{ $number } · { $name }
 blender-live-tab-avatar = Avatar
@@ -16326,7 +16411,6 @@ fit-lab-standing = { $count ->
         [one] Satu maneken berdiri di depan Anda
        *[other] { $count } maneken berdiri di depan Anda
     }
-
 inventory-bulk-permissions = Izin massal
 inventory-bulk-adjust = Atur izin item
 inventory-bulk-reading = Membaca folder dan subfolder yang dipilih…
@@ -16381,8 +16465,6 @@ portal-destination-hidden = Destinasi tersembunyi
 portal-step-away = Menjauhlah, lalu kembali untuk masuk
 portal-walk-through = Berjalanlah melewatinya untuk teleport
 ui-appearance-selected-outfits = { $count } pakaian dipilih
-
-# Spell checker and auto-replace (#675)
 spelling-add-to-dictionary = Tambah ke Kamus
 spelling-glossary = Glosarium Second Life
 spelling-ignore = Tambahkan ke daftar abaikan
@@ -16438,18 +16520,14 @@ ui-options-auto-replace-keyword-hint = Kata Kunci
 ui-options-auto-replace-replacement-hint = Pengganti
 ui-options-auto-replace-add-keyword = Tambahkan
 ui-options-auto-replace-save-keyword = Simpan
-
 avatar-render-title = Pengaturan render avatar
 avatar-render-filter = Saring penduduk berdasarkan nama atau UUID
 avatar-render-detail = Rincian lengkap
 avatar-render-empty = Tidak ada pengecualian tampilan yang cocok
 avatar-render-always = Selalu
 avatar-render-never = Tidak pernah
-
 scene-menu-huds = HUD
-
 scene-menu-baked-textures = Tekstur avatar hasil bake
-
 inventory-copy-name = Salin nama
 inventory-copy-folder-uuid = Salin UUID folder
 inventory-new-outfit = Pakaian baru
@@ -16508,7 +16586,6 @@ wearable-group-hair-color = Warna rambut
 wearable-group-hair-style = Gaya rambut
 wearable-group-hair-eyebrows = Alis
 wearable-group-hair-facial = Rambut wajah
-
 wearable-param-16 = Titik Alis
 wearable-param-31 = Busur Alis
 wearable-param-93 = Panjang sarung tangan
@@ -16614,7 +16691,6 @@ wearable-param-860 = Belahan: belakang
 wearable-param-861 = Belahan: kiri
 wearable-param-862 = Belahan: kanan
 wearable-param-863 = Ukuran pas rok
-
 ui-context-freeze-question = Bekukan { $name }?
 ui-context-freeze-detail = Mereka akan sementara tidak dapat bergerak, berbicara, atau berinteraksi dengan dunia.
 ui-context-unfreeze = Batalkan pembekuan
@@ -16633,7 +16709,6 @@ ui-context-estate-ban-all-managed = Semua estate yang Anda kelola
 ui-context-estate-kick-detail = Mereka dikeluarkan dari estate. Mereka dapat kembali kecuali jika diblokir.
 ui-context-estate-teleport-home-detail = Mereka diteleport ke lokasi rumah mereka dan dapat segera kembali.
 ui-context-estate-ban-detail = Mereka tidak akan lagi diizinkan masuk. Daftar larangan ada di Region / Estate › Access.
-
 scene-object-hidden-person = Penduduk tersembunyi
 scene-object-last-owner = Pemilik sebelumnya:
 scene-object-created = Diciptakan:
@@ -16669,8 +16744,6 @@ scene-nav-flags = Bisa diubah: { $modify } · Berskrip: { $scripts }
 scene-nav-character-detail = CPU: { $cpu } µs · Panjang: { $length } m · Radius: { $radius } m
 scene-nav-horizontal = Karakter horizontal
 scene-nav-vertical = Karakter vertikal
-
-# About Aurora Viewer (#1126)
 about-tab-info = Informasi
 about-tab-licences = Lisensi
 about-tab-libraries = Pustaka
@@ -16755,8 +16828,6 @@ world-outfit-folders-already-there = Ini sudah ada di folder ini.
 world-outfit-paste-cannot-be-used-in-outfits = Satu atau lebih item tidak dapat digunakan di dalam outfit.
 world-outfit-paste-already-in-outfit = Sudah dalam pakaian ini.
 world-outfit-paste-already-worn = Sudah dipakai.
-
-## Build › Edit particles (particle editor)
 object-export-title = Simpan Sebagai
 object-export-format = Format
 object-export-collada = Collada (.dae)
@@ -16869,7 +16940,6 @@ particle-editor-folder-failed = Tidak ada folder inventaris yang ditemukan untuk
 particle-editor-upload-failed = Skrip partikel tidak dapat disimpan: { $reason }
 particle-editor-object-gone = Objek itu hilang: skripnya tetap ada di inventaris Anda.
 particle-editor-inject-timeout = Grid tidak menjawab: skrip tidak dimasukkan ke dalam objek.
-
 keybinds-lens-zoom-in = Persempit sudut pandang
 keybinds-lens-zoom-out = Lebarkan sudut pandang
 keybinds-lens-zoom-default = Reset sudut pandang
@@ -16880,22 +16950,21 @@ inventory-hover-pictures-help = Pralihat foto dan gambar item atau folder yang d
 inventory-favorites-show-parent-folders = Tampilkan folder induk di Favorit
 inventory-favorites-show-parent-folders-help = Tampilkan Favorit di pohon folder aslinya. Dimatikan secara default: Favorit muncul langsung dalam daftar; folder favorit menyimpan isinya.
 inventory-folder-colors = Warna Folder
-inventory-folder-colors-help = Tambahkan "Warna Folder…" ke menu folder, untuk memberikan ikonnya warna yang Anda pilih. Warna hanya disimpan dalam viewer ini: tidak ada orang lain yang melihatnya.
-inventory-folder-color = Warna Folder…
+inventory-folder-colors-help = Tambahkan “Warna folder” ke menu folder, untuk memberi ikonnya warna pilihan Anda. Warna hanya disimpan dalam viewer ini: tidak ada orang lain yang melihatnya.
+inventory-folder-colors-inherit = Folder baru mengikuti warna induknya
+inventory-folder-colors-inherit-help = Folder yang Anda buat di dalam folder berwarna mendapat warna yang sama.
 inventory-folder-color-title = Warna Folder
 inventory-folder-color-custom = Warna Kustom
 inventory-folder-color-restore = Pulihkan default
 inventory-folder-color-private = Hanya Anda yang melihat warna-warna ini.
 inventory-folder-color-many = { $count } folder
 inventory-folder-color-none = Pilih folder untuk diwarnai.
-
+inventory-folder-color-subfolders = Warnai juga subfolder ({ $count })
 area-search-group = Grup
 area-search-last-owner = Pemilik sebelumnya
 area-search-land-impact = Dampak tanah
 area-search-prim-count = Jumlah prim
-
 area-search-regex-error = Ekspresi Reguler: { $error }
-
 area-search-media = Media bersama
 area-search-copy-perm = Salin
 area-search-modify-perm = Ubah
@@ -16910,12 +16979,8 @@ area-search-click-media = Buka media
 area-search-save-defaults = Simpan sebagai default
 area-search-copy-link = Salin sebagai tautan
 area-search-reset-columns = Atur ulang kolom
-
 area-search-regex-limit = Batas pencocokan terlampaui. Sederhanakan ekspresi.
-
 area-search-reset-columns-tip = Pulihkan kolom default.
-
-
 area-search-metres = { $n } m
 area-search-band-reach = Dalam jangkauan
 area-search-band-close = Dekat
@@ -17002,8 +17067,6 @@ area-search-more-on =
     [one] satu filter lagi aktif
    *[other] { $count } filter lagi aktif
     }
-
-# Applied local textures and materials (#1375).
 local-appearance-warning =
     { $count ->
         [one] Tekstur / material lokal: { $count } objek
@@ -17018,7 +17081,6 @@ local-appearance-library = Buka pratinjau lokal
 local-appearance-remove = Hapus semua tekstur / material lokal…
 local-appearance-confirm-title = Hapus tekstur dan material lokal?
 local-appearance-confirm-body = Pulihkan penampilan server untuk objek yang diingat dalam akun dan grid ini (total: { $count }), termasuk objek yang saat ini tidak ada. Penerapan ini tidak akan lagi dipulihkan setelah terhubung kembali. Berkas lokal, pustaka pralihat dan pralihat mesh Anda tetap tersimpan.
-
 import-choose-folder = Tambahkan folder…
 import-folders-arrange = Struktur
 import-folders-mirror = Cerminkan folder sumber
@@ -17035,19 +17097,15 @@ import-folders-animations = Animasi
 import-folders-materials = Material
 import-folders-meshes = Mesh
 import-folders-other = Lain
-
-# Unified import window
 import-window-title = Impor
 import-queue-empty = Tidak ada berkas yang terlihat di antrean.
 import-queue-clear = Kosongkan antrean
 import-folders-auto-create = Folder tujuan yang hilang akan dibuat setelah Anda mengonfirmasi unggahan.
-
 import-include-source-folder = Termasuk folder sumber
 import-create-folder = Buat folder
 import-create-folder-help = Letakkan berkas yang ditambahkan langsung ke folder baru di bawah tujuan yang dipilih. Folder ini dibuat setelah mengkonfirmasi impor.
 import-folder-name = Nama Folder
 import-source-folder-name-help = Nama folder inventaris untuk { $source }. Folder di komputer Anda tidak berubah.
-
 vr-view = Tampilan VR
 vr-unavailable = VR tidak tersedia. Periksa apakah runtime OpenXR dan headset terhubung.
 vr-restart-title = Headset terhubung
@@ -17059,7 +17117,6 @@ vr-restart-confirm = Mulai ulang di VR
 ui-options-camera-vr = VR
 ui-options-camera-vr-at-start = Siapkan VR saat mulai
 ui-options-camera-vr-at-start-help = Tombol VR langsung mengaktifkan mode VR. Jika nonaktif, Aurora tidak memuat perangkat lunak VR saat mulai, dan tombol VR menawarkan untuk memulai ulang. Berlaku saat Aurora berikutnya dibuka.
-
 app-vr-leave = Tekan { $key } untuk kembali ke mode desktop
 god-mode-entering = Memasuki mode dewa, level { $level }
 god-mode-leaving = Meninggalkan mode dewa, level { $level }
@@ -17092,7 +17149,6 @@ admin-unfreeze-question = Batalkan pembekuan { $name } dengan pesan apa?
 admin-kick-message = Administrator telah mengeluarkan Anda.
 admin-freeze-message = Anda telah dibekukan. Anda tidak dapat bergerak atau berbicara. Seorang administrator akan menghubungi Anda melalui pesan instan (IM).
 admin-unfreeze-message = Anda tidak lagi dibekukan.
-
 ui-weather-aurora = Aurora Weather
 ui-bars-aurora-weather = Aurora Weather…
 ui-weather-precipitation = Presipitasi
@@ -17349,6 +17405,21 @@ weather-preset-autumn = Musim gugur
 ui-weather-northern-lights-faint = Cahaya redup
 ui-weather-northern-lights-display = Pertunjukan megah
 ui-weather-northern-lights-night = Hanya terlihat setelah matahari terbenam.
+ui-weather-pillars = Pilar cahaya
+ui-weather-pillars-tip = Pada malam yang membeku dan tenang, kristal es di udara meregangkan setiap lampu menjadi berkas tinggi yang samar. Berfungsi dalam cuaca apa pun, dengan atau tanpa salju. Hanya di viewer ini.
+ui-weather-pillars-brightness = Kecerahan
+ui-weather-pillars-brightness-tip = Seberapa terang pilar di atas lampu.
+ui-weather-pillars-faint = Samar
+ui-weather-pillars-bright = Terang
+ui-weather-pillars-height = Tinggi
+ui-weather-pillars-height-tip = Seberapa tinggi pilar menjulang dalam pandangan Anda.
+ui-weather-pillars-short = Pendek
+ui-weather-pillars-tall = Tinggi
+ui-weather-pillars-variation = Variasi
+ui-weather-pillars-variation-tip = Seberapa berbeda pilar dari satu lampu ke lampu lain: seberapa tinggi pilar menggantung di atasnya, dan seberapa lebar.
+ui-weather-pillars-alike = Seragam
+ui-weather-pillars-varied = Beragam
+ui-weather-pillars-night = Hanya terlihat setelah matahari terbenam, di atas lampu sungguhan di tempat terbuka.
 ui-weather-clean-up = Bersihkan
 ui-weather-snow-fill = Isi dengan salju
 ui-weather-enabled-tip = Cuaca Aurora aktif: hujan atau salju, angin, guntur, dan aurora seperti diatur di bawah. Nonaktif, tidak ada yang digambar; pengaturannya tetap disimpan.
@@ -17356,7 +17427,6 @@ ui-weather-now-off = Cuaca dimatikan
 ui-weather-precipitation-on-tip = Hujan atau salju turun seperti diatur di bawah; jika nonaktif, tidak ada yang turun dan tidak ada guntur.
 ui-weather-wind-on-tip = Angin cuaca meniup hujan dan salju serta terdengar di luar ruangan. Jika nonaktif, udara tenang.
 ui-weather-wind-follow-region = Angin wilayah
-
 ui-options-legacy-lists = Impor daftar dari Legacy Viewer
 ui-options-legacy-lists-help = Menambahkan riwayat teleport, daftar hitam aset, daftar filter media dan set kontak akun ini. Berkas dari Legacy Viewer hanya dibaca, tidak diubah.
 ui-options-legacy-lists-button = Impor dari Legacy Viewer…
@@ -17375,16 +17445,10 @@ ui-options-legacy-lists-nothing = Tidak ada yang baru: akun ini sudah memiliki d
 ui-options-legacy-lists-failed = Tidak dapat membaca: { $files }.
 ui-options-legacy-lists-unsaved = Tidak dapat menyimpan, dibiarkan seperti semula: { $files }.
 ui-options-legacy-lists-other-grid = Pada grid ini, folder dengan nama yang sama bisa saja milik grid lain: periksa apakah itu yang benar.
-
 picker-pipette-hint = Klik sisi objek untuk memilih tekstur atau materialnya dari inventaris Anda.
-
 picker-pipette-no-texture = Tidak ada tekstur yang dapat disalin ditemukan dalam inventaris Anda.
-
 picker-pipette-no-material = Tidak ada material yang bisa disalin di inventaris Anda.
-
 local-texture-preview-hint = Tekstur lokal — pratinjau dari berkas pada komputer ini.
-
-# Main menu and toolbar customization
 toolbar-button-icons = Hanya ikon
 toolbar-button-text = Hanya label
 toolbar-button-icons-text = Ikon dan label
@@ -17525,12 +17589,8 @@ toolbar-category-custom = Perintah kustom
 toolbar-bar-settings = Pengaturan toolbar
 toolbar-menu-group = Menu: { $name }
 toolbar-location-bar = Bilah alamat SLurl
-
-
-# Menu commands can be added to or removed from a toolbar.
 toolbar-add-from-menu = Tambahkan ke toolbar
 toolbar-remove-from-menu = Hapus dari toolbar
-# Build › Edit objects, Create prims and Edit land as toolbar buttons (the menu shows their Ctrl+3/4/5 keys apart)
 toolbar-command-build-focus = Fokus kamera
 toolbar-command-build-grab = Pindahkan objek
 toolbar-command-build-edit = Sunting objek
@@ -17541,8 +17601,6 @@ toolbar-command-build-tool-grab = Bangun - Pindah
 toolbar-command-build-tool-edit = Bangun - Sunting
 toolbar-command-build-tool-create = Bangun - Buat
 toolbar-command-build-tool-land = Bangun - Tanah
-
-# 360° snapshots: a format of the photo window (LLFloater360Capture, app/capture_360.rs)
 capture-360-quality-preview = Pralihat (cepat)
 capture-360-quality-medium = Menengah
 capture-360-quality-high = Tinggi
@@ -17555,7 +17613,6 @@ capture-360-saved = { $name } disimpan
 capture-360-failed = Foto 360° tidak dapat dibuat.
 capture-360-save-failed = Foto 360° tidak dapat disimpan: { $error }
 capture-360-save-dialog = Simpan foto 360°
-
 wearable-favorites-all = Semua Favorit
 wearable-favorites-empty = Seret item yang dapat dikenakan ke sini untuk ditambahkan ke daftar.
 wearable-favorites-no-match = Tidak ada item yang cocok ditemukan.
@@ -17586,7 +17643,6 @@ wearable-favorites-delete-unloaded = Folder "{ $name }" belum selesai dimuat, se
 wearable-favorites-invalid-name =
     Tidak dapat membuat folder Favorite Wearables “{ $name }”.
     Nama folder tidak boleh berisi / atau \.
-# Conversation log (ui/conversation_log.rs)
 conversation-log-filter = Filter orang
 conversation-log-actions = Tindakan pada orang atau grup yang dipilih
 conversation-log-im = IM…
@@ -17613,8 +17669,6 @@ ui-options-chat-logs-clear = Kosongkan log percakapan…
 ui-options-chat-logs-clear-title = Kosongkan log percakapan?
 ui-options-chat-logs-clear-text = Ini akan menghapus log percakapan beserta cadangannya. Riwayat obrolan Anda tetap disimpan. Tindakan ini tidak dapat diurungkan.
 ui-options-chat-logs-clear-confirm = Kosongkan
-
-# Parcel radio state and stream failures
 music-state-error = Tak bisa dimainkan: { $reason }
 music-error-web-page = Halaman web ini tidak menawarkan aliran radio
 music-error-playlist = Tidak dapat memutar daftar putar ini
@@ -17634,7 +17688,6 @@ music-certificate-wrong-name = Sertifikat keamanan radio ini milik server lain
 music-certificate-revoked = Sertifikat keamanan radio ini telah dicabut
 music-certificate-other = Sertifikat keamanan radio ini tidak valid
 music-certificate-warning = { $reason }. Radionya berbunyi, tapi koneksinya tidak aman.
-# Object linking: LLSelectMgr::linkObjects
 build-link-error-title = Tidak dapat menghubungkan objek
 build-link-downloading = Informasi objek masih sedang diunduh. Silakan tunggu dan coba hubungkan lagi.
 build-link-too-many = Tidak dapat menautkan { $count } prim. Maksimum adalah { $max }.
@@ -17644,8 +17697,6 @@ build-link-owners = Objek harus memiliki pemilik yang sama untuk dihubungkan.
 build-link-regions = Objek-objek harus berada di wilayah yang sama untuk dihubungkan.
 build-link-animesh = Pilihan melebihi batas segitiga Animesh.
 build-link-restricted = Sebuah pembatasan mencegah pilihan ini ditautkan.
-
-# Debug Settings window (LLFloaterSettingsDebug)
 debug-settings-search = Cari pengaturan
 debug-settings-changed-only = Tampilkan hanya pengaturan yang diubah
 debug-settings-none-selected = Pilih pengaturan dari daftar.
@@ -17665,16 +17716,12 @@ debug-settings-warning-title = Peringatan
 debug-settings-warning-text = Penggunaan jendela Pengaturan Debug tidak didukung. Mengubah pengaturan debug dapat berdampak buruk pada pengalaman Anda dan dapat mengakibatkan hilangnya data, fungsi atau bahkan akses ke layanan. Harap jangan mengubah nilai apa pun tanpa tahu persis apa yang Anda lakukan.
 debug-settings-warning-ignore = Jangan tunjukkan peringatan ini lagi
 debug-settings-type-color = Warna
-
-# Preferences › Graphics: the trees' detail (RenderTreeLODFactor)
 ui-options-trees = Pohon
 ui-options-trees-hint = Detail pohon Linden dari kejauhan (default 0,5). Pada 0, pohon dan rumput tidak digambar.
 ui-options-smooth-lod = Perhalus peralihan tingkat detail
 ui-options-smooth-lod-hint = Saat tingkat detail objek berubah, kedua tingkat berpadu selama seperempat detik sebelum berganti sepenuhnya. Objek di ambang jarak juga tidak lagi bolak-balik berganti tingkat detail.
 ui-options-object-fade = Munculkan dan hilangkan objek secara bertahap
 ui-options-object-fade-help = Objek yang masuk atau keluar dari jarak pandang, atau baru dimuat di depan Anda, muncul dan hilang secara bertahap. Efek ini tidak berlaku untuk avatar dan perlengkapannya. Hasilnya paling halus dengan TAA atau FSR. Berbeda dari Firestorm
-
-# Preferences › Build (the Legacy Viewer's Build preferences)
 ui-options-build-new-objects = Objek Baru
 ui-options-build-new-objects-note = Prim yang dibuat dengan alat Buat memakai pengaturan ini saat muncul.
 ui-options-build-size-hint = Lebar, kedalaman dan tinggi dalam meter (0.01 sampai 10).
@@ -17714,21 +17761,13 @@ ui-options-build-show-beams = Tampilkan sinar seleksi
 ui-options-build-show-beams-hint = Tampilkan sinar pilihan Anda dan avatar lain saat mengedit, memegang, atau memberikan. Ini hanya mengatur tampilan; gunakan Privasi › Sembunyikan sinar penyuntingan untuk menghentikan sinar penyuntingan Anda secara lokal dan melalui jaringan.
 ui-options-build-beam-color = Warna sinar
 ui-options-build-beam-color-hint = Warna sinar Anda, seperti yang orang lain lihat juga.
-
-
-
-# Preferences › Protections: large surface protection (RenderVolumeSAProtection)
 large-surface-title = Permukaan besar
 large-surface-enable = Sembunyikan objek dengan permukaan besar
 large-surface-enable-hint = Melindungi kartu grafis Anda dari objek yang dibuat untuk membebaninya: melewati total di bawah, prim dan sculpt dengan permukaan terbesar tidak digambar. Mungkin menyembunyikan beberapa objek yang sah.
 large-surface-frame-max = Total permukaan yang digambar
 large-surface-frame-max-hint = Luas permukaan objek besar yang digambar sebelum yang terbesar disembunyikan (5.000 secara default).
-
-# Preferences › Graphics: RenderAttachedParticles
 ui-options-attached-particles = Partikel dari objek yang dikenakan
 ui-options-attached-particles-hint = Gambar partikel dari apa yang dikenakan avatar: kilauan, asap, api.
-
-# Preferences › Graphics: progressive draw distance (FSRenderFarClipStepping)
 ui-options-draw-distance-stepping = Jarak gambar progresif
 ui-options-draw-distance-stepping-hint = Setelah login dan setelah teleport ke wilayah lain, jarak pandang dimulai dari 32 m lalu berlipat ganda hingga kembali ke nilai Anda, sehingga yang dekat dimuat lebih dulu.
 ui-options-lod-repair = Perbaiki tingkat detail yang buruk
@@ -17762,17 +17801,11 @@ ui-options-lod-worn-distance = Jarak tampilan dekat avatar
 ui-options-lod-worn-distance-hint = Jika lebih dekat daripada jarak ini, mesh yang dikenakan avatar ditampilkan sesuai unggahannya. Nilai bawaan 2,5 m. Memperbesar tampilan dihitung sebagai mendekat.
 lod-repair-bar-worn-original = Avatar sesuai unggahan pada jarak kurang dari
 lod-repair-bar-worn-original-hint = Jika nonaktif, perlengkapan avatar digambar dengan versi yang lebih ringan pada semua jarak.
-
-# Panorama viewer (ui/panorama.rs)
 panorama-reset = Reset tampilan
 panorama-enlarge = Besarkan
 panorama-leave-full = Tinggalkan tampilan yang diperbesar
 panorama-help = Seret untuk melihat sekeliling, putar roda untuk zoom, klik dua kali untuk mereset. Klik panorama, lalu gunakan tombol panah untuk melihat dan + / - untuk zoom.
-
-# Texture preview: look into a 2:1 texture as a panorama
 resource-preview-360 = 360°
-
-# Photo window: the 360° format
 photo-format-360 = 360°
 photo-not-in-360 = Tidak disertakan dalam foto 360°.
 photo-360-inventory-size = Foto 360°: { $width } × { $height } (tekstur terbesar)
@@ -17780,14 +17813,10 @@ photo-360-output = Foto 360°: { $width } × { $height }
 photo-360-format = JPEG · 360°
 photo-360-placeholder = Tekan tombol rana: foto 360° muncul di sini.
 photo-looks-not-in-360 = Tidak digambar pada foto 360°: hanya filter warna yang diterapkan.
-# macOS Window menu (mac_window_menu.rs)
 app-mac-window-menu = Jendela
 app-mac-minimize = Minimalkan
 app-mac-enter-full-screen = Masuk Layar Penuh
-
 ui-options-camera-vr-view-first-person = Orang Pertama
-
-
 vr-preferences-title = VR
 vr-preferences-about = Gerakan headset, kenyamanan dan rendering.
 vr-mode-flycam = Flycam
@@ -17802,19 +17831,12 @@ vr-resolution = Resolusi VR per mata
 vr-resolution-help = Pemilihan otomatis menampilkan dimensi headset yang direkomendasikan, dibatasi pada 1600 per sisi dan batas runtime/perangkat. Mulai ulang viewer untuk menerapkan perubahan.
 vr-resolution-unavailable = Headset tidak tersedia
 vr-custom = Kustom
-
 joystick-linux-layout = Tata letak tombol Linux
-
 joystick-linux-layout-help = Pilih tata letak driver masukan jika X dan Y saling bertukar. Gaya kontroler mengatur label.
-
 joystick-layout-positional = Posisional
-
 joystick-layout-auto = Otomatis
 joystick-layout-xinput = XInput
-
 bug-copy-version = Salin versi viewer
-
-
 toolbar-notecard-save = Simpan ke notecard…
 toolbar-notecard-load = Muat dari notecard…
 toolbar-notecard-name = Antarmuka Aurora
@@ -17824,14 +17846,11 @@ toolbar-notecard-invalid = Notecard ini tidak berisi tata letak antarmuka yang k
 toolbar-notecard-unavailable = Notecard ini tidak lagi tersedia atau tidak dapat disalin.
 toolbar-notecard-demo-valid = Antarmuka fotografer
 toolbar-notecard-demo-invalid = Notecard Lain
-
 toolbar-notecard-too-large = Konfigurasi antarmuka ini terlalu besar untuk sebuah notecard.
-
 toolbar-saved-interfaces = Tata letak antarmuka
 toolbar-saved-interfaces-empty = Belum ada tata letak antarmuka.
 toolbar-notecard-destination = Folder: { $path }
 toolbar-notecard-folder-error = Folder antarmuka tidak dapat dimuat atau dibuat. Silakan coba lagi.
-
 toolbar-current-preset = Antarmuka yang dipilih: { $name }
 toolbar-preset-custom = Antarmuka kustom
 toolbar-preset-unsaved = Perubahan yang belum disimpan
@@ -17848,7 +17867,6 @@ toolbar-preset-save-name = Nama antarmuka
 toolbar-preset-save-new = Antarmuka pribadi baru
 toolbar-preset-save-replace = Ganti antarmuka pribadi ini
 toolbar-preset-save-unavailable = Antarmuka ini tidak dapat disimpan di sini. Pilih nama lain atau antarmuka pribadi yang tersedia dan dapat disunting.
-
 toolbar-saved-missing = Tata letak antarmuka ini sudah tidak ada dalam daftar.
 toolbar-saved-not-written = Tata letak antarmuka Anda tidak dapat disimpan di komputer ini. Aurora terus mencoba sampai Anda menutupnya.
 toolbar-saved-delete-confirm = Hapus tata letak antarmuka “{ $name }”? Tata letak akan dihapus untuk semua akun di komputer ini. Kartu catatan di inventaris Anda tetap utuh.
@@ -17865,7 +17883,6 @@ toolbar-export-notecard-select = Pilih tata letak antarmuka untuk diekspor. Pras
 toolbar-exported = Antarmuka “{ $name }” diekspor ke kartu catatan dalam { $folder }.
 toolbar-export-failed = Antarmuka tidak dapat diekspor ke kartu catatan.
 toolbar-export-unavailable = “{ $name }” tidak dapat diekspor karena kartu catatan dengan nama tersebut di { $folder } tidak dapat diganti. Ubah nama antarmuka atau kartu catatan itu.
-## Teleport failures (world/teleport_failure.rs; teleport_strings.xml "errors")
 teleport-failed-title = Teleport gagal.
 teleport-error-invalid-tport = Upaya teleport dibatasi pada 6 per menit. Jika Anda mengalami masalah, tunggu satu menit dan coba teleport lagi. Jika masalah terus terjadi, logout lalu login kembali.
 teleport-error-invalid-region-handoff = Masalah terjadi saat memproses perlintasan wilayah Anda. Anda mungkin perlu login kembali sebelum dapat melintasi wilayah. Jika pesan ini terus muncul, silakan hubungi dukungan.
@@ -17888,8 +17905,6 @@ teleport-hint-hypergrid-home-refused = Grid asal Anda tidak mengizinkan Anda kem
 teleport-hint-hypergrid-unreachable = Grid lain tidak dapat dicapai. Mungkin tidak terhubung, atau tautan mungkin mengarah ke alamat lama.
 teleport-hint-hypergrid-visitors-refused = Grid itu hanya mengizinkan penduduk dari beberapa grid.
 teleport-hint-hypergrid-destination-gone = Wilayah tujuan tidak lagi ada atau telah dipindahkan. Landmark dan tautan ke grid lain dapat menjadi usang.
-
-# Preferences › Network › Proxy, and its login messages (aurora-proxy)
 proxy-socks-invalid-host = Alamat atau port proksi SOCKS 5 tidak valid. Periksa Preferensi › Jaringan dan cache › Proxy.
 proxy-socks-host-connect-failed = Tak dapat terhubung ke server proksi SOCKS 5.
 proxy-socks-connect-error = Tidak dapat membuka saluran TCP melalui proksi SOCKS 5.
@@ -17942,13 +17957,21 @@ ui-options-proxy-direct-voice-confirm-text = Obrolan suara terhubung langsung da
 ui-options-proxy-direct-voice-confirm = Gunakan obrolan suara secara langsung
 media-off-proxy = Media dimatikan karena akan terhubung tanpa melalui proksi. Aktifkan di Preferensi › Jaringan dan cache › Proxy › Media tanpa proksi.
 media-off-proxy-invalid = Media dimatikan: pengaturan proksi tidak dapat digunakan. Periksa Preferensi › Jaringan dan cache › Proxy.
+media-video-no-protection = Halaman web dan video dimatikan karena sistem ini tidak memungkinkan peramban bawaan melindungi berkas Anda darinya.
+media-video-administrator = Halaman web dan video dimatikan selama Aurora berjalan sebagai administrator, karena halaman berbahaya dapat mengambil alih seluruh komputer.
+media-video-other-plugins = Halaman web dan video dimatikan karena folder plugin yang dipilih di preferensi tidak memiliki peramban yang melindungi berkas Anda darinya.
+media-video-not-started = Halaman web atau video ini tidak tampil karena peramban bawaan tidak dapat dimulai.
+media-page-memory = Halaman ini memakai terlalu banyak memori dan telah dihentikan.
+media-page-memory-in-world = Halaman ini memakai terlalu banyak memori dan telah dihentikan: { $page }
+media-page-guide = Cara mengaktifkannya
+media-page-open-outside = Buka di peramban Anda sendiri
+media-video-old-plugins = Halaman web dan video dimatikan karena paket plugin media yang terpasang terlalu lama untuk melindungi berkas Anda darinya.
 ui-options-proxy-direct-media = Putar media tanpa proksi
-ui-options-proxy-direct-media-help = Halaman web pada objek dan profil tidak dapat memakai proksi SOCKS 5, dan video tidak pernah melewati proksi. Karena itu, media tersebut dinonaktifkan saat proksi aktif. Aktifkan opsi ini agar media memakai koneksi langsung. Jika proksi HTTP untuk halaman web diaktifkan, halaman web tetap dibuka melaluinya.
+ui-options-proxy-direct-browser-media-help = Halaman web, video, dan suara pada objek dan profil tidak dapat melewati proxy SOCKS 5, sehingga dimatikan selama proxy aktif. Aktifkan opsi ini untuk tetap memutarnya, secara langsung. Dengan proxy HTTP untuk halaman web, semuanya tetap aktif melalui proxy tersebut.
 ui-options-proxy-direct-media-warning = Media terhubung langsung tanpa melalui proksi. Pemilik petak tanah atau objek dapat melihat alamat IP asli Anda.
 ui-options-proxy-direct-media-confirm-title = Putar media tanpa proksi?
-ui-options-proxy-direct-media-confirm-text = Video dan halaman web yang tidak tercakup oleh proksi HTTP terhubung langsung dari komputer ini. Orang yang memilih media untuk petak tanah atau objek dapat melihat alamat IP asli Anda. Lalu lintas lainnya tetap menggunakan proksi. Perubahan berlaku setelah Anda memulai ulang Aurora Viewer.
+ui-options-proxy-direct-browser-media-confirm-text = Halaman web, video, dan suara di luar proxy HTTP terhubung langsung dari komputer ini. Siapa pun yang memilih media untuk suatu parcel atau objek dapat melihat alamat IP asli Anda. Semua yang lain tetap melewati proxy. Mulai ulang viewer untuk memutar media tanpa proxy.
 ui-options-proxy-direct-media-confirm = Putar media secara langsung
-
 game-control-title = Kendali Permainan
 game-control-about = Petakan masukan kontroler gim ke aksi di setiap mode, dan kirimkan ke skrip di wilayah.
 game-control-tab-actions = Pemetaan Aksi
@@ -18094,16 +18117,13 @@ game-control-action-truck-right = Truck →
 game-control-action-boom-up = Boom ↑
 game-control-action-boom-down = Boom ↓
 game-control-action-escape = Esc
-
 picker-local-newest = Terbaru lebih dulu
 picker-local-name = Nama A-Z
-
 phototools-environment-settings = Pengaturan lingkungan
 phototools-quick-environments = Pilihan cepat lingkungan
 phototools-environment-presets = Prasetel lingkungan
 phototools-general-render = Pengaturan perenderan umum
 phototools-render-options = Opsi perenderan
-
 ui-bars-clouds-paused = Gerakan awan dijeda
 ui-bars-clouds-paused-tip = Awan tetap diam selama sesi ini. Klik untuk membiarkan awan bergerak lagi.
 phototools-tab-dof-glow = Kedalaman bidang dan pendar
@@ -18120,8 +18140,6 @@ phototools-director-lens = Lensa Director menggantikan pengaturan di bawah selam
 phototools-view-angle-viewfinder = Viewfinder mengendalikan sudut pandang: sudut pandang Anda kembali saat viewfinder ditutup.
 ui-options-dof-show-focus-point = Tampilkan titik fokus
 ui-options-dof-show-focus-point-help = Sebuah crosshair kecil pada titik fokus lensa: kuning ketika bebas, merah ketika terkunci.
-
-# AO window, one page per group (2026-11-27)
 ao-status-off = AO dimatikan
 ao-turn-on = Hidupkan AO
 ao-turn-off = Matikan AO
@@ -18293,8 +18311,6 @@ toolbar-item-source = Item inventaris: { $name }
 toolbar-item-place = Dicari berdasarkan nama dalam inventaris akun ini, di { $folder }
 toolbar-item-missing = Akun ini tidak memiliki “{ $name }” di { $folder }.
 toolbar-item-loading = Folder inventarisnya belum dimuat.
-
-# Vehicle instruments (wolf menu › Vehicles)
 vehicle-menu = Kendaraan
 vehicle-mode-boating = Berperahu
 vehicle-mode-flying = Terbang
@@ -18827,3 +18843,181 @@ import-li-reason-near = Ditentukan unduhan: terutama tingkat { $level }, terliha
 import-li-reason-download = Ditentukan unduhan: data yang dialirkan viewer untuk menampilkannya.
 import-li-reason-physics = Ditentukan fisika: bentuk tabrakannya berat untuk disimulasikan.
 import-li-levels-head = Asal bobot unduhan
+command-search-title = Cari Cepat
+command-search-former-name = Pencarian Perintah
+command-search-enable = Aktifkan Cari Cepat
+command-search-enable-hint = Pintasannya membuka Cari Cepat. Tombol Cari Cepat yang diletakkan di bilah alat tetap membukanya saat opsi ini dimatikan.
+command-search-menus = Tampilkan menu saat belum ada yang diketik
+ui-options-opacity-command-search-override = Timpa opasitas Cari Cepat
+ui-options-opacity-command-search-override-hint = Jika mati, Cari Cepat mengikuti penggeser Menu. Jika aktif, penggeser di bawah mengatur opasitasnya sendiri.
+menu-keywords-world-property-lines = batas parcel, garis parcel, garis lahan, garis tanah, batas properti, batas lahan
+menu-keywords-world-land-owners = warna pemilik lahan, hamparan lahan yang dimiliki, siapa pemilik lahan ini
+menu-keywords-ui-bars-ban-lines = banlines, garis larangan, garis akses, tembok ban, garis merah, dilarang masuk
+menu-keywords-beacons-title = sorot objek berskrip, tampilkan skrip, objek fisik, sumber suara, sumber partikel, beacon
+menu-keywords-common-show-transparency = sorot transparan, prim tak terlihat, alpha, lihat yang tak terlihat
+menu-keywords-world-hide-particles = matikan partikel, nonaktifkan partikel, tanpa partikel
+menu-keywords-common-about-land = info parcel, pengaturan parcel, pengaturan lahan, media parcel, musik parcel, info lahan
+menu-keywords-region-title = info wilayah, alat estate, info sim, simulator, pengaturan wilayah
+menu-keywords-owned-land-title = lahan milik saya, parcel saya, parcel yang dimiliki
+menu-keywords-world-set-home-here = lokasi rumah, atur rumah
+menu-keywords-common-go-home = pulang, tp rumah, teleport ke rumah
+menu-keywords-common-teleport-history = riwayat tp, tempat terbaru, tempat yang dikunjungi
+menu-keywords-landmark-create-here = landmark tempat ini, simpan lokasi, penanda
+menu-keywords-common-places = landmark, favorit
+menu-keywords-common-mini-map = peta mini, peta radar, peta kecil
+menu-keywords-common-world-map = peta besar, peta grid
+menu-keywords-search-title = cari, pencarian orang, pencarian tempat, acara, iklan baris, pencarian grup
+menu-keywords-toolbar-command-area-search = cari objek, pindai objek, objek terdekat, pencarian objek, pindai
+menu-keywords-ui-bars-appearance = pakaian, busana, baju, kenakan, shape, kulit, sunting penampilan
+menu-keywords-ui-bars-pose-stand = t-pose, manekin, pose untuk menyunting
+menu-keywords-avatar-health-menu = avatar macet, avatar bengkok, avatar rusak, perbaiki avatar, awan, ruth, avatar abu-abu
+menu-keywords-ui-context-rebake = rebake, bake tekstur, avatar buram, avatar abu-abu, awan
+menu-keywords-ui-context-reset-skeleton = avatar cacat bentuk, anggota badan bengkok, avatar melar
+menu-keywords-ui-bars-sit-on-ground = duduk di tanah, duduk
+menu-keywords-movelock-title = kunci posisi, bekukan avatar, jangkar, tetap di tempat
+menu-keywords-ao = animation overrider, animasi berjalan, animasi berdiri
+menu-keywords-avatar-render-title = jelly dolls, jellydoll, derender avatar, impostor, imposter, kompleksitas
+menu-keywords-toolbar-command-friends-only = hanya teman, sembunyikan orang asing, sembunyikan avatar lain
+menu-keywords-blacklist-title = derender, daftar derender, aset yang diblokir
+menu-keywords-common-environment = windlight, eep, pengaturan langit, waktu, siang hari
+menu-keywords-common-personal-lighting = editor windlight, posisi matahari, pencahayaan lokal, sunting langit
+menu-keywords-ui-bars-environment-picker = preset windlight, preset langit, preset lingkungan
+menu-keywords-ui-bars-use-shared-environments = windlight wilayah, lingkungan parcel, langit wilayah
+menu-keywords-ui-bars-aurora-weather = hujan, salju, badai, awan, kabut
+menu-keywords-photo-title = snapshot, tangkapan layar, foto
+menu-keywords-snapshot_to_disk = simpan tangkapan layar, tangkapan layar ke komputer, simpan foto
+menu-keywords-toolbar-command-phototools = alat fotografi, kedalaman bidang, dof
+menu-keywords-controls-camera-title = zoom, orbit, geser, posisi kamera
+menu-keywords-common-mouselook-m = orang pertama, sudut pandang pertama, tampilan fps
+menu-keywords-ui-bars-reset-camera-esc = kamera macet, pusatkan kamera, kamera di belakang avatar
+menu-keywords-ui-bars-preferences = pengaturan, opsi, konfigurasi, preferensi
+menu-keywords-perf = lag, fps, frame rate, framerate, lambat, tingkatkan performa, kompleksitas
+menu-keywords-graphics = pengaturan grafis, kualitas, jarak pandang, bayangan, pengaturan video
+menu-keywords-ui-bars-show-huds = sembunyikan hud, visibilitas hud
+menu-keywords-ui-bars-immersive-hide-tags = tag nama, sembunyikan nama
+menu-keywords-ui-options-hover-tips = tooltip, teks melayang, hovertips
+menu-keywords-ui-bars-stream-title = sedang diputar, judul lagu, musik, radio
+menu-keywords-common-conversations = pesan instan, im, obrolan pribadi
+menu-keywords-defaultchatbar = obrolan lokal, obrolan sekitar, kotak obrolan
+menu-keywords-ui-bars-conversation-log = riwayat obrolan, transkrip, log obrolan, log im
+menu-keywords-common-contacts = daftar teman, orang
+menu-keywords-ui-bars-online-status = sibuk, pergi, jangan ganggu, dnd, tampil offline, afk
+menu-keywords-voice = obrolan suara, mikrofon, mik, pengeras suara
+menu-keywords-common-inventory = item, barang saya
+menu-keywords-ui-bars-script-library = lsl, pembuatan skrip, contoh skrip
+menu-keywords-report-abuse-title = griefer, griefing, laporan penyalahgunaan
+menu-keywords-bug-title = laporan bug, crash, masalah
+menu-keywords-ui-bars-log-out = keluar, log off, logoff
+menu-keywords-ui-bars-quit-aurora-viewer = keluar, tutup viewer
+menu-keywords-toolbar-command-resync-animations = sinkron tarian, sinkronkan tarian, desync, animasi tidak sinkron
+menu-keywords-ui-bars-release-keys = lepaskan kontrol, kontrol macet, ambil kontrol, tombol macet
+menu-keywords-render-types-menu = sembunyikan avatar, sembunyikan medan, jenis render
+prefs-keywords-common-draw-distance = jarak pandang, jarak render, sejauh mana saya melihat, lihat lebih jauh, jangkauan visibilitas
+prefs-keywords-ui-options-maximum-avatar-complexity = jelly dolls, jellydoll, arc, biaya render avatar, batas kompleksitas, avatar abu-abu
+prefs-keywords-ui-options-fully-rendered-avatars = avatar maksimum, impostor avatar, imposter, berapa banyak avatar
+prefs-keywords-ui-options-level-of-detail-lod = faktor lod, detail objek, detail mesh, mesh rusak, mesh runtuh
+prefs-keywords-ui-options-preset-level = kualitas grafis, preset kualitas, ultra, penggeser kualitas
+prefs-keywords-ui-options-shadow-quality = bayangan matahari, resolusi bayangan
+prefs-keywords-ui-options-texture-memory = vram, memori video, tekstur buram, tekstur tidak dimuat
+prefs-keywords-ui-options-auto-texture-memory = vram, memori video
+prefs-keywords-ui-options-maximum-texture-resolution = kualitas tekstur, tekstur 2k, tekstur tajam
+prefs-keywords-ui-options-anti-aliasing = tepi bergerigi, gerigi, tepi halus, fxaa, smaa, taa, msaa
+prefs-keywords-ui-options-vertical-synchronization = vsync, layar robek, tearing
+prefs-keywords-ui-options-borderless-fullscreen = layar penuh, tanpa bingkai, berjendela
+prefs-keywords-extra-limit-frame-rate = batas fps, pembatas frame, fps maksimum, batas framerate
+prefs-keywords-ui-options-frame-limit = batas fps, fps maksimum
+prefs-keywords-ui-options-frame-limit-unfocused = fps latar belakang, fps di latar belakang, hemat daya
+prefs-keywords-ui-options-render-scale = skala resolusi, resolusi render, supersampling
+prefs-keywords-common-particles = jumlah partikel, partikel maksimum
+prefs-keywords-ui-options-water-reflections = kualitas air, air cermin
+prefs-keywords-ui-options-screen-space-reflections-ssr = lantai mengilap, pantulan mengilap
+prefs-keywords-common-reflection-probes = peta lingkungan, permukaan mengilap
+prefs-keywords-ui-options-ao-method = ambient occlusion, ssao
+prefs-keywords-common-time-of-day = posisi matahari, waktu tetap, selalu tengah hari
+prefs-keywords-ui-options-camera-viewing-angle = bidang pandang, fov, tingkat zoom
+prefs-keywords-ui-options-camera-walk-through-objects = tabrakan kamera, kamera tembus dinding, kamera terpotong
+prefs-keywords-ui-options-camera-unrestricted-camera = batas kamera, batas zoom, jarak zoom maksimum, kamera tanpa batas
+prefs-keywords-ui-options-camera-no-mouse-wheel-zoom = zoom roda gulir, roda mouse
+prefs-keywords-ui-options-camera-enable-first-person-view = orang pertama, sudut pandang pertama
+prefs-keywords-ui-options-camera-return-when-moving = kamera kembali sendiri, kamera direset saat berjalan
+prefs-keywords-ui-options-crosshair-show = reticle, bidik, kursor mouselook
+prefs-keywords-ui-options-camera-smoothing = jeda kamera, kamera halus
+prefs-keywords-ui-options-camera-preset = tampilan kamera, tampilan belakang, tampilan depan, di atas bahu
+prefs-keywords-ui-options-show-own-tag = nama saya, sembunyikan nama saya, tag nama sendiri, tag nama
+prefs-keywords-ui-options-show-other-tags = nama di atas kepala, tag nama, sembunyikan nama
+prefs-keywords-ui-options-display-names = nama pengguna, nama lama
+prefs-keywords-ui-options-play-typing-anim = tangan mengetik, gesture mengetik
+prefs-keywords-ui-options-name-distance = jangkauan tag nama, seberapa jauh nama terlihat
+prefs-keywords-ui-options-show-look-at-targets = lookat, crosshair arah pandang, ke mana orang melihat
+prefs-keywords-voice-lip-sync = lipsync, gerakan mulut, animasi berbicara
+prefs-keywords-ui-options-aurora-ground-sit = tinggi duduk, melayang saat duduk
+prefs-keywords-ui-options-show-time = stempel waktu, cap waktu, waktu pesan
+prefs-keywords-ui-options-away-after = otomatis pergi, timer afk, waktu menganggur, timer pergi
+prefs-keywords-ui-options-reply-when-away = respons otomatis, balasan otomatis, pesan saat pergi
+prefs-keywords-ui-options-chat-bubbles = balon ucapan, obrolan di atas kepala, obrolan gelembung
+prefs-keywords-ui-options-send-typing = indikator mengetik, status mengetik
+prefs-keywords-ui-options-chat-logs-im = log obrolan, log im, transkrip, riwayat im
+prefs-keywords-ui-options-chat-logs-nearby = log obrolan lokal, simpan obrolan lokal, transkrip
+prefs-keywords-ui-options-spelling-on = periksa ejaan, pemeriksa ejaan, kesalahan ejaan, kamus
+prefs-keywords-ui-options-chat-usernames = nama lama, nama pengguna di obrolan
+prefs-keywords-ui-options-toast-friends-online = notifikasi teman online, pemberitahuan login, teman yang login
+prefs-keywords-ui-options-mark-unnamed-objects = spoofing, nama palsu
+prefs-keywords-ui-options-script-errors-in-chat = jendela kesalahan skrip, kanal debug
+prefs-keywords-ui-options-auto-replace-on = koreksi otomatis, autocorrect, penggantian teks
+prefs-keywords-ui-options-push-to-talk-key = ptt, tombol suara, tombol bicara
+prefs-keywords-ui-options-enable-voice = obrolan suara, matikan suara, nonaktifkan suara
+prefs-keywords-ui-options-microphone = mik, perangkat masukan, headset
+prefs-keywords-ui-options-audio-output = pengeras suara, headphone, perangkat keluaran
+prefs-keywords-voice-noise-suppression = derau latar, peredam bising, pengurangan derau
+prefs-keywords-voice-echo-cancellation = gema, umpan balik
+prefs-keywords-ui-options-auto-music = musik parcel, putar musik otomatis, putar otomatis stream
+prefs-keywords-ui-options-collision-sounds = suara tabrakan, bunyi benturan
+prefs-keywords-ui-options-gesture-sounds = bunyi gesture, gesture keras
+prefs-keywords-ui-options-mute-when-minimized = bisukan saat tersembunyi, suara saat diminimalkan
+prefs-keywords-ui-options-interface-sounds = suara antarmuka, suara klik, suara tombol
+prefs-keywords-ui-options-enable-media = media pada prim, moap, web pada prim, youtube
+prefs-keywords-ui-options-auto-media = putar otomatis media, putar media secara otomatis
+prefs-keywords-ui-options-prim-media = media pada prim, moap
+prefs-keywords-ui-options-media-filter = daftar putih media, blokir url media, ip media
+prefs-keywords-ui-options-maximum-bandwidth = kecepatan koneksi, kecepatan internet, kehilangan paket, kbps
+prefs-keywords-ui-options-maximum-size = ukuran cache
+prefs-keywords-ui-options-clear-cache = hapus cache, reset cache, tekstur tidak dimuat, tekstur abu-abu
+prefs-keywords-ui-options-cache-folder = lokasi cache, jalur cache
+prefs-keywords-ui-options-browser-behavior = peramban web, peramban eksternal, peramban internal, buka tautan
+prefs-keywords-ui-options-private-look-at = lookat, sembunyikan arah pandang saya, crosshair arah pandang
+prefs-keywords-ui-options-calls-friends-only = blokir panggilan, hanya teman yang bisa im, im orang asing
+prefs-keywords-ui-options-private-edit-beam = sinar pemilihan, sinar sunting, sembunyikan sinar
+prefs-keywords-photo-quiet-snapshots = suara rana, suara kamera, suara snapshot, foto senyap
+prefs-keywords-ui-options-crash-reports-send = log crash, laporan bug
+prefs-keywords-anti-spam-enable = spam, antispam, banjir pesan, griefer
+prefs-keywords-large-surface-enable = mega prim, objek besar, prim raksasa
+prefs-keywords-rlva-enable = rlv, restrained love, restrained life
+prefs-keywords-ui-options-window-scale = ukuran antarmuka, skala antarmuka, ukuran ui, jendela lebih besar, jendela lebih kecil, perbesar antarmuka
+prefs-keywords-ui-options-bar-scale = ukuran bilah alat, ukuran tombol
+prefs-keywords-ui-options-clock-format = jam 24 jam, jam 12 jam, am pm
+prefs-keywords-ui-options-show-balance = uang, linden dollar, saldo l$
+prefs-keywords-ui-options-hover-tips-show = tooltip, hovertips, teks melayang
+prefs-keywords-ui-options-snap-windows = penempelan jendela, jendela magnetis
+prefs-keywords-ui-options-text-size = ukuran font, teks lebih besar, teks kecil, font lebih besar, skala teks
+prefs-keywords-ui-options-bundled-fonts = jenis huruf, keluarga font
+prefs-keywords-ui-options-accent-color = tema, warna antarmuka, tema warna
+prefs-keywords-ui-options-opacity-active = transparansi jendela, jendela tembus pandang, opasitas jendela
+prefs-keywords-ui-options-high-contrast = penglihatan lemah, lebih mudah dibaca
+prefs-keywords-ui-options-color-vision = buta warna, deuteranopia, protanopia, tritanopia
+prefs-keywords-ui-options-reduce-motion = mabuk gerak, kurangi animasi, kurangi gerakan
+prefs-keywords-ui-options-pointer-size = ukuran penunjuk mouse, kursor besar
+prefs-keywords-ui-options-letter-keys-move = wasd
+prefs-keywords-ui-options-double-click-ground = klik ganda teleport, klik ganda berjalan, klik untuk berjalan
+prefs-keywords-ui-options-mmo-mouse-buttons = kontrol mmo, kemudikan dengan mouse
+prefs-keywords-ui-options-automatic-fly = tahan lompat untuk terbang, terbang dengan melompat
+prefs-keywords-ui-options-quickjump = pre-jump, prejump, jeda lompat
+prefs-keywords-ui-options-block-click-sit = cegah duduk, duduk tidak sengaja
+prefs-keywords-ui-options-invert-vertical-axis = balik mouse, sumbu y terbalik
+prefs-keywords-ui-options-sensitivity = sensitivitas mouse, kecepatan mouse
+prefs-keywords-ui-options-crouch-toggle = alihkan jongkok, tahan jongkok
+prefs-keywords-joystick-enabled = gamepad, pengontrol, space mouse, mouse 3d
+prefs-keywords-language-choice = bahasa antarmuka, terjemahkan antarmuka, bahasa ui
+prefs-keywords-update-interval = pembaruan otomatis, periksa pembaruan
+prefs-keywords-ui-options-backup-save = ekspor pengaturan, simpan pengaturan
+prefs-keywords-received-auto-accept = terima otomatis, terima inventaris secara otomatis
+prefs-keywords-ui-options-confirm-delete-items = konfirmasi hapus, tanya sebelum menghapus
