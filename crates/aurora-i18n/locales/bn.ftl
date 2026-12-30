@@ -1545,6 +1545,11 @@ inventory-history-move =
         [one] ১টি বস্তু সরাও
        *[other] { $count } টি বস্তু সরাও
     }
+inventory-history-delete =
+{ $count ->
+    [one] 1টি আইটেম মুছে ফেলা
+   *[other] { $count }টি আইটেম মুছে ফেলা
+    }
 inventory-history-rename = নাম পরিবর্তন
 inventory-history-new-folder = নতুন ফোল্ডার
 inventory-history-copy =
@@ -2170,6 +2175,11 @@ language-file-in-use =
         [one] { $count } টেক্সট
        *[other] { $count } টেক্সট
     })
+language-file-errors =
+{ $count ->
+    [one] { $count }টি এন্ট্রি পড়া যায়নি। সেটি ইংরেজিতে দেখানো হচ্ছে।
+   *[other] { $count }টি এন্ট্রি পড়া যায়নি। সেগুলো ইংরেজিতে দেখানো হচ্ছে।
+    }
 language-file-unnamed = ফাইলের নাম ভাষা কোড নয় (যেমন de.ftl অথবা pt-BR.ftL): বহুবচন ইংরেজি অনুসরণ করে।
 language-file-next = পরের বার চালু হলে: { $name }
 language-file-failed = { $name } ব্যবহার করা হয়নি ({ $reason }): তালিকার ভাষা ব্যবহার করা হবে ।
@@ -3538,6 +3548,11 @@ ui-bars-right-click-drag-orbit-wheel-zoom = ডান- ক্লিক + টে�
 ui-inventory-right-click-item-actions-ctrl-shift-multi-select = ডান-ক্লিক: আইটেমের কাজগুলো। Ctrl / Shift: একাধিক নির্বাচন। Ctrl+C: কপি, Ctrl+X: কাট, Ctrl+V: নির্বাচিত ফোল্ডারে বা আইটেমের ফোল্ডারে পেস্ট করুন।
 inventory-copy-unconfirmed = বিষয়বস্তু অনুলিপি করা সম্পূর্ণরূপে নিশ্চিত করা হয়নি । পুনরায় চেষ্টা করার পূর্বে গন্তব্য ফোল্ডারটি পুনরায় লোড করুন ।
 inventory-progress-updating = হালনাগাদ হচ্ছে: { $completed } / { $total }…
+inventory-progress-copying =
+{ $total ->
+    [one] কপি করা হচ্ছে: { $completed } / { $total }টি আইটেম নিশ্চিত হয়েছে…
+   *[other] কপি করা হচ্ছে: { $completed } / { $total }টি আইটেম নিশ্চিত হয়েছে…
+    }
 inventory-progress-verifying = বিষয়বস্তু পরীক্ষা করা হচ্ছে…
 inventory-progress-elapsed = { $message } · { $seconds } s
 inventory-operation-complete = আপডেট সম্পন্ন হয়েছে
@@ -6024,6 +6039,11 @@ ui-inventory-dialogs-not-given =
         [one] { $number } আইটেমটি দেওয়া সম্ভব হয়নি এবং এটি বাদ দেয়া হবে।
        *[other] { $number } আইটেমগুলি দেওয়া সম্ভব নয় এবং বাদ দেয়া হবে।
     }
+ui-inventory-dialogs-no-copy-will-leave =
+{ $count ->
+    [one] কপি করা যায় না এমন { $number }টি আইটেম আপনার ইনভেন্টরি থেকে চলে যাবে।
+   *[other] কপি করা যায় না এমন { $number }টি আইটেম আপনার ইনভেন্টরি থেকে চলে যাবে।
+    }
 ui-inventory-dialogs-items-will-be-moved-to-trash = আইটেমগুলো ট্র্যাশে সরানো হবে।
 ui-inventory-dialogs-detach-and-delete = বিচ্ছিন্ন করে মুছুন
 ui-inventory-dialogs-detach-and-delete-body = নির্বাচিত কিছু আইটেম আপনার অবতার পরে আছে। সেগুলো খুলে বা বিচ্ছিন্ন করে তারপর ট্র্যাশে সরানো হবে।
@@ -7719,6 +7739,12 @@ outfit-json-confirm = আপনি কি নতুন পোশাক তৈর
 outfit-json-name = আউটফিটের নাম
 outfit-json-references-only = এই ফাইলে ইনভেন্টরির আইটেমের উল্লেখ রয়েছে। এতে রিসোর্সের কপি থাকে না। আইটেমগুলো আপনার ইনভেন্টরিতে থাকতে হবে।
 outfit-json-checking = আপনার ইনভেন্টরিতে পোশাকসজ্জার আইটেম যাচাই করা হচ্ছে…
+outfit-json-missing =
+{ $count ->
+    [one] আপনার ইনভেন্টরিতে একটি আইটেম খুঁজে পাওয়া যায়নি বা যাচাই করা যায়নি।
+   *[other] আপনার ইনভেন্টরিতে { $count }টি আইটেম খুঁজে পাওয়া যায়নি বা যাচাই করা যায়নি।
+    }
+    প্রভাবিত সংযুক্ত বস্তু: { $attachments }।
 outfit-json-partial-help = আপনি উপলব্ধ বস্তুগুলোকে আংশিক পোশাক হিসেবে আমদানি করতে পারেন, অথবা বাতিল করতে পারেন। ত্রুটিপূর্ণ দেহের অংশগুলি তাদের বর্তমানে পরিধান করা প্রতিস্থাপন রাখবে।
 outfit-json-none-found = ব্যাক-আপকৃত বস্তুর মধ্যে কোনটিই পাওয়া যায়নি। ইম্পোর্ট করা সম্ভব নয়।
 outfit-json-empty = এই ব্যাক-আপটি কোন আউটফিট বস্তু ধারণ করে না। ইম্পোর্ট করা সম্ভব নয়।
@@ -11709,6 +11735,11 @@ task-transfer-attachment-no-copy = সংযুক্ত বস্তু থে�
 task-transfer-no-permission = এই আইটেম এবং যে বস্তুতে এটি রয়েছে, উভয়ের অনুমতি অনুযায়ী এই হস্তান্তর করা যাবে না।
 task-transfer-title = ভেতরের আইটেম ইনভেন্টরিতে সরান
 task-transfer-warning = এই আইটেমটি কপি করা হবে না। বস্তুটির ভেতর থেকে সরিয়ে আপনার ইনভেন্টরিতে রাখা হবে।
+task-transfer-warning-many =
+{ $count ->
+    [one] { $count }টি আইটেম কপি করা হবে না। বস্তুটির ভেতর থেকে সরিয়ে আপনার ইনভেন্টরিতে রাখা হবে।
+   *[other] { $count }টি আইটেম কপি করা হবে না। বস্তুটির ভেতর থেকে সরিয়ে আপনার ইনভেন্টরিতে রাখা হবে।
+    }
 task-transfer-scripted-warning = এই বস্তুতে স্ক্রিপ্ট আছে। আইটেমটি সরালে স্ক্রিপ্টের কাজে ব্যাঘাত ঘটতে পারে বা বস্তুটি ব্যবহারের অযোগ্য হয়ে যেতে পারে।
 task-transfer-ignore = আর দেখাবেন না
 task-transfer-destination = এই ফোল্ডারটি আইটেমটি গ্রহণ করতে পারে না।
@@ -11725,6 +11756,11 @@ contents-copy-replace = বিষয়বস্তু দিয়ে আউটফি
 contents-copy-add = আউটফিটের মধ্যে অন্তর্ভুক্ত বস্তু যোগ করো
 contents-copy-nothing = এই বস্তুর মধ্যে এমন কোন বস্তু নেই যা আপনি অনুলিপি করতে পারবেন।
 contents-copy-item-refused = { $name }: { $reason }
+contents-copy-move-warning =
+{ $count ->
+    [one] এই আইটেমটি কপি করা যায় না। এটি সরাসরি আপনার ইনভেন্টরিতে সরানো হবে:
+   *[other] এই { $count }টি আইটেম কপি করা যায় না। এগুলো সরাসরি আপনার ইনভেন্টরিতে সরানো হবে:
+    }
 contents-copy-move-more =
     { $count ->
         [one] ...এবং { $count } বার্তা
@@ -14164,6 +14200,11 @@ money-tracker-legacy-title = লেনদেনের হিসাব
 money-tracker-received = প্রাপ্ত
 money-tracker-paid = প্রদত্ত
 money-tracker-net = নিট
+money-tracker-since =
+{ $time } থেকে · { $count ->
+    [one] { $count }টি লেনদেন
+   *[other] { $count }টি লেনদেন
+    }
 money-tracker-all = সব
 money-tracker-tab-received = প্রাপ্ত
 money-tracker-tab-paid = প্রদত্ত
@@ -14174,6 +14215,11 @@ money-tracker-group-profile = গ্রুপের প্রোফাইল
 money-tracker-pay = অর্থ দিন…
 money-tracker-copy-selection = নির্বাচিত সারি কপি করুন (CSV)
 money-tracker-remove = তালিকা থেকে সরান
+money-tracker-removed =
+{ $count ->
+    [one] { $count }টি সারি সরানো হয়েছে
+   *[other] { $count }টি সারি সরানো হয়েছে
+    }
 money-tracker-undo = ফিরিয়ে নিন
 money-tracker-always = উইন্ডো বন্ধ থাকলেও হিসাব রাখুন
 money-tracker-always-help = লেনদেনের হিসাবের উইন্ডো বন্ধ থাকলেও সব সময় অর্থ লেনদেনের হিসাব রাখুন।
@@ -16763,6 +16809,12 @@ about-bandwidth = ব্যান্ডউইথ
 ui-appearance-folders-new = নতুন ফোল্ডার…
 ui-appearance-folders-rename = ফোল্ডারের নাম পরিবর্তন করুন…
 ui-appearance-folders-delete = ফোল্ডার মুছে ফেলো
+ui-appearance-folders-delete-confirm =
+{ $count ->
+    [0] ‘{ $name }’ ফোল্ডারটি ট্র্যাশে পাঠাবেন?
+    [one] ‘{ $name }’ ফোল্ডার ও তার পোশাকসজ্জাটি ট্র্যাশে পাঠাবেন?
+   *[other] ‘{ $name }’ ফোল্ডার ও তার { $count }টি পোশাকসজ্জা ট্র্যাশে পাঠাবেন?
+    }
 ui-appearance-folders-holds-current = এই ফোল্ডারে আপনার যে পোশাকটি রয়েছে তা সংরক্ষণ করা হবে।
 ui-appearance-folders-cannot-move = একটি পোশাক ফোল্ডার শুধুমাত্র তখনই সরানো হবে যখন এটিতে পোশাকের পাশাপাশি ফোলডরও থাকবে: সর্বোচ্চ ২৫৫ টি, এবং সর্বোত্তম চারটি স্তরের ফোলডের।
 ui-appearance-folders-move = ফোল্ডার- এ সরাও
