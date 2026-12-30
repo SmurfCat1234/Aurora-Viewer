@@ -1302,6 +1302,31 @@ import-price-unavailable = Fiyat kullanılamıyor; karşıya yüklemeden önce o
 import-insufficient-balance = Bakiyeniz bu içeri aktarma için yetersiz.
 import-upload-payment-title = Yükle
 import-upload-payment = L$ ödedin.{ $cost } yüklemek için.
+import-quick-textures =
+{ $count ->
+    [one] 1 doku L${ $cost } karşılığında içe aktarılsın mı?
+   *[other] { $count } doku L${ $cost } karşılığında içe aktarılsın mı?
+    }
+import-quick-materials =
+{ $count ->
+    [one] 1 malzeme L${ $cost } karşılığında içe aktarılsın mı?
+   *[other] { $count } malzeme L${ $cost } karşılığında içe aktarılsın mı?
+    }
+import-quick-sounds =
+{ $count ->
+    [one] 1 ses L${ $cost } karşılığında içe aktarılsın mı?
+   *[other] { $count } ses L${ $cost } karşılığında içe aktarılsın mı?
+    }
+import-quick-textures-size =
+{ $count ->
+    [one] Bu doku 2048 × 2048 boyutunda yüklenebilir. Boyutunu seçin:
+   *[other] Bu { $count } dokunun bazıları 2048 × 2048 boyutunda yüklenebilir. Boyutlarını seçin:
+    }
+import-quick-materials-size =
+{ $count ->
+    [one] Bu malzemede 2048 × 2048 boyutunda yüklenebilen görüntüler var. Boyutlarını seçin:
+   *[other] Bu { $count } malzemede 2048 × 2048 boyutunda yüklenebilen görüntüler var. Boyutlarını seçin:
+    }
 import-quick-size-choice = { $size } px · L${ $cost }
 import-quick-free-full-size = Ücretsiz görüntüleri sormadan 2048 × 2048 boyutunda yükle
 import-quick-preview = “Dokuları içe aktar” ile yüklemeden önce görüntüleri önizle
@@ -4167,6 +4192,11 @@ content-perms-reading = Nesne içeriği okunuyor…
 content-perms-finished = İzin güncellemeleri gönderildi: { $count } öğe. Atlanan nesneler: { $skipped }.
 content-perms-nested = Nesneleri nesnelerin içine dahil et
 content-perms-nested-help = İç içe nesnelerin içeriğini de 5 düzeye kadar değiştirir. Her nesne, onu içeren primin 2 m üzerinde oluşturulur. Çalışan komut dosyaları durdurulur, içerik değiştirilir, komut dosyaları yeniden başlatılır ve nesne içeriğe geri kaydedilir. Dünyada oluşturulan kopya silinmeden önce geri kaydedilen nesnenin izinleri ayarlanır ve kontrol edilir. Kopyalayamadığınız, aktaramadığınız veya değiştiremediğiniz nesneler açılmaz. Nesnelerin oluşturulacağı yerde inşa izniniz olmalıdır.
+content-perms-nested-preview =
+{ $objects ->
+    [one] İçerikteki { $objects } nesne açılacak. Atlanacak nesne sayısı: { $skipped }.
+   *[other] İçerikteki { $objects } nesne açılacak. Atlanacak nesne sayısı: { $skipped }.
+    }
 content-perms-nested-entry = { $name } ({ $reason })
 content-perms-nested-separator = { ", " }
 content-perms-nested-skip-no-copy = kopyalama veya aktarma izni yok
@@ -4179,6 +4209,11 @@ content-perms-nested-restoring = “{ $name }” nesnesinin komut dosyaları yen
 content-perms-nested-saving = “{ $name }” geri kaydediliyor…
 content-perms-nested-deleting = “{ $name }” nesnesinin dünyada oluşturulan kopyası siliniyor…
 content-perms-nested-finished = Güncellenen öğeler: { $count }. İç içe nesneler: { $objects }. Atlananlar: { $skipped }.
+content-perms-nested-kept-next =
+{ $kept ->
+    [one] Adlar farklı olduğu için { $kept } öğe özgün kopyasının yanında tutuldu.
+   *[other] Adlar farklı olduğu için { $kept } öğe özgün kopyalarının yanında tutuldu.
+    }
 content-perms-nested-stopped = İşlem durduruldu. Dünyada oluşturulan kopyalar silindi, özgün öğeler olduğu gibi bırakıldı.
 content-perms-nested-stop-help = İşlemi durdurur ve dünyada kalan geçici kopyaları siler. Özgün öğeler olduğu gibi kalır. Geri kaydedilmiş nesneler değişikliklerini korur.
 content-perms-nested-scripts-warning = Her nesne dünyada oluşturulur. Bu yüzden komut dosyaları durdurulamadan önce oluşturma anındaki eylemleri (patlama, ışınlanma, öğe verme vb.) gerçekleşir. Bunları önlemek için yönettiğiniz bir bölgede önce Bölge / Gayrimenkul bölümündeki “Komut dosyalarını devre dışı bırak” seçeneğini açın. İşiniz bitince bu seçeneği kapatın.
@@ -9819,6 +9854,11 @@ ui-places-favorites-hint = Sık kullanılanlar çubuğunun sırasını değişti
 ui-places-history = Geçmiş
 ui-places-legacy-history-import = Algılanan Legacy Viewer kurulumlarından içe aktar
 ui-places-legacy-history-folder = Legacy Viewer klasörünü seç…
+ui-places-legacy-history-imported-at-login =
+{ $count ->
+    [one] Oturum açılırken Legacy Viewer kurulumlarından ışınlanma geçmişine bir yer aktarıldı.
+   *[other] Oturum açılırken Legacy Viewer kurulumlarından ışınlanma geçmişine { $count } yer aktarıldı.
+    }
 ui-places-history-hint = Her ışınlanma, en yenisi önce
 ui-places-folder-hint = Yer imi klasörü
 ui-places-folders = Yer imi klasörleri
@@ -12250,6 +12290,11 @@ ui-options-chat-logs-open = Klasörü Aç
 ui-options-chat-logs-folder-help = Bu hesabın dosyaları yeni klasöre taşınır.
 ui-options-chat-logs-legacy-sharing = { $folder }'ü Legacy Viewer ile paylaşmak
 ui-options-chat-logs-legacy-append-only = Hem First Last.txt hem de first_last.tXT tanımlanmıştır. Aurora mevcut dosyalara yeni satırlar ekler ve asla yeniden yazmaz veya isim değiştirmez.
+ui-options-chat-logs-legacy-found =
+{ $count ->
+    [one] { $folder } konumunda sohbet geçmişi bulundu ({ $count } dosya). Legacy Viewer ile paylaşılsın mı?
+   *[other] { $folder } konumunda sohbet geçmişi bulundu ({ $count } dosya). Legacy Viewer ile paylaşılsın mı?
+    }
 ui-options-chat-logs-legacy-folder-found = Legacy Viewer’ın sohbet geçmişi klasörü bulundu ({ $folder }). Legacy Viewer ile paylaşılsın mı?
 ui-options-chat-logs-other-account = Bu dizin başka bir hesaba aittir: { $folder }. Mevcut dizin kullanılmaya devam edecektir.
 ui-options-chat-logs-main-grid-folder = Bu dizin ({ $folder }) ana-grid loglarınızı içerir, Second Life Beta (Aditi) loglarınızı değil. Mevcut dizinin korunması.
