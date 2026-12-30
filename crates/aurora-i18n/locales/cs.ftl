@@ -9,11 +9,11 @@ avatar-studio-pose-a = A-póza
 avatar-studio-lighting = Osvětlení
 avatar-studio-lighting-studio = Studio
 avatar-studio-lighting-environment = Aktuální prostředí
-avatar-studio-hover-height = Hover · { $height } m
+avatar-studio-hover-height = Výška vznášení: { $height } m
 avatar-studio-hover-height-hint = Zvedněte zobrazeného avatara nad scénu bez změny jeho animace.
 avatar-studio-hover-height-suffix = { " m" }
-avatar-studio-hover-you = Ty
-avatar-studio-rotate-tip = Podržte levé tlačítko myši a tažením otočte kolem avatara; tažení nahoru nebo dolů, abyste ho viděli zespodu nebo nad ním.
+avatar-studio-hover-you = Vy
+avatar-studio-rotate-tip = Podržte levé tlačítko myši a tažením se otáčejte kolem avatara; tažením nahoru nebo dolů ho uvidíte zespodu nebo shora.
 avatar-studio-focus-tip = Podržte pravé tlačítko myši a přetáhněte nahoru nebo dolů pro nastavení výšky zaostření.
 avatar-studio-pan-tip = Podržte prostřední tlačítko myši a táhněte pro posouvání zobrazení.
 avatar-studio-zoom-tip = Posuňte kolečko myši pro přiblížení nebo oddálení.
@@ -22,86 +22,103 @@ avatar-studio-action-pan = Posun
 avatar-studio-action-zoom = Přiblížení
 avatar-studio-exit = Odchod ze studia
 avatar-studio-reset-animation-confirm = Resetovat animaci?
-avatar-studio-reset-animation-description = Tím se vymažou aktuální animační klávesy a obnoví se výchozí póza avatara. Reset můžete vrátit zpět.
+avatar-studio-reset-animation-description = Tím se vymažou klíčové snímky aktuální animace a póza avatara se vrátí na výchozí. Reset můžete vrátit zpět.
 avatar-studio-reset-animation-action = Reset animace
 avatar-studio-animation-editor = Animační editor
-avatar-studio-animation-editor-close = Zavření editoru animací
+avatar-studio-animation-editor-close = Zavřít editor animací
 avatar-studio-animation-editor-short = Animace
 avatar-studio-animation-editor-close-short = Zavřít editor
 avatar-studio-animation-timeline = Časová osa animace
 avatar-studio-animation-timeline-short = Časová osa
-avatar-studio-animation-timeline-show = Zobrazení časové osy animace
+avatar-studio-animation-timeline-show = Zobrazit časovou osu animace
+avatar-studio-lights-tip = Rozmístěte kolem avatara vlastní světla: žárovky, reflektory a softboxy.
+avatar-studio-lights-empty = Vlastní světla kolem scény. Vidíte je jen vy. Jsou tu při každém otevření Avatar Studia, dokud se neodhlásíte, nebo natrvalo pomocí volby Nechat svítit.
+avatar-studio-lights-only-hint = Vypne vlastní lampy scény a denní světlo. Při volbě Aktuální prostředí zůstanou slunce a obloha.
+avatar-studio-lights-bulb-tip = Svítí na všechny strany, bez stínu.
+avatar-studio-lights-no-shadows = Bez stínu: stíny jsou v Předvolbách vypnuté.
 anim-timeline-readout = { $frame } / { $end } · { $seconds } s
-anim-timeline-readout-hint = Rám { $frame } z { $end } at { $fps } Šipky vlevo a vpravo se pohybují o jeden snímek.
+anim-timeline-readout-hint = Snímek { $frame } z { $end } při { $fps } FPS. Šipky vlevo a vpravo posunou o jeden snímek.
 anim-timeline-prev-key = Předchozí klíčový snímek
 anim-timeline-next-key = Další klíčový snímek
-anim-timeline-tool-hint = Podržte Ctrl pro otočné kroužky nebo Shift pro volné přetažení bodu; podržením klávesy Shift při přetahování úchytu se bod 10x zjemní.Podržte klávesu Ctrl a přetáhněte bod, který chcete otočit.
+anim-timeline-tool-hint = Použijte úchyty vybrané kosti (R přepíná mezi posunem a otáčením). Podržte Ctrl pro rotační kroužky nebo Shift pro volné přetažení bodu; Shift držený při přetahování úchytu ho 10× zjemní.
 anim-timeline-ik = IK
 anim-timeline-fk = FK
 anim-timeline-ik-hint = IK přesune vybranou kost s jejím rodičovským řetězcem; FK posune nebo otočí tuto kost samostatně.
-anim-timeline-mirror = Zrcadlo: upravte a zadejte také opačnou stranu
-anim-timeline-limb-handles = Zobrazit rukojeť, nohu, loket a koleno
-anim-timeline-key = Klíč
-anim-timeline-key-hint = Klíč vybrané kosti v tomto snímku (K)
-anim-timeline-zoom-out = Oddálení (Ctrl+kolečko)
+anim-timeline-mirror = Zrcadlení: upravovat a přidávat klíčové snímky i na opačné straně
+anim-timeline-limb-handles = Zobrazit úchyty rukou, chodidel, loktů a kolen
+anim-timeline-key = Přidat klíčový snímek
+anim-timeline-key-hint = Přidat klíčový snímek vybrané kosti v tomto snímku (K).
+anim-timeline-channels-hint = Zobrazit klíčové snímky rotace a umístění této kosti na samostatných řádcích.
+anim-timeline-channel-rotation = Rotace
+anim-timeline-channel-location = Umístění
+anim-timeline-keying-hint = Zvolte, co klíčový snímek zaznamená. Je-li vybráno Umístění, posun ovlivní pouze kost, mimo její IK řetězec. Animace Second Life nemají klíčové snímky měřítka.
+anim-timeline-keying-auto = Automaticky: rotace a umístění pro pánev a posunuté kosti
+anim-timeline-keying-auto-short = Automaticky
+anim-timeline-keying-loc-rot = Umístění a rotace
+anim-timeline-keying-loc-rot-short = Pozice a rotace
+anim-timeline-keying-rot-short = Rot.
+anim-timeline-keying-loc-short = Poz.
+anim-timeline-zoom-out = Oddálit (Ctrl+kolečko)
 anim-timeline-zoom-in = Přiblížit (Ctrl+kolečko)
-anim-timeline-fit = Zobrazit celou animaci (Shift+kolečko)
+anim-timeline-fit = Zobrazit celou animaci (Shift+kolečko posouvá)
 anim-timeline-file = Soubor
-anim-timeline-delete-frame-keys = Smazat všechny klíče v tomto rámci
+anim-timeline-delete-frame-keys = Smazat všechny klíčové snímky v tomto snímku
 anim-timeline-track-enabled = Zahrnout tuto kost do animace
-anim-timeline-empty = Vyberte kost, podržte ji a stiskněte klávesu (K).
+anim-timeline-empty = Zatím žádné klíčové snímky kostí. Vyberte kost, nastavte její pózu a stiskněte Přidat klíčový snímek (K).
 anim-couple-person-a = Osoba A · Vy
 anim-couple-person-b = Osoba B
 anim-couple-switch = Klikněte pro úpravu této osoby
 anim-couple-partner-left = Párový režim skončil: Osoba B již není dostupná, její animace je ponechána mezi návrhy.
-anim-couple-title = Pár animace
-anim-couple-hint = Vyberte si osobu B z okolních obyvatel: oni přijmou jako Poser a pouze vy uvidíte pózu, která je v daném okamžiku zobrazena.
-anim-couple-ask-needs = Žádost uvidí pouze tehdy, pokud mají na sobě Aurora Bridge, stojí v této oblasti a jejich pózování vám umožňuje soukromí (výchozí nastavení jsou Přátelé).
+anim-couple-title = Párová animace
+anim-couple-hint = Animujte dvě osoby na jedné časové ose. Vyberte osobu B z obyvatel v okolí: žádost přijmou stejně jako u funkce Poser a pózu uvidíte jen vy.
+anim-couple-ask-needs = Žádost uvidí jen tehdy, pokud mají na sobě Aurora Bridge, stojí v tomto regionu a jejich soukromí pózování vám to dovoluje (ve výchozím nastavení Přátelé).
 anim-couple-partner = Osoba B: { $name }
-anim-couple-use = Použijte jako B
-anim-couple-mirror = Zrcadlíš se sám
-anim-couple-mirror-tip = Použijte kopii svého avatara jako Osoba B, abyste vytvořili párovou animaci sami.Vidíte ji jen vy a odejde, když párový režim skončí.
-anim-couple-mirror-name = Tvé zrcadlo
+anim-couple-use = Použít jako B
+anim-couple-mirror = Zrcadlit sebe
+anim-couple-mirror-tip = Použijte kopii svého avatara jako osobu B a vytvořte párovou animaci sami. Vidíte ji jen vy a po ukončení párového režimu zmizí.
+anim-couple-mirror-name = Vaše zrcadlo
 anim-couple-edit-a = Editovat osobu A
 anim-couple-edit-b = Editovat osobu B
-anim-couple-end = Režim koncového páru
+anim-couple-end = Ukončit párový režim
 anim-couple-end-tip = Zpět k jedné osobě. Animace osoby B zůstává mezi koncepty.
-anim-couple-wait = Režim páru čeká na dokončení animace aktualizace: zkuste to za chvíli znovu.
+anim-couple-wait = Párový režim čeká na dokončení aktualizace animace: zkuste to za chvíli znovu.
 anim-couple-move = Přesunout osobu B (pouze na obrazovce, ne v animaci)
 anim-couple-forward = Vpřed
 anim-couple-left = Vlevo
 anim-couple-up = Nahoru
 anim-couple-turn = Otočit
 anim-couple-face = Tváří v tvář
-anim-couple-face-tip = Postavte se osoba B půl metru před vás, tváří v tvář
+anim-couple-face-tip = Postavit osobu B půl metru před vás, čelem k vám.
 anim-couple-reset-place = Resetovat místo
 anim-timeline-keys-selected =
     { $count ->
-        [one] { $count } klávesa vybraná: přetáhněte ji pro přesunutí, Delete ji odstraní, klikněte pravým tlačítkem nebo Esc ji upustí
-       *[other] { $count } vybrané klávesy: přetáhněte jednu pro přesunutí všech, Ctrl+C je zkopíruje, Delete je odstraní, klikněte pravým tlačítkem nebo Esc je upustí
+        [one] Vybrán { $count } klíčový snímek: přetažením ho přesunete, Delete ho odstraní, kliknutí pravým tlačítkem nebo Esc zruší výběr
+        [few] Vybrány { $count } klíčové snímky: přetažením jednoho přesunete všechny, Ctrl+C je zkopíruje, Delete je odstraní, kliknutí pravým tlačítkem nebo Esc zruší výběr
+       *[other] Vybráno { $count } klíčových snímků: přetažením jednoho přesunete všechny, Ctrl+C je zkopíruje, Delete je odstraní, kliknutí pravým tlačítkem nebo Esc zruší výběr
     }
-anim-edit-shortcut-rewind = Přetočení zpět na začátek (Home)
+anim-edit-shortcut-play = Přehrát nebo pozastavit
+anim-edit-shortcut-rewind = Přetočit na začátek (Home)
 anim-edit-shortcut-undo = Zpět (Ctrl+Z)
 anim-edit-shortcut-redo = Znovu (Ctrl + Y nebo Ctrl + Shift + Z)
-anim-edit-shortcut-copy = Zkopírování vybraných kláves nebo pózy (Ctrl+C)
+anim-edit-shortcut-copy = Zkopírovat vybrané klíčové snímky nebo pózu (Ctrl+C)
 anim-edit-shortcut-paste = Vložit na přehrávací hlavu (Ctrl+V)
-anim-edit-shortcut-delete = Smazat vybrané klávesy nebo klíč vybrané kosti (Delete)
+anim-edit-shortcut-delete = Smazat vybrané klíčové snímky nebo klíčový snímek vybrané kosti (Delete)
 anim-edit-shortcut-save = Uložit projekt (Ctrl+S)
 anim-edit-interpolation-smooth = Hladký
 anim-edit-interpolation-linear = Lineární
 anim-edit-interpolation-stepped = Stupňovité
 anim-edit-interpolation-curve = Vlastní křivka
-anim-edit-curve-editor = Uvolňovací křivka · { $bone }
+anim-edit-curve-editor = Křivka náběhu a doběhu: { $bone }
 anim-edit-curve-start = Náběh
 anim-edit-curve-end = Doběh
 joystick-title = Joystick a 3D myš
 joystick-enabled = Povolit vstup joysticku
-joystick-enable-hint = Pohyb avatara nebo flycam s joystickem nebo SpaceMouse.
+joystick-enable-hint = Pohybujte avatarem nebo flycam pomocí joysticku nebo SpaceMouse.
 joystick-device = Vstupní zařízení
-joystick-input-gamepad = Input gamepad
+joystick-input-gamepad = Vstupní ovladač
 joystick-enable-gamepad = Povolit vstup gamepadu
 joystick-enable-gamepad-hint = Použijte rozpoznaný gamepad pro pohyb avatara a ovládání kamery.
-joystick-gamepad-sensitivity-hint = Nastavte rychlost hledání gamepadu pro tento režim fotoaparátu.
+joystick-gamepad-sensitivity-hint = Upravte rychlost rozhlížení ovladačem pro tento režim kamery.
 joystick-first-device = První připojené zařízení
 joystick-disconnected = Žádné vybrané zařízení není připojeno
 joystick-monitor = Živý vstup
@@ -109,7 +126,7 @@ joystick-center-hint = Po změně nastavení, přepnutí režimů nebo návratu 
 joystick-buttons-live = Tlačítka: { $buttons }
 joystick-backend-error = Zařízení nelze otevřít
 joystick-preset = Přednastavení osy
-joystick-preset-hint = Použijte počáteční bod, klikněte na přiřazení osy a přesuňte odpovídající páčku nebo spoušť.
+joystick-preset-hint = Použijte výchozí nastavení, poté klikněte na přiřazení osy a pohněte odpovídající páčkou nebo spouští.
 joystick-custom-mapping = Vlastní
 joystick-camera-horizontal-sensitivity = Horizontální citlivost kamery
 joystick-camera-vertical-sensitivity = Vertikální citlivost kamery
@@ -123,34 +140,34 @@ joystick-avatar-pan-left = Posun vlevo
 joystick-avatar-pan-right = Posun vpravo
 joystick-avatar-pan-up = Posunout nahoru
 joystick-avatar-pan-down = Posun dolů
-joystick-avatar-next = Next closest výstřik
-joystick-avatar-previous = Nejbližší closest poloha
+joystick-avatar-next = Další nejbližší avatar
+joystick-avatar-previous = Předchozí nejbližší avatar
 joystick-avatar-mode = Režim avatara
 joystick-first-person-mode = Režim první osoby
 joystick-first-person-sensitivity-hint = Nastavte rychlost pohledu z první osoby nezávisle na režimu Avatar a Flycam.
 joystick-flycam-section = Flycam
-joystick-flycam-travel-speed = Rychlost jízdy
-joystick-flycam-travel-speed-hint = Nastavte výchozí rychlost pohybu flycam.Triggers dočasně zpomalit nebo urychlit jízdu, když je držen.
-joystick-gamepad-flycam-slowdown-speed = Zpomalení minimální rychlosti
-joystick-gamepad-flycam-speedup-speed = Maximální rychlost Speedup
-joystick-gamepad-flycam-speed-hint = Tlačítko spouště plynule přechází z výchozí rychlosti jízdy na tento limit.
+joystick-flycam-travel-speed = Rychlost pohybu
+joystick-flycam-travel-speed-hint = Nastavte výchozí rychlost pohybu flycam. Podržené spouště pohyb dočasně zpomalí nebo zrychlí.
+joystick-gamepad-flycam-slowdown-speed = Minimální rychlost při zpomalení
+joystick-gamepad-flycam-speedup-speed = Maximální rychlost při zrychlení
+joystick-gamepad-flycam-speed-hint = Tlak na spoušť plynule mění výchozí rychlost pohybu až po tento limit.
 joystick-controller-style = Styl ovladače
 joystick-controller-xbox = Xbox
 joystick-controller-playstation = PlayStation
 joystick-controller-generic = Obecné
 joystick-control-move-avatar = Přesunout avatara
-joystick-control-move-camera = Pohyb fotoaparátu
+joystick-control-move-camera = Pohyb kamery
 joystick-control-crouch = Přikrčit se
 joystick-control-reset-view = Resetovat zobrazení (všechny režimy)
 joystick-control-jump = Skočit
 joystick-control-fly-up = Letět nahoru
-joystick-control-fly-down = Leť dolů
+joystick-control-fly-down = Letět dolů
 joystick-control-flycam = Změna režimu zobrazení
 joystick-control-flycam-move = Pohyb kamery Flycam
 joystick-control-flycam-camera = Pohyb flycam kamery
 joystick-control-flycam-up = Flycam nahoru
 joystick-control-flycam-down = Flycam dolů
-joystick-control-travel-slowdown = Cestovní zpomalení
+joystick-control-travel-slowdown = Zpomalení pohybu
 joystick-control-travel-speedup = Zrychlení pohybu
 joystick-control-mapping-hint = Zvolte pro tuto akci připojený vstup ovladače.
 joystick-left-stick = Levá páčka
@@ -173,8 +190,8 @@ joystick-button-left-trigger-playstation = L2
 joystick-button-right-trigger-playstation = R2
 joystick-button-select-xbox = View
 joystick-button-start-xbox = Menu
-joystick-button-select-playstation = Vytvořit
-joystick-button-start-playstation = Možnosti
+joystick-button-select-playstation = Create
+joystick-button-start-playstation = Options
 joystick-button-mode-xbox = Tlačítko Xbox
 joystick-button-mode-playstation = Tlačítko PS
 joystick-button-left-stick = L3
@@ -186,35 +203,35 @@ joystick-button-dpad-right = D-pad vpravo
 joystick-button-left-trigger = Levá spoušť
 joystick-button-right-trigger = Pravá spoušť
 joystick-gamepad-invert-horizontal = Invertovat horizontální pohyb kamery
-joystick-gamepad-invert-horizontal-hint = Reverzní levý a pravý orbiting a řízení.
+joystick-gamepad-invert-horizontal-hint = Obrátí směr obíhání kamery a zatáčení doleva a doprava.
 joystick-gamepad-invert-vertical = Invertovat svislý pohyb kamery
-joystick-gamepad-invert-vertical-hint = Změna výšky kamery při pohybu pravé páčky nahoru nebo dolů.
+joystick-gamepad-invert-vertical-hint = Obrátí směr změny výšky kamery při pohybu pravé páčky nahoru nebo dolů.
 joystick-spacemouse = SpaceMouse
 joystick-avatar-enabled = Ovládejte avatara
 joystick-flycam-enabled = Povolit flycam
 joystick-flycam = Ovládání kamery Flycam joystickem
-joystick-flycam-hint = Let nezávisle na avataru. Alt+Shift+F přepne let nezávislý na avatarovi; Escape se vrátí k avataru, vypnutím zůstane zobrazení dokud se avatar nepohne.
-joystick-flycam-start = Spusťte flycam
+joystick-flycam-hint = Létejte nezávisle na avataru. Alt+Shift+F flycam zapíná a vypíná; Esc vrátí pohled k avataru. Po vypnutí zůstane pohled zachován, dokud se avatar nepohne.
+joystick-flycam-start = Spustit flycam
 joystick-flycam-stop = Zastavit flycam
 joystick-flycam-button = Přepínací tlačítko Flycam
-joystick-jump-button = Tlačítko skok / přistání
-joystick-rise-button = Tlačítko Rise
-joystick-fall-button = Tlačítko Descend / crouch
-joystick-button-hint = Kliknutím přiřaďte příkaz a stiskněte tlačítko na ovladači. Žádný příkaz příkaz deaktivuje, Escape ho zruší.
+joystick-jump-button = Tlačítko skoku / přistání
+joystick-rise-button = Tlačítko stoupání
+joystick-fall-button = Tlačítko klesání / přikrčení
+joystick-button-hint = Klikněte pro přiřazení a poté stiskněte tlačítko na ovladači. Volba Žádné příkaz deaktivuje; Esc zruší přiřazení. Podržením skoku začnete létat.
 joystick-button-assign = Přiřadit…
 joystick-button-press = Stiskněte tlačítko…
 joystick-button-value = Tlačítko { $button }
 joystick-run-threshold = Práh pro běh
 joystick-tuning = Vyhlazování pohybu
 joystick-avatar-feather = Odezva avatara
-joystick-flycam-feather = Reakce Flycam
+joystick-flycam-feather = Odezva flycam
 joystick-feather-hint = Vyšší hodnoty následují vstup rychleji; 0 vypne vyhlazování.
-joystick-auto-level = Udržujte flycam na úrovni
-joystick-auto-level-hint = Kamera se po zapnutí postupně vrací do úrovně. Zakázat pro povolení volného pohybu.
-joystick-mouselook-yaw = Poslat otočné ovládací prvky v mouselook
+joystick-auto-level = Udržovat flycam ve vodorovné poloze
+joystick-auto-level-hint = Po zapnutí se kamera postupně vrací do vodorovné polohy. Vypněte, chcete-li povolit volné naklánění.
+joystick-mouselook-yaw = Odesílat ovládání zatáčení v mouselooku
 joystick-mouselook-yaw-hint = Povolit pro vozidla, jejichž skripty zachycují ovládání zatáčení v pohledu první osoby.
 joystick-direct-zoom = Absolutní zoom
-joystick-direct-zoom-hint = Absolutní zoom používá hodnotu ovládacího prvku jako posun od referenčního zorného pole; návrat do klidu obnoví toto zobrazení, jinak nastaví ovládání rychlost zoomu. Relativní reset: Stiskněte obě tlačítka zoomu společně, dvakrát stiskněte tlačítko nastavení nebo dejte přímé ose dva rychlé impulsy s návratem do klidus mezi nimi.
+joystick-direct-zoom-hint = Absolutní zoom používá hodnotu ovládacího prvku jako posun od referenčního zorného pole; návrat do klidu obnoví toto zobrazení. Jinak ovládací prvek nastavuje rychlost zoomu. Relativní reset: stiskněte obě tlačítka zoomu společně, dvakrát stiskněte tlačítko nastavení nebo dejte přímé ose dva rychlé impulsy s návratem do klidu mezi nimi.
 joystick-axes = Mapování os a citlivost
 joystick-forward = Dopředu / dozadu
 joystick-slide = Posun vlevo / vpravo
@@ -225,33 +242,33 @@ joystick-yaw = Otáčení kolem svislé osy
 joystick-zoom = Zoom (analogová osa)
 joystick-zoom-controls = Přiblížení kamery Flycam
 joystick-zoom-mode = Ovládání zoomu
-joystick-zoom-mode-hint = Zvolte přímé ovládání osy, dvě tlačítka nebo jednu osu při držení tlačítek.Vyberte si z různých možností ovládacích prvků.
+joystick-zoom-mode-hint = Mění zorné pole flycam. Zvolte přímé ovládání osou, dvě tlačítka nebo osu při podrženém tlačítku.
 joystick-zoom-mode-axis = Přímá osa
 joystick-zoom-mode-buttons = Dvě tlačítka
-joystick-zoom-mode-hold-axis = Tlačítko Hold + osa
-joystick-zoom-in-button = Tlačítko Zoom in
-joystick-zoom-out-button = Tlačítko Zoom out
+joystick-zoom-mode-hold-axis = Podržené tlačítko + osa
+joystick-zoom-in-button = Tlačítko přiblížení
+joystick-zoom-out-button = Tlačítko oddálení
 joystick-zoom-hold-button = Tlačítko nastavení zoomu
-joystick-zoom-button-hint = Uvolněte ovládací prvky, kliknutím přiřaďte a stiskněte tlačítko nebo spoušť. V relativním režimu podržte pro zvětšení a uvolnění zastavíte; stisknutím obou ovládacích společně obnovíte referenční zorné pole.V absolutním režime nastavte posunutí zoomu stiskem spouště.
+joystick-zoom-button-hint = Uvolněte ovládací prvky, kliknutím zahajte přiřazení a poté stiskněte tlačítko nebo spoušť. V relativním režimu se podržením zoomuje a uvolněním zastaví; stisknutím obou prvků současně obnovíte referenční zorné pole. V absolutním režimu nastavuje posun zoomu tlak na spoušť.
 joystick-zoom-press = Stiskněte ovládací prvek…
-joystick-axis-button-value = Axis { $axis } ({ $direction })
-joystick-zoom-hold-hint = Přiřaďte tlačítko nebo spoušť a podržte je při pohybu osy zoomu. Další akce fotoaparátu na této ose se pozastaví, po uvolnění jej vycentrujte, abyste je mohli pokračovat. V relativním režimu uvolníte, zachováte zoom a rychlým dvojitým stisknutím obnovíte referenční zorné pole.
-joystick-zoom-speed = Tlačítko zoom rychlost
+joystick-axis-button-value = Osa { $axis } ({ $direction })
+joystick-zoom-hold-hint = Přiřaďte tlačítko nebo spoušť a podržte je při pohybu osou zoomu. Ostatní akce kamery na této ose se pozastaví; po uvolnění osu vycentrujte, aby pokračovaly. V relativním režimu uvolnění zoom zachová a rychlé dvojité stisknutí obnoví referenční zorné pole.
+joystick-zoom-speed = Rychlost zoomu tlačítky
 joystick-zoom-speed-hint = Rychlost přiblížení při podrženém tlačítku zoomu. Vyšší hodnoty mění zorné pole rychleji.
 joystick-zoom-strength = Absolutní rozsah zoomu
-joystick-zoom-strength-hint = Maximální posun od referenčního zorného pole při držení ovládacího prvku zoomu. Stisknutí spouště nepřetržitě upravuje posun. Uvolněním se obnoví referenčně zobrazené pole.
-joystick-zoom-hint = Změní pouze zorné pole flycam. Přiřazení osy umožní zoom s Camera gain 1, pokud byl nastaven na 0. Zisk 0 jej vypne.
-joystick-axis-hint = Klepnutím přiřaďte a poté přesuňte osu. Vybere se dominantní pohyb; uvolněte a zkuste to znovu, pokud gesto zůstane diagonální. Žádné jej vypne; Escape zruší. Invertování změní směr pro Avatara i kameru. Každý si ponechá vlastní zisk (0 ho vypne) a mrtvou zónu kolem středu (0–1).
-joystick-axis-move = Přesunutí osy…
-joystick-axis-value = Axis { $axis }
+joystick-zoom-strength-hint = Nastavte maximální posun od referenčního zorného pole při držení ovládacího prvku zoomu. Tlak na spoušť posun plynule upravuje; uvolněním se pohled vrátí na referenční zorné pole.
+joystick-zoom-hint = Mění pouze zorné pole flycam. Přiřazení osy zapne zoom se ziskem kamery 1, pokud byl 0. Zisk 0 jej vypne.
+joystick-axis-hint = Klikněte pro přiřazení a poté pohněte osou. Vybere se převažující pohyb; pokud gesto zůstane diagonální, uvolněte a zkuste to znovu. Žádné ji vypne; Esc zruší. Obrátit změní směr pro avatara i kameru. Každý z nich si ponechává vlastní zisk (0 ho vypne) a mrtvou zónu kolem středu (0 až 1).
+joystick-axis-move = Pohněte osou…
+joystick-axis-value = Osa { $axis }
 joystick-axis-invert = Obrátit
-joystick-axis-camera-only = Pouze fotoaparát
+joystick-axis-camera-only = Pouze kamera
 joystick-avatar = Avatar
 joystick-gain-prefix = Zisk: { "" }
 joystick-zone-prefix = Zóna: { "" }
 beacons-title = Majáky
 beacons-lines = Majáky
-beacons-highlights = Světlá místa
+beacons-highlights = Zvýraznění
 beacons-info = Zobrazit informace o majáku ve světě
 beacons-width = Šířka
 beacons-scripted = Skriptované objekty
@@ -261,12 +278,12 @@ beacons-sound = Zvukové zdroje
 beacons-particles = Zdroje částic
 beacons-media = Zdroje médií
 beacons-light-boxes = Ohraničující boxy pro světla ve scéně
-beacons-region-corners = Regionální rohy
+beacons-region-corners = Rohy regionu
 beacons-chat-spheres = Koule znázorňující dosah chatu
-world-show-more = Zobrazit více »
-world-property-lines = Řádky vlastností
+world-show-more = Zobrazit více
+world-property-lines = Hranice pozemků
 common-show-boundaries = Zobrazit hranice
-world-land-owners = Majitelé půdy
+world-land-owners = Majitelé parcel
 world-hide-particles = Skrýt částice
 render-types-menu = Typy vykreslování
 render-types-terrain = Terén
@@ -279,16 +296,19 @@ render-types-animesh = Animesh
 render-types-trees = Stromy
 render-types-grass = Tráva
 render-types-particles = Částice
-render-types-show-all = Zobrazit všechny produkty
+render-types-load-objects = Načítat objekty
+render-types-show-all = Zobrazit vše
 keybinds-render-trees = Typ vykreslování: Stromy
 keybinds-render-avatars = Typ vykreslování: Avatary
 keybinds-render-terrain = Typ vykreslování: Terén
-keybinds-render-sky = Typ vykreslování: Sky
+keybinds-render-sky = Typ vykreslování: Obloha
 keybinds-render-water = Typ vykreslování: Voda
 keybinds-render-objects = Typ vykreslování: Objekty
 keybinds-render-grass = Typ vykreslování: Tráva
-keybinds-render-clouds = Typ vykreslování: Clouds
-owned-land-title = Moje země
+keybinds-render-clouds = Typ vykreslování: Mraky
+render-features-menu = Funkce vykreslování
+render-features-ui = Rozhraní
+owned-land-title = Moje pozemky
 linden-home-menu = Můj Linden Home…
 owned-land-refresh = Aktualizovat
 owned-land-empty = Nevlastníte žádné parcely.
@@ -296,8 +316,14 @@ owned-land-area = { $actual } m² · účtovaná plocha: { $billable } m²
 owned-land-total = Celkem: { $actual } m² · účtovaná plocha: { $billable } m²
 owned-land-contributions = Příspěvky na pozemky skupinám
 owned-land-contribution = { $area } m²
+toolbar-edit = Přizpůsobení tlačítek a nabídek…
+toolbar-title = Tlačítka a nabídky
 toolbar-remove = Odstranit toto tlačítko
-toolbar-locked-bars = Zamkněte ty mříže
+toolbar-interface-lock = Uzamknout rozhraní
+toolbar-locked-bars = Uzamknout lišty
+toolbar-help = Přetáhněte tlačítka nebo položky nabídek na horní, dolní nebo postranní panely. Pokud chcete tlačítko odstranit, přetáhněte ho zpět sem. Klepnutím pravým tlačítkem myši změníte vzhled libovolného tlačítka.
+toolbar-help-classic = Přetáhněte tlačítka nebo položky nabídek na horní, dolní nebo postranní panely. Pokud chcete tlačítko odstranit, přetáhněte ho zpět sem. Klepnutím pravým tlačítkem myši změníte vzhled libovolného tlačítka.
+toolbar-help-modes = U každého tlačítka vyberte ikony, popisky, obojí nebo výchozí nastavení lišty. Tažením položek v nabídce Aurora změníte jejich uspořádání.
 toolbar-search = Vyhledání příkazu ({ $count })
 toolbar-in-dock = V doku
 toolbar-in-bottom = V dolní liště
@@ -311,7 +337,7 @@ toolbar-seg-icons = Ikony
 toolbar-seg-icons-text = Ikony a text
 toolbar-seg-text = Text
 toolbar-seg-start = Začátek
-toolbar-seg-middle = Centrum
+toolbar-seg-middle = Střed
 toolbar-seg-end = Konec
 toolbar-seg-top = Nahoře
 toolbar-seg-bottom = Dole
@@ -320,7 +346,7 @@ toolbar-seg-fixed = Pevné
 toolbar-seg-fill = Vyplnit
 toolbar-align-left = Zarovnat vlevo
 toolbar-align-center = Zarovnat na střed
-toolbar-align-right = Pravé zarovnání
+toolbar-align-right = Zarovnat vpravo
 toolbar-align-top = Zarovnat nahoru
 toolbar-align-middle = Zarovnat na střed
 toolbar-align-bottom = Zarovnat dolů
@@ -329,16 +355,21 @@ toolbar-mode-icons = Pouze ikony
 toolbar-mode-text = Pouze štítky
 toolbar-size-auto = Tlačítka automatické velikosti
 toolbar-size-fixed = Tlačítka pevné velikosti
-toolbar-size-fill = Tlačítka fill bar
+toolbar-size-fill = Tlačítka vyplní lištu
 toolbar-restore = Obnovení výchozích hodnot
 toolbar-clear = Vymazat vše
+toolbar-undo = Zpět (Ctrl+Z)
+toolbar-redo = Znovu (Ctrl+Y)
+toolbar-confirm-restore-undoable = Obnovit výchozí tlačítka a panely nástrojů? Funkce Zpět vrátí rozhraní, které máte nyní.
+toolbar-confirm-clear-undoable = Vrátit všechna tlačítka do tohoto okna a nechat panely nástrojů prázdné? Funkce Zpět vrátí rozhraní, které máte nyní.
 toolbar-command-profile = Profil
+toolbar-command-ao-mini = Malé okno AO
 toolbar-command-landmark-here = Vytvořit orientační bod
 toolbar-command-environments = Prostředí
 toolbar-command-radar = Radar
 toolbar-command-block-list = Blokovací seznam
 toolbar-command-contact-sets = Kontaktní sady
-toolbar-command-avatar = Avatar uvítací balíček
+toolbar-command-avatar = Uvítací balíček pro avatara
 toolbar-command-destinations = Destinace
 toolbar-command-picks = Oblíbená místa
 toolbar-command-poser = Poser
@@ -346,20 +377,24 @@ toolbar-command-flickr = Flickr
 toolbar-command-primfeed = Primfeed
 toolbar-command-friends-only = Zobrazit pouze přátele
 toolbar-command-grid-status = Stav mřížky
-toolbar-command-voice = Nedaleký hlas
+toolbar-command-voice = Hlas v okolí
 toolbar-command-quickprefs = Rychlé předvolby
 toolbar-command-web-browser = Webový prohlížeč
 toolbar-command-chat-bar = Lišta chatu
 toolbar-command-area-search = Vyhledávání v oblasti
-# Area Search (issue #930).
 area-search-refresh = Aktualizovat
+area-search-scope-heading = Kde
+area-search-scope-parcel = Aktuální pozemek
+area-search-scope-region = Aktuální region
+area-search-scope-neighbours = Sousední regiony
+area-search-objects-heading = Které objekty
 area-search-mine = Moje objekty
 area-search-filters = Filtry
 area-search-sale = Na prodej
 area-search-physical = Fyzikální
 area-search-phantom = Průchozí
 area-search-temporary = Dočasné
-area-search-count = { $shown } / { $total } 3D objekty · { $pending } Čekání na detaily
+area-search-count = Objekty: { $shown } / { $total } · čeká na podrobnosti: { $pending }
 area-search-parcel-pending = Čekám na aktuální hranice parcely…
 area-search-scope = V seznamu jsou uvedeny pouze objekty přijaté prohlížečem.
 area-search-range = Vzdálenost
@@ -369,7 +404,7 @@ area-search-zoom = Přiblížení
 area-search-copy = Kopírovat UUID
 area-search-demo-description = Offline objekt pro testování vyhledávání a filtrů
 area-search-empty = Žádné objekty neodpovídají těmto filtrům.
-area-search-sit = Sedni si.
+area-search-sit = Sednout si
 area-search-filter-mine = Filtrovat mé objekty
 area-search-clear-selection = Vymazat výběr
 toolbar-command-debug-settings = Nastavení ladění
@@ -383,95 +418,96 @@ sound-explorer-pause = Pozastavit záznam
 sound-explorer-status = Přehrávání
 sound-explorer-asset = Zvuk
 sound-explorer-owner-sounds = Zvuky obyvatel
-ui-context-block-worn-sounds = Blok opotřebované zvuky
-ui-context-block-rezzed-sounds = Blokovat rezzed objekt zvuky
-ui-context-block-gesture-sounds = Blokování zvuků gest
-sound-explorer-worn = Opotřebované zvuky
-sound-explorer-rezzed = Rezzed
-sound-explorer-gestures = Gesta
-sound-explorer-playing = Hraní
+ui-context-block-worn-sounds = Blokovat zvuky nošených předmětů
+ui-context-block-rezzed-sounds = Blokovat zvuky vyrezzovaných objektů
+ui-context-block-gesture-sounds = Blokovat zvuky gest
+sound-explorer-worn = Zvuky nošených předmětů
+sound-explorer-rezzed = Zvuky vyrezzovaných objektů
+sound-explorer-gestures = Zvuky gest
+sound-explorer-playing = Přehrává se
 sound-explorer-ago = před { $minutes } min
 sound-explorer-avatar = Avatar
-sound-explorer-play = Hrát lokálně
-sound-explorer-stop-local = Zastavení místního přehrávání
-sound-explorer-look = Podívej se na to.
+sound-explorer-play = Přehrát lokálně
+sound-explorer-stop-local = Zastavit místní přehrávání
+sound-explorer-look = Podívat se
 sound-explorer-blacklist = Přidat zvuk na černou listinu
-sound-explorer-block-worn = Blok opotřebované zvuky
-sound-explorer-block-rezzed = Blok rezzed zvuky
-sound-explorer-block-gestures = Blokování zvuků gest
+sound-explorer-block-worn = Blokovat zvuky nošených předmětů
+sound-explorer-block-rezzed = Blokovat zvuky vyrezzovaných objektů
+sound-explorer-block-gestures = Blokovat zvuky gest
 sound-explorer-unknown = Neznámý majitel
 sound-explorer-empty = Žádné zvuky neodpovídají těmto filtrům. Zde se zobrazí zvuky, když jsou přehrávány.
-animation-explorer-played-by = Hraje:
+animation-explorer-played-by = Přehrává
 animation-explorer-played = Přehráno
 animation-explorer-priority = Priorita
-animation-explorer-still-playing = Stále hraješ
+animation-explorer-still-playing = Stále se přehrává
 animation-explorer-seconds-ago = { $seconds ->
     [one] před { $seconds } sekundou
     [few] před { $seconds } sekundami
    *[other] před { $seconds } sekundami
     }
-animation-explorer-unknown-priority = neznámý
-animation-explorer-stop-revoke = Zastavení a zrušení
-animation-explorer-blacklist = Blacklist animace
-animation-explorer-no-owned = Žádné vlastnické animace
-animation-explorer-no-owned-help = Skrýt animace, které přehrává váš vlastní avatar, jako je přepsání animace nebo výchozí animace.
-animation-explorer-empty = Zde se objeví, když objekt nebo obyvatel přehraje animaci na vašem avataru.
+animation-explorer-unknown-priority = Neznámá
+animation-explorer-stop-revoke = Zastavit a odvolat
+animation-explorer-blacklist = Přidat animaci na černou listinu
+animation-explorer-no-owned = Bez vlastních animací
+animation-explorer-no-owned-help = Skrýt animace, které přehrává váš vlastní avatar, například váš animation overrider (AO) nebo výchozí animace.
+animation-explorer-empty = Zatím žádné animace. Zobrazí se zde, když objekt nebo obyvatel přehraje animaci na vašem avatarovi.
 toolbar-command-asset-blacklist = Černá listina aktiv
 toolbar-command-phototools = Phototools
 toolbar-command-phototools-camera = Fotoaparát Phototools
-toolbar-command-pose-stand = Póza
-ui-bars-pose-stand = Pose Stand...
-pose-stand-lock = Uzamkněte avatara k zemi
+toolbar-command-pose-stand = Stojan pro pózování
+ui-bars-pose-stand = Stojan pro pózování…
+pose-stand-lock = Uzamknout avatara k zemi
 pose-stand-t-pose = T-póza
 pose-stand-arms-down-legs-together = Ruce dolů, nohy dohromady
-pose-stand-arms-down-sitting = Ruce dolů, sedět
+pose-stand-arms-down-sitting = Ruce dolů, vsedě
 pose-stand-arms-downward-legs-together = Paže dolů, nohy dohromady
 pose-stand-arms-downward-legs-apart = Paže dolů, nohy od sebe
 pose-stand-arms-forward-legs-apart = Paže vpřed, nohy od sebe
 pose-stand-arms-forward-legs-together = Paže vpřed, nohy dohromady
 pose-stand-arms-straight-legs-apart = Paže rovné, nohy od sebe
-pose-stand-arms-straight-sitting = Paže rovné, sezení
+pose-stand-arms-straight-sitting = Paže rovné, vsedě
 pose-stand-arms-upward-legs-apart = Paže nahoru, nohy od sebe
 pose-stand-arms-upward-legs-together = Paže nahoru, nohy dohromady
 toolbar-command-snapshot-to-disk = Snímek na disk
-toolbar-command-photo-roll = Foto roll
-toolbar-command-director = Ředitel
-# Director — capture and animations
-director-capture = Cesta rukou
+toolbar-command-photo-roll = Fotogalerie
+toolbar-command-director = Režisér
+director-capture = Ruční dráha
 director-capture-start = Zaznamenat mou cestu
-director-capture-start-tip = Leťte kamerou tak, jak chcete, aby byla natočena (alt-kamera, volná kamera nebo flycam): pohled je udržován dvacetkrát za sekundu a Stop jej přemění na klíčové snímky v tempu, kterým jste letěli.
+director-capture-start-tip = Leťte kamerou tak, jak chcete záběr natočit (alt-kamera, volná kamera nebo flycam): pohled se zaznamenává dvacetkrát za sekundu a tlačítko Zastavit jej přemění na klíčové snímky v tempu, kterým jste letěli.
 director-capture-taking =
     Nahrávání vaší cesty: { $time }, { $views ->
-        [one] { $views } view
-       *[other] { $views } zobrazení
-    }
-director-capture-stop = Zastavení a vytvoření klíčových snímků
-director-capture-stop-tip = Cesta se po skončení stopy změní na klíčové snímky, a to v tempu, kterým jste ji letěli.
-director-capture-cancel-tip = Ukončit tuto cestu (Escape).
+        [one] { $views } pohled
+        [few] { $views } pohledy
+       *[other] { $views } pohledů
+    }…
+director-capture-stop = Zastavit a vytvořit klíčové snímky
+director-capture-stop-tip = Přemění cestu na klíčové snímky za koncem stopy v tempu, kterým jste letěli. Ctrl+Z to vrátí zpět.
+director-capture-cancel-tip = Zahodit tuto cestu (Esc).
 director-capture-detail = Detail
-director-capture-detail-tip = Jak blízko klíčové snímky sledují vaši cestu: více detailů udržuje menší pohyby, s více klíčovým snímkům.
-director-capture-hint = Vaše cesta je přidána po skončení stopy, nebo se stane stopou, když je prázdná.
+director-capture-detail-tip = Upravte, jak přesně klíčové snímky sledují vaši cestu: více detailů zachová menší pohyby, s více klíčovými snímky.
+director-capture-hint = Vaše cesta se přidá za konec stopy, nebo se stane stopou, když je prázdná.
 director-capture-done =
-    Tvá cesta se stala { $count ->
-        [one] { $count } keyframe
-       *[other] { $count } Keyframes
-    } nad { $time }.
-director-capture-short = Cesta byla příliš krátká na to, aby se hrála: nahrajte trochu déle.
-director-capture-full = Na trati už pro tuto cestu není místo.
-director-capture-dropped = Cesta byla vypuštěna: Director zavřel, teleport začal nebo RLVa omezil kameru.
+    Vaše cesta byla převedena na { $count ->
+        [one] { $count } klíčový snímek
+        [few] { $count } klíčové snímky
+       *[other] { $count } klíčových snímků
+    } za { $time }.
+director-capture-short = Cesta byla příliš krátká na přehrání: nahrávejte o něco déle.
+director-capture-full = Ve stopě už pro tuto cestu není místo.
+director-capture-dropped = Cesta byla zahozena: okno Režisér se zavřelo, začal teleport nebo RLVa omezilo kameru.
 director-capture-restricted = RLVa omezuje kameru: nelze zaznamenat žádnou cestu.
 director-key-anim = Animace
-director-key-anim-none = Žádný
-director-key-anim-tip = Animace vašeho inventáře, kterou váš avatar přehraje, když stopa projde tímto klíčovým snímkem (nebo sem umístí jeden z inventářů).Cokoliv, co stopa začala, se zastaví, když přehrávání skončí.
+director-key-anim-none = Žádná
+director-key-anim-tip = Vyberte animaci z inventáře nebo ji sem přetáhněte. Váš avatar ji přehraje, když stopa projde tímto klíčovým snímkem. Vše, co stopa spustila, se po skončení přehrávání zastaví.
 director-key-anim-missing = { $name } (chybí)
 director-key-anim-missing-tip = Tato animace již není ve vašem inventáři: přehrávání ji přeskočí.
 director-key-anim-clear = Žádná animace zde
-director-key-anim-until = Dokud
+director-key-anim-until = Do
 director-key-anim-until-tip = Kde se animace zastaví: v pozdějším klíčovém snímku nebo při ukončení přehrávání.
 director-key-anim-end = Konec přehrávání
-director-key-anim-stops = Zastávky
+director-key-anim-stops = Zastaví se
 director-key-anim-stops-tip = Animace, která byla spuštěna předchozím klíčovým snímkem, se zde zastaví.
-director-key-anim-stops-clear = Nech to hrát dál
+director-key-anim-stops-clear = Nechat přehrávat dál
 director-key-lens-time = Objektiv a denní doba
 director-key-aperture = Clona
 director-key-aperture-tip = Hloubka ostrosti tohoto klíčového snímku; mezi dvěma klíčovými snímky se plynule mění.
@@ -480,21 +516,21 @@ director-key-focus-tip = Vzdálenost, na kterou je klíčový snímek zaostřen,
 director-key-hour = Denní doba
 director-key-hour-tip = Slunce v tomto klíčovém snímku, pouze ve vašem vlastním pohledu: do oblasti není odesláno nic. Mezi dvěma klíčovými snímky se pohybuje plynule. Po ukončení přehrávání se vrátí vaše vlastní obloha.
 director-key-track-value = Hodnota stopy
-director-key-live = Život
+director-key-live = Živě
 director-key-set = Nastavit
 director-key-set-tip = Dejte tomuto klíčovému snímku vlastní hodnotu.
 director-key-unset = Zpět na hodnotu stopy
 director-key-unset-live = Zpět na živou oblohu
-director-title = Ředitel
+director-title = Režisér
 director-tab-track = Stopa
 director-tab-camera = Kamera
-director-tab-look = Podívejte se.
+director-tab-look = Vzhled
 director-tab-output = Výstup
 director-tab-library = Knihovna
 director-tab-filters = Filtry
-director-filters-note = Filtry a LUT okna Fotografie: jedna zásobník pro fotografie a filmy, stopa je natočena a vykreslena s tímto zásobníkem.
-director-freeze-world-tip = Stejně jako v okně Fotografie: avatary, animace a vše, co se pohybuje, zůstává nehybné, fotoaparát zůstane volný.Stopáž přehrávaná zmrzlým světem se otáčí kolem statického okamžiku.
-director-thumb-missing-tip = Zatím žádný snímek tohoto pohledu: je pořízen při uložení nebo aktualizaci klíčového snímku, na Go to a když stopa prochází skrz něj.
+director-filters-note = Filtry a LUT z okna Fotografie: jedna sada pro fotografie i filmy. Stopa se s ní natáčí i renderuje.
+director-freeze-world-tip = Zmrazí avatary, animace a vše, co se pohybuje, stejně jako v okně Fotografie. Kamera zůstává volná. Stopa přehrávaná ve zmrazeném světě se otáčí kolem nehybného okamžiku.
+director-thumb-missing-tip = Zatím žádný náhled tohoto pohledu: pořídí se při vytvoření nebo aktualizaci klíčového snímku, při použití Přejít na a když jím stopa projde.
 director-camera = Kamera
 director-lens = Pozorovací úhel
 director-roll = Náklon
@@ -503,13 +539,13 @@ director-free-camera = Volná kamera
 director-free-camera-tip = Kamera opouští avatara: leťte s pohybovými klávesami, podívejte se kolem pravým tlačítkem myši.
 director-free-speed = Rychlost
 director-keyframe-title = Klíčový snímek
-director-keyframe-none = Vyberte klíčový snímek na časové ose nebo ve světě, který chcete upravit.
+director-keyframe-none = Není vybrán žádný klíčový snímek. Chcete-li jej upravit, vyberte ho na časové ose nebo ve světě.
 director-keyframe = Klíčový snímek { $number }
-director-keyframe-at = Klíčový snímek { $number } at { $time }
+director-keyframe-at = Klíčový snímek { $number } v čase { $time }
 director-key-time = Čas
 director-go-to = Přejít na
-director-go-to-tip = Přesuňte kameru na tento klíčový snímek, abyste se podívali nebo jej upravili, dvojklik na klíčový snítek dělá totéž.
-director-update = Aktualizace
+director-go-to-tip = Přesune kameru na tento klíčový snímek, abyste se jím mohli podívat nebo jej upravit. Dvojklik na klíčový snímek udělá totéž.
+director-update = Aktualizovat
 director-update-tip = Nahraďte tento klíčový snímek aktuálním zobrazením.
 director-delete = Vymazat
 director-path = Cesta
@@ -518,30 +554,32 @@ director-curve-linear = Přímé čáry
 director-even-speed = Rovnoměrná rychlost
 director-even-speed-tip = Přesune klíčové snímky na časové ose tak, aby kamera udržovala stejnou rychlost po celé cestě. Doba trvání se nemění.
 director-ease = Plynulý začátek a konec
-director-ease-tip = Kamera opustí první klíčový snímek z odpočinku a zastaví se na posledním.
-director-show-path = Ukaž cestu světu
+director-ease-tip = Kamera se na prvním klíčovém snímku rozjede z klidu a na posledním se zastaví.
+director-show-path = Zobrazit cestu ve světě
 director-summary =
     { $count ->
-        [one] { $count } keyframe
-       *[other] { $count } Keyframes
+        [one] { $count } klíčový snímek
+        [few] { $count } klíčové snímky
+       *[other] { $count } klíčových snímků
     } · { $seconds } s · { $meters } m
 director-playback = Přehrávání
 director-start-delay = Zpoždění startu
-director-start-delay-tip = První pohled je zachycen dlouho předtím, než kamera odejde, s rozhraním již skrytým: čas na zahájení záznamu.
-director-hide-huds = Skrýt HUD během hraní
+director-start-delay-tip = Po tuto dobu se před odjezdem kamery drží první pohled s již skrytým rozhraním: čas na spuštění nahrávání.
+director-hide-huds = Skrýt HUD během přehrávání
 director-loop = Opakovat
-director-clear = Vyčistěte trať
-director-clear-tip = Vymazat stopu: každý klíčový snímek jde (předtím se ptá; Undo je přivede zpět)
-director-clear-confirm = Vyčistit trať?
+director-clear = Vymazat stopu
+director-clear-tip = Vymazat stopu: odstraní všechny klíčové snímky (nejprve se zeptá; funkce Zpět je vrátí).
+director-clear-confirm = Vymazat stopu?
 director-clear-confirm-text =
     { $count ->
-        [one] Jeho klíčový snímek je smazán. Zpět (Ctrl+Z) jej vrátí zpět.
-       *[other] Jeho { $count } Klíčové snímky jsou smazány. Zpět (Ctrl+Z) je vrátí zpět.
+        [one] Její klíčový snímek bude smazán. Zpět (Ctrl+Z) jej vrátí.
+        [few] Její { $count } klíčové snímky budou smazány. Zpět (Ctrl+Z) je vrátí.
+       *[other] Jejích { $count } klíčových snímků bude smazáno. Zpět (Ctrl+Z) je vrátí.
     }
 director-clear-action = Vymazat
-director-environment = Životní prostředí
+director-environment = Prostředí
 director-rewind = Zpět na začátek
-director-play = Přehraje skladbu. Rozhraní je skryto; klávesa Escape zastaví přehrávání.
+director-play = Přehrát stopu. Rozhraní je skryto; klávesa Esc přehrávání zastaví.
 director-play-needs-keys = Přidejte alespoň dva klíčové snímky pro přehrání stopy.
 director-restricted = RLVa omezuje kameru: stopu nelze přehrát a pohled nelze uzamknout.
 director-add-keyframe = Klíčový snímek
@@ -549,11 +587,12 @@ director-add-keyframe-tip = Přidejte klíčový snímek s aktuálním pohledem:
 director-track-full = Trať je plná.
 director-starts-in =
     { $seconds ->
-        [one] Začíná v { $seconds } sekunda
-       *[other] Začíná v { $seconds } sekundy
+        [one] Začne za { $seconds } sekundu
+        [few] Začne za { $seconds } sekundy
+       *[other] Začne za { $seconds } sekund
     }
 director-stop-hint = Esc pro zastavení
-director-key-time-tip = Když je kamera na tomto klíčovém snímku, pohybuje se pouze tento klíčový snímek mezi dvěma sousedními.
+director-key-time-tip = Nastavte, kdy kamera dorazí na tento klíčový snímek. Změna času posune pouze tento klíčový snímek, v rozmezí daném sousedními.
 director-span-time = Trvání segmentu
 director-span-time-tip = Čas, který kamera potřebuje od předchozího klíčového snímku k tomuto, klíčové snímky po něm se pohybují spolu s ním, takže ostatní segmenty udržují své vlastní tempo.
 director-span-speed = Rychlost segmentu
@@ -561,33 +600,33 @@ director-span-speed-tip = Průměrná rychlost kamery od předchozího klíčov�
 director-span-speed-still = Kamera se na tomto segmentu nepohybuje, pouze se otáčí nebo přibližuje. Místo toho nastavte jeho trvání.
 director-duration = Celková doba trvání
 director-duration-tip = Prodlužuje nebo zkracuje každý segment stejně: celá stopa pomaleji nebo rychleji.
-director-keyframe-hint = Přetáhněte: přesuňte jej v čase. Shift + přetáhnout: klíčové snímky poté, co se přesune také. Dvojklik: jít na něj.
-director-keyframe-pick-hint = Ctrl + kliknutí: přidá klíčový snímek do výběru nebo jej vyjme z něj.Shift + klikání: vybere všechny klíčkové snímky až po tento klíčový snímec.
-director-key-group = { $count } vybrané klíčové snímky: změna nastavení zde se týká všech (jejich místo, název a čas zůstávají stejné).
+director-keyframe-hint = Tažením jej posunete v čase. Shift+tažení posune i následující klíčové snímky. Dvojklikem na něj přejdete.
+director-keyframe-pick-hint = Ctrl+kliknutí ho přidá do výběru nebo z něj vyjme. Shift+kliknutí vybere všechny klíčové snímky až po tento.
+director-key-group = Vybrané klíčové snímky: { $count }. Změna nastavení zde platí pro všechny (jejich místo, směr a čas zůstávají vlastní).
 director-key-rest = Zastavení na tomto klíčovém snímku
-director-key-rest-tip = Kamera zpomalí na tomto klíčovém snímku a opustí ho jemně, místo aby projížděla rychle, pouze s křivkou.
-director-key-lock = Zamknutí pohledu na cíl
-director-key-lock-tip = Zapnuto, dívá se na svůj cíl při přehrávání stopy (cíl zámku, pořízený při zapnutí); vypnuto, kde byla umístěna jeho kamera.Zapnuto - zamkne klíčový snímek, který je v současné době aktivní.
+director-key-rest-tip = Kamera na tomto klíčovém snímku zpomalí do zastavení a pak se jemně rozjede, místo aby jím projela rychle. Pouze s křivkou.
+director-key-lock = Zamknout pohled na cíl
+director-key-lock-tip = Vlastní zámek tohoto klíčového snímku, nezávisle na zámcích ostatních snímků a živé kamery. Je-li zapnutý, pohled při přehrávání stopy míří na svůj cíl (cíl zámku převzatý při zapnutí); je-li vypnutý, tam, kam byla položena jeho kamera.
 director-key-aim = Dívá se na
-director-key-aim-tip = Mezi dvěma klíčovými snímky se zobrazení plynule přepíná z toho, na co se dívá jeden snímek, na to, co dělá další.
+director-key-aim-tip = Nastavte, na co se pohled dívá, když stopa přehrává tento klíčový snímek. Mezi dvěma klíčovými snímky se plynule otáčí z cíle jednoho na cíl druhého.
 director-key-aim-lock-on = Cíl zámku: { $target }
 director-key-aim-lock-off = Kde je jeho kamera položena (sleduje zámek, který je vypnutý)
 director-key-aim-free = Kde je jeho kamera položena
 director-aim-joint = { $target } · { $joint }
-director-key-aim-take = Použijte cíl zámku
+director-key-aim-take = Použít cíl zámku
 director-key-aim-take-tip = Tento klíčový snímek se dívá na cíl vybraný v zámku tak, jak je nyní a udržuje ho, když zámek změní cíl nebo je vypnut.
-director-hide-pointer = Skrýt ukazatel myši při hraní
+director-hide-pointer = Skrýt ukazatel myši během přehrávání
 director-lock = Uzamknout
-director-lock-on = Zamknutí pohledu na cíl
-director-lock-on-tip = Cíl zůstává ve středu zobrazení, ať kameru přesunete kamkoli, a není potřeba žádný klíčový snímek. Klíčové snímky přidané v době, kdy je zobrazení zamknuto, jsou u tohoto cíle zamčeny i v případě, že později vyberete jiný snímek. Každý klíčový snímec má vlastní zámek nastavený ve svém řádku na kartě Stopa.
+director-lock-on = Zamknout pohled na cíl
+director-lock-on-tip = Udržuje cíl ve středu pohledu, ať kameru přesunete kamkoli, bez potřeby klíčového snímku. Klíčový snímek přidaný při zamčeném pohledu je zamčen na tento cíl, i když později vyberete jiný; každý klíčový snímek má vlastní zámek, nastavený ve svém řádku na kartě Stopa.
 director-lock-target = Cíl
 director-lock-own = Můj avatar
-director-lock-avatar = Další avatar
+director-lock-avatar = Jiný avatar
 director-lock-object = Objekt
 director-lock-pick-own = Můj avatar
 director-lock-pick-focus = Zaostření fotoaparátu
 director-lock-pick-focus-tip = Alt + klikněte na avatara nebo objekt, abyste na něj zaměřili kameru, pak stiskněte toto tlačítko: pohled se uzamkne na tomto avataru (i přes to, co má na sobě) nebo na tomto objektu.
-director-lock-joint = Tělová část
+director-lock-joint = Část těla
 director-lock-smoothing = Vyhlazování
 director-lock-smoothing-tip = Jak dlouho trvá, než se pohled dostane k cíli. Při 0 sleduje každý pohyb včetně každého kroku tance. Při vyšších hodnotách sleduje jako kameraman.
 director-lock-lost = Cíl není v dohledu: tam, kde se na něj díváme, je pohled volný.
@@ -597,14 +636,36 @@ director-joint-chest = Hrudník
 director-joint-pelvis = Pánev
 director-joint-left-hand = Levá ruka
 director-joint-right-hand = Pravá ruka
-director-picture = Picture
+director-picture = Obraz
 director-format = Formát
-director-format-tip = Při úpravách je snímek vymezen a to, co leží mimo něj, je šedé; při přehrávání stopy jej skrývají černé pruhy.
+director-format-tip = Zvolte poměr stran filmu. Při úpravách je záběr ohraničen a okolí ztmaveno; při přehrávání stopy je skryjí černé pruhy.
 director-format-window = Okno
 director-thirds = Pravidlo třetin
 director-delete-tip = Odstranění vybraných klíčových snímků (Delete)
 director-undo = Zpět (Ctrl+Z)
 director-redo = Znovu (Ctrl+Y)
+director-light-change = Změna světel
+director-light-number = Změna světel { $number }
+director-light-start = Začátek
+director-light-start-line = Začátek: světla při zahájení filmu
+director-light-change-tip = Změní studiová světla od pozice přehrávací hlavy. Napoprvé stopa zkopíruje světla kolem vás.
+director-light-full = Nejvýše tento počet změn světel: { $most }.
+director-light-at = { $name }, v čase { $time }
+director-light-at-fade = { $name }, v čase { $time }, po dobu { $fade } s
+director-light-sets = { $light }: { $values }
+director-light-values = { $strength }, { $color }
+director-light-hint = Tažením ji posunete v čase, tažením konce jejího pruhu nastavíte prolínání. Shift+tažení posune i pozdější změny.
+director-light-past = Za koncem stopy: nepřehraje se.
+director-light-cut = Stopa skončí dřív, než skončí toto prolínání.
+director-light-none = Není vybrána žádná změna světel. Vyberte ji na časové ose, nebo ji přidejte na pozici přehrávací hlavy.
+director-light-nothing = Zatím se nic nemění. Upravte světlo v okně Studiová světla.
+director-light-fade = Prolínání
+director-light-fade-tip = Jak dlouho trvá změna světel. Při 0 s se změní okamžitě.
+director-light-delete-tip = Smazat vybranou změnu světel (Delete).
+director-light-start-last = Začátek se maže jako poslední: nejprve smažte ostatní změny světel.
+director-light-remove-all = Odstranit světla stopy
+director-light-remove-all-tip = Všechny změny světel zmizí. Vaše vlastní světla zůstanou, jak jsou. Volba Zpět změny obnoví.
+director-clear-lights = Zmizí i její světla.
 director-isolate-empty = Prázdné pozadí
 director-isolate-empty-tip = Žádná obloha, země, voda nebo mraky kolem toho, co je zobrazeno: čisté pozadí, aby se objekt vyřízl z filmu.
 director-key-color = Barva pozadí
@@ -637,6 +698,7 @@ director-record-unavailable = ffmpeg je potřeba k nahrávání: viz Nahráván�
 director-record-recording = Nahrávání { $time }
 director-record-finishing = Dokončení souboru…
 director-record-saved = Film uložen: { $name }
+director-record-memory-full = Nahrávání se zastavilo, protože videopaměť byla příliš dlouho plná.
 director-record-failed = Film nemohl být napsán: { $why }
 director-record-reveal = Zobrazit ve složce
 director-record-no-encoder = Tento ffmpeg nemůže zapsat tento formát: zvolte jiný formát.
@@ -647,6 +709,10 @@ director-dof-tip = Režisérův vlastní objektiv: ostrý na cíl zámku (nebo v
 director-dof-aperture = Clona
 director-dof-focus = Ohnisková vzdálenost
 director-dof-on-target = Zaměřeno na cíl zámku.
+director-motion-blur = Pohybové rozmazání
+director-motion-blur-hint = Kamera Director má vlastní závěrku. Pohyblivé objekty a otočení kamery vytvářejí rozmazání pohybu, když je toto okno otevřené, včetně živých filmů. Vykreslování vzorkuje více okamžiků na snímek k simulaci skutečné závěrky, takže trvá poměrně déle.
+director-shutter = Závěrka fotoaparátu
+director-shutter-tip = Úhel závěrky při filmové snímkové frekvenci. 180° je standard pro kino. Menší úhel umožňuje ostření pohybujících se objektů. Nad 360° trvají stopy pohybu déle než jeden snímek.
 director-tracks = Uložené skladby
 director-track-name = Název této skladby
 director-track-save = Uložit
@@ -656,7 +722,6 @@ director-track-saved = Uloženo: { $name }
 director-track-loaded = Načteno: { $name }
 director-track-failed = Soubor skladby nelze použít: { $why }
 director-track-bad-name = Nejprve pojmenujte stopu.
-# Director — shots
 director-shots = Záběry
 director-shot = Záběr
 director-shot-orbit = Obíhat
@@ -726,7 +791,6 @@ director-key-dolly-zoom-tip = Na cestě k tomuto klíčovému snímku se objekti
 director-key-travel = Cestování se svým cílem
 director-key-travel-tip = Tento klíčový snímek si udržuje své místo vedle cíle, když se cíl pohybuje (podél světových směrů), namísto toho, aby zůstal tam, kde byl umístěn.Aktualizovat jej znovu umístí z aktuálního pohledu.
 director-key-travel-none = Tento klíčový snímek se nedívá na žádný cíl: nejprve mu přiřaďte cíl zámku.
-# Director — montage and tracks
 director-zoom-in-tip = Přiblížení na časové ose (Ctrl + kolečko myši)
 director-zoom-out-tip = Zmenšení (Ctrl + kolečko myši). Nedostupné: celá stopa je již zobrazena.
 director-zoom-fit-tip = Zobrazit celou stopu. Nedostupné: již je zobrazena.
@@ -815,7 +879,6 @@ director-ffmpeg-pack-download = Stáhnout
 director-ffmpeg-pack-progress = { $done } z { $total } MB
 director-ffmpeg-pack-preparing = Kontrola a instalace…
 director-ffmpeg-pack-failed = Stahování se nezdařilo nebo soubor nebyl ten, který jste očekávali: nic nebylo nainstalováno.
-# Director — render, fades and titles
 director-output-live = Život
 director-output-render = Vykreslit
 director-output-more = Další možnosti
@@ -832,7 +895,7 @@ director-sound-voice = Hlasový chat (ostatní lidé)
 director-sound-voice-tip = Nahrávejte hlasy lidí kolem vás, nejprve se jich zeptejte.
 director-sound-voice-on = Hlasový chat je zaznamenán: hlasy jiných lidí jsou ve filmu.
 director-render-start = Vykreslit
-director-render-tip = Filmuje stopu ne v reálném čase: každý snímek je vykreslen celý ve zvolené velikosti, žádný se neopakuje nebo nevypadá. Divák vlastní animace následují hodiny filmu; co server pohybuje, udržuje jeho reálný čas.
+director-render-unlimited-tip = Vykreslí stopu offline. Všechny snímky se vykreslí ve zvolené velikosti, žádný se neopakuje ani nevynechá. Animace vieweru se řídí časem filmu a pohyb řízený serverem pokračuje v reálném čase. Váš limit snímkové frekvence vykreslování nebrzdí, takže grafická karta může být až do dokončení filmu teplejší a hlučnější.
 director-render-needs-track = Renderování potřebuje stopu alespoň dvou klíčových snímků a kamera RLVa se nedrží.
 director-render-png = PNG obrázky (bez ffmpeg)
 director-render-png-quality = PNG obrázky jsou bezztrátové: není zde žádná kvalita, kterou byste si mohli vybrat.
@@ -848,6 +911,12 @@ director-render-cancelled = Renderování bylo zastaveno: snímky, které byly d
 director-render-interrupted = Renderování zastaveno (okno zavřeno, teleport nebo RLVa): dosud napsané snímky jsou zachované.
 director-render-draw-failed = Snímek se nepodařilo nakreslit (video paměť?): zkuste menší velikost.
 director-render-write-failed = Snímky se nedaly zapsat (do enkodéru nebo na disk).
+director-render-no-room = Na tuto velikost není dost videopaměti: vykreslení potřebuje asi { $need } MB volné paměti a volných je { $free } MB. Zavřete ostatní programy, které používají grafickou kartu.
+director-render-no-room-smaller = Na tuto velikost není dost videopaměti: vykreslení potřebuje asi { $need } MB volné paměti a volných je { $free } MB. Nyní se vejde { $size }. Můžete také zavřít ostatní programy, které používají grafickou kartu.
+director-render-use-size = Použít { $size }
+director-render-waits = Vykreslování čeká na videopaměť. Aby mohlo pokračovat, zavřete ostatní programy, které používají grafickou kartu.
+director-render-waits-front = Vykreslování čeká, dokud je 3D zobrazení pozastaveno: videopaměti je málo, když je viewer za jiným oknem nebo je zapnutý herní režim. Přeneste viewer do popředí, nebo vypněte herní režim.
+director-render-ran-short = Vykreslování se zastavilo, protože došla videopaměť: už zapsané snímky zůstávají. Zavřete ostatní programy, které používají grafickou kartu, nebo zvolte menší velikost.
 director-fades = Prolínání
 director-fade-in = Postupný náběh
 director-fade-in-tip = Sekundy od černé na začátku trati (0: žádná).
@@ -1008,6 +1077,8 @@ login-accounts-title = Vyberte si svůj účet
 login-accounts-first-title = Přidání prvního účtu
 login-accounts-last-place = Poslední navštívené místo
 login-accounts-place-after-visit = K dispozici po první návštěvě
+login-news-all = Všechny novinky
+login-news-read = Přečíst článek
 login-accounts-count =
     { $count ->
         [0] Žádné uložené účty
@@ -1039,58 +1110,30 @@ login-accounts-forget-password = Zapomněli jste heslo?
 login-accounts-remove = Odebrat účet
 login-accounts-confirm = To ovlivňuje pouze { $name }Potvrzujete?
 import-title = Import aktiv
-import-type-title = Dovoz — { $type }
 import-open-inventory = Zobrazit v inventáři
 import-lod-high = Vysoká
 import-lod-medium = Médium
 import-lod-low = Nízká
 import-lod-lowest = Nejnižší
-import-source-file = Soubor
-import-lod-auto = Automatická generace
-import-lod-reliable = Spolehlivá výroba elektrické energie
-import-lod-above = LOD výše
-import-mesh-info =
-    { $models } { $models ->
-        [one] Model
-       *[other] modely
-    } · { $instances } { $instances ->
-        [one] instance
-       *[other] instance
-    } · { $triangles } { $triangles ->
-        [one] trojúhelník
-       *[other] trojúhelníky
-    }
 import-lods = Úrovně detailů (LOD)
 import-browse = Procházet …
-import-error-threshold = Chybový práh
 import-lod-result-help = Tento LOD si zachovává { $remaining } % původního modelu { $original } trojúhelníky.
-import-error-threshold-help = Omezuje geometrickou odchylku jako procento velikosti modelu. Nižší hodnoty zachovají více detailů, vyšší hodnoty umožňují větší zjednodušení.Štěpy a hranice ploch mohou zabránit další redukci.
-import-triangles = Trojúhelníky:
-import-generate-normals = Generovat normály
 import-crease-angle = Úhel záhybu
-import-convex-only = Pouze konvexní trup
 import-bounding-box = Ohraničující rámeček
-import-decompose = Analýza konvexních trupů
-import-retain = Kolizní trojúhelníky k zachování
 import-fill-surface = Pouze pro povrch
 import-fill-flood = Záplavová náplň
 import-fill-raycast = Výplň pomocí průsečíků paprsků
 import-physics-cube = Kostka
 import-physics-hex = Šestihran
 import-user-physics = Uživatelská fyzika preset
-import-generated-model-limit = Další modely generované při rozdělení
-import-mesh-upload-timeout = Časový limit přenosu sítě Mesh (v sekundách)
 import-load-preset = Přednastavení načítání
 import-save-preset = Uložit jako předvolbu
-import-analysis-progress = Analýza: { $percent } %
-import-animation-settings = Nastavení animace
 import-gltf-resource-limit = Externí glTF zdroj je příliš velký: { $bytes } bytes; maximum { $limit } bajtů na zdroj.
 import-mesh-fee-required = Před nahráním si vypočítejte poplatek.
 import-hands-spread-right = Pravá ruka rozšířená
 import-local-mesh-selection = Před použitím tohoto místního náhledu vyberte ve světě primární objekt nebo síť.
 import-local-mesh-scale = Použití importovaných dimenzí v náhledu
 import-local-meters = Předpokládejme, že jednotky jsou metry
-import-local-mesh-rez-hint = Kliknutím na svět vytvoříte prim, který zobrazí tento lokální náhled.
 import-voxel-resolution = Rozlišení
 import-physics-resolution-low = Nízká
 import-physics-resolution-normal = Normální
@@ -1103,81 +1146,65 @@ import-physics-resolution-help = Přesnost 3D mřížky používané pro analýz
 import-max-hulls = Maximální počet trupů
 import-hull-vertices = Počet vrcholů na trup
 import-error-tolerance = Tolerance chyb
-import-modifiers = Modifikátory
 import-scale = Importní stupnice
 import-include-textures = Zahrnout textury
-import-rigging = Navázání na kostru
 import-include-weights = Zahrnout kožní závaží
 import-include-joints = Zahrnout společné pozice
 import-lock-scale = Blokovací stupnice pro přemístěné klouby
 import-pelvis-offset = Z offset (zvednout/snížit avatara)
-import-calculate-fee = Vypočítat poplatky
 import-land-impact = Dopad na půdu
-import-streaming-cost = Stáhnout
-import-server-cost = Server
-import-physics-cost = Fyzika
 import-physics = Fyzika
 import-textures = Textury
 import-edges = Hrany
 import-uv-guide = UV vodítko
 import-pause = Pozastavení / obnovení
-import-preview-own-avatar = Také hrát na mém avataru
 import-local = Místní náhledy
-import-load-settings = Nastavení zatížení
-import-auto-weights = Automaticky povolit váhy
-import-auto-preview-weights = Automaticky zobrazit náhled váhy
-import-default-reliable = Použít spolehlivé generování ve výchozím nastavení
 import-suffix-sl = SL standard
 import-suffix-games = Standardní herní engine
 import-suffix-words = Popisné přípony
 import-show-payment = Zobrazit platby za upload
 import-preview-weights = Kožní závaží
-import-preview-joints = Klouby
+import-preview-rig = Náhled rigu
 import-preview-overrides = Importované společné pozice
 import-explode-hulls = Oddálit obálky od sebe
 import-local-free = Bezplatný lokální náhled
-import-local-apply = Použít na výběr
 import-local-images-only = Vyberte texturu nebo materiál pro místní náhled.
-
+import-local-gpu-refused = Pro tuto texturu není ve videopaměti dost místa. Zkuste to za chvíli znovu.
+import-base-ao = AO
 import-base-standing = Stojící
 import-base-walking = Chůze
 import-base-sitting = Sedící
 import-base-flying = Létání
 import-animation-model = Náhled modelu
 import-animation-model-default = Standard
+import-animation-model-own = Můj avatar
+import-animation-model-own-away = Váš avatar ještě není ve světě: místo něj se zobrazuje Standard.
+import-preview-in-world = Náhled ve světě
+import-preview-in-world-short = Ve světě
+import-preview-in-world-tip = Přehraje ji i váš avatar ve světě, jen ve vašem vieweru
+import-preview-in-world-locked = Zapnuto, dokud je sloupec náhledu skrytý: náhledem je váš avatar ve světě.
+import-preview-card = Náhled
+import-preview-card-help = Sloupec náhledu je skrytý
+import-animation-time = { $at } s / { $length } s
 import-animation-model-choose = Přidat model…
 import-animation-model-remove = Odstranit { $name } Vybrat ze seznamu
 import-animation-model-kept = Předchozí náhled je zachován.
 import-animation-model-help = Přidejte lokální modely DAE, glTF nebo GLB jednou a pak je vyberte z tohoto uloženého seznamu. Výběr platí pro každou animaci ve frontě a zapamatuje si ho pro budoucí importy. Modely musí používat Second Life kosti, včetně Bento. Odstranění položky zachová její soubor. Model je použit pouze pro náhledy a není nahráván.
 import-animation-model-rigged = Vyberte si model váženou na Second Life kostru.
-import-animation-base = Náhled základní animace
+import-animation-base = Základní póza
 import-animation-base-help = Animace přehrávaná na figuríně náhledu vedle vybraného souboru. Tato volba importovaný soubor nezmění.
-import-mesh-choose-high = Načíst modely HIGH…
-import-mesh-section-lods = LOD
-import-mesh-section-physics = Srážky
-import-mesh-section-upload = Možnosti
-import-lods-help = Úrovně LOD snižují detaily se vzdáleností: vysoká pro pohledy zblízka, nejnižší pro pohľady ze vzdálenosti.
 import-lod-preview-help = Zobrazit tuto úroveň v náhledu.
-import-lod-count = { $count } trojúhelníky
-import-lod-level = LOD { $level }
-import-source = Zdroj
-import-triangle-target = Trojúhelníkový terč
-import-physics-source = Tvar kolize
-import-physics-help = Definuje tělesné plochy modelu. Použijte zjednodušený soubor, LOD nebo přednastavený tvar.
-import-choose-physics = Vyberte kolizní soubor…
 import-no-source-file = Není vybrán žádný soubor
-import-upload-options-help = Nastavte rozměry a textury před nahráním.
 import-physics-preview = Srážky
-import-physics-preview-help = Zobrazit tvar kolize v náhledu.
 import-preview-camera-help = Přetáhněte: orbit · Shift + přetažení nebo prostřední tlačítko: pan · Kolečko: zoom · Dvojklik: reset
 import-preview-reset-view = Resetovat zobrazení
-import-preview-model = Náhled modelu
 import-preview-sphere = Koule
 import-preview-cube = Kostka
-import-preview-aurora = Aurora 3D
 import-no-map = Žádný
+import-map-from-inventory = Z vašeho inventáře
 keybinds-import-files = Otevření okna importu
 keybinds-hide-interface = Skrýt / zobrazit rozhraní
+keybinds-ui-feature = Zobrazit / skrýt celé rozhraní (Vlastnosti vykreslování › UI)
 keybinds-teleport-home = Teleport domů
 keybinds-show-huds = Zobrazit / skrýt HUD
 keybinds-reset-camera-angles = Reset úhlů kamery
@@ -1187,11 +1214,8 @@ keybinds-look-at-last-chatter = Podívej se na posledního řečníka
 keybinds-mute-all-sound = Ztlumení / zrušení ztlumování všech zvuků
 keybinds-double-click-teleport = Dvojklik na teleport zapnuto / vypnuto
 keybinds-selection-outlines = Zobrazit / skrýt obrys výběru
-import-preview-tools = Nástroje pro náhled
 import-local-mesh-instance = Model k použití
 import-local-mesh-scene = Všechny kusy (fit to prim)
-import-suffix-help = Tato nastavení se použijí při dalším načtení. Po provedení změn model znovu načtěte.
-import-file-associations = Shoda souborů
 import-emote-none = Žádný výraz
 import-emote-open-mouth = Otevřená ústa
 import-emote-afraid = Strach
@@ -1226,24 +1250,21 @@ import-hands-salute = Salutovat pravou rukou
 import-hands-typing = Psaní
 import-hands-peace = Mírové právo
 import-menu = Import
-import-settings-title = Nastavení importu
+import-menu-textures = Textury
+import-menu-animations = Animace
+import-menu-sounds = Zvuky
+import-menu-materials = Materiály
+import-menu-meshes = Sítě
+import-menu-options = Možnosti importu
 import-texture = Textura
 import-sound = Zvuk
-import-sound-volume = Objem dovozu
-import-sound-split = Rozdělit na kousky
-import-sound-piece-max = Maxi.
-import-sound-pieces = Počet částí: { $count } · od { $first } do { $last }
+import-animation-seek = Posunout přehrávací hlavu animace
+import-sound-seek = Přesunutí přehrávací hlavy náhledu
 import-sound-too-long = Limit: { $limit } Oříznutí nebo rozdělení výběru.
-import-sound-clipping = Oranžové vrcholy překračují strop a budou oříznuty.
-import-sound-start = Začátek
-import-sound-end = Konec
-import-sound-selection = Výběr: { $duration } s
-import-sound-crop-help = Přetažením počáteční a koncové značky můžete zvuk oříznout.
+import-wav-file-size-limit = WAV soubor je příliš velký. Maximální velikost je { $limit } MiB na soubor.
 import-sound-edit-invalid = Zvolte platný, neprázdný zvukový interval.
 import-animation-hands = Póza ruky
 import-animation-expression = Výraz
-import-animation-seconds = Sekundy
-import-animation-frame = Rám
 import-animation = Animace
 import-material = Materiál PBR
 import-mesh = Síť polygonů
@@ -1251,9 +1272,9 @@ import-bulk = Více
 import-choose-files = Přidat soubory…
 import-loading = Čtení souborů…
 import-files = Soubory
-import-destination = Destinace
-import-no-folder = Žádná složka není k dispozici
 import-empty = Vyberte soubory, u kterých chcete zobrazit náhled a nastavení.
+import-empty-title = Zatím není co nahrát
+import-empty-add = Přidejte soubory nebo složku: jejich nastavení se zobrazí zde.
 import-ready = Připraven
 import-restore-draft = Pokračovat v tomto návrhu
 import-preparing = Převádím...
@@ -1262,6 +1283,7 @@ import-done = Importované
 import-cancelled = Cancelled
 import-permissions = Oprávnění k nahrávání
 inventory-default-permissions = Výchozí oprávnění
+build-default-object-permissions-failed = Došlo k problému při ukládání výchozích oprávnění objektu: { $reason } Zkuste nastavit výchozí oprávění později.
 inventory-default-permissions-help = Tato výchozí nastavení ovlivňují pouze nové položky a ukládají se automaticky, takže je můžete změnit nebo kopírovat.
 inventory-default-permissions-creations = Vytvořeno v Second Life
 inventory-default-permissions-type = Typ položky
@@ -1273,14 +1295,61 @@ import-everyone-copy = Každý může kopírovat
 import-total = Celkové náklady: L${ $cost }
 import-upload = Nahrát
 import-cancel-remaining = Zrušit zbývající objednávky
-import-confirm-title = Potvrdit import
-import-confirm-price = Tyto importy budou stát L${ $cost }.
+import-confirm-sound-pieces =
+    { $count ->
+        [one] 1 audio klip bude nahrán.
+       *[other] { $count } audio klipy budou nahrány.
+    }
 import-confirm-shared-textures = Sdílené textury budou nahrány pouze jednou.
+import-confirm-hidden = { $count ->
+    [one] Skryté filtrem kategorií, ale také se nahraje: { $names }
+    [few] Skryté filtrem kategorií, ale také se nahrají ({ $count }): { $names }
+    [many] Skryté filtrem kategorií, ale také se nahraje ({ $count }): { $names }
+   *[other] Skryté filtrem kategorií, ale také se nahraje ({ $count }): { $names }
+}
+import-confirm-hidden-more = další: { $count }
 import-price-unavailable = Cena není k dispozici; přihlaste se před nahráním.
 import-insufficient-balance = Váš zůstatek pro tento import nestačí.
+import-upload-payment-title = Nahrání
+import-upload-payment = Za nahrání jste zaplatili L${ $cost }.
+import-quick-textures =
+    { $count ->
+        [one] Import · Textury: 1 · L${ $cost }?
+       *[other] Import · Textury: { $count } · L${ $cost }?
+    }
+import-quick-materials =
+    { $count ->
+        [one] Import · Materiály: 1 · L${ $cost }?
+       *[other] Import · Materiály: { $count } · L${ $cost }?
+    }
+import-quick-sounds =
+    { $count ->
+        [one] Import · Zvuky: 1 · L${ $cost }?
+       *[other] Import · Zvuky: { $count } · L${ $cost }?
+    }
+import-quick-textures-size =
+    { $count ->
+        [one] Vyberte velikost importu. Podporované textury lze importovat ve velikosti 2048 × 2048:
+       *[other] ({ $count }) Vyberte velikost importu. Podporované textury lze importovat ve velikosti 2048 × 2048:
+    }
+import-quick-materials-size =
+    { $count ->
+        [one] Vyberte velikost importu. Podporované obrázky materiálů lze importovat ve velikosti 2048 × 2048:
+       *[other] ({ $count }) Vyberte velikost importu. Podporované obrázky materiálů lze importovat ve velikosti 2048 × 2048:
+    }
+import-quick-size-choice = { $size } px · L${ $cost }
+import-quick-free-full-size = Nahrávat obrázky zdarma ve velikosti 2048 × 2048 bez dotazu
+import-quick-preview = Před nahráním přes „Import textur“ zobrazit náhled obrázků
+import-quick-preview-position = Obrázek { $index } z { $count }
+import-quick-preview-upload = { $count ->
+    [one] Nahrát (L${ $cost })
+    [few] Nahrát { $count } obrázky (L${ $cost })
+   *[other] Nahrát { $count } obrázků (L${ $cost })
+    }
 import-invalid-request = Zkontrolujte název souboru, složku a nastavení.
 import-service-unavailable = Tato oblast neposkytuje požadovanou službu odesílání.
 import-rejected = Server import odmítl. Váš koncept je zachován.
+import-price-failed = Pro „{ $name }“ není známa cena. Nic se nenahrálo a váš koncept zůstal zachován.
 import-error-http = HTTP odpověď { $status }
 import-error-code = Kód: { $code }
 import-error-no-details = Server neposkytl žádný další důvod.
@@ -1295,13 +1364,24 @@ import-unverified = Nahrání bylo dokončeno, ale položku nelze ověřit. Pře
 import-price-changed = Cena se změnila. Před opětovným potvrzením zkontrolujte novou cenu.
 import-new-price = Cena je nyní L${ $cost }. Znovu načtěte soubor a potvrďte novou cenu.
 import-resume = Pokračovat ve zbývajících souborech
-import-paid = Platba za nahrání: L${ $cost }.
 import-local-live = Obnovit automaticky
-import-log = Protokol a varování
 import-preview = Náhled
 import-preview-colors = Náhled barev
+import-preview-expand = Rozbalit náhled
+import-preview-collapse = Zobrazit nastavení (Esc)
+import-mesh-model-skeleton = Pouze kostra
+import-mesh-model-help = Co má mesh na sobě v zobrazení Váhy. Ukazuje to jen náhled: nic z toho se nenahrává.
+import-mesh-pose = Póza
+import-mesh-pose-t = T-póza
+import-mesh-pose-a = A-póza
+import-mesh-pose-ao = Z vašeho Aurora AO
+import-mesh-pose-from-ao = { $pose } · Aurora AO
+import-mesh-pose-ao-none = Přidejte chůzi, sezení a další ve svém Aurora AO.
+import-mesh-pose-ao-missing = Ve vašem Aurora AO chybí: { $poses }
+import-mesh-pose-ao-more = Další pózy
+import-mesh-pose-ao-open = Nastavit Aurora AO
+import-mesh-pose-help = Co dělá tělo v zobrazení Váhy: nehybná T-póza nebo A-póza, případně pohyb, pro který má vaše Aurora AO animaci.
 import-reset-settings = Reset parametrů
-import-dimensions = Rozměry: { $x } × { $y } × { $z } m
 import-preview-background = Souvislosti
 import-preview-physics-fill = Fyzikální výplň
 import-preview-physics-edges = Hrany
@@ -1312,19 +1392,24 @@ import-degenerate-physics =
         [one] Fyzika potřebuje opravu: { $count } trojúhelník je příliš malý, úzký nebo se pro kolizi sbal.
        *[other] Fyzika potřebuje opravu: { $count } trojúhelníky jsou příliš malé, úzké nebo se pro kolizi stlačily.
     }
-import-physics-convex-repair = Vytvoření konvexních kolizní trupů
 import-physics-convex-help = Konvexní trupy přibližují tvar kolize a mohou vyplnit mezery. Vizuální LOD zůstává nezměněno. Před žádostí o cenovou nabídku si prohlédněte náhled fyziky.
+import-image-size-limit = Maximální velikost obrázku
+import-image-size-single = Maximální velikost obrázku
+import-image-size-inherit = Globální nastavení ({ $size } px)
+import-image-size-pixels = { $size } px
+import-image-size-options-help = Globální nastavení se řídí volbou Maximální velikost obrázku v Možnostech okna importu. Její aktuální hodnota je uvedena v závorce. Větší obrázky se automaticky zmenší na zvolený limit.
+import-image-size-global-help = Maximální velikost obrázku pro import. Přednost mají individuální volby obrázků a materiálů. Větší obrázky se automaticky zmenšují.
 import-texture-size = Rozměry pro nahrání: { $width } × { $height } px
 import-lossless = Bezztrátová komprese
 import-strip-alpha = Odstranění téměř neprůhledného alfa kanálu
 import-sound-info = { $duration } s · kanály: { $channels } · bitová hloubka: { $bits } bitů
+import-sound-mp3-info = MP3 · { $duration } s · { $channels } kanál(y)
 import-sound-conversion = Nahrát jako mono Vorbis na 44,100 Hz.
 import-animation-info =
     { $duration } s · { $joints } { $joints ->
         [one] kloub
        *[other] klouby
     }
-import-animation-frames = { $frames } 3D rámečky · { $rate } fps
 import-priority = Priorita
 import-loop = Opakovat
 import-loop-in = Začátek smyčky
@@ -1332,6 +1417,8 @@ import-loop-out = Konec smyčky
 import-ease-in = Náběh
 import-ease-out = Doběh
 import-reload = Znovu načíst soubor
+import-file-changed = Od importu se změnilo nebo chybí: { $file }. Vraťte, co chybí, a před nahráním znovu načtěte.
+import-file-held = Nyní nelze přečíst: { $file }. Pokud je příčinou jiný program, zavřete jej a znovu načtěte.
 import-reload-material-count = Počet materiálu se změnil. Otevřete soubor znovu.
 import-base-color = Základní barva
 import-normal = Normální
@@ -1345,7 +1432,6 @@ import-alpha-blend = Prolnutí
 import-alpha-mask = Maska
 import-alpha-cutoff = Alfa cutoff
 import-double-sided = Oboustranný
-import-no-local-image = Žádný místní obrázek
 import-preview-image = Obrázek
 import-preview-hair = Vlasy
 import-preview-female-head = Ženská hlava
@@ -1360,6 +1446,19 @@ inventory-move-to = Přesunout na…
 inventory-move-filter = Filtrovat složky podle názvu…
 inventory-move-selection-name = Přesunout „{ $name }”
 inventory-move-selection-count = Pohyb { $count } položky
+inventory-copy-selection-count =
+    { $count ->
+        [one] Kopírovat 1 položka
+       *[other] Kopírovat { $count } položek
+    }
+inventory-link-selection-count =
+    { $count ->
+        [one] Link 1 položka
+       *[other] Link { $count } položek
+    }
+inventory-drop-move-here = Přesuň se sem
+inventory-drop-copy-here = Zkopírujte sem
+inventory-drop-link-here = Vytvořit odkazy zde
 inventory-move-no-folders = Pro tento filtr nejsou k dispozici žádné složky.
 inventory-widen = Rozšíření okna
 inventory-additional-window = Dodatečné inventářové okno
@@ -1394,6 +1493,8 @@ inventory-search-in = Hledat v katalogu
 inventory-sort-menu = Řazení
 inventory-sort-date = Datum
 inventory-sort-name = Název
+inventory-sort-description = Popis
+inventory-sort-reversed = { $order } (reverzní)
 inventory-sort-folders-first = Složky nejdříve · { $order }
 inventory-new = Nové
 inventory-new-menu = Nová položka nebo složka
@@ -1415,20 +1516,117 @@ inventory-column-both-rights = Vy → další majitel
 inventory-columns = Sloupce
 inventory-column-permissions = Oprávnění
 inventory-columns-reset = Reset inventáře
+inventory-column-creator = Tvůrce položky
+inventory-column-count = Položky
+inventory-columns-fit = Velikost všech sloupců, aby se vešly
+inventory-columns-reset-widths = Obnovení šířek sloupců
+inventory-back = Zpět
+inventory-forward = Jdi dopředu
+inventory-up = O úroveň výš
+keybinds-inventory-root = Přejít na hlavní stránku
+keybinds-inventory-search = Hledat v inventáři
+keybinds-inventory-filter = Filtrování složky
+keybinds-inventory-preview = Zobrazení podokna náhledu
+keybinds-inventory-view-large = Velké obrázky
+keybinds-inventory-view-medium = Střední obrázky
+keybinds-inventory-view-small = Malé obrázky
+keybinds-inventory-view-compact = Kompaktní zobrazení
+keybinds-inventory-view-details = Zobrazení podrobností
+keybinds-inventory-view-tiles = Zobrazení dlaždic
+keybinds-inventory-toggle = Výběr nebo zrušení výběru řádku ve fokusu
+keybinds-inventory-menu = Otevření nabídky výběru
+keybinds-inventory-purge = Čištění z odpadků
+keybinds-inventory-refused = { $keys } zůstává vlastním klíčem inventáře: zvolte jiný.
+inventory-path-edit = Zadejte cestu
+inventory-path-subfolders = Podsložky
+inventory-copy-path = Kopírovat cestu
+inventory-show-in-folder = Zobrazit ve složce
+inventory-pin = Rychlý přístup
+inventory-unpin = Rychlý přístup
+inventory-quick-access = Rychlý přístup
+inventory-quick-access-drop = Přetáhněte sem složku, kterou chcete připnout
+inventory-invert-selection = Invertovat výběr
+inventory-undo = Vrácení poslední akce zpět
+inventory-redo = Znovu
+inventory-undo-step = Zrušit tuto akci: { $what }
+inventory-redo-step = Znovu { $what }
+inventory-history-move =
+    { $count ->
+        [one] Zobrazeno 1 - 1 z 1 položek
+       *[other] Zobrazeno 1 - 8 z { $count } položek
+    }
+inventory-history-delete =
+    { $count ->
+        [one] Zobrazeno 1 - 1 z 1 položek
+       *[other] Zobrazeno 1 - 8 z { $count } položek
+    }
+inventory-history-rename = přejmenovat
+inventory-history-new-folder = Vytvořit novou složku
+inventory-history-copy =
+    { $count ->
+        [one] kopie 1 položky
+       *[other] kopie { $count } položek
+    }
+inventory-history-link =
+    { $count ->
+        [one] odkaz na 1 položku
+       *[other] odkazy na { $count } položek
+    }
+inventory-undo-nothing = Nezbývá nic, co by bylo možné vrátit zpět: tyto položky byly přesunuty nebo jsou pryč.
+inventory-redo-nothing = Nezbývá nic, co byste mohli opakovat: tyto položky byly přesunuty nebo jsou pryč.
+inventory-undo-empty = Není co vracet zpět.
+inventory-redo-empty = Není co opakovat.
+inventory-undo-dropped = Položky posledního kroku se přesunuly nebo jsou pryč: byl vynechán. Zrušte akci znovu pro předchozí krok.
+inventory-redo-dropped = Položky následujícího kroku se přesunuly nebo jsou pryč: byl vynechán. Opakujte to pro další krok.
+inventory-undo-folder-not-empty = Tato nová složka obsahuje položky, které tam byly umístěny od té doby: nejprve je přesuňte nebo složku smažte sami.
+inventory-undo-kept-out = Tyto předměty jsou nyní v aktuálním outfitu nebo na trhu: změňte je tam.
+inventory-restore-to = Obnovit na “{ $folder }”
+inventory-restore-to-origins = Obnovení do jejich složek
+inventory-purge-no-undo = Undo je nemůže vrátit zpět.
+inventory-new-tab = Nová záložka
+inventory-close-tab = Zavřít kartu
+inventory-next-tab = Další karta
+inventory-previous-tab = Předchozí karta
+inventory-open-in-new-tab = Otevřít v novém okně
+inventory-tabs-limit = Maximálně { $count } karet.
+inventory-copy-to-other-pane = Kopírování do jiného podokna
+inventory-move-to-other-pane = Přechod do jiného podokna
+inventory-resize-columns = Dvojitým kliknutím přizpůsobte sloupec vlevo tak, aby odpovídal jeho obsahu.
+inventory-resize-columns-first = Změna velikosti sloupců přetažením. Dvojitým kliknutím nastavte první sloupec na obvyklou šířku.
+inventory-sort-by-column = Kliknutím seřadíte podle tohoto sloupce, opětovným kliknutím pořadí změníte. Přetažením sloupec přesuňte.
+inventory-filter-hint = Filtrovat tuto složku…
+inventory-filter-close = Zavřít filtr (Esc)
+inventory-filter-nothing = Nic zde neodpovídá filtru
 inventory-resize-sidebar = Přetažením změníte velikost bočního panelu složky. Dvojitým kliknutím obnovíte jeho šířku.
 inventory-resize-gallery = Přetažením rozdělíte místnost mezi dlaždice a seznam. Dvojitým kliknutím ji resetujete.
 inventory-view-menu = Zobrazení
 inventory-view-list = Zobrazení seznamu
 inventory-view-gallery = Zobrazení galerie
 inventory-view-combination = Kombinovaný pohled
+inventory-view-compact = Kompaktní zobrazení
+inventory-view-tiles = Zobrazení dlaždic
+inventory-view-per-folder = Zapamatovat si zobrazení každé složky
+inventory-group-by = Seskupit podle
+inventory-group-none = Žádný
+inventory-group-folders = Složky
+inventory-group-unknown-creator = Tvůrce zatím není znám
+inventory-group-today = Dnes
+inventory-group-yesterday = Včera
+inventory-group-this-week = V posledních 7 dnech
+inventory-group-this-month = V posledních 30 dnech
+inventory-group-this-year = Začátkem tohoto roku
+inventory-group-earlier = Před dlouhou dobou
+inventory-group-no-date = Žádné datum
 inventory-tile-size = Velikost dlaždice
 inventory-tile-small = Malý
 inventory-tile-medium = Médium
 inventory-tile-large = Velký
 inventory-folder-empty = Složka je prázdná.
-inventory-column-modified = Změněno
 inventory-pill-link = Odkaz
 inventory-pill-protected = Zamčené
+inventory-search-no-copy = nelze kopírovat
+inventory-search-no-modify = nelze upravovat
+inventory-search-no-transfer = nelze převést
 inventory-take-off = Vzlétnout
 inventory-more-actions = Další akce
 inventory-profile = Profil
@@ -1533,6 +1731,7 @@ inventory-details-in = { $kind } · v { $folder }
 inventory-details-creator = Tvůrce
 inventory-details-owner = Majitel
 inventory-details-acquired = Získané
+inventory-details-newest-item = Nejnovější položka
 inventory-details-your-rights = Vaše práva a povinnosti
 inventory-details-next-owner = Další majitel
 inventory-move-folder-count =
@@ -1564,6 +1763,7 @@ ao-migrate-name-exists = Aurora již má sadu s tímto názvem. Vyberte jiný n�
 ao-duplicate = Duplikát
 ao-loading = Načítání složek animací…
 ao-saving = Aktualizace inventáře...
+ao-saved = Sada je uložena.
 ao-empty = Vytvořte sadu nebo importujte poznámkový blok a začněte.
 ao-sits = Nahradit animace sezení
 ao-smart = Chytrý sedák
@@ -1642,6 +1842,7 @@ ao-swimming-down = Plavání dolů
 ao-always = Vždy
 rez-under-land-group = Rez pod pozemní skupinou
 ui-sound-object-rezzed = Objekt rezzed z inventáře
+rez-marketplace-listed-stock = Použijte položku ze svého běžného inventáře, abyste ji mohli zredukovat nebo přidat do obsahu objektu.Používejte předměty z vašeho inventáři k vytvoření nových předmětů.
 rez-incomplete = Položka nebo avatar se zatím nenačte.
 rez-object-only = Do světa lze pouštět pouze inventářové předměty.
 rez-worn = Odpojte tento objekt předtím, než ho pustíte do světa.
@@ -1753,6 +1954,9 @@ script-saved-not-compiled = Skript uložen. Tato mřížka kompiluje skripty, kd
 script-compile-failed = Zdrojový kód byl uložen, ale kompilace se nezdařila. Opravte prosím níže uvedené chyby.
 script-save-hint = Uložte a sestavte skript (Ctrl+S).
 script-running = Běh
+script-running-requested = Požadováno spuštění
+script-stopped-requested = Požadováno zastavení
+script-run-after-compile = Spustit po úspěšné kompilaci
 script-target-mono = LSL na Mono
 script-target-lsl2 = LSL Legacy
 script-target-lsl-luau = LSL na Lua
@@ -2026,6 +2230,9 @@ world-land-region-environment = (regionální prostředí)
 demo-history-from-a-blocked-resident = (historie od zablokovaného obyvatele)
 demo-message-from-a-blocked-resident = (zpráva od zablokovaného obyvatele)
 ui-profile-updated-after-saving = (aktualizováno po uložení)
+ui-profile-pick-saving = Ukládání oblíbeného místa…
+ui-profile-pick-location-pending = Čeká se na polohu oblíbeného místa
+ui-profile-pick-unconfirmed = Polohu oblíbeného místa se nepodařilo potvrdit. Místo se možná neuložilo. Zvolte „Zkusit znovu“ pro nový dotaz. Změny bude možné uložit, jakmile bude poloha známá.
 ui-land-general-group-owned = (ve vlastnictví skupiny)
 world-status-auto-response = { "(Automatická odpověď) " }{ $value0 }
 common-unnamed = (bez názvu)
@@ -2036,7 +2243,8 @@ keybinds-numpad-2 = + (zaškrtnuto)
 keybinds-numpad-3 = - (Překvapení)
 ui-land-dialogs-select = – Vyberte –
 cli-fps-limit-requires-a-value-between-1-and-500 = --fps-limit vyžaduje hodnotu mezi 1 a 500
-
+cli-login-requires-two-values = Přepínač --login vyžaduje jméno a příjmení
+cli-login-password-ignored = Přepínač --login již nepřijímá heslo. Zadané heslo se ignoruje. Aurora použije heslo uložené pro tento účet.
 cli-unknown-grid = Neznámá mřížka pro --grid: { $grid } (agni, aditi, uložený název gridu nebo login URI)
 keybinds-numpad-4 = - Co to děláš?
 keybinds-numpad-5 = - Ne, ne.
@@ -2055,6 +2263,7 @@ ui-land-dialogs-warning-clicking-sell-to-anyone-makes-your-land-available = { "V
 build-land-lower = Dolní
 build-ui-floaters-abandon = Vzdát se
 build-ui-floaters-abandon-this-parcel-it-will-return-to-the-region = Pokud tuto parcelu opustíte, vrátí se majiteli regionu.
+build-ui-tools-abandon-whole-parcel = Opustit lze jen celou vaši parcelu: vyberte ji celou, nebo na ní stůjte bez vybraného pozemku. Chcete-li se vzdát její části, nejprve ji rozdělte.
 common-abandon-land = Opusť zemi
 ui-inventory-dialogs-discard-changes = Zahodit změny
 common-away = Pryč
@@ -2157,7 +2366,9 @@ ui-options-chat-text-size-hint = Velikost zpráv v blízkém chatu a konverzací
 ui-options-chat-beyond-range = Jas mimo rozsah chatu
 ui-options-chat-beyond-range-hint = Čáry od obyvatel a objektů vzdálenějších než je dosah chatu (20 m), slyšitelné například prostřednictvím křiku, jsou kresleny s tímto jasem: 1 je udržuje stejně jasné jako ostatní, nižší hodnoty je stmívají více.
 ui-options-chat-keep-focus = Udržovat panel chatu aktivní po odeslání
+ui-options-chat-keep-focus-hint = Enter odešle zprávu a chatový řádek zůstane připravený na další zprávu, i když Enter stisknete v prázdném řádku. Esc nebo kliknutí do světa vrátí ovládání pohybu.
 ui-options-chat-enter-toggles = Zadání přepínačů psaní v konverzacích
+ui-options-chat-enter-toggles-hint = Stisknutí Enteru v prázdném poli okna Konverzace vrátí ovládání pohybu v chatu nablízku, soukromých zprávách i skupinových chatech. Enter ze světa znovu spustí psaní.
 ui-options-chat-enter-last-field = Zadání se vrátí do posledního použitého pole chatu
 ui-options-chat-enter-last-field-hint = Ve světě se klávesa Enter vrátí do pole chatu, které jste naposledy použili (kliknutím nebo hovorem), do blízkého pole, skupiny nebo rychlé zprávy, pokud je její okno otevřené, místo aby vždy používala panel chatu.
 ui-options-gesture-autocomplete = Kompletní gesta v blízkém chatu
@@ -2250,6 +2461,7 @@ world-mod-voice-moderation-failed = Nelze změnit ztlumení hlasu tohoto obyvate
 world-mod-voice-moderation-all-failed = Nelze změnit hlas všech obyvatel v blízkosti.
 world-mod-voice-muted-by-moderator = Moderátor ztlumil váš hlasový chat. Lidé v tomto umístění vás nebudou slyšet, když budete mluvit.
 world-mod-voice-unmuted-by-moderator = Váš hlasový chat teď mohou slyšet lidé v tomto umístění.
+build-ui-texture-align-current-layer = Zarovnání aktuální vrstvy textury na vybraných plochách
 ui-options-synchronizes-frames-with-the-monitor-refresh-rate-no-tearing = Synchronizuje snímky s obnovovací frekvencí monitoru (bez trhání, o něco vyšší latence). Zakázané ve výchozím nastavení
 common-align = Zarovnání
 build-ui-texture-align-planar-faces = Zarovnání rovinných ploch
@@ -2306,6 +2518,120 @@ ui-options-fsr-performance = Výkonnostní zkoušky (50%)
 ui-options-fsr-ultra-performance = Ultra výkon (33%)
 ui-options-fsr-sharpness = FSR ostření
 ui-options-fsr-sharpness-help = Zaostří obraz, který FSR kreslí. 0 ho vypne.
+ui-options-dlss-note = NVIDIA DLSS kreslí svět menší, pak ho znovu vytvoří ostrý na velikost okna, pro vyšší snímkovou frekvenci.Pouze grafické karty NVIdia, se soubory DLСС, které jste nainstalovali.
+ui-options-dlss-quality = DLSS
+ui-options-dlss-quality-help = DLAA ponechává velikost okna a vyhlazuje pouze okraje, takže se svět zobrazí jako obdélník s různými barvami.
+ui-options-dlss-dlaa = DLAA (100%)
+ui-options-dlss-fallback = DLSS nemůže začít, takže FSR kreslí místo toho: { $why }
+ui-options-dlss-no-device = Soubory DLSS jsou nainstalovány, ale tato grafická karta nebo její ovladač nespustily služeb DLSD.V protokolu je uvedeno proč.
+ui-options-dlss-failed = Knihovna NVIDIA odmítla DLSS na této grafické kartě, když byl prohlížeč spuštěn. Protokol uvádí důvod.
+ui-options-dlss-off = DLSS je pro tento run vypnuto (AURORA_DLSS=0).
+ui-options-metalfx = Apple MetalFX
+ui-options-metalfx-fallback = MetalFX nemůže vykreslovat, proto se používá FSR. Důvod: { $why }
+ui-options-metalfx-no-device = Grafická karta tohoto Macu nebo jeho verze macOS nepodporuje zvýšení rozlišení pomocí MetalFX.
+ui-options-metalfx-failed = Při této velikosti okna nebo v tomto režimu kvality se technologii MetalFX nepodařilo zvýšit rozlišení. Důvod najdete v protokolu.
+ui-options-dlss-model = Model DLSS
+ui-options-dlss-model-help = Neuronová síť DLSS čerpá z. Automatické umožňuje NVIDIA vybrat jeden pro každý režim, a aktualizace ovladače může změnit. K je nejlehčí. L a M poskytují ostřejší, stabilnější obraz za vyšší cenu, nejlepší na RTX 40 karty a později.
+ui-options-dlss-model-auto = Automaticky (volitelné)
+ui-options-dlss-model-k = K (lehčí)
+ui-options-dlss-model-l = L (nejostřejší)
+ui-options-dlss-model-m = M (ostrý, lehčí než L)
+ui-options-dlss = NVIDIA DLSS
+ui-options-dlss-vr = Soubory DLSS jsou nainstalovány, ale zařízení VR brýlí bylo otevřeno bez toho, co DLSD potřebuje, takže FSR kreslí, když je brýle používána.
+ui-options-dlss-busy = Grafická karta byla resetována, když byla knihovna NVIDIA stále zaneprázdněná, takže DLSS je vypnuto dokud se prohlížeč nespustí znovu.
+ui-options-dlss-retry = Zkuste DLSS znovu
+ui-options-dlss-retry-help = Požádá knihovnu NVIDIA, aby znovu spustila DLSS, například po aktualizaci ovladače nebo jakmile je grafická paměť volná.FSR pokračuje v kreslení, pokud to odmítne znovu.
+ui-options-dlss-retry-button = Zkuste to znovu
+ui-options-dlss-rr = Ray Reconstruction
+ui-options-dlss-rr-help = Při zapnutém ray-tracingu DLSS také vyčistí sledované stíny, světla, nepřímé světlo a odrazy, navíc k vlastnímu filtrování Aurora: stabilnější světlo, jemnější detaily, za vyšší cenu. Při vypnutém Ray-Tracingu nebo stínů, DLSD kreslí jako obvykle. Experimentální, standardně vypnuto.
+ui-options-dlss-rr-unavailable = Tato grafická karta nebo její ovladač nemá funkci DLSS Ray Reconstruction.
+ui-options-dlss-rr-refused = Knihovna NVIDIA odmítla Ray Reconstruction, zatímco prohlížeč běží: DLSS kreslí bez ní.
+ui-options-dlss-rr-idle = Nekreslit teď: Rekonstrukce paprsku vyčistí, co je sledováno paprsky, takže kreslí, když je sledování paprskového toku zapnuté a stíny jsou zapnutá.
+ui-options-dlss-rr-snapshot-refused = Rekonstrukce paprsku byla u fotografie nebo filmu zamítnuta: Fotografie a filmy používají DLSS bez ní, dokud to znovu nezkusíte; zobrazení ji zachová.
+ui-options-dlss-rr-snapshot-waits = Pro fotografii nebo film se nepodařilo použít Ray Reconstruction: fotografie a filmy používají DLSS bez ní, dokud nepořídíte další při dostatku volné videopaměti, kdy se to samo zkusí znovu. Zobrazení ji dál používá.
+ui-options-dlss-rr-model = Ray Rekonstrukční model
+ui-options-dlss-rr-model-help = Neurální síť Ray Reconstruction odstraňuje šum a zvyšuje rozlišení pomocí. Automatic umožňuje NVIDIA vybrat, a aktualizace ovladače může změnit. F je Ray Reconaction 2, současná volba NVIDIO. D a E jsou první transformátorové modely.
+ui-options-dlss-rr-model-d = D (první transformátor)
+ui-options-dlss-rr-model-e = E (transformátor)
+ui-options-dlss-rr-model-f = F (Ray rekonstrukce 2)
+ui-options-dlss-fg = Generování rámců
+ui-options-dlss-fg-help = DLSS vytvoří snímek mezi každými dvěma, které prohlížeč nakreslí a zobrazí je, pro plynulejší pohyb při stejné ceně kreslení. Obrazovka snímky zrychluje: prohlížce kreslí poloviční obnovovací frekvencí a zobrazuje každé obnovení, se zapnutou vertikální synchronizací a omezením snímkové frekvence odloženým stranou, když běží. Přidá malou vstupní latenci. Experimentální, ve výchozím nastavení vypnuto.
+ui-options-dlss-fg-help-windows = DLSS vytvoří snímek mezi každými dvěma, které prohlížeč kreslí a zobrazí jej, aby byl pohyb plynulejší při stejné ceně kreslení. Knihovna NVIDIA prezentuje snímky sama, s Reflexem k udržení nízké vstupní latence; vertikální synchronizace není během provozu použita. Zapnutí se projeví po restartu; vypnutí ji okamžitě zastaví a knihovna NVDIA opustí okno při příštím restartu. Vyžaduje Windows 10 (20H1) nebo novější se zapnutým plánováním hardwarově akcelerovaného GPU. Experimentální, ve výchozím nastavení vypnuté.
+ui-options-dlss-fg-restart = Restartujte prohlížeč, aby se tato změna projevila.
+ui-options-dlss-fg-unavailable = Generování snímků DLSS zde není k dispozici: vyžaduje grafickou kartu NVIDIA, která ji má a knihovnu DLSSI s generováním snímku.
+ui-options-dlss-fg-unavailable-gpu-scheduling = Generování snímků DLSS vyžaduje hardwarově akcelerované plánování GPU systému Windows, které je vypnuté: zapněte ho v Nastavení › Systém › Zobrazení › Grafika a restartujte počítač.
+ui-options-dlss-fg-unavailable-windows = Generování snímků DLSS vyžaduje Windows 10 (20H1) nebo novější.
+ui-options-dlss-fg-unavailable-driver = Generování snímků DLSS vyžaduje novější ovladač NVIDIA.
+ui-options-dlss-fg-unavailable-files = Generování snímků DLSS zde není k dispozici: složka DLSD nemá knihovnu pro generování snímek, jinak by se nenačítala.Spusťte nastavení DLDD znovu.
+ui-options-dlss-fg-unavailable-other = Generování snímků DLSS není k dispozici zde: knihovna NVIDIA odpověděla { $reason }.
+ui-options-dlss-fg-status-not-running = Momentálně neběží: generování snímků běží, když je okno prohlížeče před vámi a DLSS kreslí svět.
+ui-options-dlss-fg-status-presenter = Běh: DLSS frame generace, ukázána prezentátorem sl-ngx na vlastním swapchainu.
+ui-options-dlss-fg-status-streamline = Běh: DLSS frame generation, zobrazeno NVIDIA Streamline.
+ui-options-dlss-fg-status-streamline-off = Neběhá: Streamline vypnul generování snímků při této velikosti okna ({ $status }), vrátí se při jiné velikosti.
+ui-options-dlss-fg-status-fallback = Spuštění záložní cesty: prohlížeč prezentuje oba snímky sám, takže kreslí na polovinu obnovovací frekvence obrazovky a Reflex je vypnutý. { $why }
+ui-options-dlss-fg-why-old-sl-ngx = Nainstalovaný sl-ngx je starší než jeho prezentér.
+ui-options-dlss-fg-why-no-queue = Grafická karta neposkytla pro prezentujícího žádnou druhou frontu.
+ui-options-dlss-fg-why-second-camera = Druhá kamera drží okno. Prezentace se spustí, jakmile se okno zavře.
+ui-options-dlss-fg-why-stalled = Pokud chcete zkusit přehrávání znovu, vypněte a zapněte generování snímků.
+ui-options-dlss-fg-why-failed = Přednášející nemohl spustit ({ $detail }).
+ui-options-dlss-fg-why-none = Tato sestava nemá žádný prezentér.
+ui-options-dlss-fg-status-reflex-off = Reflex: vypnuto, protože grafickému ovladači chybí VK_NV_low_latency2; vstupní latence je trochu vyšší.
+ui-options-dlss-fg-status-held-small = Neběhá: okno je menší než { $min } pixelů na straně, nejmenší generování snímků trvá a vrátí se ve větší velikosti.
+ui-options-dlss-fg-status-held-memory = Neběhá: videopaměť neměla dostatek místa pro kopie hloubky a pohybu generované v rámci snímků.
+ui-options-dlss-fg-status-held-no-copy = Neběží: Čtení hloubky nebo pohybu DLSS nelze kopírovat pro generování snímků.
+ui-options-dlss-fg-status-held-room = Generování snímků je dočasně pozastaveno kvůli nedostatku videopaměti. Jakmile se uvolní dost místa, spustí se automaticky. Pomůže snížit hodnotu „Paměť pro textury“, zmenšit okno nebo zavřít jiné programy využívající grafickou kartu.
+ui-options-dlss-fg-status-gave-up = Neběží: generování snímků mnohokrát po sobě selhalo (důvod je v protokolu), proto ho viewer vypnul. Viewer to ještě jednou zkusí sám a pak znovu při jiné velikosti okna, nebo když ho zde vypnete a zapnete.
+ui-options-dlss-fg-status-gave-up-again = Neběží: generování snímků znovu mnohokrát po sobě selhalo (důvod je v protokolu), proto ho viewer vypnul. Viewer to zkusí znovu při jiné velikosti okna, nebo když ho zde vypnete a zapnete.
+ui-options-dlss-fg-status-present-mode = Spuštění záložní cesty: AURORA_PRESENT_MODE vynutí prezentační režim jiný než Fifo prezentujícího, takže divák prezentuje oba snímky sám, v tomto režimu a Reflex je vypnut.
+ui-options-dlss-fg-status-reflex-failed = Reflex: vypnuto, protože jedno z jeho volání selhalo (log uvádí které); vstupní latence je o něco vyšší.
+ui-options-dlss-reflex = Reflex
+ui-options-dlss-reflex-help = NVIDIA Reflex zkracuje čas mezi vaším vstupem a obrazovkou, tím že zabrání grafické kartě v frontování snímků. Zapnuto + Boost také udržuje hodiny karty nahoru, zatímco procesor je drží dolů, spotřebovává více energie. Generování snímek udrží Reflex alespoň zapnutý, jak NVIdia vyžaduje. Na Windows, zapnutí z Vypnuto se projeví po restartu, pokud nebylo generování sníchků zapnuté na začátku. Na Linuxu, prezentér sl-ngx běží na swapchain vlastní, který představuje pod vertikální synchronizací jakékoli nastavení, s kopií každého snímku. Experimentální, vypnuto ve výchozím nastavení.
+ui-options-dlss-reflex-off = Vypnuto
+ui-options-dlss-reflex-on = Zapnuto
+ui-options-dlss-reflex-boost = Zapnuto + Boost
+ui-options-dlss-reflex-kept-on = Generování snímků běží, takže Reflex zůstává zapnutý: NVIDIA to vyžaduje.
+ui-options-dlss-reflex-present-mode = Reflex je vypnutý: AURORA_PRESENT_MODE vynucuje jiný prezentační režim než Fifo prezentátoru sl-ngx, který běží Reflex na Linuxu.
+ui-options-dlss-reflex-refused = Reflex je vypnutý, protože prezentér sl-ngx, který ho spouští na Linuxu, nemůže běžet. Proč: { $why }
+ui-options-dlss-reflex-unavailable = Reflex zde není k dispozici: potřebuje grafickou kartu NVIDIA a ovladač, který ji má, a NVIDIO sl.reflex.dll, sl.pcl.dll a NvLowLatencyVk.dll ve složce DLSS (instalační skript DLSSI je přidá: spusťte jej znovu).
+ui-options-dlss-reflex-unavailable-linux = Reflex zde není k dispozici: na Linuxu běží na prezentéru sl-ngx, který potřebuje slo-ng x sestavený s ním, druhou frontu na grafické kartě a grafický ovladač s VK_NV_low_latency2.
+ui-options-dlss-update-running = Na pozadí se vytváří sl-ngx pro tuto verzi prohlížeče, který je použit od příštího spuštění.
+ui-options-dlss-update-done = sl-ngx byl aktualizován pro tuto verzi prohlížeče. Restartujte prohlížení, abyste jej mohli použít.
+ui-options-dlss-update-licence = sl-ngx nebyl aktualizován: NVIDIA DLSS licence se změnila od té doby, co byla nainstalována.Spusťte { $script } pro její čtení a aktualizaci.
+ui-options-dlss-update-failed = Nepodařilo se aktualizovat sl-ngx pro tuto verzi prohlížeče. Důvod: { $why }Chcete-li aktualizovat, spusťte příkaz { $script } --update.
+ui-options-dlss-not-installed = Soubory NVIDIA DLSS nejsou zatím nainstalovány. Instalace NVIdia DLSD níže je stáhne z NVIDIE, jakmile přijmete licenci NVIDIO a DLDD se spustí po restartu. { $folder }.
+ui-options-dlss-install = Instalace NVIDIA DLSS
+ui-options-dlss-install-help = Stáhne DLSS z NVIDIA a nastaví jej, poté co přijmete licenci NVIDIO.
+ui-options-dlss-install-button = Nainstalovat…
+ui-options-dlss-install-fetching = Získání licence NVIDIA…
+ui-options-dlss-install-intro-windows = DLSS je vytvořeno společností NVIDIA a není součástí Aurora. Prohlížeč si jej stáhne z NVIDIO (cca 58 MB) a nastaví ho. Nejprve si přečtěte a přijměte licenci společnosti NVIDIAN:
+ui-options-dlss-install-intro-linux = DLSS je vytvořeno NVIDIA a není součástí Aurora. Prohlížeč si jej stáhne z NVIDIO (asi 118 MB) a sestaví jeho knihovnu pomocí g++. Nejprve si přečtěte a přijměte licenci NVIDIE:
+ui-options-dlss-install-accept = Přijmout a nainstalovat
+ui-options-dlss-install-starting = Začínáme…
+ui-options-dlss-install-downloading = Stahování DLSS…
+ui-options-dlss-install-building = Budování knihovny DLSS…
+ui-options-dlss-install-installing = Instalace...
+ui-options-dlss-install-done = NVIDIA DLSS je nainstalováno. Restartujte prohlížeč, abyste jej zapnuli.
+ui-options-dlss-install-restart = Restartovat nyní
+ui-options-dlss-install-later = Později
+ui-options-dlss-install-failed = DLSS nelze nainstalovat: { $why }
+ui-options-dlss-install-needs-gxx = K sestavení knihovny DLSS je potřeba g++, který není nainstalován, nainstalujte jej a zkuste to znovu (Debian, Ubuntu: sudo apt install g++; Fedora: sudo dnf install gcc-c++; Arch: sudo pacman -S gcc).
+dlss-update-title = NVIDIA DLSS aktualizováno
+dlss-update-failed-title = NVIDIA DLSS není aktualizováno
+dlss-update-logout = Restartování vás nejprve odhlásí ze světa.
+dlss-update-restart = Restartovat nyní
+dlss-update-later = Později
+ui-options-fsr-fg = Generování snímků pomocí FSR
+ui-options-fsr-fg-help = AMD FidelityFX frame interpolation: až dvojnásobný počet snímků na obrazovce (při vertikální synchronizaci se kreslené snímky usazují při poloviční obnovovací frekvenci). Přidává asi půl snímku zpoždění a rychlý pohyb nebo nové částice mohou zanechat artefakty.Není používáno ve VR ani pro fotografie.
+ui-options-fsr-fg-needs = FSR Frame Generation potřebuje TAA nebo FSR 3.1 v Anti-aliasingu.
+ui-options-metalfx-reactive = Reaktivní maska MetalFX
+ui-options-metalfx-reactive-help = MetalFX v každém snímku použije právě vykreslené sklo, částice a vodu, aby za sebou nezanechávaly stopy. Tato experimentální volba je ve výchozím nastavení vypnutá. Zpracování masky zabere několik procent času na snímek a viditelné zlepšení se zatím neprokázalo.
+ui-options-metalfx-reactive-needs = Reaktivní maska MetalFX vyžaduje macOS 14.4 nebo novější.
+ui-options-frame-generation = Generování snímků
+ui-options-metalfx-fg = Interpolace snímků MetalFX
+ui-options-metalfx-fg-help = Pomocí interpolace snímků Apple MetalFX zobrazí na obrazovce až dvojnásobek snímků: mezi každé dva snímky, které viewer vykreslí, vytvoří jeden. Přidá zpoždění asi půl snímku a rychlý pohyb nebo nové částice mohou zanechat artefakty. Nepoužívá se ve VR ani pro fotografie.
+ui-options-metalfx-fg-no-device = Grafika tohoto Macu nebo jeho verze macOS nemá interpolaci snímků MetalFX: je potřeba macOS 26 nebo novější.
+ui-options-metalfx-fg-failed = MetalFX nedokázal při této velikosti okna interpolovat snímky. Důvod je v protokolu.
+ui-options-metalfx-fg-power-saving = Pozastaveno, dokud režim nízké spotřeby nebo teplota počítače omezují snímkovou frekvenci. Po skončení omezení se samo spustí znovu.
 ui-options-specular-aa = Zrcadlové vyhlazování
 ui-options-specular-aa-help = Zklidňuje třpyt malých jasných světel (jemný reliéf, kov, lesklé vlasy) při pohybu fotoaparátu tím, že rozšiřuje světlo tam, kde se povrch otáčí rychleji, než může zobrazit pixel.
 ui-options-transparency = Transparentnost
@@ -2320,6 +2646,39 @@ ui-options-blend-order-full = Úplné
 ui-options-blend-order-stochastic = Stochastika
 ui-options-colored-sky-ambient = Barevné nebe ambient
 ui-options-colored-sky-ambient-help = Světla s okolní barvou oblohy v plné intenzitě, jako to dělaly první prohlížeče PBR, namísto měkkého prostředí, které lineární a HDR oblohu změní na šedou: teplé nebo tónované oblohY opět vybarví interiéry. Klasické oblohS si zachovají svou barvu v obou případech a pouze se trochu rozjasní.
+ui-options-sun-rays = Sluneční a měsíční paprsky
+ui-options-sun-rays-help = Při pohledu na obrázek se světlo slunce a měsíce v noci rozptyluje po celém obrázku, přičemž je přerušováno tím, co stojí před ním: stromy, budovami, mraky. Žádná viditelná mlha.
+ui-options-sun-rays-strength = Síla
+ui-options-sun-rays-strength-help = Jak jasné jsou paprsky
+ui-options-planet-curvature = Křivka planety
+ui-options-planet-curvature-help = Nakreslí svět na kulaté planetě: otevřená voda padá k reálnému horizontu místo toho, aby vytekla do výšky očí, s nebem pod ní. Změní se pouze pohled: oblasti, fyzika a to, co vidí ostatní, zůstávají ploché. Na Zemi je kapka v kreslené vzdálenosti několik centimetrů; zobrazuje se na vzdáleném moři.
+ui-options-planet-radius = Poloměr planety
+ui-options-planet-radius-help = Poloměr planety je nakreslen v kilometrech. Země má poloměr 6371 km: z výšky 10 metrů končí moře asi 11 km daleko. Menší planeta přibližuje horizont
+ui-options-far-terrain = Vzdálený terén
+ui-options-far-terrain-help = Za hranicí vykreslovací vzdálenosti zobrazí místo mlhy vzdálenou krajinu s pobřežím, kopci a horami. Zpočátku je celý terén plochý. Jakmile region s touto volbou navštívíte, získá svůj skutečný tvar a ten se na tomto počítači uloží pro příště. Dosud nenavštívené regiony se vykreslí jako plochy podle mapy světa. Avataři se tak daleko nezobrazují a objekty se zobrazí jen při zapnuté volbě „Objekty na vzdáleném terénu“. Na nic v této vzdálenosti nelze kliknout. Funkce se liší od Firestormu.
+ui-options-far-terrain-distance = Vzdálenost zobrazení terénu
+ui-options-far-terrain-distance-help = Vzdálenost v kilometrech, do které se zobrazuje vzdálený terén. Hodnota 0,25 km doplní kolem vás přibližně jeden region. Při zapnutém zakřivení planety končí terén na obzoru.
+ui-options-far-objects = Objekty na vzdáleném terénu
+ui-options-far-objects-help = Zobrazí zjednodušené kopie budov a dalších velkých objektů z navštívených regionů až do vzdálenosti přibližně 2,5 km, nejvýše však do nastavené vzdálenosti zobrazení terénu. Ukládají se do tohoto počítače během návštěvy, takže mohou být zastaralé. Nelze na ně kliknout. Funkce se liší od Firestormu.
+ui-options-far-regions = Uložené regiony
+ui-options-far-regions-maps-help = Regiony, které tento počítač uchovává pro vzdálený terén a podrobnou mapu, na gridu, na kterém jste: kdy byl který viděn a kolik zabírá místa. Zapomenutím ho smažete; je-li některá z těchto funkcí zapnutá, uloží se znovu, dokud v něm jste, nebo při vaší další návštěvě
+ui-options-far-regions-open = Zobrazit
+far-regions-title = Uložené regiony
+far-regions-maps-help = Regiony, které tento počítač uchovává pro vzdálený terén a podrobnou mapu na tomto gridu, od naposledy viděného. Volba Zapomenout smaže to, co je o regionu uloženo, například u regionu uloženého během načítání; je-li některá z těchto funkcí zapnutá, uloží se znovu, dokud v něm jste, nebo když ho příště navštívíte.
+far-regions-offline = Přihlaste se, abyste mohli zobrazit regiony uložené pro daný grid.
+far-regions-unsure = Region, ve kterém jste, nesdělil, ke kterému gridu patří, proto nejsou uvedeny žádné uložené regiony.
+far-regions-reading = Načítání uložených regionů…
+far-regions-maps-none = Pro { $grid } zatím není nic uloženo. Regiony se ukládají, když je navštěvujete se zapnutým vzdáleným terénem nebo podrobnou mapou.
+far-regions-summary = { $count ->
+    [one] 1 region, { $size }
+    [few] { $count } regiony, { $size }
+   *[other] { $count } regionů, { $size }
+    }
+far-regions-search = Hledat podle názvu regionu
+far-regions-land = Terén
+far-regions-land-objects = Terén a objekty
+far-regions-forget = Zapomenout
+far-regions-forget-sure = Odstranit?
 ui-profile-preview-with-links = Náhled s odkazy
 build-land-flatten = Zarovnat
 common-appearance = Vzhled
@@ -2344,6 +2703,8 @@ ui-context-multi-add-friends = Přidat přátele
 ui-context-multi-remove-friends = Odebrat přátele
 ui-context-multi-im = Skupinová konverzace
 ui-context-multi-render-settings = Nastavení vykreslování
+ui-context-online-status-visible-to-selected-friends = Online stav viditelný pro vybrané přátele
+ui-context-invisible-to-all-friends = Neviditelný pro všechny přátele
 ui-call-in-progress = Hovor v průběhu
 ui-call-ringing = Příchozí hovor: přijmout v pásu pod hlavou
 ui-call-volume-of = { $name }Objem
@@ -2483,6 +2844,7 @@ app-inventory-wait-for-the-outfit-update-before-replacing-its-links = Počkejte 
 ui-inventory-wait-for-the-current-change-to-finish = Počkejte na dokončení aktuální změny.
 ui-perf-waiting = Čekání
 ui-context-think-before-clicking = Přemýšlejte, než kliknete
+ui-context-link-to-a-script = Tuto stránku píše skript obyvatele, ne Linden Lab.
 ui-context-land = Země
 build-ui-mod-attributes = Atributy
 build-ui-features-falloff = Spad
@@ -2542,6 +2904,7 @@ demo-aurora-viewer-rust-metal = { "Aurora Viewer\u000ARust · Metal" }
 ui-login-aurora-viewer-v = Aurora Viewer v češtině{ $value0 }
 cli-aurora-viewer = { "Aurora Viewer " }{ $version }
 cli-aurora-viewer-2 = { "Aurora Viewer " }{ $version }{ " - " }{ $t }
+window-title-account-separator = { " - " }
 common-aurora-viewer = { "Aurora Viewer " }{ $value0 }
 app-aurora-viewer-unable-to-initialize-vulkan = { "Aurora Viewer: nelze inicializovat Vulkan: " }{ $e }
 splash-starting = Začínáme…
@@ -2555,44 +2918,126 @@ splash-update-installing = Instalace aktualizace…
 splash-update-cache = Vymazání cache…
 splash-update-launching = Spuštění nové verze…
 app-aurora-viewer-unable-to-initialize-metal = { "Aurora Viewer: nelze inicializovat Metal: " }{ $e }
-app-graphics-start-memory-full =
-    Grafická karta nemá pro Aurora Viewer žádnou video paměť: drží ji jiný program.
+app-graphics-start-memory-full-advice =
+    Grafická karta už nemá pro Aurora Viewer volnou videopaměť: zabírá ji jiný program.
 
     Co vyzkoušet:
-    • zavřete programy, které používají grafickou kartu (jiný prohlížeč, hra, video nebo 3D editor), pak znovu spusťte Aurora Viewer;
-    • na notebooku se dvěma grafickými kartami, zkontrolujte, který Aurora Viewer běží na jednom.
-
-    Protokol tohoto startu: { $log }
+    • zavřete programy, které používají grafickou kartu (jiný viewer, hru, editor videa nebo 3D), a pak Aurora Viewer spusťte znovu;
+    • na notebooku se dvěma grafickými kartami zkontrolujte, na které z nich Aurora Viewer běží.
 app-graphics-start-failed-title = Aurora Viewer nelze spustit
-app-graphics-start-failed =
-    Aurora Viewer nemohl otevřít grafickou kartu a vykreslit její okno.
+app-graphics-start-failed-advice =
+    Aurora Viewer nedokázal otevřít grafickou kartu pro vykreslení svého okna.
 
     Co vyzkoušet:
-    • aktualizovat ovladač grafické karty;
-    • na počítači se dvěma grafickými kartami, zkontrolujte, zda jsou obě povoleny ve Správci zařízení a že monitor je připojen do karty, která by měla kreslit;
-    • na notebooku s AMD a NVIDIA grafiky, aktualizovat ovladač AMD z webových stránek společnosti AMD, stejně jako ovladače NVIdia;
+    • aktualizujte ovladač grafické karty;
+    • na počítači se dvěma grafickými kartami zkontrolujte, že jsou obě povolené ve Správci zařízení a že je monitor zapojený do karty, která má vykreslovat;
+    • na notebooku s grafikou AMD a NVIDIA aktualizujte kromě ovladače NVIDIA také ovladač AMD z webu AMD;
     • restartujte počítač.
 
     Podrobnosti: { $e }
+app-graphics-start-unlisted =
+    { $count ->
+        [one] Windows zobrazuje grafickou kartu ({ $gpu }), ale Vulkan, pomocí kterého Aurora Viewer vykresluje, neuvádí žádnou. Ovladač Vulkan této karty pravděpodobně chybí nebo je poškozený.
+        [few] Windows zobrazuje grafické karty ({ $gpu }), ale Vulkan, pomocí kterého Aurora Viewer vykresluje, neuvádí žádnou. Jejich ovladače Vulkan pravděpodobně chybí nebo jsou poškozené.
+        [many] Windows zobrazuje grafické karty ({ $gpu }), ale Vulkan, pomocí kterého Aurora Viewer vykresluje, neuvádí žádnou. Jejich ovladače Vulkan pravděpodobně chybí nebo jsou poškozené.
+       *[other] Windows zobrazuje grafické karty ({ $gpu }), ale Vulkan, pomocí kterého Aurora Viewer vykresluje, neuvádí žádnou. Jejich ovladače Vulkan pravděpodobně chybí nebo jsou poškozené.
+    }
 
-    Protokol tohoto startu: { $log }
+    Co vyzkoušet:
+    { $count ->
+        [one] • nainstalujte nejnovější ovladač z webu výrobce karty ({ $site }), s volbou „čisté instalace“, pokud ji nabízí: ovladač od výrobce počítače nebo z Windows Update může být bez podpory Vulkan;
+        [few] • nainstalujte nejnovější ovladač každé karty z webu jejího výrobce ({ $site }), s volbou „čisté instalace“, pokud ji nabízí: ovladače od výrobce počítače nebo z Windows Update mohou být bez podpory Vulkan;
+        [many] • nainstalujte nejnovější ovladač každé karty z webu jejího výrobce ({ $site }), s volbou „čisté instalace“, pokud ji nabízí: ovladače od výrobce počítače nebo z Windows Update mohou být bez podpory Vulkan;
+       *[other] • nainstalujte nejnovější ovladač každé karty z webu jejího výrobce ({ $site }), s volbou „čisté instalace“, pokud ji nabízí: ovladače od výrobce počítače nebo z Windows Update mohou být bez podpory Vulkan;
+    }
+    • restartujte počítač;
+    • pokud to stále nefunguje, vypněte programy, které přidávají virtuální obrazovku nebo kreslí přes hry, a pak Aurora Viewer spusťte znovu.
+
+    Podrobnosti: { $e }
+app-graphics-start-log = Protokol tohoto spuštění: { $log }
+app-graphics-start-log-session = Aurora Viewer nemohl zapsat svůj protokol. Řádky z tohoto spuštění jsou v kopii, která může být po zavření této zprávy smazána: { $log }
+app-graphics-start-no-log = Aurora Viewer nemohl zapsat protokol tohoto spuštění: složka protokolů může být jen pro čtení, nebo je disk plný.
+app-graphics-start-lacks =
+    Aurora Viewer našel { $gpu }, ale nemůže ji použít: { $why }
+
+    Co vyzkoušet:
+    • nainstalujte nejnovější ovladač této karty z webu jejího výrobce (intel.com, amd.com nebo nvidia.com): ovladač od výrobce počítače nebo z Windows Update může být starší nebo mu může chybět, co Aurora Viewer potřebuje;
+    • restartujte počítač.
+
+    Pokud to chybí i nejnovějšímu ovladači, je tato karta pro Aurora Viewer příliš stará.
+app-graphics-start-lacks-other =
+    Aurora Viewer našel { $gpu }, ale nemůže ji použít: { $why }
+
+    Co vyzkoušet:
+    • aktualizujte grafický ovladač: na Linuxu novou verzi Mesa pro karty Intel a AMD, nebo vlastní ovladač NVIDIA pro kartu NVIDIA;
+    • restartujte počítač.
+
+    Pokud to chybí i nejnovějšímu ovladači, je tato karta pro Aurora Viewer příliš stará.
+app-graphics-start-lacks-dozen =
+    Aurora Viewer nemůže použít { $gpu }: { $why }
+
+    Při tomto spuštění se Vulkan dostal ke kartě jen přes vrstvu kompatibility Windows (Dozen, z balíčku „OpenCL, OpenGL, and Vulkan Compatibility Pack“ od Microsoftu), ne přes ovladač od výrobce karty, a této vrstvě chybí, co Aurora Viewer potřebuje.
+
+    Co vyzkoušet:
+    • nainstalujte grafický ovladač z webu výrobce karty (intel.com, amd.com nebo nvidia.com): ovladač od výrobce počítače nebo z Windows Update může být bez podpory Vulkan;
+    • restartujte počítač.
+app-graphics-start-lacks-dozen-beside =
+    Aurora Viewer nemůže použít { $gpu } přes vrstvu kompatibility Windows pro Vulkan (Dozen, z balíčku „OpenCL, OpenGL, and Vulkan Compatibility Pack“ od Microsoftu): { $why }
+
+    Vulkan na tomto počítači vidí i jiný grafický ovladač, ale Aurora Viewer se nepodařilo spustit ani s ním.
+
+    Co vyzkoušet:
+    • nainstalujte nejnovější ovladač této karty z webu jejího výrobce (intel.com, amd.com nebo nvidia.com);
+    • restartujte počítač.
 app-gpu-stall-title = Aurora Viewer: grafická karta nereaguje
 app-gpu-stall = Grafická karta už { $seconds } s nedokončila nový snímek. Aurora stále běží, svět, zvuk i chat fungují dál. Dokud karta znovu nezačne odpovídat, nelze nic vykreslit.
+app-gpu-stall-software-title = Aurora Viewer vykresluje velmi pomalu
+app-gpu-stall-software =
+    Už { $seconds } s se nezobrazil nový snímek. Prohlížeč vykresluje procesor (CPU), protože se na vykreslování nepodílí žádná grafická karta. U složité scény to může trvat tak dlouho. Aurora stále běží, svět, zvuk i chat fungují dál.
+
+    Co můžete udělat:
+    • Chvíli počkejte. Obraz se postupně obnoví.
+    • Při příštím spuštění Aurory zvolte nabízené bezpečné nastavení grafiky.
+    • Chcete-li znovu používat grafickou kartu, zjistěte, proč se nepoužívá. Důvod najdete na přihlašovací obrazovce a v nabídce Předvolby › Grafika › Grafická karta.
+
+    Chcete dál čekat? Volbou Ano budete dál čekat. Volbou Ne se Aurora ukončí a řádně vás odhlásí.
+app-gpu-stall-software-chosen =
+    Už { $seconds } s se nezobrazil nový snímek. Zvolili jste softwarové vykreslování, takže snímky vykresluje procesor (CPU). U složité scény to může trvat tak dlouho. Aurora stále běží, svět, zvuk i chat fungují dál.
+
+    Co můžete udělat:
+    • Chvíli počkejte. Obraz se postupně obnoví.
+    • Chcete-li při příštím spuštění opět používat grafickou kartu, v nabídce Předvolby › Grafika › Grafická karta vyberte „Automaticky“ a zrušte nastavení proměnné AURORA_GPU, pokud je nastavená.
+
+    Chcete dál čekat? Volbou Ano budete dál čekat. Volbou Ne se Aurora ukončí a řádně vás odhlásí.
+app-gpu-software-title = Prohlížeč vykresluje procesor místo grafické karty
+app-gpu-software-failed = Auroře se nepodařilo inicializovat grafickou kartu { $gpu }, takže každý snímek vykresluje procesor (CPU). Prohlížeč bude velmi pomalý a může přestat reagovat. Důvod je uveden níže. Pokud je karta s Aurorou kompatibilní, může pomoci novější grafický ovladač.
+app-gpu-software-cannot-present = Grafická karta { $gpu } nemůže vykreslovat do okna prohlížeče, takže každý snímek vykresluje procesor (CPU). Prohlížeč bude velmi pomalý a může přestat reagovat. Připojte monitor ke grafické kartě místo k základní desce.
+app-gpu-software-no-gpu = Vulkan nemůže najít grafickou kartu, takže každý snímek vykresluje procesor (CPU). Prohlížeč bude velmi pomalý a může přestat reagovat. Grafický ovladač může chybět nebo se nenačetl. Nainstalujte jej znovu a poté restartujte počítač.
+app-gpu-software-asked-gone = Grafická karta { $gpu } vybraná v Předvolbách nebo pomocí AURORA_GPU nebyla nalezena a Vulkan nevidí žádnou jinou grafickou kartu. Každý snímek proto vykresluje procesor (CPU). Prohlížeč bude velmi pomalý a může přestat reagovat. Ovladač karty může chybět nebo se nenačetl. Nainstalujte jej znovu a poté restartujte počítač.
+app-gpu-software-chosen = Zde nebo pomocí AURORA_GPU jste zvolili softwarové vykreslování. Každý snímek proto vykresluje procesor (CPU) a prohlížeč je velmi pomalý. Chcete-li od příštího spuštění používat grafickou kartu, vyberte zde „Automaticky“ a odstraňte proměnnou AURORA_GPU, pokud je nastavená.
+app-gpu-software-reason = Důvod: { $why }
+app-gpu-software-lacks-descriptor-indexing = grafický ovladač nepodporuje indexování deskriptorů (pole vazeb textur), které Aurora vyžaduje.
+app-gpu-software-lacks-first-instance = grafický ovladač neumožňuje zahájit nepřímé vykreslování od zvolené instance (indirect first instance), což Aurora vyžaduje.
+app-gpu-software-lacks-storage-buffers = grafický ovladač povoluje pro každou fázi shaderu tento počet úložných vyrovnávacích pamětí: { $found }. Aurora vyžaduje { $needed }.
+app-gpu-software-dismiss = Rozumím
 app-gpu-recovered-title = Grafická karta byla resetována
 app-gpu-recovered = Ovladač grafické karty byl resetován (kreslení obrazu trvalo příliš dlouho, video paměť byla plná nebo jiný program kartu vzal). Aurora znovu otevřela okno na kartě: zůstal jste přihlášen a svět se v okamžiku znovu načítá.
 app-gpu-recovered-safe = Ovladač grafické karty byl během několika minut znovu resetován. Aurora otevřela okno s bezpečnou grafikou (úroveň Potato), aby se to už nezopakovalo: zůstal jste přihlášen. Vaše nastavení grafiky je zachováno: přihlašovací obrazovka je nabízí zpět.
+app-gpu-recovered-photo-quality-off = Grafická karta byla dvakrát resetována, proto byla vypnuta Kvalita fotografií. Můžete ji znovu zapnout.
 app-vr-runtime-closed-title = VR software uzavřen
 app-vr-runtime-closed = Váš VR software (například SteamVR) byl zavřený, Aurora znovu otevřela okno bez něj: zůstali jste přihlášeni a svět se za chvíli znovu načte. VR se vrátí při příštím spuštění Aurory.
 app-vr-runtime-closed-at-start = Váš VR software (například SteamVR) byl zavřen. Aurora znovu otevřela okno bez něj: zůstali jste přihlášeni a svět se za chvíli znovu načte. VR se vrátí při příštím spuštění Aurory. Aurora načítá váš VR softwar při každém spuštěni: pokud to chcete zastavit, vypněte Předvolby › Kamera › VR › Nastavit VR při spuštěné aplikaci.
 app-gpu-lost-title = Aurora Viewer: grafická karta byla ztracena
 app-gpu-lost = Grafická karta přestala být Auroře k dispozici. Buď byl restartován její ovladač kvůli příliš dlouhému vykreslování snímku či vyčerpání videopaměti, nebo byla karta odebrána či ji převzal jiný program. Další vykreslování není možné. Po stisknutí tlačítka OK vás Aurora řádně odhlásí a ukončí se.
 cmdline-mod-aurora-does-not-have-an-animation-overrider-ao-yet = Aurora zatím nemá animační přepínač (AO).
+cmdline-mod-zoffset-usage = Nastavte výšku pohybu avatara (použití: /zoffset value nebo +delta).
 ui-context-aurora-recommends-against-opening-this-link-if-it-asks = Aurora doporučuje, abyste tento odkaz neotevřeli. Pokud vás žádá o přihlášení nebo zaplacení, je to pravděpodobně podvod. Nikdy mu neposkytujte své heslo ani platební údaje.
 demo-auto-blend = Auto: mix
 demo-auto-mask = Automaticky: maska
 ui-inventory-properties-permissions = Oprávnění
 world-mod-requested-permissions = Požadovaná oprávnění
 world-notifications-caution-title = Upozornění: přístup k vašemu účtu
+world-notifications-object-owner = Vlastník: { $name }
 world-notifications-caution-debit = Objekt „{ $object_name }“, jehož vlastníkem je { $owner_name }, žádá o plný přístup k vašemu účtu v L$. Pokud mu přístup povolíte, bude moci kdykoli a opakovaně strhávat z účtu peníze bez dalšího upozornění, a to až do vyčerpání celého zůstatku.
 world-notifications-caution-land = Objekt „{ $object_name }” ve vlastnictví { $owner_name } Pokud povolíte přístup, může vaše pozemky prodat bez dalšího varování a vy tak budete mít jistotu, že se vám nic nestane.
 world-notifications-caution-advice = Pokud nevíte, proč se někdo pokouší získat přístup k vašemu účtu, nepovolujte mu ho.
@@ -2751,6 +3196,11 @@ demo-hud-front = Zepředu
 ui-appearance-items-right-forearm = Pravé předloktí
 ui-appearance-items-left-forearm = Levé předloktí
 ui-options-avatars = Avataři
+ui-options-avatar-loading-mode = Ostatní avataři během načítání
+ui-options-avatar-loading-display-hint = Postupné zobrazení se řídí vaším nastavením mraku a ukazatele průběhu. Místo každého avatara můžete také zobrazit logo Aurora, nebo avatara skrýt, dokud nebude připraven. Vašeho vlastního avatara se to netýká.
+ui-options-avatar-loading-progressive = Postupné zobrazení
+ui-options-avatar-loading-logo = Logo Aurora
+ui-options-avatar-loading-hide = Skrýt, dokud nebude připraven
 ui-options-loading-avatars = Načítání avatarů
 ui-options-avatar-cache = Avatary z cache
 ui-options-avatar-cache-help = Zatímco jsou vzhled avatara a opotřebované předměty na cestě, nakreslete jeho tvar, skin a předmět, jaký byl, když byl viděn naposledy (s animacemi, které na vás hrají vaše vlastní předmět), pak region vlastní (Aurorin vlastní; Legacy Viewer zobrazuje mrak, dokud je region nepošle)
@@ -2922,6 +3372,8 @@ ui-minimap-camera-up = Kamera nahoru
 app-chat-commands-camera-restored-to = { "Kamera obnovena na " }{ $text }.
 ui-options-camera-unrestricted-camera = Neomezené fotoaparáty
 voice-voice-channel-full = Hlasový kanál plný
+voice-data-channel-closed = Datový kanál hlasu byl uzavřen
+voice-join-failed = Nepodařilo se připojit k hlasovému kanálu
 voice-voice-channel-locked = Hlasový kanál zamčený
 build-ui-features-rubber = Guma
 session-object-actions-invalid-inventory-capability = Neplatná inventářová funkce.
@@ -2997,6 +3449,7 @@ ui-options-camera-vertical-field-of-view-60-by-default-as-with = Vertikální zo
 ui-context-change-outfit = Změna oblečení
 ui-profile-change-image = Změnit obrázek
 ui-options-commands-change-draw-distance-n-or-n-relative = Změna vzdálenosti kreslení (+n nebo -n: relativní)
+ui-options-commands-change-frame-rate-limit = Změna limitu snímkové frekvence (+n nebo -n: relativní, 0: žádný limit)
 ui-profile-change-picture = Změnit obrázek
 build-ui-contents-change-content-permissions = Změna oprávnění k obsahu
 ui-sound-every-message = Každá zpráva
@@ -3007,6 +3460,7 @@ common-loading-region = Načítám region…
 app-loading-scene = Načítání scény…
 ui-inventory-dialogs-loading-image = Načítám obrázek…
 ui-inventory-dialogs-loading-all-folders-before-replacing = Načítání všech složek před nahrazením…
+ui-inventory-dialogs-loading-all-folders-before-deleting = Před smazáním se načítají všechny složky…
 ui-object-actions-loading-object-information = Načítání informací o objektu…
 ui-object-actions-loading-suggested-amounts = Načítání navrhovaných částek…
 ui-inventory-dialogs-loading-animation-statistics = Načítání statistik animace…
@@ -3112,6 +3566,10 @@ inventory-demo-nested-folder = Level { $level }
 inventory-demo-destination = Testovací destinace
 keybinds-middle-click = Kliknutí prostředníkem
 ui-options-camera-click-my-avatar-keep-camera = Klikněte na můj avatar: udržet kameru
+ui-options-camera-frame-while-posing = Rámování avatara při pózování
+ui-options-camera-frame-while-posing-tip = Když otevřete pózu, avatar se rámuje a kliknutím na kloub se k němu přiblíží kamera.Tažení kloubu nikdy nepohybuje kamerou.
+ui-options-camera-still-while-posing = Udržujte fotoaparát při pózování v klidu
+ui-options-camera-still-while-posing-tip = Když pózujete, fotoaparát přestane sledovat avatara, jeho zaostření a části těla. Při chůzi fotoaparátu se nezresetuje. Orbit, zoom, pan a presety stále fungují.
 ui-login-second-life-client-rust-vulkan = Klient pro Second Life · Rust · Vulkan
 ui-login-second-life-client-rust-metal = Second Life klient · Rust · Metal
 build-ui-general-click-to = Klikněte na:
@@ -3145,6 +3603,7 @@ ui-chat-applink-classified-tip = Zobrazit tento inzerát
 ui-chat-applink-event-tip = Zobrazit podrobnosti o této události
 ui-chat-applink-chat-tip = Odeslat tuto zprávu na zadaném kanálu
 ui-chat-applink-search-tip = Otevřít vyhledávání
+ui-chat-applink-preferences-tip = Otevřete toto nastavení v Předvolbách
 ui-chat-applink-blocked-tip = Tato akce není povolena z tohoto odkazu
 ui-chat-applink-unsupported-tip = Tento odkaz není podporován
 ui-chat-applink-unsupported-label = Nepodporovaný odkaz
@@ -3168,6 +3627,8 @@ ui-chat-applink-blocked = Tento SLurl pochází z textu, který napsal někdo ji
 ui-chat-applink-unsupported = Stránka, kterou hledáte, nebyla nalezena.
 ui-chat-applink-unblock-confirm = Odkaz žádá o odblokování { $name }Chcete odebrat tuto blokaci?
 ui-chat-applink-unblock-object-confirm = Odkaz žádá o odblokování objektu { $name }Chcete odebrat tuto blokaci?
+ui-page-chat-question = Tato webová stránka chce vaším jménem na kanálu { $channel } říct:
+ui-page-chat-say = Říct to
 external-link-blocked = SLurl byl přijat z nedůvěryhodného prohlížeče a byl blokován pro vaši bezpečnost.
 external-link-throttled = V krátké době bylo z nedůvěryhodného prohlížeče přijato několik SLurls, které budou na několik sekund blokovány kvůli vaší bezpečnosti.
 ui-remote-object-title = Informace o objektu
@@ -3265,19 +3726,33 @@ ui-chat-conversations = Konverzace: { $value0 }
 ui-options-conversations-at-startup = Konverzace při spuštění
 ui-options-show-chat-channel = Zobrazení voliče kanálů
 ui-options-show-chat-channel-hint = Zobrazí selektor kanálu (/0) v blízkých vstupech chatu a spodní chat bar.Když je skrytý, /n před textem stále vysílá na kanálu n.
+ui-options-chat-usernames = Zobrazovat uživatelská jména v chatu
+ui-options-chat-usernames-hint = U každé zprávy v chatu v okolí i ve všech konverzacích zobrazí vedle zobrazovaného jména také uživatelské jméno. Na jmenovkách a v horní liště konverzace zůstane uživatelské jméno viditelné. Je třeba vybrat možnost s uživatelským jménem v části Avataři › Jména.
 ui-options-show-recent-emojis = Zobrazit nedávné emoji
 ui-options-show-recent-emojis-hint = Naposledy použité emotikony v řádku nad poli chatu, které se zobrazí po odeslání emotikonu. Kliknutím na emotikon jej přidejte do zprávy.
 ui-options-show-recent-emojis-legacy = Zobrazit nedávné emoji (starší styl)
+ui-options-show-recent-emojis-legacy-places-hint = U staršího stylu chatu: vaše naposledy použité emotikony jako řádek pod polem Konverzace a nad panelem chatu.Ve výchozím nastavení vypnuto, protože starší prohlížeč ponechává svůj řádeček zavřený.
+ui-options-recent-emojis-toggle = Způsob zobrazení a skrytí nedávných emoji
+ui-options-recent-emojis-toggle-hint = Určuje, jak na liště chatu a v okně Konverzace zobrazíte nebo skryjete řádek nedávných emoji. Při volbě „Pouze v Předvolbách“ se řádek řídí jen přepínačem výše.
+ui-options-recent-emojis-toggle-arrow = Šipkou před tlačítkem emoji
+ui-options-recent-emojis-toggle-right-click = Kliknutím pravým tlačítkem na tlačítko emoji
+ui-options-recent-emojis-toggle-off = Pouze v Předvolbách
 ui-options-script-errors = Chyby skriptu
 ui-options-script-errors-in-chat = Zobrazit chyby skriptu v blízkém chatu
 ui-options-script-errors-in-chat-hint = Chyby skriptů vašich objektů se zobrazí v nedalekém chatu červeně, s varovným symbolem a okno ladění skriptu je ponechá neotevřené. Vypnuto, okno se otevře na každém objektu, vidíte je pouze vy.
 ui-options-script-errors-to-channel = Také je řekněte na chat kanálu
 ui-options-script-errors-to-channel-hint = Každá chyba skriptu je také řečena na kanálu níže, jako "Object: error", pro skript, který ji naslouchá, několik za sekundu nejvýše.
 ui-options-script-errors-channel-hint = 0 je veřejný chat: všichni, kdo jsou blízko vás, je slyší.
+ui-options-group-emotes = Seskupit emoty se zprávami odesílatele
+ui-options-group-emotes-hint = Ve stylu chatu Aurora se emote, například „/me waves“, zobrazí pod stejným záhlavím jako zprávy stejného uživatele těsně před ním nebo po něm. Nevytváří vlastní záhlaví.
+ui-options-chat-people-look = Vzhled zpráv od uživatelů
+ui-options-chat-people-look-hint = Vzhled zpráv od uživatelů určuje styl konverzací v části Předvolby › Aurora › Okna. Dvě volby kompaktního zobrazení na této stránce na něj nemají vliv. Styl „Kompaktní“ zobrazuje v chatu v okolí i ve všech konverzacích každou zprávu na jednom řádku bez obrázků.
 ui-options-compact-automated-chat = Kompaktní zprávy, které nepocházejí od osoby
-ui-options-compact-automated-chat-hint = Co říkají objekty a skripty, a oznámení prohlížeče, zabírají jeden malý řádek s ikonou svého druhu; pouze zprávy lidí si ponechávají plnou velikost.Nepočítají se již jako nepřečtené ani vás neinformují (zvuk klíčového slova, blesk, systémové upozornění): pouze zpráva lidí to dělá.
+ui-options-compact-automated-chat-quiet-hint = Zhustí to, co říkají objekty a skripty, a oznámení vieweru do jednoho malého řádku s ikonou jejich druhu; v plné velikosti zůstanou jen zprávy od lidí. Už se nepočítají jako nepřečtené a neupozorňují vás (zvuk klíčového slova, blikání, systémové oznámení): to dělají jen zprávy od lidí, s výjimkou upozornění na klíčová slova, která vrátí volba „Upozornění na klíčová slova i pro zhuštěné zprávy“.
 ui-options-compact-im-system-lines = Komprimujte také systémové řádky konverzací
 ui-options-compact-im-system-lines-hint = Řádky diváka v konverzaci (začatý nebo ukončený hovor, odeslaná automatická odpověď) zabírají stejný malý řádek s ikonou.
+ui-options-compact-keyword-alerts = Upozornění na klíčová slova i pro zhuštěné zprávy
+ui-options-compact-keyword-alerts-hint = Klíčové slovo v tom, co objekt říká nebo vám posílá v IM, nebo v řádku o přihlášení či odhlášení přítele v místním chatu, stále přehraje zvuk klíčového slova a zobrazí oznámení „Upozornění na klíčová slova“, stejně jako zpráva od člověka. Chyby skriptů a ostatní oznámení vieweru se na klíčová slova nikdy nekontrolují.
 ui-options-blocked-chat = Blokovaný rezidentský chat
 ui-options-blocked-chat-hint = Co se zobrazí v chatu, když zablokovaný obyvatel mluví: Nikdy nad lištou chatu nebo v bubline, zvuku nebo nepřečteném počtu.
 ui-options-blocked-chat-hidden = Skryté
@@ -3317,12 +3792,19 @@ appearance-editor-camera = Kamera
 ui-options-appearance-camera-hint = Automaticky rámovat upravenou část těla při úpravě tvaru nebo vrstvy. Vypnuto, ponechte rámování; orbita, zoom a posunutí stále fungují.
 ui-options-customize-animation = A-póza
 ui-options-customize-animation-hint = Při úpravě tvaru nebo vrstvy se avatár postaví a přehraje animaci pózy A. Vypnuto, avatár si zachová svou pózu a animace.
+ui-options-bento-idle = Fix Bento nečinná animace
+ui-options-bento-idle-hint = Hraje prioritní animaci Bento pod všemi ostatními, takže ruce, ústa, křídla a ocas se vrátí do přirozené polohy místo toho, aby zůstaly po animaci uvízlé; ostatní to také vidí
 ui-options-typing-in-name-tags = Zobrazit psaní v názvu značky
 ui-options-typing-in-name-tags-hint = Jmenovka obyvatele, který píše v nedalekém chatu, to říká.
 ui-options-typing-chevron = Chevron před "je psaní"
 ui-options-typing-chevron-hint = Přidá "> " na kartu soukromé konverzace, zatímco ostatní rezidenti píší.
 ui-options-flash-unread = Flash nepřečtené konverzace
 ui-options-flash-unread-hint = Položka konverzace, která přijímá zprávu, zatímco čtete jinou, jemně bliká fialově a poté zůstává tónovaná, dokud není přečtena.
+ui-options-unread-mark = Nepřečtené konverzace v seznamu
+ui-options-unread-mark-hint = Určuje, jak se v seznamu konverzací označí konverzace s nepřečtenými zprávami. Můžete zvolit značku u levého okraje, šedý pulz za položkou nebo šedou záři kolem obrázku. Pulz a záře se při přijetí zprávy rozpohybují a poté zůstanou slabě viditelné až do přečtení konverzace.
+ui-options-unread-mark-tick = Značka
+ui-options-unread-mark-pulse = Pulz
+ui-options-unread-mark-glow = Záře
 ui-options-chat-latest-button = Zobrazit tlačítko pro poslední zprávy
 ui-options-chat-latest-button-hint = Když se v konverzaci posunete nahoru, tlačítko nad její spodní částí vám řekne, kolik zpráv od té doby přišlo, a vrátí vás k poslední.
 ui-options-chat-thumbnails = Náhledy konverzací
@@ -3332,6 +3814,8 @@ ui-options-chat-thumbnails-chat-bar = Vedle chatovacího panelu
 ui-options-chat-thumbnails-top-right = Vpravo nahoře
 ui-options-chat-thumbnails-flash = Blikající miniatury pro nové zprávy
 ui-options-chat-thumbnails-flash-hint = Miniatura konverzace, která přijímá zprávu, bliká a poté se zobrazí značka, dokud nebude konverzaci přečtena.
+ui-options-chat-thumbnails-scroll = Posouvat miniatury šipkami
+ui-options-chat-thumbnails-scroll-hint = Pokud se miniatury všech otevřených konverzací nevejdou na lištu, můžete je posouvat dvěma šipkami. Tlačítka uprostřed dolní lišty zůstanou na místě. Při vypnutí se další konverzace zobrazí v seznamu pod tlačítkem „+N“ a miniatury odsunou tlačítka stranou.
 ui-chat-thumbnails-more =
     { $n ->
         [one] { $n } Více konverzace
@@ -3374,6 +3858,8 @@ ui-options-show-you = Zobrazit "(Vy)" místo vašeho jména
 ui-options-show-you-hint = Vaše vlastní zprávy v konverzacích jsou podepsány „(Vy)“ a vaše emoce začínají tímto písmenem.Řádky přepisu si ponechají vaše jméno a ostatní ho vždy uvidí.
 ui-options-system-brackets = Systémové zprávy v závorkách
 ui-options-system-brackets-hint = Zprávy od prohlížeče a serveru v konverzacích, jako je například zaslaná nabídka teleportu, jsou zobrazeny v hranatých závorkách: [Nabídka teleportování odeslána …].
+ui-options-plain-text-chat = Zprávy jako prostý text
+ui-options-plain-text-chat-hint = Vypíše každou zprávu jako jeden řádek textu „[12:34] Jméno: zpráva“ místo pod záhlavím s obrázkem odesílatele, a to v místním chatu i ve všech konverzacích. Styl Linky (starší verze).
 common-copy = Kopírovat
 build-ui-features-copy-attributes = Kopírovat atributy
 build-ui-object-copy-object-settings-to-clipboard = Kopírování nastavení objektu do schránky
@@ -3392,6 +3878,11 @@ common-copy-slurl = Kopírovat SLurl
 inventory-landmark-location-unknown = Polohu tohoto orientačního bodu nebylo možné určit. Zkuste to prosím později.
 ui-options-commands-copy-camera = Kopírovací kamera
 build-ui-general-copy-object-keys-shift-all-parts = Kopírovat klávesy objektů (Shift: všechny části)
+build-ui-copied-object-uuids =
+    { $count ->
+        [one] Objekt UUID kopírován
+       *[other] Zkopírované UUID objektů
+    }
 ui-options-commands-copy-camera-position-to-clipboard = Kopírování polohy kamery do schránky
 build-ui-tools-copy-selection = Kopírovat výběr
 common-copy-slurl-2 = Kopírovat SLurl
@@ -3442,7 +3933,7 @@ build-ui-tools-create-ctrl-4 = Vytvořit (Ctrl + 4)
 ui-places-create-folder = Vytvořit složku
 ui-inventory-context-create-folder-from-selection = Vytvořit složku z výběru
 common-create-favorite = Vytvořit oblíbenou položku
-ui-profile-create-place = Vytvořit místo
+ui-profile-create-pick = Vytvořit oblíbené místo
 ui-contacts-create-a-new-contact-set-named = Vytvořte novou sadu kontaktů s názvem:
 ui-places-create-landmark = Vytvořit orientační bod
 landmark-create-here = Přidat toto místo
@@ -3513,9 +4004,9 @@ common-debug = Ladění
 world-mod-requesting-teleport = Žádám o teleport...
 common-request-teleport = Žádost o teleport
 ui-contacts-ask-to-teleport-you = { "Ask " }{ $value0 }{ " Teleportovat tě?" }
-
-
 ui-contacts-offer-teleport-to = { "Nabídka " }{ $value0 }{ " Teleportovat se na vaši polohu s následující zprávou?" }
+ui-contacts-message-optional-hint = Vaše zpráva (volitelné)
+ui-contacts-enter-confirms-tip = Klávesou Enter potvrdíte volbu stejně jako tlačítkem níže.
 ui-contacts-offer-teleport-to-residents =
     { $count ->
         [one] Nabídka { $count } Chcete se teleportovat na vaši polohu s následující zprávou?
@@ -3529,7 +4020,6 @@ ui-environment-blue-density = Hustota modré
 ui-environment-haze-density = Hustota mlhy
 build-ui-features-density-in-100-kg-m-3 = { "Density in\u000A100 kg/m^3" }
 ui-inventory-controls-since-last-logout = Od posledního odhlášení
-
 ui-land-covenant-last-modified = Poslední změna: { $when }
 ui-login-last-location = Poslední umístění
 ui-login-favorites = Oblíbené
@@ -3579,7 +4069,7 @@ ui-options-backup-restore-confirm = Obnovit
 ui-options-backup-restored = Nastavení obnovena ze zálohy.
 ui-options-backup-restore-failed = Některé soubory zálohy nebylo možné zapsat.
 ui-options-remove-aurora = Odebrat Aurora z tohoto počítače
-ui-options-remove-aurora-help = Odstraní to, co Aurora zaregistrovala na tomto počítači mimo své vlastní složky: link handler, klíče a uložená hesla ze systémového úložiště přihlašovacích údajů, doplněk Blenderu, pak seznam složek, které zbývají, abyste je mohli smazat s prohlížečem.
+ui-options-remove-aurora-effect = Odstraní, co Aurora zaregistrovala na tomto počítači mimo své vlastní složky: obsluhu odkazů, klíče a uložená hesla v systémovém úložišti přihlašovacích údajů a doplněk pro Blender. Poté vypíše složky Aurory, které zůstávají, abyste je smazali spolu s viewerem. Vaše vlastní složky, do kterých ukládá soubory, jsou uvedeny zvlášť: ty si ponechte.
 ui-options-remove-aurora-button = Odstranit…
 uninstall-title = Odebrat Aurora z tohoto počítače?
 uninstall-text = Aurora odstraní následující položky, které zaregistrovala mimo své vlastní složky. Bude fungovat až do ukončení, ale uložená hesla se vymažou a obsah mezipaměti se stáhne znovu. Nastavení odkazů, které otevírají jiný program, zůstane zachováno.
@@ -3604,16 +4094,31 @@ uninstall-kind-settings = Nastavení
 uninstall-kind-cache = Mezipaměť
 uninstall-kind-chosen-cache = Cache (složka, kterou jste vybrali)
 uninstall-kind-logs = Protokoly
+uninstall-kind-instances = Stavové soubory spuštěných viewerů
 uninstall-kind-media-plugins = Mediální pluginy
+uninstall-kind-ffmpeg-pack = ffmpeg stažený pro nahrávání v okně Ředitel
+uninstall-kind-bug-reports = Uložená hlášení chyb
 uninstall-kind-transcripts = Historie konverzace (složka, kterou jste vybrali)
+uninstall-kind-photos = Fotografie
+uninstall-kind-films = Filmy
 uninstall-kind-blender-backups = Zálohy předvoleb Blenderu vytvořené instalátorem doplňku
+uninstall-kind-blender-live = Připojovací klíče LiveMesh (Blender a Maya)
+uninstall-kind-dlss = Soubory NVIDIA DLSS
 uninstall-kind-menu-entry = Položka nabídky Desktop
 uninstall-kind-viewer = Prohlížeč
+uninstall-kept = Vaše vlastní složky
+uninstall-kept-text = Tyto složky patří vám a mohou obsahovat i jiné soubory: nemažte je, aniž byste se do nich podívali. Aurora do nich ukládá vaši historii chatu, fotografie nebo filmy.
+uninstall-kept-cache = Aurora zde měla mezipaměť, často o velikosti mnoha gigabajtů. Podívejte se dovnitř: pokud v ní nic není vaše, můžete ji smazat.
+uninstall-kept-shared = Tuto složku používá i jiný viewer a má v ní vlastní soubory.
+uninstall-kept-own = Vlastní složka Aurory v ní: { $path }
+uninstall-kept-inside = Je uvnitř složky uvedené výše: než ji smažete, přesuňte, co si chcete ponechat.
 uninstall-open-folder = Otevřít složku
 uninstall-quit = Ukončit Auroru
 common-distance = Vzdálenost
 common-draw-distance = Vykreslovací vzdálenost
 app-chat-commands-draw-distance-set-to-m = { "Vzdálenost kreslení nastavená na " }{ $value0 }{ " m." }
+app-chat-commands-frame-rate-limit-set = Limit snímkové frekvence nastaven na { $limit } FPS.
+app-chat-commands-frame-rate-limit-off = Limit snímkové frekvence vypnutý.
 app-stream-title-now-playing = Právě hraje: { $title }
 app-stream-title-toast = ♫ Teď hraje ♫
 app-chat-commands-maximum-bandwidth-set-to-kbps = { "Maximální šířka pásma nastavena na " }{ $value0 }{ " kb/s." }
@@ -3629,7 +4134,6 @@ ui-options-show-own-tag = Zobrazit můj jmenný štítek
 ui-options-show-own-tag-help = Skryto s ostatními, pokud jsou oba přepínače níže vypnuty, jako u položky Avatar Name Tags nastavené na Off v prohlížeči Legacy Viewer.
 ui-options-show-friend-tags = Zobrazit jmenovky přátel
 ui-options-show-other-tags = Zobrazit jmenovky ostatních obyvatel
-# Quick preferences: the name tags row (AvatarNameTagMode)
 quickprefs-name-tags-off = Vypnuto
 quickprefs-name-tags-on = Zapnuto
 quickprefs-name-tags-brief = Stručně
@@ -3666,6 +4170,10 @@ ui-options-temporary-tags = Zobrazit jmenovky krátce
 ui-options-temporary-tags-help = Platí pro jmenovky Aurory i klasické jmenovky. Když se avatar znovu objeví v záběru, časovač se spustí od začátku.
 ui-options-tag-show-time = Doba trvání zobrazení
 ui-options-tag-show-time-help = Ztlumení v poslední sekundě, jako v prohlížeči Legacy Viewer.
+ui-options-tag-declutter = Odsunout překrývající se jmenovky
+ui-options-tag-declutter-help = Jmenovky, které se navzájem zakrývají, se od sebe rozsunou.
+ui-options-tag-keep-on-screen = Udržet jmenovky uvnitř obrazovky
+ui-options-tag-keep-on-screen-help = Jmenovka u okraje zobrazení zůstane celá a neořízne se.
 ui-minimap-far = Daleko
 build-ui-floaters-divide = Rozdělit
 build-ui-floaters-divide-land-the-selection-will-become-a-new-parcel = Rozdělit pozemek? Výběr se stane novou parcelou.
@@ -3705,6 +4213,65 @@ content-perms-next-owner = Další majitel:
 content-perms-starting = Zahájení žádostí o změnu oprávnění…
 content-perms-reading = Čtení obsahu objektu…
 content-perms-finished = Aktualizace oprávnění odeslány: { $count } Počet přeskočených objektů: { $skipped }.
+content-perms-nested = Zahrnutí objektů uvnitř objektů
+content-perms-nested-help = Upraví také obsah objektů vnořených až do 5 úrovní. Každý objekt se umístí do světa 2 m nad základní prvek (prim), který jej obsahuje. Běžící skripty se zastaví, obsah se upraví, skripty se znovu spustí a objekt se uloží zpět. Oprávnění vráceného objektu se nastaví a ověří ještě před smazáním dočasné kopie ze světa. Objekty bez práv ke kopírování, předání nebo úpravám zůstanou zavřené. V místě umístění objektů musíte mít právo stavět.
+content-perms-nested-preview =
+    { $objects ->
+        [one] { $objects } objekt v obsahu bude otevřen, přeskočen: { $skipped }.
+       *[other] { $objects } objekty v obsahu budou otevřeny, přeskočené: { $skipped }.
+    }
+content-perms-nested-entry = { $name } ({ $reason })
+content-perms-nested-separator = { ", " }
+content-perms-nested-skip-no-copy = žádné kopírování ani převod
+content-perms-nested-skip-no-modify = nelze změnit
+content-perms-nested-skip-depth = více než 5 úrovní hluboké
+content-perms-nested-rezzing = Umístění objektu „{ $name }„ ve světě (úroveň hnízdění { $level })…
+content-perms-nested-stopping = Zastavení skriptů „{ $name }“…
+content-perms-nested-applying = Změna obsahu stránky „{ $name }“…
+content-perms-nested-restoring = Spuštění skriptů „{ $name }“ znovu…
+content-perms-nested-saving = Ukládání objektu „{ $name }“ zpět do jeho kontejneru…
+content-perms-nested-deleting = Mazání dočasné kopie ve světě „{ $name }“…
+content-perms-nested-finished = Aktualizované položky: { $count }. Vnořené objekty: { $objects }. Přeskočeno: { $skipped }.
+content-perms-nested-kept-next =
+    { $kept ->
+        [one] { $kept } byl ponechán vedle svého originálu: názvy se lišily.
+       *[other] { $kept } udržovány vedle svých originálů: názvy se lišily.
+    }
+content-perms-nested-stopped = Zastaveno: dočasné kopie ve světě byly smazány, původní položky byly ponechány tak, jak byly.
+content-perms-nested-stop-help = Zastaví operaci a odstraní dočasné kopie, které ještě zůstaly ve světě. Původní položky zůstanou beze změny. Změny již uložených objektů zůstanou zachovány.
+content-perms-nested-scripts-warning = Každý objekt se nejprve umístí do světa (rezne). Ještě před zastavením skriptů se proto mohou spustit jejich akce při umístění, například výbuch, teleport nebo předání předmětu. Chcete-li tomu zabránit, na regionu, který spravujete, nejprve zapněte volbu Zakázat skripty v nastavení Region / Panství a po dokončení ji vypněte.
+content-perms-nested-original-kept = „{ $name }“ byl uložen zpět, ale jeho původní položka nemohla být odstraněna: oba jsou v obsahu.
+content-perms-nested-copy-left = Dočasná kopie ve světě „{ $name }“ nemohla být smazána: smažte ji ručně.
+content-perms-nested-save-unconfirmed = Uložení zpět nebylo potvrzeno
+content-perms-nested-saved-perms-unconfirmed = Zastaveno: oprávnění objektu uloženého zpět do jeho kontejneru nemohla být potvrzena.Dočasné pracovní kopie ve světě byly ponechány; zkontrolujte je před jejich odstraněním.
+content-perms-nested-timeout = Simulátor neodpověděl včas
+content-perms-nested-rez-refused = Zastaveno: simulátor odmítl umístit do světa “{ $name }” ({ $reason }).
+content-perms-nested-rez-timeout = Zastaveno: „{ $name }“ se neobjevil do 15 sekund, pokud se objeví později nad primitivním objektem, smažte jej.
+content-perms-nested-not-ours = Zastaveno: objekt umístěný do světa pro „{ $name }“ nepochází z tohoto obsahu, byl ponechán ve světě.
+content-perms-nested-unverified = Zastaveno: objekt, který se objevil pro „{ $name }“, nemohl být zkontrolován jako umístěný ve světě z tohoto obsahu, takže byl ponechán ve světe.
+content-perms-nested-group-split = Zastaveno: „{ $name }“ (několik objektů uložených jako jeden) se vrátil jako jediný objekt, jeho části umístěné ve světě byly ponechány ve světe: vyberte je všechny a vezměte je k vytvoření skupiny znovu.
+content-perms-nested-failed = “{ $name }” zůstal beze změny: { $reason }.
+content-perms-nested-original-gone = „{ $name }“ je uložen ve světě: jeho uložení nebylo potvrzeno a původní položka je pryč.
+content-perms-nested-gone = Objekt opustil svět
+content-perms-nested-land-denied = Operace byla zastavena. Nad tímto primem, kam by se umístily objekty, nemáte oprávnění stavět.
+content-perms-nested-parcel-full = Zastaveno: v balíčku nezbývá místo pro dočasné kopie na světě.
+content-perms-nested-rlva = Zastaveno: umístění objektů ve světě je omezeno (RLVa).
+content-perms-nested-too-many = Příliš mnoho skriptů
+content-perms-nested-unreadable = Stránka nebyla nalezena.
+content-perms-demo-chest = Úložná truhla
+content-perms-demo-notes = Poznámky uvnitř úložného boxu
+content-perms-demo-outer = Vnější krabice
+content-perms-demo-glow = Skript, který dělá objekt září
+content-perms-demo-readme = Přečtěte si mě jako první
+content-perms-demo-inner = Vnitřní nádoba
+content-perms-demo-inner-note = Poznámka uvnitř vnitřní krabice
+content-perms-demo-tiny = Velmi malá krabička
+content-perms-demo-spin = Skript, který otočí objekt
+content-perms-demo-heirloom = Rodinný dědictví
+content-perms-demo-sealed = Uzavřená krabice
+content-perms-demo-linked = Skupina spojených objektů
+content-perms-demo-pebble = Malý zaoblený kámen
+content-perms-demo-stack = Přepravka
 build-ui-floaters-content-permissions-sent = Oprávnění k obsahu odeslána.
 ui-inventory-dialogs-duration-s = Délka: { $value0 } s
 ui-land-dialogs-ban-duration = Doba zákazu vstupu
@@ -3713,12 +4280,19 @@ ui-land-environment-day-length-hours = Délka dne (hodin)
 ui-options-chat-bubble-duration = Doba trvání chatovací bubliny
 ui-options-chat-console-max-lines = Maximální počet řádků chatu nad panelem chatu
 ui-options-chat-console-max-lines-hint = Počítat zalamované řádky textu; záhlaví karet se nepočítají. Zachovávat nejnovější celé zprávy. 0 skryje toto zobrazení.
+ui-options-chat-lines-direction = Pozice okolních chatových linek
+ui-options-chat-lines-direction-hint = V automatickém režimu se čáry pohybují nad chatovací lištou, nebo pod ní, pokud je pod ní více místa.V automatických režimech se čára pohybuje pod chatovacím panelem, pokud není pod ním místo.
+ui-options-chat-lines-direction-auto = Automatické
+ui-options-chat-lines-direction-up = Nad panelem chatu
+ui-options-chat-lines-direction-down = Pod panelem chatu
 ui-options-chat-bubbles = Chat v bublinách nad avatary
 ui-options-chat-bubbles-hint = Co obyvatelé říkají v okolí se zobrazí nad jejich hlavou, pod jejich jménem, po dobu 24 sekund
 ui-options-chat-bubbles-hide-console = Ne nad lištou chatu
 ui-options-chat-bubbles-hide-console-hint = Čáry obyvatel zůstávají v blízkém chatu, ale již se nezobrazují nad panelem chatu; čáry objektů stále fungují
 ui-options-typing-bubbles = Psaní v bublinách
 ui-options-typing-bubbles-hint = Tři tečky v bublině obyvatele, který píše
+ui-options-object-chat-bubbles = Zobrazovat chat v bublinách nad objekty
+ui-options-object-chat-bubbles-hint = Zprávy objektů v okolí se na 24 sekund zobrazí přímo nad nimi barvou nastavenou pro objekty v části Vzhled › Zprávy. Pouze v Auroře.
 ui-options-chat-bubble-opacity = Jmenovka a neprůhlednost bubliny
 ui-options-toasts = Toast
 ui-options-toast-friends-online = Přátelé online / offline
@@ -3733,17 +4307,70 @@ ui-options-toast-friends-seconds-hint = Jak dlouho budou přípitky v prohlíže
 ui-options-toast-friends-seconds-aurora = Pro toasty Legacy Viewer (Preference › Aurora › Notifications): Oznamovací centrum Aurora udržuje vlastní časování
 ui-options-toast-gap = Mezera mezi toasty
 ui-options-toast-gap-hint = Mezi dvěma skládanými toasty a kartami s oznámeními
-ui-options-friend-request-prompt = Nabídky přátelství ve středu obrazovky
-ui-options-friend-request-prompt-hint = Velká karta s obrázkem obyvatele místo toastu; Později opustí nabídku pod zvonkem
-ui-friend-prompt-wants = Chce být tvým přítelem
-ui-friend-prompt-note = Budete mít možnost vidět vzájemný online status.
 ui-friend-prompt-later = Později
-ui-friend-prompt-later-hint = Nech nabídku pod zvonkem a odpověz na ni později
-ui-friend-prompt-more =
-    { $count ->
-        [one] Čeká na tebe ještě jedna nabídka přátelství
-       *[other] { $count } Více nabídek přátelství čeká
+ui-moment-later-hint = Odpovědět můžete později pod zvonkem nebo v konverzaci s odesílatelem.
+ui-gift-moment-from = Dárek od: { $name }
+ui-gift-moment-from-several = { $count ->
+    [one] { $count } dárek od: { $name }
+    [few] { $count } dárky od: { $name }
+    [many] { $count } dárku od: { $name }
+   *[other] { $count } dárků od: { $name }
     }
+ui-gift-moment-accept-all = Přijmout všechny ({ $count })
+ui-gift-moment-made-by = Tvůrce
+ui-gift-moment-you-can = Můžete
+ui-gift-moment-kept = Ve vašem inventáři
+ui-gift-moment-kept-more = { $count ->
+    [one] { $name } a { $count } další
+    [few] { $name } a { $count } další
+    [many] { $name } a { $count } dalšího
+   *[other] { $name } a { $count } dalších
+    }
+ui-gift-moment-open-inventory = Otevřít inventář
+ui-gift-moment-decline = Odmítnout tento dárek?
+ui-teleport-moment-decline = Odmítnout tuto nabídku teleportu?
+ui-options-prompts = Pohlcující oznámení
+ui-options-prompts-gifts = Dárky
+ui-options-prompts-gifts-hint = Dárky od ostatních obyvatel se zobrazí uprostřed obrazovky místo vyskakovacího oznámení.
+ui-options-prompts-colors = Ladit s barvami předmětu
+ui-options-prompts-colors-hint = Efekt používá barvy obrázku předmětu.
+ui-options-prompts-teleports = Nabídky teleportu
+ui-options-prompts-teleports-hint = Nabídky teleportu se zobrazí uprostřed obrazovky s obrázkem místa místo vyskakovacího oznámení.
+ui-options-prompts-requests = Žádosti o teleport
+ui-options-prompts-requests-hint = Žádosti o připojení k vám se zobrazí uprostřed obrazovky místo vyskakovacího oznámení.
+ui-options-prompts-friends = Žádosti o přátelství
+ui-options-prompts-friends-hint = Žádosti o přátelství od kohokoli se zobrazí uprostřed obrazovky místo vyskakovacího oznámení.
+ui-options-prompts-from = Takto zobrazovat od
+ui-options-prompts-from-hint = Dárky, nabídky teleportu a žádosti o teleport od ostatních se zobrazí jako vyskakovací oznámení.
+ui-options-prompts-sent = Zobrazit efekt při odesílání
+ui-options-prompts-sent-hint = Když pošlete dárek, nabídku teleportu nebo žádost o přátelství, od vašeho avatara se k příjemci přesune světlo, a po přijetí zase zpět. Vidíte ho jen vy.
+ui-options-prompts-light = Osvětlovat okolní objekty
+ui-options-prompts-light-hint = Efekt osvětlí i avatary a objekty kolem sebe. Vidíte to jen vy. Vyžaduje místní světla.
+ui-teleport-moment-invites = { $name } vás zve na
+ui-teleport-moment-wants = Chce se k vám připojit
+ui-teleport-moment-invite = Pozvat
+ui-teleport-moment-coming = Míří na
+ui-teleport-moment-here = Nyní zde
+ui-teleport-moment-place = Umístění
+ui-teleport-moment-region = Region
+ui-teleport-moment-there = Nyní tam
+ui-teleport-moment-people = { $count ->
+    [one] { $count } osoba
+    [few] { $count } osoby
+    [many] { $count } osoby
+   *[other] { $count } osob
+}
+ui-teleport-moment-welcome = Vítejte v
+ui-teleport-moment-near = { $name } je { $distance } m od vás
+ui-friend-moment-wants = Chce se s vámi přátelit
+ui-friend-moment-friends = Nyní jste přátelé:
+ui-friend-moment-note = Navzájem uvidíte, kdy jste online
+ui-friend-moment-decline = Odmítnout tuto žádost o přátelství?
+ui-friend-moment-joined = Registrace
+ui-friend-moment-joined-date = { $month } { $year }
+ui-friend-moment-now = Právě teď
+ui-friend-moment-away = { $distance } m od vás
+ui-friend-moment-elsewhere = Není poblíž
 ui-options-region-message-prompt = Regionální zprávy ve středu obrazovky
 ui-options-region-message-prompt-hint = Kartu zavřete tlačítkem OK místo přípitek; zpráva je stále napsána v blízkém chatu
 ui-region-message-prompt-sent = Odeslal zprávu regionu
@@ -3883,6 +4510,7 @@ dev-toolbox-kind-toggle = Přepnout
 dev-toolbox-kind-copy = Kopírovat
 dev-toolbox-kind-live = Živý náhled
 dev-toolbox-kind-window = Okno
+dev-toolbox-kind-action = Akce
 dev-toolbox-group-favorites = Oblíbené
 dev-toolbox-group-favorites-hint = připnutý
 dev-toolbox-group-reports = Zprávy
@@ -3894,6 +4522,8 @@ dev-toolbox-group-rendering-hint = Nakreslený přes pohled
 dev-toolbox-group-objects = Objekty a avataři
 dev-toolbox-group-objects-hint = jednat na cíli
 dev-toolbox-group-network = Síť a výkon
+dev-toolbox-group-prompts = Pohlcující oznámení
+dev-toolbox-group-prompts-hint = náhledy, nic se neodesílá
 dev-toolbox-j1 = Zapisovat ladicí údaje do protokolu
 dev-toolbox-j2 = Debug do schránky
 dev-toolbox-j3 = Zkopírujte varování
@@ -3907,6 +4537,7 @@ dev-toolbox-l1 = Pod kurzorem
 dev-toolbox-l2 = Opotřebované předměty cíle
 dev-toolbox-l3 = Živé problémy
 dev-toolbox-n3 = Načítání
+dev-toolbox-n4 = Nakládání inventáře
 dev-toolbox-r1 = Zobrazit průhlednost
 dev-toolbox-r2 = … také nastrojené objekty
 dev-toolbox-r3 = Pass a alfa na tvář
@@ -3929,6 +4560,7 @@ dev-toolbox-o6 = Složitost v jmenných štítcích
 dev-toolbox-o7 = Kontrola objektů
 dev-toolbox-o8 = Avatar zdraví
 dev-toolbox-o9 = Sledujte sochy
+dev-toolbox-o10 = Hitboxy k Avatarovi
 dev-toolbox-n1 = Síťový graf
 dev-toolbox-n2 = Regionální shrnutí
 dev-toolbox-p1 = Výkon
@@ -3939,6 +4571,17 @@ dev-toolbox-p5 = Co synchronizace navštíví
 dev-toolbox-p6 = Profil v logu
 dev-toolbox-m1 = Ladění médií
 dev-toolbox-t1 = Vlastní test RLVa
+dev-toolbox-t2 = Znovu načíst shadery
+dev-toolbox-v1 = Dárek
+dev-toolbox-v2 = Tři dárky
+dev-toolbox-v3 = Nabídka teleportu
+dev-toolbox-v4 = Žádost o teleport
+dev-toolbox-v5 = Žádost o přátelství
+dev-toolbox-v6 = Světlo odeslaného dárku
+dev-toolbox-preview-nobody = V dohledu není nikdo, kdo by světlo přijal.
+dev-toolbox-shader-reload-started = Opětovné načítání shaderů z pracovní kopie zdrojového kódu…
+dev-toolbox-shader-reload-done = Shadery byly znovu načteny za { $ms } ms. Změněné soubory: { $files }
+dev-toolbox-shader-reload-failed = Shadery se nepodařilo znovu načíst. Použijí se dosavadní shadery. Chyba: { $error }
 dev-toolbox-live = Život
 dev-toolbox-see-warnings = Prohlížení a kopírování (J3)
 dev-toolbox-no-warning = Žádné varování od začátku
@@ -3977,6 +4620,7 @@ dev-toolbox-what-l2 = Připoutání cíle, jejich tváře nakreslené a vynechan
 dev-toolbox-what-l3 = Posledních 20 varování, udržované v aktuálním stavu
 dev-toolbox-what-n2 = Bez názvu regionu ani adresy
 dev-toolbox-what-n3 = Texturová paměť, stahování, sítě a materiály
+dev-toolbox-what-n4 = Složky čte, selhal a odešel, nakladač čte za běhu a znovu; žádné názvy
 dev-toolbox-hide-names = Skrýt jména obyvatel
 dev-toolbox-hide-names-hint = Avatar 1, Avatar2… v kopírovaném textu. Doporučeno pro veřejné vydání.
 dev-toolbox-with-system = Připojte konfiguraci systému (J4)
@@ -4003,6 +4647,7 @@ rlva-selftest-title = Vlastní test RLVa
 rlva-selftest-confirm-title = Spustit autotest RLVa?
 rlva-selftest-confirm-intro = Tento vývojový nástroj zkontroluje RLVa s vaším avatarem, na gridu, do kterého jste přihlášeni.Doporučuje se testovací avatár.
 rlva-selftest-confirm-inventory = Vytvoří složku #RLV/~AuroraSelfTest (a #Rlv, pokud žádnou nemáte), se šesti kopiemi objektu knihovny a jedním odkazem v ní.Přejmenuje, přesune a smaže nic ve vašem inventáři.
+rlva-selftest-confirm-wear = Nosí své předměty na pravé zadní noze, levé zadní nohy a špičce ocasu a ve dvou z nich píše malý štafetový skript.Co nosíte na těchto třech bodech, můžete sundat.
 rlva-selftest-confirm-rules = Vydává RLVa příkazy pouze přes tyto objekty, na soukromém kanálu a zkouší omezené akce. Pokud nezaškrtnete políčko níže, nebude pohybovat avatarem, sedět, teleportovat, rez nebo editovat cokoliv ve světě. Nikdy nechatuje, neposílá zprávy ani neplatí.
 rlva-selftest-confirm-end = Na konci, i po selhání nebo Stopu, uvolní všechna omezení a odstraní své objekty, složka zůstane pro další běh.
 rlva-selftest-phase2 = Také spustit případy ve světě
@@ -4065,6 +4710,7 @@ ui-context-information-options = Informace o avatarovi
 ui-context-reset-options = Obnovit výchozí nastavení
 ui-context-moderation-options = Moderace
 ui-context-clicked-object = Kliknutý objekt
+ui-context-wearer = Avatar
 ui-audio-disable = Vypnout
 common-disabled = Vypnuto
 ui-options-disabled = Vypnuto
@@ -4077,6 +4723,7 @@ ui-context-drop = Odložit
 ui-context-drop-question = Odložit připojený předmět na zem?
 ui-inventory-context-detach-from-yourself = Oddělit se od sebe
 ui-perf-per-item-details-unavailable-with-this-graphics-card = Podrobnosti o jednotlivých položkách nejsou s touto grafickou kartou k dispozici
+monitor-gpu-by-pass = Čas na této grafické kartě se měří pro každý průchod zvlášť. Terén a obloha se započítávají do kategorie „Objekty a avataři“, vodní hladina, záře a mokrá zem do kategorie „Průhledné objekty a částice“.
 ui-place-details-location-details = Podrobnosti o lokalitě
 ui-place-details-location-details-2 = { "Podrobnosti o lokalitě: " }{ $value0 }
 common-expand = Rozbalit
@@ -4086,7 +4733,7 @@ demo-aurora-viewer-developer = Aurora Viewer vývojář.
 common-water = Voda
 world-inventory-preview-water-haze-density-refraction-wave-scale-normal-texture = { "Voda\u000A\u000AHustota oparu: " }{ $value0 }{ "\u000ALom světla: " }{ $value1 }{ "\u000AMěřítko vln: " }{ $value2 }{ "\u000ANormálová textura: " }{ $value3 }
 demo-env-turquoise-water = Tyrkysová voda
-ui-notifications-clear-notifications-that-are-not-awaiting-a-response = Vymazání oznámení, která nečekají na odpověď
+ui-notifications-clear-all-tip = Vymaže všechna oznámení a přesune je bez odpovědi do Historie. Tato zůstanou: nabídky přátelství, teleportu a předmětů od obyvatele, žádosti o vaše omezení RLVa, okna skriptů, hovory, výzvy k hodnocení obsahu, výzva o ceně skupiny, do které vstupujete, aktualizace Aurory a restart regionu. Pozvánky do skupin, přílohy skupinových oznámení a vizitky se vymažou.
 common-clear = Vymazat
 ui-places-clear-teleport-history = Vymazat historii teleportů
 ui-places-history-time-zone = Časové pásmo
@@ -4099,6 +4746,10 @@ ui-minimap-clear-all-markers = Vymazat všechny značky
 ui-perf-effects = Efekty
 build-ui-texture-high = Vysoká
 ui-chat-emoji = Emodži
+ui-chat-recent-emojis-show = Zobrazit nedávné emoji
+ui-chat-recent-emojis-hide = Skrýt nedávné emoji
+ui-chat-recent-emojis-right-click-show = Pravé tlačítko myši: zobrazit nedávné emoji
+ui-chat-recent-emojis-right-click-hide = Pravé tlačítko myši: skrýt nedávné emoji
 ui-chat-gif = GIF
 ui-chat-gif-search = Hledat { $service }
 ui-chat-gif-favorites = Oblíbené
@@ -4153,7 +4804,7 @@ inventory-operations-save-rejected-http = { "Uložení odmítnuto (HTTP " }{ $va
 common-save = Uložit
 ui-appearance-save-what-i-am-wearing-as-a-new-outfit = Uložte si, co mám na sobě jako nový outfit:
 ui-appearance-gallery-save-to-this-outfit = Uložit do tohoto outfitu
-ui-profile-save-location = Uložit polohu
+ui-profile-save-pick = Uložit oblíbené místo
 ui-inventory-dialogs-save-changes = Uložit změny?
 common-save-as = Uložit jako
 ui-appearance-save-as = Uložit jako …
@@ -4171,8 +4822,11 @@ ui-options-input-used-for-voice = Vstup použitý pro hlas
 ui-environment-sky-environment = Prostředí oblohy
 ui-environment-water-environment = Vodní prostředí
 build-ui-features-convex-hull = Konvexní trup
+build-ui-features-physics-none-root-hint = Pouze podřízené primy linkset mohou použít fyzikální tvar None: kořenový prim, nebo prim sám o sobě, udržuje Prim nebo Convex hull.
 common-environment = Životní prostředí
 ui-environment-shared-environment = Sdílené prostředí
+ui-environment-lighting-closed-for-shared = Osobní osvětlení bylo zavřeno: zpět ke sdílenému prostředí regionu nebo parcely.
+ui-environment-shared-environment-pick-tip = Vrátí oblohu, vodu a denní cyklus ke sdílenému prostředí regionu nebo parcely
 ui-options-shared-environment-region-parcel-eep-day-cycle = Sdílené prostředí = region / parcela EEP denní cyklus
 ui-bars-shared-environments-region = Sdílená prostředí (region)
 common-sending-to-destination = Odesílání do cíle…
@@ -4209,6 +4863,12 @@ ui-land-experiences-blocked-experiences = Blokované zážitky:
 ui-land-access-export-completed-and-saved-to = { "Export dokončen a uložen do " }{ $path }.
 ui-land-access-export = Export
 ui-options-exposure = Expozice
+ui-options-exposure-steady-dark = Stálý jas v šerých místnostech
+ui-options-exposure-steady-dark-help = Šerá místnost si zachová jas, i když se otáčíte a její lampy zmizí z pohledu. Jako tmavá se zobrazí jen místa téměř úplně bez světla.
+ui-options-local-exposure = Místní expozice
+ui-options-local-exposure-help = Vyvažuje pohled s tmavými i jasnými částmi: šerá místnost si zachová jas, když se objeví jasné dveře, a malé jasné plochy se mírně ztlumí. Rovnoměrně osvětlené místo se nemění.
+ui-options-local-exposure-strength = Síla místní expozice
+ui-options-local-exposure-strength-help = Jak silně se vyvážení použije. Výchozí je 100 %.
 ui-context-eject = Vysunout z balíčku
 ui-inventory-properties-experience = Zážitek:
 demo-land-aurora-experience = Aurora experience
@@ -4261,7 +4921,6 @@ voice-controls-sort-recent = Seřadit podle posledních reproduktorů
 build-ui-tools-rotate-ctrl-shift = Otočit (Ctrl + Shift)
 build-ui-tools-orbit-camera-ctrl = Orbitální kamera (Ctrl)
 build-ui-tools-pan-camera-ctrl-shift = Posun kamery (Ctrl+Shift)
-ui-profile-let-other-residents-know-your-favorite-places-in-second = Dejte ostatním obyvatelům vědět o svých oblíbených místech ve Second Life.
 build-ui-tools-drag-to-move-ctrl-to-lift-ctrl-shift-to = Přetáhněte pro přesun, Ctrl pro zvedání, Control-Shift pro otáčení
 ui-places-drag-a-landmark-here-to-add-it-to-your = Přetáhněte sem orientační bod a přidejte jej do oblíbených.
 demo-family = Rodina
@@ -4359,7 +5018,29 @@ ui-options-reduce-motion = Snížit počet animací
 ui-options-reduce-motion-help = Pulzy, otřesy a rotující indikátory zůstávají nehybné (upozornění na restart regionu, efekt rez, odraz vznášejícího se jmenovky) a okna, menu, přepínače a sekce se objevují najednou bez vyblednutí nebo rozbalování.
 ui-options-accessibility = Přístupnost
 ui-options-vision = Vize
+ui-options-pointer = Ukazatel myši
+ui-options-pointer-size = Velikost ukazatele
+ui-options-pointer-size-help = Velikost ukazatele Aurora vypadá ve fyzických pixelech. Systém používá velikost ukazatele vašeho operačního systému.
+ui-options-pointer-look = Pointer look
+ui-options-pointer-look-help = Obrazec použitý v případě, že není aktivní žádný kurzor speciální akce.Šipka motivu používá barvy aktivního motivu.
+ui-options-pointer-original = Šipka tématu
+ui-options-pointer-arrow = Šipka
+ui-options-pointer-crosshair = Ukazatel zaměřovací
+ui-options-pointer-ring = Kruhový ukazatel
+ui-options-pointer-system = Původní systémový kurzor
+ui-options-touch-cursor = Dotykový kurzor
+ui-options-touch-size = Velikost kurzoru dotykem
+ui-options-touch-size-help = Velikost kurzoru ruky zobrazeného, když se lze dotknout objektu.
+ui-options-touch-look = Dotykový kurzor vzhled
+ui-options-touch-look-help = Vyberte kurzor ruky, který se zobrazí, když se objektu můžete dotknout.
+ui-options-touch-finger = Ukazovátko
+ui-options-touch-click = Kliknutí rukou
+ui-options-touch-move = Pohyblivá ruka
+ui-options-touch-pointer = Normální ukazatel myši
 ui-options-reading = Čtení
+ui-options-previews = Náhledy
+ui-options-preview-camera-buttons = Tlačítka kamery pod náhledy
+ui-options-preview-camera-buttons-help = Zobrazí tlačítka pro otáčení, zvedání, spouštění a přibližování 3D náhledů (Inspekce, Vyhledávání v oblasti, okno AO, okno importu), když je tažení obtížné. Bez nich táhněte náhled, nebo na něj přesuňte fokus a použijte šipky, + a -.
 ui-options-motion = Pohyb
 ui-options-hearing = Slyšení
 ui-options-high-contrast = Vysoký kontrast
@@ -4367,6 +5048,22 @@ ui-options-high-contrast-help = Pro zrakově postižené: bílý text na neprůh
 ui-options-high-contrast-skin = Když je zapnutý vysoký kontrast (Usnadnění přístupu), nahrazuje barvy pleti.
 ui-options-disable-glass = Zakázat sklo
 ui-options-disable-glass-help = Okna, lišty, nabídky a dialogy zůstanou neprůhledné a svět za nimi se nerozostří. Režim vysokého kontrastu již tuto funkci zahrnuje.
+ui-options-scrolling = Posouvání
+ui-options-scroll-bar-width = Šířka posuvníku
+ui-options-scroll-bar-width-help = Jak široké jsou všechny posuvníky. Velmi široký má 24 bodů, což je cílová velikost, kterou vyžadují pravidla přístupnosti.
+ui-options-scroll-bar-standard = Standardní
+ui-options-scroll-bar-wide = Široký
+ui-options-scroll-bar-extra-wide = Velmi široký
+ui-options-scroll-bar-visible = Posuvníky s vysokou viditelností
+ui-options-scroll-bar-visible-help = Světlý jezdec s úchytovými čárkami na zapuštěné dráze, dlouhý alespoň 40 bodů. Když na něj najedete nebo ho táhnete, vyplní posuvník.
+ui-options-scroll-bar-arrows = Tlačítka se šipkami na koncích
+ui-options-scroll-bar-arrows-help = Tlačítko na každém konci každého posuvníku posune o jeden řádek na kliknutí a při podržení posouvá dál.
+ui-options-scroll-fine-drag = Jemné ovládání se Shiftem
+ui-options-scroll-fine-drag-help = Při tažení jezdce posuvníku podržte Shift a bude se pohybovat čtyřikrát pomaleji a v dlouhých seznamech nikdy o víc než jeden řádek na pixel. Po uvolnění Shiftu pokračujete z místa, kde jezdec je.
+ui-options-scroll-track-pages = Kliknutím na dráhu posunout o stránku
+ui-options-scroll-track-pages-help = Kliknutí vedle jezdce posune o jednu stránku daným směrem a při podržení stránkuje dál. Vypnuto: jezdec skočí na místo kliknutí.
+ui-options-scroll-autoscroll = Automatické posouvání prostředním tlačítkem
+ui-options-scroll-autoscroll-help = Stiskněte v seznamu prostřední tlačítko myši a pak pohybujte myší nahoru nebo dolů: seznam se posouvá tím směrem, čím dál od místa stisku, tím rychleji. Po kliknutí se posouvá, dokud znovu nekliknete, nestisknete Escape, nepoužijete kolečko nebo ukazatel nepřejde nad jiné okno; při podržení se zastaví po uvolnění tlačítka.
 ui-options-interface-colors = Barvy rozhraní
 ui-options-opacity = Neprůhlednost
 ui-options-opacity-help = Kolik pozadí oken a mřížek skrývá svět, texty a obrázky zůstávají pevné.
@@ -4395,10 +5092,13 @@ ui-options-surface-color = Pozadí okna
 ui-options-surface-color-help = Z ní vycházejí pruhy, pole a tlačítka.
 ui-options-text-color = Text
 ui-options-text-color-help = Sekundární text z něj vychází a je zesvětlen nebo tmavěn podle potřeby, aby byl na pozadí čitelný.
+ui-options-teal-color = Barva zvýraznění
+ui-options-teal-color-help = Tyrkysová barva vzhledu: štítky nošených nebo aktivních věcí, názvy skupin ve jmenovkách, ikony oznámení, štítky v nabídkách a konec ukazatelů průběhu. Odkazy v chatu mají vlastní barvy na kartě Barvy.
 ui-options-all-interface-colors = Každá barva rozhraní
 ui-options-reset-all = Resetovat vše
 ui-options-interface-colors-text-adjusted = Text byl upraven tak, aby zůstal na tomto pozadí čitelný (kontrast alespoň 4,5:1).
 ui-options-interface-colors-accent-adjusted = Zvýraznění bylo upraveno tak, aby zůstalo viditelné na tomto pozadí (kontrast alespoň 3:1).
+ui-options-interface-colors-teal-adjusted = Barva zvýraznění byla upravena, aby zůstala na tomto pozadí čitelná (kontrast alespoň 4,5:1).
 ui-options-color-blindness = Barvoslepost
 ui-options-color-blindness-help = Barvy rozhraní se přizpůsobují vašemu barevnému vidění: co je odděleno barvou (online, pryč, zaneprázdněn, úspěch, varování, chyby…) zůstává snadno rozlišitelné.Stavové tečky se také liší tvarem.
 ui-options-color-blindness-strength = Síla
@@ -4494,6 +5194,8 @@ ui-appearance-portrait-studio = Studio
 ui-appearance-portrait-region = V regionu
 ui-appearance-portrait-hide-others = Skrýt ostatní avatary během fotografie
 ui-appearance-portrait-keep = Uchovat tato nastavení pro další portréty
+ui-appearance-portrait-wait = Prodleva před automatickým pořízením snímku v dávce
+ui-appearance-portrait-wait-help = Po načtení každého outfitu vám před pořízením snímku v dávce zbude více času na úpravu průhlednosti nebo polohy chodidel. Chcete-li upravit polohu chodidel, zvolte „Aktuální póza“.
 ui-appearance-portrait-take = Pořiďte fotografii
 ui-appearance-portrait-taking = Pořízení fotografie…
 ui-appearance-portrait-use = Použijte tuto fotografii
@@ -4534,11 +5236,14 @@ app-outfit-hd-sending = Odeslání HD obrazu (L$ { $cost })…
 app-outfit-hd-saved = HD obrázek je v outfitu (L$ { $cost }).
 app-outfit-hd-failed = HD obrázek nebyl odeslán: { $error }
 app-outfit-hd-outfit-gone = HD obrázek nebyl odeslán: oblečení je pryč.
-app-outfit-hd-price-changed = Cena uploadu se změnila na L$ { $cost }: znovu použijte HD obrázek k potvrzení.
 app-outfit-hd-unknown = Výsledek nahrání HD obrázku je neznámý: zkontrolujte složku outfitu před opakováním.
 app-outfit-hd-refused = Server odmítl HD obraz.
 ui-appearance-batch-title = Portréty outfitů
 ui-appearance-batch-choose = Outfity k fotografování
+ui-appearance-batch-choose-folder = Oblečení k fotografování v { $folder }
+ui-appearance-batch-all = Všechny outfity
+ui-appearance-batch-chosen = { $chosen } nebo { $total }
+ui-appearance-batch-select-missing = Bez obrázku
 ui-appearance-batch-none = Žádný z těchto outfitů není váš k fotografování.
 ui-appearance-batch-progress = Foto { $index } z { $count }…
 ui-appearance-batch-paused = Paused — fotografie { $index } z { $count }
@@ -4560,6 +5265,7 @@ ui-appearance-batch-wearing = Oblékání outfitu…
 ui-appearance-batch-loading = Načítám outfit… { $worn } / { $total } položky
 ui-appearance-batch-loading-look = Textury a vrstvy
 ui-appearance-batch-framing = Rámování...
+ui-appearance-batch-adjusting = Upravte průhlednost nebo pózu…
 ui-appearance-batch-shooting = Přijímání portrétu…
 ui-appearance-batch-saving = Ukládání obrázku…
 ui-appearance-batch-done = Hotovo
@@ -4637,6 +5343,12 @@ ui-inventory-controls-keep-by-default = Standardně ponechat
 ui-login-stored-in-windows-credential-manager-as-the-hash-sent = Uloženo ve Správci přihlašovacích údajů systému Windows jako hash odeslaný při přihlášení (nikdy v prostém textu); kdokoli, kdo používá vaši relaci systému Windows, se může přihlásit
 ui-login-stored-in-the-macos-keychain-as-the-hash-sent = Uloženo v klíčence macOS jako hash odeslaný při přihlášení (nikdy v prostém textu); přihlásit se může každý, kdo používá vaši relaci macOS
 ui-login-stored-in-the-secret-service-as-the-hash-sent = Uloženo v peněžence na vašem počítači (Tajná služba: KWallet, GNOME Keyring, KeePassXC…) jako hash odeslaný při přihlášení (nikdy v prostém textu); kdokoli, kdo používá vaši relaci, když je odemčena, se může přihlásit.
+ui-login-store-waiting = Čte se zapamatované heslo ze systémového úložiště přihlašovacích údajů. Pokud vás o to systém požádá, odemkněte je.
+ui-login-store-refused = Systémové úložiště přihlašovacích údajů nevydalo zapamatované heslo: je zamčené, odmítlo přístup nebo neběží. Odemkněte je a zkuste to znovu, nebo zadejte heslo.
+ui-login-store-retry = Zkusit znovu
+ui-login-store-waiting-mfa = Čte se zapamatované ověření 2FA ze systémového úložiště přihlašovacích údajů. Pokud vás o to systém požádá, odemkněte je, nebo zadejte kód z ověřovací aplikace.
+ui-login-store-mfa-code = Použít kód
+ui-login-store-refused-mfa = Systémové úložiště přihlašovacích údajů nevydalo zapamatované ověření 2FA: je zamčené, odmítlo přístup nebo neběží. Odemkněte je a zkuste to znovu, nebo po vyzvání zadejte kód.
 ui-options-left-right-strafe-instead-of-turning-shift-reverses-this = Levá/pravá strafe místo otočení (Shift to obrátí)
 ui-context-freeze = Zmrazit
 world-inventory-demo-demo-gesture = Demo gesto
@@ -4675,6 +5387,11 @@ ui-options-dof-transition = Přechod zaostření
 ui-options-dof-transition-help = Doba potřebná k zaostření na nový bod (výchozí hodnota 0,5 s).
 ui-options-dof-quality = Kvalita
 ui-options-dof-quality-help = Vzorky rozostření: vyšší je hladší a stojí více (0,7 ve výchozím nastavení).
+ui-options-motion-blur = Pohybové rozmazání
+ui-options-motion-blur-enable = Pohybové rozmazání
+ui-options-motion-blur-enable-help = Rozmazává to, co se pohybuje, a celý pohled, když se kamera otočí, jako závěrka kamery; Aurora vlastní, vypnuto ve výchozím nastavení.
+ui-options-motion-blur-strength = Síla
+ui-options-motion-blur-strength-help = Jak dlouho závěrka zůstane otevřená, měřeno jako procento jedné šedesátiny sekundy při libovolné snímkové frekvenci.Výchozí hodnota je 50 %, což odpovídá 180° závěrce.
 demo-grab-move = Chyť: pohyb
 demo-place-great-viking-hall-feasts-combat-and-fireside-tales = Velký vikinský sál: hostiny, boje a pohádky u krbu.
 ui-options-graphics = Grafika
@@ -4777,6 +5494,13 @@ ui-display-name-could-not-set-your-display-name-please-try-again = Zobrazované 
 ui-land-options-cannot-disable-scripts-damage-is-enabled-throughout-the-region = Poškození je povoleno v celém regionu, takže skripty musí být povoleny, aby zbraně fungovaly.
 ui-land-files-could-not-read-the-file = Soubor nelze přečíst.
 build-mod-cannot-take-objects-from-multiple-regions-at-once = Nelze převzít objekty z více oblastí najednou
+build-take-no-permitted-objects = Z tohoto výběru nelze vzít žádné objekty
+build-take-properties-unavailable = Vzetí nebylo možné dokončit, protože nebyla přijata oprávnění objektu. Zkuste to znovu.
+build-take-region-changed = Vzetí nebylo možné dokončit, protože se změnil region
+build-take-objects-changed = Vzetí nebylo možné dokončit, protože některý objekt už není dostupný nebo se změnila jeho oprávnění či omezení
+build-take-folder-changed = Vzetí nebylo možné dokončit, protože cílová složka už není dostupná
+build-copy-no-permission = Objekt „{ $name }“ se nepodařilo zkopírovat, protože k tomu nemáte oprávnění.
+build-copy-no-permission-unnamed = Objekt se nepodařilo zkopírovat, protože k tomu nemáte oprávnění.
 world-groups-could-not-join-the-session-it-no-longer-exists = K relaci se nelze připojit (už neexistuje).
 world-groups-could-not-join-the-session = Nelze se připojit k relaci{ $value0 }
 ui-contacts-cannot-rename-contact-set-to-the-new-name-is = Nelze přejmenovat sadu kontaktů '{ $set }'to'{ $new }': nový název je neplatný nebo již používán.
@@ -4807,6 +5531,8 @@ ui-land-general-script-info = Informace o skriptu
 world-profiles-joined-today = Připojil se dnes
 keybinds-insert = Insert
 ui-context-inspect-2 = Inspekce
+ui-context-inspect-avatar = Zkontrolovat avatara
+inspect-window = Inspekce
 inspect-col-name = Název objektu
 inspect-col-description = Popis
 inspect-col-owner = Majitel
@@ -4825,7 +5551,126 @@ inspect-creator-profile-tip = Profil původního tvůrce zvýrazněného objektu
 inspect-totals-visible = Viditelné tváře
 inspect-totals-complexity = Komplexita
 inspect-totals-textures = Textury
-
+inspect-tab-objects = Objekty
+inspect-objects-title =
+    { $count ->
+        [one] Objekt { $count }
+       *[other] { $count } objektů
+    }
+inspect-summary-items =
+    { $count ->
+        [one] { $count } položka
+       *[other] { $count } položek
+    }
+inspect-open-profile = Otevřete profil
+inspect-over-limit = Nad tvým limitem
+inspect-limit-tip = Váš limit složitosti: { $limit }
+inspect-search = Hledat položky nebo tvůrce
+inspect-outlined = { $name } je nastíněn ve světě
+inspect-area-head = Hlava
+inspect-area-body = Avatarové tělo
+inspect-area-arms = Paže a ruce
+inspect-area-legs = Nohy a chodidla
+inspect-area-hud = HUD
+inspect-area-other = Ostatní
+inspect-area-world = Objekty
+inspect-own-eyes = Systémové oči
+inspect-own-body = Systémové těleso
+inspect-own-description = Součást samotného avatara, ne příloha
+inspect-own-maker = Avatar · Second Life
+inspect-own-place = Avatar
+inspect-thousands = { $n }k
+inspect-megabytes = { $n } MB
+inspect-section-complexity = { $value } složitost
+inspect-no-match = Nic neodpovídá „{ $query }“.
+inspect-spoken-worn = { $name }, nošené na { $point }, složitost { $complexity }, vyrobeno podle { $creator }
+inspect-spoken-object = { $name }, ve vlastnictví { $owner }, složitost { $complexity }, vyrobeno podle { $creator }
+inspect-look-at-tip = Přesuňte fotoaparát k němu
+inspect-profile-tip = Otevřete profil autora
+inspect-made-by = Vyrobeno v ČR
+inspect-owned-by = Vlastněno společností
+inspect-worn-on = Nosí se na
+inspect-prims-count =
+    { $count ->
+        [one] Základní prvky: { $count }
+       *[other] Základní prvky: { $count }
+    }
+inspect-percent = { $percent }%
+inspect-tile-tmem = Texturová paměť
+inspect-tile-vram = VRAM
+inspect-tile-prims = Základní prvky
+board-close = Zavřít { $title }
+board-grow = Zvětšit obrázek { $title }
+board-remove = Odstranit { $name }
+board-more = a { $count } více
+board-more-short = +{ $count }
+board-some-of = { $shown } nebo { $all }
+board-of-all = z { $all }
+stage-turn-left = Odbočte doleva
+stage-turn-right = Odbočte vpravo
+stage-higher = Podívej se z výšky
+stage-lower = Podívejte se zdola
+stage-nearer = Bližší
+stage-further = Dále pryč
+stage-reset = Zpět na začátek
+stage-hint = Tažením otočíte, tažením doprava se přesunete
+stage-hint-short = Tažení: otáčení · Tažení pravým tlačítkem: posun · Dvojklik na prázdné místo: reset
+stage-hint-reset = Dvojklik na prázdné místo: reset
+stage-light = Světlé pozadí
+stage-dark = Tmavé pozadí
+stage-playing = AO
+stage-paused = 3D pohled pozastaven
+stage-pause-tip = Pozastavení jejich animace
+stage-play-tip = Přehrát jejich animaci
+stage-loading = Příprava 3D pohledu…
+stage-nothing = Zatím není nic k zobrazení ve 3D.
+stage-refused = 3D zobrazení je vypnuto, zatímco RLVa omezuje to, co můžete vidět.
+inspect-your-limit = Váš limit: { $limit }
+inspect-without-it = { $value } bez ní
+inspect-you = Ty
+inspect-person = Lidé
+inspect-difference = Rozdíl
+inspect-drawn-in-full = Kreslené v plném rozsahu
+inspect-nobody = Nikoho složitost není zatím známa.
+inspect-aside-count = { $count } půda vyňatá z produkce
+inspect-is-aside = vyčleněno
+inspect-set-aside = Odložit stranou
+inspect-set-aside-tip = Podívejte se na složitost bez této položky. Pouze v tomto okně: ve světě se nic nemění.
+inspect-put-back = Dej to zpátky
+inspect-put-back-tip = Započítat tuto položku znovu
+inspect-complexity-spoken = Složitost { $value }, číslo { $rank } nebo { $count } Lidé tady
+inspect-stage-outfit = O outfitu
+inspect-stage-objects = O objektech
+inspect-stage-back = Zpět ke všemu
+inspect-place-made-by = { $place } · vyrobeno podle { $name }
+inspect-owned-by-name = Vlastní { $name }
+inspect-tile-items = Položky
+inspect-tile-figures = Obrázky
+inspect-col-item = Název
+inspect-point = Připojovací bod
+inspect-look-at = Podívej se na to.
+inspect-selected-count = { $count } vybraných položek
+inspect-worn-count = { $count } opotřebený
+inspect-creators-word = tvůrci
+inspect-areas-word = oblasti těla
+inspect-owners-word = majitelé
+inspect-triangles-word = trojúhelníky
+inspect-made-of = { $count } nebo { $all } Položky
+inspect-kilobytes = { $n } KB
+inspect-linkset-order = { $count }, in linksset order
+inspect-reset-columns = Resetovat sloupce
+inspect-by-creators = { $count ->
+    [one] { $items } od jednoho tvůrce
+    [few] { $items } od { $count } tvůrců
+   *[other] { $items } od { $count } tvůrců
+    }
+inspect-owner-button = Profil majitele
+inspect-group-button = Profil skupiny
+inspect-creator-button = Profil autora
+inspect-land-others = Ostatní { $n }
+inspect-land-these = Tyto objekty: { $n }
+inspect-land-free = Zdarma { $n }
+inspect-land-unknown = Místnost balíku ukazuje, kdy jsou všechny objekty na balíčku, na kterém jste.
 world-inventory-demo-instructions = Návod k použití
 build-ui-features-intensity = Intenzita
 ui-environment-intensity-of-lighting-effects-such-as-realistic-bright-skies = Intenzita světelných efektů, jako je realistická jasná obloha a dynamická expozice. Výchozí hodnota je 1,0; 0 ji vypne. Hodnoty mezi 0 a 1 sloučí okolní osvětlení a HDR osvětlenie.
@@ -4865,7 +5710,7 @@ media-plugins-page-waiting = Stažení mediálních pluginů: { $percent } %
 media-plugins-page-failed = Mediální pluginy se zatím nedají stáhnout (Předvolby › Zvuk a hlas › Média)
 media-plugins-page-offer = Webové stránky a média potřebují webovou a mediální podporu Aurora (oficiální stránka) { $size } MB).
 media-plugins-consent-title = Podpora webu a médií?
-media-plugins-consent = Webové stránky (profily, vyhledávání, webový prohlížeč) a média na objektech potřebují podporu Aurora web and media: about { $size } MB, stažený jednou z GitHubu a uložený na tomto počítači.
+media-plugins-consent-updates = Webové stránky (profily, hledání, webový prohlížeč) a média na objektech vyžadují podporu webu a médií pro Auroru: asi { $size } MB, stahuje se z GitHubu, ukládá se v tomto počítači a aktualizuje se spolu s viewerem.
 media-plugins-consent-later = Teď ne.
 media-plugins-consent-later-hint = Můžete si ho stáhnout později v Předvolbách › Zvuk a hlas › Média nebo tam, kde se zobrazí webová stránka nebo médium.
 common-inventory = Inventář
@@ -4904,6 +5749,9 @@ ui-login-critical-message-read = Přečetl jsem si tuto zprávu a chci se přihl
 ui-login-next-server = Jiný přihlašovací server
 ui-login-next-server-body = Přihlašovací server vašeho gridu žádá o pokračování v přihlášení na { $server }. Na tento server se odešle vaše heslo a přihlašovací údaje.
 ui-login-next-server-accept = Důvěřuji tomuto serveru a chci se přihlásit
+ui-login-unencrypted = Nešifrované přihlášení
+ui-login-unencrypted-body = Přihlašovací adresa serveru { $server } začíná http:// místo https://, takže přihlášení nebude šifrované. Kdo vidí síťový provoz, například na veřejné Wi-Fi nebo cestou do gridu, může přečíst heslo a použít váš účet. Zatím se nic neodeslalo. Můžete požádat provozovatele gridu o adresu https://. Volba se pro tento server uloží.
+ui-login-unencrypted-accept = Přihlásit se bez šifrování
 demo-arriving-with-textures = Přichází s texturami ✨
 demo-flash-message = Jsi tam?{ $n })
 demo-snooze-message = Číslo aktualizace skupiny { $n } z náměstí
@@ -4939,14 +5787,17 @@ build-ui-texture-saving-materials-to-inventory-is-not-available-yet = Ukládán�
 ui-places-teleport-history-is-empty-try-search = Historie teleportů je prázdná. Zkuste hledat.
 ui-environment-intensity-of-indirect-environment-lighting-at-zero-hdr-scale = Intenzita nepřímého osvětlení prostředí. Při nule se HDR stupnice změní na Jas
 interaction-the-offer-or-owner-has-changed-close-and-try = Nabídka nebo majitel se změnil. Zavřete a zkuste to znovu.
+interaction-object-changed-nothing-was-paid = Nic nebylo zaplaceno: tento objekt se změnil. Zkontrolujte ho a zkuste to znovu.
+interaction-object-not-confirmed-nothing-was-paid = Nic nebylo zaplaceno: region neodpověděl včas. Zkuste to za chvíli znovu.
 build-ui-contents-opening-items-inside-an-object-is-not-available-yet = Otevírání položek uvnitř objektu zatím není k dispozici.
 ui-profile-this-user-has-no-picks = Žádná oblíbená místa
 ui-profile-this-user-has-no-classified-listings = Tento uživatel nemá žádné inzeráty
 ui-inventory-controls-library = Knihovna
-ui-options-camera-the-camera-can-move-beyond-the-draw-distance-below = Kamera se může pohybovat mimo vzdálenost kreslení, pod zemí a blíže k objektům
+ui-options-camera-the-camera-can-go-below-ground-and-closer-to = Kamera může jít pod zem a blíž k objektům a oddálit se dál.
 ui-options-camera-after-a-teleport-in-the-region-the-camera-returns = Po teleportu v rámci regionu se kamera vrátí za avatara, pokud je vypnutá, zůstane tam, kde je.
 ui-options-camera-the-camera-follows-your-avatar-with-a-slight-lag = Kamera sleduje vašeho avatara s prodlevou: vyšší hodnoty ho pohybují plynuleji a pomaleji (výchozí hodnota je 1, 0 = žádná)
 ui-options-camera-the-camera-follows-the-object-it-is-focused-on = Fotoaparát sleduje objekt, na který je zaostřeno, jak se pohybuje
+app-inventory-thumbnail-snapshot-unavailable = Tento obraz nelze zachytit: vyberte soubor nebo místo toho vložte UUID textury.
 app-inventory-thumbnail-invalid-capture = Neplatné zachycení.
 ui-land-dialogs-deeding-this-parcel-requires-the-group-to-permanently-have = K převodu tohoto pozemku musí mít skupina trvale dostatečný limit pro vlastnictví pozemků.{ $contribution }{ " Kupní cena se vlastníkovi nevrací. Při dalším prodeji převedeného pozemku se výnos rozdělí rovným dílem mezi členy skupiny.\u000A\u000APřevést pozemek o rozloze " }{ $value0 } m² na skupinu „{ $group }“?
 session-connection-to-the-region-was-lost = Spojení s regionem bylo ztraceno.
@@ -4992,14 +5843,17 @@ build-land-region-does-not-allow-terraforming = { "Region " }{ $value0 }{ " Nedo
 world-groups-the-session-was-closed = Session was closed{ $value0 }
 world-inventory-actions-the-selection-contains-a-no-copy-item = Výběr obsahuje položku, která není kopírovatelná.
 world-inventory-actions-the-selection-contains-a-protected-or-worn-item = Výběr obsahuje chráněnou nebo opotřebovanou položku.
+world-inventory-actions-the-selection-contains-a-protected-item = Výběr obsahuje chráněnou položku.
 world-inventory-actions-the-selection-contains-a-protected-system-or-worn-item = Výběr obsahuje chráněnou, systémovou nebo opotřebovanou položku.
 world-inventory-actions-the-selection-exceeds-marketplace-limits = Výběr překračuje limity Marketplace.
 inventory-operations-the-selection-is-empty-or-too-large = Výběr je prázdný nebo příliš velký.
 ui-inventory-dialogs-the-selection-can-no-longer-be-purged = Vybrané položky již nelze trvale odstranit.
 outfits-the-outfit-was-sent-but-could-not-be-read = Oblečení bylo odesláno, ale nebylo možné jej přečíst zpět. Před opakováním aktualizujte stránku.
 world-appearance-the-current-outfit-cannot-be-deleted = Aktuální outfit nelze smazat.
-world-appearance-the-outfit-exceeds-the-38-attachment-limit = Oblečení překračuje limit 38 příloh.
+world-appearance-an-outfit-holding-worn-or-locked-items-cannot-be-deleted = Tento outfit obsahuje nošené nebo zamčené položky a nelze ho smazat.
+world-appearance-outfit-exceeds-attachment-limit = Outfit překračuje limit { $limit } příloh.
 world-appearance-the-outfit-exceeds-the-limit-of-60-layers-per = Oblečení překračuje limit 60 vrstev na typ oblečení.
+world-appearance-clothing-layers-full = Používá se všech 60 vrstev oblečení. Před použitím tohoto výrobku jednu vrstvu sejměte.
 common-boreal-lagoon = Boreal Lagoon
 demo-place-aurora-lagoon = Aurora Lagoon
 demo-place-aurora-lagoon-boreal-lagoon = Aurora Lagoon, Boreal Lagoon
@@ -5020,6 +5874,8 @@ ui-bars-clock-click-hint = Klikněte na hodiny: SLT nebo místní čas.
 ui-bars-tip-date = Datum (Pacific)
 ui-bars-slt-date = { $weekday } { $day } { $month }
 ui-bars-tip-fps = Snímků za sekundu
+ui-bars-tip-fps-fg = { $shown } ukázáno, { $drawn } drawn
+ui-bars-fps-fg = Generace rámu: { $rates }
 ui-bars-tip-network = Ztráty / šířka pásma
 ui-bars-tip-music = Hudba na pozemku
 ui-bars-tip-music-none = žádný
@@ -5062,6 +5918,7 @@ ui-bars-immersive-hide-tags = Skrýt jmenné značky
 toolbar-use-name-tag-preferences = Použití předvoleb jmenného štítku
 ui-bars-immersive-show-huds = Zobrazit HUD
 ui-bars-immersive-hide-huds = Skrýt HUD
+ui-bars-customize-bars = Přizpůsobení rozhraní
 session-inventory-upload-the-clothing-upload-timed-out-reload-inventory-before-trying = Čas nahrávání oblečení vypršel. Před dalším pokusem znovu načtěte inventář.
 session-inventory-upload-the-clothing-upload-was-interrupted = Nahrávání oblečení bylo přerušeno.
 ui-place-details-could-not-find-the-region-s-location-it-may = Je možné, že stránka byla odstraněna, přejmenována nebo je dočasně nedostupná.
@@ -5103,6 +5960,9 @@ build-ui-general-next-owner = Další majitel:
 build-ui-floaters-next-owner-can = Další majitel může:
 world-mod-could-not-save-the-profile = Profil nelze uložit ({ $reason }).
 ui-land-general-owner-contributes-when-deeding-land = Majitel přispívá při zakládání pozemku
+world-status-auto-reply-rejects-friendship = Obyvatelé, kterým jste poslali zprávu, mají zapnutý režim odmítání žádostí o přátelství. Nechtějí být žádostmi o přítele rušeni. Můžete jim ale i tak poslat zprávy na číslo IM.
+world-status-auto-reply-rejects-teleports = Obyvatelé, kterým jste poslali zprávu, mají zapnutý režim, který odmítá všechny nabídky a žádosti o teleport.Nechtějí být rušeni žádostmi o teleportaci, ale můžete jim stále poslat IM.
+world-status-auto-reply-mode = Obyvatelé, kterým jste poslali zprávu, mají zapnutý režim automatické odpovědi a nechtějí být rušeni.Vaše zpráva se stále zobrazí v jejich okně IM pro pozdější přečtení.
 world-status-the-resident-you-messaged-is-away-your-message-will = Vaše zpráva se zobrazí v okně rychlých zpráv daného uživatele a můžete si ji přečíst později.
 world-status-the-resident-you-messaged-has-blocked-all-messages-from = Obyvatelé, kterým jste poslali zprávu, zablokovali všechny vaše zprávy.
 inventory-operations-the-script-contains-compilation-errors-check-the-code-and = Skript obsahuje chyby kompilace. Zkontrolujte kód a zkuste to znovu.
@@ -5178,6 +6038,11 @@ ui-options-loading-and-teleport-screens-show-your-last-view-blurred = Obrazovky 
 ui-inventory-dialogs-no-copy = nelze kopírovat
 ui-inventory-dialogs-no-transfer = nelze převést
 ui-inventory-dialogs-left-out = Vynecháno
+inventory-give-protected = Tato položka je v chráněné složce inventáře.
+inventory-give-take-off-first = Před rozdáním tuto položku svlékněte.
+inventory-give-transfer-required = Tato položka nemůže být dána bez povolení k převodu.
+inventory-give-trash = Obnovte tuto položku z koše předtím, než ji dáte.
+inventory-give-use-original = Místo odkazu uveďte původní položku nebo složku.
 ui-inventory-dialogs-no-copy-one-resident = Položku, kterou nelze kopírovat, můžete předat vždy pouze jednomu obyvateli.
 ui-inventory-dialogs-not-given = { $count ->
     [one] { $number } položku nelze předat a bude vynechána.
@@ -5190,6 +6055,12 @@ ui-inventory-dialogs-no-copy-will-leave = { $count ->
    *[other] Z vašeho inventáře zmizí { $number } položek, které nelze kopírovat.
     }
 ui-inventory-dialogs-items-will-be-moved-to-trash = Položky se přesunou do koše.
+ui-inventory-dialogs-detach-and-delete = Sejmout a odstranit
+ui-inventory-dialogs-detach-and-delete-body = Některé z těchto položek má váš avatar nasazené. Nejprve se sejmou a potom se přesunou do koše.
+ui-inventory-delete-detach-cannot = Nasazené položky už nelze sejmout a odstranit.
+ui-inventory-delete-detach-refused = Tuto položku nelze sundat a smazat.
+ui-inventory-delete-detach-busy = Probíhá další změna inventáře. Zkuste to znovu, jakmile bude dokončena.
+ui-inventory-delete-detach-timeout = Nasazené položky se nepodařilo sejmout, proto se nesmazaly.
 ui-environment-sunrise = Východ slunce
 ui-bars-sunrise = Východ slunce
 build-ui-tools-link = Propojit
@@ -5248,14 +6119,45 @@ ui-options-gpu-recovery = Znovu otevřít po resetování grafické karty
 ui-options-gpu-recovery-tip = Když je ovladač grafické karty resetován (často jiným programem, který zaměstnává kartu), Aurora znovu otevře okno na kartě a vy zůstanete přihlášeni, místo abyste ji zavřeli. Druhé resetování během několika minut se znovu otevírá s bezpečnou grafikou, třetí se zavře. Pokud je vypnuto, Aurora se ukončí s "grafická karta byla ztracena".
 busy-pause-window-title = { $title } — Pozastaveno
 video-memory-full-notice = Ukončete programy, které používají grafickou kartu: grafická karta se vrátí sama od sebe.V případě, že je grafická karty vypnutá, zobrazí se následující chybová zpráva:
+ray-tracing-aside-title = Ray tracing je pozastaven
+ray-tracing-aside-hint = Videopaměť je plná, takže se svět zatím vykresluje bez ray tracingu. Jakmile bude místo, sám se vrátí. { $hint } Vaše nastavení zůstávají beze změny.
+ray-tracing-aside-close = Místo uvolníte zavřením jiných programů, které používají grafickou kartu.
+ray-tracing-aside-lower = Místo uvolníte zavřením jiných programů, které používají grafickou kartu, nebo snížením možnosti { $setting }.
+ray-tracing-aside-lower-either = Místo uvolníte zavřením jiných programů, které používají grafickou kartu, nebo snížením možnosti { $setting } či { $other }.
+ray-tracing-aside-mode = Místo uvolníte zavřením jiných programů, které používají grafickou kartu, nebo volbou nižší hodnoty u možnosti { $mode }.
+ray-tracing-aside-mode-or = Místo uvolníte zavřením jiných programů, které používají grafickou kartu, volbou nižší hodnoty u možnosti { $mode } nebo snížením možnosti { $other }.
+ray-tracing-aside-open = Otevřít nastavení grafiky
+ray-tracing-aside-photo = Pořízeno bez ray tracingu: videopaměť je plná. Vaše nastavení zůstávají beze změny.
+ray-tracing-aside-film = Tento film vzniká bez ray tracingu: videopaměť je plná. Vaše nastavení zůstávají beze změny.
+ray-tracing-back-title = Ray tracing je zpět
+ray-tracing-back = Ve videopaměti je opět místo.
+shader-notice-compiling = Kompilace shaderu
+shader-notice-loading = Načítání shaderu
 video-memory-full-window-title = { $title } — Video paměť plná
+picture-order-title = Videopaměť je plná
+picture-order-photo = Pořízeno se standardním řazením průhledných ploch: videopaměť je plná. Vaše nastavení zůstávají beze změny.
+picture-order-film = Tento film vzniká se standardním řazením průhledných ploch: videopaměť je plná. Vaše nastavení zůstávají beze změny.
+picture-order-without-ray-tracing-photo = Pořízeno bez ray tracingu a se standardním řazením průhledných ploch: videopaměť je plná. Vaše nastavení zůstávají beze změny.
+picture-order-without-ray-tracing-film = Tento film vzniká bez ray tracingu a se standardním řazením průhledných ploch: videopaměť je plná. Vaše nastavení zůstávají beze změny.
 busy-pause-forced-notice = Renderování pozastaveno z Dev Toolboxu (R13). Stisknutím R13 pokračujte.
 toolbar-command-gaming-mode = Herní režim
 gaming-mode-notice = Herní režim: Aurora odpočívá, zatímco hrajete. Vraťte se do okna a pokračujte.
 gaming-mode-notice-button = Herní režim: Aurora během hraní odpočívá. Stiskněte znovu Herní mód pro pokračování.
+gaming-mode-after-recording = Herní režim se spustí po skončení nahrávání.
 gaming-mode-window-title = { $title } — Herní režim
 ui-options-gaming-mode-leave-on-focus = Ukončete herní režim, když se Aurora vrátí dopředu
 ui-options-gaming-mode-leave-on-focus-tip = Herní režim (tlačítko na panelu nástrojů) zastaví kreslení světa a zpomalí Auroru, aby hra získala grafickou kartu, zatímco zůstanete přihlášeni. Pokud je tato volba zapnuta, ukončí se okno, jakmile se vrátíte do okna; pokud je vypnuta, skončí se pouze jeho tlačítkem.
+ui-options-low-power-limit = Omezit snímkovou frekvenci v úsporném režimu
+ui-options-low-power-limit-tip = Je-li v Nastavení systému zapnutý úsporný režim, Aurora vykresluje méně snímků za sekundu, aby šetřila energii. Kvalita obrazu se nemění. Ve výchozím nastavení zapnuto.
+ui-options-low-power-limit-value = Limit v úsporném režimu
+ui-options-heat-limit = Omezit snímkovou frekvenci při vysoké teplotě počítače
+ui-options-heat-limit-tip = Když macOS ohlásí vysokou teplotu počítače, Aurora sníží počet snímků za sekundu, aby se počítač mohl ochladit dřív, než ho macOS zpomalí. Je-li počítač stále zahřátý, platí tento limit ještě dvě minuty. Při kritické teplotě se vykreslí nejvýše { $critical } FPS. Kvalita obrazu se nemění. Experimentální volba, ve výchozím nastavení vypnutá.
+ui-options-heat-limit-value = Limit při vysoké teplotě
+ui-options-power-saving-low-power = Úsporný režim je zapnutý. Snímková frekvence je omezena na { $fps } FPS.
+ui-options-power-saving-heat = Počítač má vysokou teplotu. Snímková frekvence je omezena na { $fps } FPS.
+power-saving-title = Snímková frekvence je omezena
+power-saving-low-power = Úsporný režim je zapnutý. Aurora šetří energii tím, že vykresluje nejvýše { $fps } snímků za sekundu. Kvalita obrazu se nemění. Nastavení můžete změnit volbou „Omezit snímkovou frekvenci v úsporném režimu“ v části Předvolby › Grafika › Plynulost.
+power-saving-heat = Počítač má vysokou teplotu. Než se ochladí, Aurora vykresluje nejvýše { $fps } snímků za sekundu. Kvalita obrazu se nemění. Nastavení můžete změnit volbou „Omezit snímkovou frekvenci při vysoké teplotě počítače“ v části Předvolby › Grafika › Plynulost.
 ui-land-sound-restrict-voice-chat-to-this-parcel = Omezit hlasový chat na tento balíček
 ui-land-sound-restrict-gesture-and-object-sounds-to-this-parcel = Omezit zvuky gest a objektů na tento balíček
 common-limits = Limity
@@ -5273,7 +6175,7 @@ ui-options-stream-title-announce = Odeslání titulu do kanálu
 ui-options-stream-title-announce-help = Také šeptej název na tomto kanálu, pro skripty, které ho poslouchají
 ui-options-stream-title-channel = Kanál
 ui-options-mute-when-minimized = Ztlumit při minimalizaci
-
+ui-options-mute-when-minimized-or-hidden-help = Při minimalizaci prohlížeče se úplně vypne zvuk. Pouhé přepnutí do jiného okna nestačí. Na Waylandu se zvuk vypne i tehdy, když okno není vidět, například na jiné pracovní ploše nebo v některých prostředích při úplném zakrytí jiným oknem. Po tuto dobu je vypnutý i mikrofon.
 ui-options-camera-smoothing = Vyhlazování
 build-land-smooth = Hladký
 ui-bars-block-list = Blokovací seznam
@@ -5431,6 +6333,7 @@ world-groups-session-error-not-a-mod = Nejste moderátorem relace.
 world-groups-session-error-muted = Moderátor skupiny zakázal váš textový chat.
 world-groups-session-error-removed = Byli jste odebráni ze skupiny.
 world-groups-session-error-close-on-no-ability = Už nebudete mít možnost být v relaci chatu.
+world-groups-session-error-initialization-timed-out = Relace se nespustila včas.
 ui-sound-private-message-received = Soukromá zpráva přijata
 ui-options-messages = Zprávy
 ui-options-group-messages = Skupinové zprávy
@@ -5466,6 +6369,7 @@ inventory-operations-change-sent-but-could-not-read-it-back-reload = Změna byla
 build-ui-tools-linked-edit = Upravit propojené části
 ui-appearance-unsaved-changes = Neuložené změny
 common-edit = Upravit
+common-modify = Změnit
 build-ui-tools-edit-ctrl-3 = Upravit (Ctrl+3)
 ui-place-details-edit-this-landmark = Upravit tuto památku
 ui-appearance-edit-this-outfit = Upravit tento outfit
@@ -5569,6 +6473,8 @@ ui-options-auto-media = Automatické přehrávání médií
 ui-land-mod-media = Média
 ui-options-hud-media = Média na HUD
 ui-options-media-on-other-people-s-attachments-mediashowonothers-disabled-by = Média v přílohách jiných uživatelů (MediaShowOnOthers, ve výchozím nastavení zakázáno)
+build-ui-texture-media-not-loaded = Média tohoto objektu se stále načítají. Počkejte několik sekund a zkuste to znovu.
+build-ui-texture-media-copy-again = Média zkopírované plochy se ještě načítala a nebyla vložena. Zkopírujte plochu znovu a pak ji vložte.
 build-ui-texture-multiple-media = Multimediální systémy
 ui-options-scripted-media = Skriptovaná média
 ui-options-media-filter = Filtr médií
@@ -5614,6 +6520,10 @@ common-name = Název
 common-name-2 = Jméno:
 ui-appearance-name-a-z = Název: A → Z
 ui-appearance-name-z-a = Název: Z → A
+ui-appearance-date-newest-first = Datum: od nejnovějších
+ui-appearance-date-oldest-first = Datum: od nejstarších
+ui-appearance-favorites-to-top = Oblíbené nahoru
+ui-appearance-images-to-top = Oděvy s obrázkem nahoru
 ui-people-name = Název [{ $value0 }]
 ui-display-name-current-name = Současné jméno: { $value0 }  ({ $value1 })
 common-display-name = Zobrazované jméno
@@ -5630,6 +6540,10 @@ world-mutes-empty-name = Prázdné jméno.
 ui-options-probe-count = Počet sond
 ui-options-probe-range = Rozsah sondy
 ui-options-probe-range-help = Jak daleko kolem vás scéna dostane odraz sondy, v rámci kreslení vzdálenosti (dále nic nestojí více ve video paměti)
+ui-options-probe-refresh = Obnovovací frekvence sond
+ui-options-probe-refresh-help = Kolik stran sond se za sekundu znovu zachytí, jakmile má každá sonda svůj snímek. Nižší hodnota šetří výkon grafiky; odrazy pak sledují změny ve scéně pomaleji. Nové sondy se zachytí ihned bez ohledu na frekvenci.
+ui-options-probe-refresh-suffix = { " /s" }
+ui-options-share-suffix = { " %" }
 ui-options-maximum-pages-videos-loaded-at-once-plugininstancestotal = Maximální počet stránek / videí načtených najednou (PluginInstancesTotal)
 ui-options-maximum-particles-0-disabled = Maximální počet částic (0 = vypnuto)
 ui-options-names = Jména
@@ -5698,7 +6612,6 @@ demo-nova-example = Nova Example
 ui-options-cloud-bar = Oblak a lišta
 ui-options-particle-cloud-until-the-avatar-and-its-attachments-load = Mrak částic, dokud se avatar a jeho přílohy nenačtou (jako v Legacy Vieweru), nebo je zobrazí při načítání; ukazatel průběhu pod jménem
 ui-environment-clouds = Mraky
-common-numpad = Numerická klávesnice
 build-ui-tools-link-number = { "Číslo odkazu: " }{ $n }
 ui-inventory-properties-anyone = Kdokoliv:
 common-object = Objekt
@@ -5721,6 +6634,11 @@ ui-options-objects-and-culling = Objekty a odstraňování
 ui-land-general-objects-included-in-sale = Objekty zahrnuté v prodeji
 ui-land-general-objects-not-included-in-sale = Objekty, které nejsou zahrnuty v prodeji
 ui-minimap-physical-objects = Fyzické objekty
+ui-minimap-own-pictures = Podrobná mapa (včetně meshe)
+ui-minimap-own-pictures-tip = Kreslí mapu z toho, co jste kolem sebe viděli, včetně meshe a objektů, zatímco mapa gridu mesh vynechává. Ukládá se jen v tomto počítači.
+ui-map-detail-pictured = Podrobná mapa: zobrazeno { $percent } %
+ui-minimap-marks-see-through-tiles = Jak průhledné jsou značky objektů nad mapou gridu
+ui-minimap-marks-see-through-pictures = Jak průhledné jsou značky objektů nad podrobnou mapou
 ui-inventory-controls-coalesced-objects-only = Pouze seskupené objekty
 ui-minimap-scripted-objects = Skriptované objekty
 ui-minimap-temporary-objects = Dočasné objekty
@@ -5736,6 +6654,44 @@ ui-options-screen-indirect-light = Nepřímé světlo (GTAO)
 ui-options-screen-indirect-intensity = Nepřímá intenzita světla
 ui-options-screen-indirect-intensity-help = Kolik světla odráží povrchy kolem: 1 je fyzický odraz, vyšší ukazuje barvy více
 ui-options-screen-indirect-light-help = Světlo odražené od povrchů kolem (osvětlená stěna barví podlahu vedle ní), přidáno na vrchol GTAO okluzi, která zůstává stejná; asi desetina milisekundy více na grafické kartě
+ui-options-ray-tracing = Grafické vykreslování s ray tracingem
+ui-options-ray-traced-shadows = Ray-traced sluneční stíny
+ui-options-ray-traced-shadows-help = Sluneční a měsíční stíny jsou sledovány paprsek po paprsku místo čtení z map stínů: přesně tam, kde se věci dotýkají a v libovolné vzdálenosti.Vyžaduje stínu a grafickou kartu s ray-tracingem a stojí více na grafické kartě
+ui-options-ray-traced-lights = Místní světelné stíny
+ui-options-ray-traced-lights-help = Stíny od bodových světel kolem (lampy, svíčky), které jinak nevrhají žádné stíny, a od projektorů, když je zapnutá funkce Projector shadows, namísto jejich map stínů.Nejdrahší z možností ray-tracingu: nejlépe ponechat na integrované grafice
+ui-options-rt-quality = Kvalita ray tracingu
+ui-options-rt-quality-help = Každý sledovaný efekt zůstane zapnutý: nižší úrovně sledují méně vzorků a nepřímé světlo na hrubší mřížce, což umožňuje více snímků za sekundu na menší grafické kartě. Vysoká úroveň je plnohodnotný obraz Deluxe (RT).
+ui-options-rt-sun-softness = Měkkost slunečního stínu
+ui-options-rt-sun-softness-help = Jak měkké jsou okraje slunečních stínů: 1 je skutečné slunce, 0 ostré hrany, více pro mlhavější slunce
+ui-options-rt-lamp-softness = Místní měkkost světelného stínu
+ui-options-rt-lamp-softness-help = Jak měkké jsou okraje stínů lampy: 1 odpovídá velikosti každé lampy, 0 ostrým okrajům
+ui-options-rt-shadow-lamps = Světla, která vrhají stíny
+ui-options-rt-shadow-lamps-help = Kolik z nejbližších světel vrhá sledované stíny; ostatní stále svítí, bez stínu.Méně stojí méně na grafické kartě
+ui-options-ray-traced-indirect = Ray-traced nepřímé světlo
+ui-options-ray-traced-indirect-help = Světlo odražené od povrchů kolem, sledované za to, co obrazovka ukazuje, namísto nepřímého světla GTAO
+ui-options-gi-probes = Sondy globálního osvětlení
+ui-options-gi-probes-bounces-help = Sondy rozmístěné po scéně, které uchovávají světlo z několika odrazů: světlo se dostane i za roh. Asi 0,8 ms na grafické kartě.
+ui-options-gi-sky-kept = Světlo oblohy v uzavřených místnostech
+ui-options-gi-sky-kept-help = Kolik okolního světla oblohy si místnost zachová tam, kde sondy zjistí, že obloha je zakrytá. Při 100 % je stejně světlá jako bez ray tracingu, s čímž většina míst počítá. Při 0 % místnost osvětlují jen lampy, svítící plochy a světlo, které dovnitř proniká: bude tmavá, pokud na to není nasvícená.
+ui-options-gi-sky-kept-note = Výchozí je 100 %: uzavřené místnosti jsou stejně světlé jako bez ray tracingu. Snižte hodnotu pro místnosti osvětlené jen vlastními lampami a světlem, které dovnitř proniká.
+ui-options-ray-traced-reflections = Raytracing
+ui-options-ray-traced-reflections-help = Odrazy toho, co obrazovka neukazuje, namísto odrazů v prostoru obrazovky, které musí být na
+ui-options-ray-tracing-unsupported = Tato grafická karta nebo její ovladač nemá ray-tracing
+ui-options-ray-tracing-vr = Není k dispozici v relaci spuštěné pro VR
+ui-options-ray-tracing-aside = Pozastaveno, dokud je videopaměť plná. Jakmile bude místo, samo se vrátí.
+ui-options-tab-ray-tracing = Nastavení ray tracingu
+ui-options-mesh-optimization = Optimalizace sítí polygonů
+ui-options-lod-test-bar = Zobrazit lištu pro testování optimalizací
+ui-options-lod-test-bar-hint = Na liště u dolního okraje obrazovky můžete jedním kliknutím zapnout nebo vypnout jednotlivé optimalizace, krátce zvýraznit dotčené objekty a porovnat náročnost různých kombinací podle snímkové frekvence, času na grafické kartě a počtu trojúhelníků.
+ui-options-deluxe-rt-warning-title = Zapnout Deluxe (RT)?
+ui-options-deluxe-rt-warning-text = Deluxe (RT) je High se stíny a nepřímým světlem sledovaným grafickou kartou. Vyžaduje kartu s hardwarovým ray tracingem (NVIDIA RTX, AMD Radeon RX 6000 nebo novější, Intel Arc) a aktuální ovladač a stojí mnohem víc než High: na středně výkonné kartě může v přeplněných místech snímková frekvence výrazně klesnout. Ray tracing je stále testován: pokud obraz vypadá špatně nebo se prohlížeč zpomaluje, vraťte se zpět na High. Na záložce Ray Tracing jsou uložena její nastavení.
+ui-options-deluxe-rt-warning-turn-on = Zapnout
+ui-options-gpu-resets-warning-title = Zvýšit grafiku nyní?
+ui-options-gpu-resets-warning-text = Grafická karta byla v posledních několika minutách dvakrát resetována, proto Aurora přepnula na bezpečnou grafiku (úroveň Potato). Další reset v příštích několika minutách Auroru ukončí. Než grafiku zvýšíte, počkejte několik minut nebo Auroru restartujte.
+ui-options-gpu-resets-warning-keep = Ponechat bezpečnou grafiku
+ui-options-gpu-resets-warning-raise = Přesto zvýšit
+ui-options-ray-tracing-needs-shadows = Potřebuje stíny
+ui-options-ray-tracing-needs-ssr = Potřebuje odrazy na obrazovce
 ui-perf-ambient-occlusion-reflections-water-mirrors-probes-screen-space-reflections = Ambientní okluze, odrazy (voda, zrcadla, sondy), odrazy obrazovky-prostoru
 build-ui-texture-occlude-water = Okluze vody
 build-ui-floaters-occlude-water = Okluze vody
@@ -5809,6 +6765,9 @@ ui-environment-water-settings = Nastavení vody
 ui-environment-sky-settings = Nastavení oblohy
 ui-environment-search-by-name = Vyhledávání podle jména
 ui-environment-no-match = Žádný název neobsahuje „{ $query }”.
+ui-environment-sort-by-name = Třídit podle abecedy
+ui-environment-sorted-by-name = Aktuálně seřazené podle názvu. Kliknutím obnovíte pořadí z inventáře.
+ui-environment-in-inventory-order = V pořadí vašeho inventáře. Kliknutím je seřaďte A–Z.
 ui-environment-day-cycle-settings = Nastavení denního cyklu
 ui-bars-sound-and-voice-settings = Nastavení zvuku a hlasu…
 demo-waterfront-parcel = Waterfront parcel
@@ -5844,6 +6803,7 @@ ui-chat-participants = Účastníci ({ $n })
 ui-chat-search-or-start = Hledat nebo začít…
 ui-chat-contacts-sub = Přátelé a kontaktní sady
 ui-chat-contacts-friends-sub = Přátelé · online: { $online }
+ui-chat-contacts-groups-sub = Skupiny uživatelů · { $count }
 ui-chat-in-earshot = { $n } v dosahu uší
 ui-chat-head-in-earshot =
     { $n ->
@@ -5917,6 +6877,7 @@ ui-chat-copy-message = Zkopírujte zprávu
 ui-chat-quote-message = Citace
 ui-chat-drop-to-give = Drop zde pro darování { $name }
 ui-chat-give-from-inventory = Dejte inventářovou položku…
+ui-chat-share-drag-here = Chcete-li předat položky, přetáhněte je sem z inventáře.
 ui-chat-channel = Kanál
 ui-chat-channel-tip = Chat kanál (/n před textem)
 ui-chat-channel-reset = Zpět na kanál 0
@@ -5970,12 +6931,28 @@ ui-pay-missing = { $amount } chybí
 ui-pay-missing-help = Kupte si je, pak zaplatit.
 ui-pay-buy-currency = Koupit L$
 ui-pay-failed = Platba nebyla provedena.
+ui-pay-unanswered = Server zatím neodpověděl. Platba { $amount } mohla proběhnout: než zaplatíte znovu, zkontrolujte zůstatek.
 ui-pay-confirm = Plat { $amount } to { $name }?
 ui-pay-confirm-help = Otázka položená výše { $amount } (Předvolby).
 ui-pay-sent = { $amount } odesláno na { $name }
 ui-pay-new-balance = Nová rovnováha: { $amount }
 ui-pay-owned-by = Vlastní: { $name }
 ui-pay-object-amounts = Zvolte částku, kterou objekt nabízí:
+ui-pay-terminal-ready = Bezkontaktní
+ui-pay-terminal-ready-help = Podržte kliknutí na vaší kartě pro zaplacení
+ui-pay-terminal-reading = Čtení karty
+ui-pay-terminal-reading-help = Držte se…
+ui-pay-terminal-playing-help = Zrušit bere kartu zpět
+ui-pay-terminal-sending = Odesílání
+ui-pay-terminal-sending-help = Kartu čtu, čekám na odpověď…
+ui-pay-terminal-accepted = Přijatá platba
+ui-pay-terminal-accepted-help = { $name } přijato { $amount }
+ui-pay-terminal-cancelled = Platba byla zrušena
+ui-pay-terminal-cancelled-help = Karta byla odebrána příliš brzy: nic nebylo zaplaceno
+ui-pay-terminal-amount = Částka
+ui-pay-terminal-amount-help = Zadejte částku k zaplacení
+ui-pay-terminal-price-help = Vyberte si cenu, kterou chcete zaplatit
+ui-pay-terminal-short = Zůstatek je příliš nízký
 ui-pay-classic-resident = Platový rezident
 ui-pay-classic-group = Platová skupina
 ui-pay-classic-pay = Plat:
@@ -6030,7 +7007,7 @@ common-aurora-plaza = Aurora Plaza
 demo-land-aurora-plaza-offline-demo = Aurora Plaza (offline demo)
 ui-options-commands-place-a-world-map-beacon-at-a-position-cpcampos = Umístěte maják na mapu světa na pozici (formát cpcampos) nebo na blízkém avataru
 ui-options-commands-move-the-camera-to-a-copied-position = Přesunutí fotoaparátu na zkopírovanou pozici
-ui-options-caps-frames-per-second-less-heat-and-noise-enabled = Omezuje počet snímků za sekundu (méně tepla a šumu). Ve výchozím nastavení povoleno při 60 FPS
+ui-options-limit-frame-rate-help = Omezí snímkovou frekvenci, aby se snížilo zahřívání a hluk. Omezení je ve výchozím stavu zapnuté. Výchozí hodnota je 60 FPS. Neplatí pro film, který renderuje Režisér.
 demo-place-aurora-beach = Aurora Beach
 build-ui-object-plane = Rovina
 build-ui-texture-planar = Rovinné
@@ -6064,7 +7041,7 @@ common-worn = Na sobě
 ui-appearance-items-worn-on = { "Nosí se na " }{ $value0 }{ $name }
 build-ui-features-range = Dosah
 ui-minimap-chat-range = Dosah chatu
-ui-appearance-worn-38-attachments = Opotřebované ({ $count }/38 příloh)
+ui-appearance-worn-attachments = Nošeno ({ $count }/{ $limit } příloh)
 ui-worldmap-position = Pozice
 build-ui-object-position-meters = Pozice (v metrech)
 ui-options-camera-camera-position = Pozice kamery
@@ -6087,6 +7064,9 @@ world-profiles-lifetime-premium = Doživotní prémiová licence
 world-profiles-premium = Prémie
 world-profiles-premium-plus = Premium Plus
 ui-context-take = Vzít
+ui-context-take-not-owned = Nevlastníte všechny objekty, které berete.
+ui-context-take-permissions-warning = Pokud budete pokračovat, použijí se oprávnění dalšího vlastníka, která mohou omezit vaši možnost tyto objekty upravovat nebo kopírovat.
+ui-context-take-question = Opravdu chcete tyto položky vzít?
 world-notifications-take-l-from-your-account = Vyberte si L$ z vašeho účtu
 world-notifications-take-control-of-your-keys = Převezměte kontrolu nad svými klíči
 ui-context-take-copy = Vezměte si kopii
@@ -6220,6 +7200,7 @@ ui-options-preset-potato = Brambory
 ui-options-preset-low = Nízká
 ui-options-preset-medium = Médium
 ui-options-preset-high = Vysoká
+ui-options-preset-deluxe = Pokoj typu Deluxe (RT)
 ui-options-preset-custom = Vlastní
 ui-options-preset-mac-mid-high = Středně vysoká (doporučeno pro tento Mac)
 graphics-saved-title = Uložené grafické profily
@@ -6240,6 +7221,13 @@ ui-options-projector-shadow-limit = Projektory se stíny
 ui-options-projector-shadow-limit-help = Maximální počet simultánních stínů projektoru (1–16). Více projektorů zvyšuje využití času GPU a videopaměti.
 ui-options-contact-shadows = Kontaktní stíny
 ui-options-contact-shadows-help = Ostré sluneční stíny v místech, kde se věci dotýkají (nohy na zemi, objekty spočívající na povrchu, záhyby), které jsou příliš hrubé na to, aby je mapa stínů zobrazila.
+ui-options-soft-shadows = Měkké stíny
+ui-options-soft-shadows-help = Sluneční stíny s měkčími hranami, čím je objekt vzdálenější od toho, co stínuje, stejně jako v reálném životě: stín vysokého sloupu se rozostřuje směrem k jeho špičce, zatímco noha zůstává ostrá. Experimentální, standardně vypnuto; stojí zlomek milisekundy na grafické kartě
+ui-options-shadow-softness = Měkkost stínu
+ui-options-shadow-softness-help = Velikost světla pro měkké stíny: 1 je světlo o průměru 2,3 stupňů, 2 je větší světlo, které změkčuje stínu dvakrát tolik (skutečné slunce má asi 0,2), 0 světlo bez velikosti: stíni jsou stejní jako předtím, včetně projektorů
+ui-options-shadow-softness-needs-soft = Chcete-li použít tuto funkci, zapněte možnost Měkké stíny.
+ui-options-shadow-intensity = Intenzita stínu
+ui-options-shadow-intensity-help = Jak tmavé jsou sluneční stíny: 1 je normální temnota, nižší propustí do nich více světla
 ui-options-when-i-am-away = Když jsem pryč:
 ui-options-when-the-window-is-not-in-the-foreground-the = Pokud okno není v popředí, prohlížeč se zpomalí, aby uvolnil systémové prostředky.
 ui-options-glow-amount-instead-of-the-image-red-glow-10 = Množství záře namísto obrázku (červená = záře × 10, zelená ＝ × 2)
@@ -6252,6 +7240,7 @@ ui-options-camera-exit-with-mouse-wheel = Ukončení pomocí kolečka myši
 ui-contacts-leave-group = Opustit skupinu
 ui-contacts-leave-group-2 = Opustit skupinu '{ $n }'?
 ui-inventory-controls-exit-linked-mode = Ukončit propojený režim
+ui-inventory-controls-clear-filters = Vymazat filtry
 ui-options-shortcuts = Klávesové zkratky
 ui-options-search-shortcuts = Hledat akce, kategorie nebo klíče…
 ui-options-clear-shortcut-search = Vymazat zkratku vyhledávání
@@ -6260,7 +7249,11 @@ ui-bars-editable-shortcuts-preferences-shortcuts = Upravitelné zkratky: Předvo
 link-trust-shortened-link-the-real-destination-is-hidden = Zkrácený odkaz: skutečná destinace je skrytá.
 demo-root-touch = Root: Dotyková obrazovka
 build-ui-contents-refresh = Aktualizovat
+build-ui-contents-filters = Filtry obsahu
+build-ui-contents-next-owner-permissions = Oprávnění dalšího vlastníka
 build-contents-create-failed = Nelze vytvořit položku v objektu: { $message }
+build-contents-cant-modify-content = Nemáte oprávnění upravovat obsah tohoto objektu.
+build-contents-delete-unavailable = Nic nebylo smazáno. Obnovte obsah objektu a zkuste to znovu.
 build-ui-tools-random = Náhodný
 keybinds-zoom-camera-in = Zoom kamera v
 ui-contacts-attach-to-conversations = Připojit k konverzacím
@@ -6354,6 +7347,11 @@ ui-options-planar-scene-reflection-high-and-ultra-are-costly = Planární odraz 
 ui-options-reflections = Odrazy
 ui-options-water-reflections = Odrazy vody
 ui-options-screen-space-reflections-ssr = Odrazy obrazovky (SSR)
+ui-options-normal-precision = Přesnost odrazu
+ui-options-normal-precision-help = Jak jemně je zachován směr každého povrchu pro odrazy. Standardní může zobrazit kroky v odrazech hladkých, zakřivených povrchů, jako je lak automobilu; Vysoká je odstraňuje a využívá více videopaměti. Automatické používá vysoké s ray-traced odrazy, kde jsou kroky nejvíce vidět, a standardní jinak
+ui-options-normal-precision-automatic = Automatické
+ui-options-normal-precision-standard = Standardní přesnost
+ui-options-normal-precision-high = Vysoká
 ui-options-automatic-rejections = Automatická zamítnutí
 ui-notifications-decline = Odmítnout
 ui-options-reject-chat-from-groups-whose-notices-you-do-not = Odmítnutí chatu ze skupin, jejichž oznámení nedostáváte
@@ -6371,9 +7369,12 @@ ui-options-look-at-lines-help = Čára od každého avatara k zaměřovacímu k�
 ui-options-my-look-at = Můj pohled na cíl
 ui-options-private-look-at = Neposílej můj cíl ostatním
 ui-options-private-point-at = Neposílat nápovědy k cílům mého výběru
+ui-options-private-point-at-help = Skrýt objekt, který upravujete, ponechat rameno pro úpravy spuštěné a skrýt paprsek pro úpravu.
+ui-options-private-edit-beam = Skrýt editační paprsek
+ui-options-private-edit-beam-help = Při úpravách nebo uchopení objektů se paprsek zcela skryje vám i ostatním uživatelům. Nápověda k cíli výběru a paprsky při předávání či odkládání předmětů se nezmění.
 ui-options-private-look-at-help = Ostatní tě vidí dívat se rovně vpřed místo toho, kam se díváš
 ui-options-private-local-look-at = Neposílej žádný cíl vůbec, ani ke mně
-ui-options-private-local-look-at-help = Hlava a oči avatara se dívají přímo dopředu, místo aby se dívaly na to, co vidíte vy, a to i ve vašem vlastním pohledu.
+ui-options-no-look-at-target-help = Oči vašeho avatara se dívají přímo vpřed místo na to, na co se díváte, i ve vašem vlastním pohledu, a jeho hlava přestane sledovat váš pohled (ohyb krku z pózy se opět zobrazí). S nastavením výše se neodesílá vůbec nic.
 ui-options-limit-look-at-distance = Limitní vzdálenost od hlavy
 ui-options-head-follows-mouse = Hlava následuje myš
 ui-options-head-vertical-range = Vertikální rozsah
@@ -6414,6 +7415,16 @@ ui-inventory-dialogs-replace-links-drop = Přetáhněte sem položku z okna inve
 ui-inventory-dialogs-replace-links-filter = Filtrovat položky podle názvu…
 ui-inventory-dialogs-replace-links-none = Žádná položka tohoto druhu neodpovídá filtru.
 ui-inventory-dialogs-replace-links-refused = Tato položka nemůže nahradit tyto odkazy: vyberte položku stejného druhu, mimo koš a knihovnu.
+ui-inventory-dialogs-replace-links-delete-only = Pouze smazat odkazy
+ui-inventory-dialogs-replace-links-delete-to = Smazat odkazy na „{ $value0 }“
+ui-inventory-dialogs-replace-links-delete-help = Smažou se všechny odkazy na tuto položku bez náhrady, kromě těch ve složce Current Outfit a v koši. Nepřesunou se do koše a příkaz Zpět je neobnoví. Samotná položka zůstane.
+ui-inventory-dialogs-replace-links-delete-found = { $count ->
+    [one] Nalezen { $number } odkaz
+    [few] Nalezeny { $number } odkazy
+   *[other] Nalezeno { $number } odkazů
+    }
+ui-inventory-dialogs-replace-links-delete = Smazat odkazy
+ui-inventory-dialogs-replace-links-delete-body-part = Jsou to odkazy na část těla. Dalším kliknutím na Smazat odkazy je smažete.
 ui-inventory-dialogs-replace-links-found = { $count ->
     [one] { $number } odkaz k nahrazení
     [few] { $number } odkazy k nahrazení
@@ -6482,14 +7493,16 @@ controls-pan-tip = Pohyb fotoaparátu nahoru, dolů, doleva a doprava: stisknět
 controls-pan = Posouvat pohled
 controls-object-view = Zobrazení objektu
 controls-object-view-tip = Kliknutím na svět se kamera zaměří tam, stejně jako při Alt.
-controls-reset-camera = Reset fotoaparátu (jako Předvolby › Fotoaparát)
-controls-reset-view = Zpět na avatara
+controls-reset-rear-view = Obnovit pohled: kamera zpět za avatara v pohledu zezadu
 controls-shots = Přednastavení fotoaparátu
 controls-shots-none = Žádné předvolby fotoaparátu
 controls-shot-name = Název této pozice kamery
 controls-shot-save = Uložit
 controls-shot-save-tip = Uložení polohy kamery
 controls-shot-delete = Vymazat
+controls-position-tip = Pozice kamery: nastavte, kde kamera spočívá za avatara, přesně
+camera-position-hint = V metrech od avatara: X dopředu, Y doleva, Z nahoru. Ctrl + kolečko zvedne kameru, Shift + kolečka zaostří bod.
+camera-position-save = Uložit jako pozici kamery…
 camera-presets = Přednastavení fotoaparátu
 camera-presets-tip = Přednastavení fotoaparátu: uložte snímek, použijte jej znovu
 camera-presets-none = Zatím žádné přednastavení: vytvořte záběr a uložte jej níže.
@@ -6512,7 +7525,7 @@ camera-preset-lens-tip = Ohnisková vzdálenost, clona a zaostření, expozice, 
 camera-preset-looks = Filtry
 camera-preset-looks-tip = Filtry fotografie a jejich nastavení
 camera-preset-light = Světlo
-camera-preset-light-tip = Zvolené prostředí (obloha, voda, denní cyklus, osobní osvětlení) a denní doba
+camera-preset-light-kept-tip = Prostředí, které jste zvolili (obloha, voda, denní cyklus, osobní osvětlení), denní doba a studiová světla fotorežimu, pokud jste nějaká umístili.
 camera-preset-save = Uložení předvolby
 camera-preset-replace = Nahradit předvolbu
 camera-preset-delete = Odstranění předvolby
@@ -6527,6 +7540,11 @@ camera-preset-choose-object = Vyberte objekt, který kamera sleduje.
 camera-preset-object-gone = Tento objekt již není ve scéně.
 camera-preset-object-away = { $name } není poblíž: fotoaparát zůstal tam, kde je.
 camera-preset-too-far = Místo „{ $name }“ je vzdálené { $meters } m. Kamera zůstala na původním místě.
+camera-preset-lights-left-out = { $count ->
+    [one] { $count } studiové světlo z předvolby bylo vynecháno: kolem vás jich může být nejvýše { $most }.
+    [few] { $count } studiová světla z předvolby byla vynechána: kolem vás jich může být nejvýše { $most }.
+   *[other] { $count } studiových světel z předvolby bylo vynecháno: kolem vás jich může být nejvýše { $most }.
+    }
 camera-preset-no-region = Zatím ne v regionu.
 camera-preset-locked = Přednastavení fotoaparátu jsou zamčená RLVa.
 controls-use-preset = Použít předvolbu
@@ -6595,6 +7613,14 @@ ui-inventory-recent-set-period = Na dobu stanovenou
 ui-inventory-recent-note-period = Nedávné: poslední { $days } d { $hours } h.
 ui-land-general-reclaim-land = Rekultivace půdy
 common-collapse = Sbalit
+common-window-outside = Přesunout mimo okno prohlížeče
+common-window-reset = Reset pozice a velikosti
+common-window-inside = Přivést zpět do okna prohlížeče
+common-window-rename-name = Poklepejte pro přejmenování
+common-carry-hint = Klikněte pro umístění sem, Esc pro uvolnění
+common-window-paused-photo = Pozastaveno, když je otevřen režim fotografie
+common-window-paused-director = Pozastaveno, zatímco režisér hraje
+common-window-paused-interface = Pozastaveno, když je rozhraní vypnuté
 common-compact-view = Kompaktní zobrazení
 common-full-view = Celý pohled
 ui-inventory-controls-collapse-displayed-folders = Sbalit zobrazené složky
@@ -6604,6 +7630,9 @@ ui-land-covenant-region = Region:
 ui-place-details-region = { "Region: " }{ $LOADING }
 ui-place-details-region-2 = { "Region: " }{ $NOT_AVAILABLE }
 ui-minimap-region = { "Region: " }{ $n }
+ui-minimap-scale-m = { $d }{ " m" }
+ui-minimap-height-above = { $d }{ " m výše" }
+ui-minimap-height-below = { $d }{ " m níže" }
 ui-place-details-region-3 = { "Region: " }{ $value0 }
 ui-widgets-adult-region = Region pro dospělé
 ui-widgets-general-region-all-ages = Obecný region (všechny věkové kategorie)
@@ -6690,12 +7719,16 @@ ui-options-network = Síť
 ui-options-maximum-bandwidth = Maximální šířka pásma
 ui-options-maximum-bandwidth-hint = Předměty, avatary a to, co nosí, přicházejí rychleji s větším množstvím; méně je požadováno samo o sobě, zatímco pakety jsou ztraceny.
 ui-options-download-connections = Připojení ke stažení
-ui-options-download-connections-hint = Kolik textur a sítí se stáhne najednou. Automaticky sleduje připojení; Omezeně pomáhá, když síť vypadne během načítání oblasti. U síťového adaptéru, o kterém je známo, že ztratí spojení při mnoha stahováních, zůstávají vždy omezené. Použije se při příštím spuštění.
+ui-options-download-connections-help = Kolik textur a meshů se stahuje najednou. Automaticky se řídí připojením; Omezené pomáhá, když při načítání regionu vypadává síť; Vlastní umožňuje nastavit počet. U síťového adaptéru, o kterém je známo, že při mnoha stahováních ztrácí spojení, jich nikdy není více než 24. Změna se projeví ihned.
 ui-options-download-connections-detected = V tomto počítači zůstávají stahování omezena: { $adapter } Nebyla nalezena žádná stránka.
 ui-options-download-connections-blocked = Není k dispozici na tomto počítači: { $adapter } ztrácí spojení, když běží příliš mnoho stahování najednou.
 ui-options-download-connections-automatic = Automatické
 ui-options-download-connections-adaptive = Sledovat spojení (nejrychlejší)
 ui-options-download-connections-limited = Omezený počet (24 najednou)
+ui-options-download-connections-custom = Vlastní
+ui-options-downloads-at-once = Souběžná stahování
+ui-options-downloads-at-once-help = Nejvyšší počet textur, meshů a dalších souborů načítajících svět současně, na všech gridech. Nižší číslo pomáhá s VPN nebo slabým připojením. Vyšší na dobrém připojení načítá rychleji, ale na gridu OpenSim může vysoké číslo některá spojení přerušovat. Projeví se ihned: již zahájená stahování se nejprve dokončí.
+ui-options-downloads-at-once-most = Na tomto počítači nejvýše { $count }: { $adapter } ztrácí spojení, když běží příliš mnoho stahování najednou.
 ui-options-no-neighbour-regions = Pouze region, ve kterém se nacházím
 ui-options-no-neighbour-regions-help = Nespojujte se s sousedními regiony: světlejší na síti a počítači, ale nejsou zobrazeny, přechody pěšky nebo v vozidlech jsou méně spolehlivé a může být potřeba teleport.Plná účinnost po dalším teleportu.
 ui-perf-network-to-world = Síť do světa
@@ -6755,11 +7788,6 @@ appearance-xml-export-failed = Soubor vzhledu nelze uložit.
 appearance-xml-export-refused = Export potřebuje změnit práva na tuto položku.
 appearance-xml-export-mine = Exportovat můj vzhled XML…
 appearance-xml-saved = Vzhled uložen do { $file }.
-appearance-xml-left-out =
-    { $count ->
-        [one] 1 opotřebovaná položka byla vynechána: export potřebuje změnit práva na ní.
-       *[other] { $count } Opotřebované položky byly vynechány: export potřebuje změnit práva na ně.
-    }
 common-unmute = Zrušit ztlumení
 ui-options-restore-default-shortcuts = Obnovení výchozích zkratek
 ui-options-restore-the-local-environment-selected-sky-water-and-day = Obnovit lokální prostředí (zvolené nebe, voda a denní cyklus) při příštím přihlášení
@@ -6817,6 +7845,7 @@ ui-options-commands-teleport-home = Teleport domů
 ui-options-commands-teleport-to-a-position-in-the-region = Teleportuje se na pozici v regionu
 ui-options-based-on-detected-video-memory = Na základě detekované video paměti
 ui-options-sensitivity = Citlivost
+ui-options-sensitivity-help = Jak rychle myš otáčí pohled: v mouselooku, při tažení pravým tlačítkem a při tažení kamery s Alt, v pohledu na objekt nebo na vašem avatarovi.
 build-ui-floaters-server = Server
 ui-options-l-sound-threshold = L$ zvukový práh
 ui-options-only-avatars-above-the-limit-shown-as-silhouettes = Pouze avatary nad limit (zobrazené jako siluety)
@@ -6914,6 +7943,7 @@ world-appearance-aurora-silhouette = Aurora silueta
 world-inventory-demo-demo-silhouette = Demo silueta
 demo-sit-sit-down = Sedět: sedět
 ui-chat-trusted-site = Důvěryhodná stránka
+ui-chat-link-says-another-site = Tento odkaz uvádí { $says }, ale vede na { $site }.
 ui-chat-preview-open = Otevření v prohlížeči
 ui-chat-preview-copy = Zkopírujte obrázek
 ui-chat-preview-copy-working = Příprava obrázku pro schránku…
@@ -6986,6 +8016,9 @@ ui-options-sound-reverb = Reverb z okolí
 ui-options-sound-reverb-help = Zvuky ze světa se ozývají stejně jako v místě, kde jste: krátce v malé místnosti, dlouho ve velkém sále, téměř vůbec ne pod širým nebem. Zvukové rozhraní, hlasový chat, hudba a média zůstávají suché. Vypnuto: každý zvuk je suchý, jako v Legacy Viewer
 ui-inventory-dialogs-ease-out-s = Doba doběhu: { $value0 } s
 ui-options-audio-output = Audio výstup
+ui-options-voice-output = Hlasový výstup
+ui-options-voice-output-used-for-voice-chat = Používá se pro hlasový chat; svět zvuku, hudby a médií používá Audio výstup
+ui-options-same-as-audio-output = Stejné jako zvukový výstup
 ui-options-commands-output-to-a-channel = Výstup do kanálu
 ui-places-do-you-really-want-to-teleport-to = { "Opravdu se chceš teleportovat do " }{ $name }?
 build-ui-tools-lift-ctrl = Zvednout (Ctrl)
@@ -6994,7 +8027,7 @@ ui-options-mouse = Myš
 keybinds-mouse-back = Myš zpět
 keybinds-mouse-forward = Myš vpřed
 keybinds-mouse = { "Myš " }{ $value0 }
-
+ui-options-with-username-hint = Na jmenovkách pod jménem a v chatu vedle něj, pokud je zapnutá volba Chat › Zobrazovat uživatelská jména v chatu
 ui-options-below-the-name-from-green-to-red-based-on = Pod názvem, od zelené po červenou podle limitu složitosti (jako v Legacy Viewer)
 ui-options-below-the-name-from-green-to-red-based-on-2 = Pod názvem, od zelené po červenou podle limitu složitosti (jako Legacy Viewer); šedá pro sebe
 common-subdivide = Rozdělit
@@ -7070,6 +8103,8 @@ follow-title = Sledování
 follow-distance = Cílová vzdálenost
 follow-teleport-if-stuck = Teleport, pokud uvíznete
 follow-teleport-if-stuck-tip = Pokud je zablokován, teleportuje se vedle cíle a pokračuje v jeho sledování.
+follow-teleport-if-stuck-blocked = Přímý teleport je v cílovém regionu zakázán.
+follow-teleport-if-stuck-stopped = Sledování zastaveno: přímý teleport je v cílovém regionu zakázán.
 follow-recovering = Pokračování po teleportu…
 ui-context-go-to-avatar = Přejít na
 ui-context-stop-following = Přestat sledovat
@@ -7087,7 +8122,6 @@ build-mod-deletion-requested-object-s-owned-by-others-likely-to = Požadavek na 
 ui-options-deleting = Smazání...
 ui-contacts-remove-this-resident-s-display-name = Odstranit zobrazované jméno tohoto rezidenta
 common-delete = Odstranit
-ui-profile-delete-this-favorite = Smazat tuto oblíbenou položku?
 ui-contacts-remove-this-resident-from-the-selected-contact-set = Odebrat tohoto rezidenta z vybrané sady kontaktů
 common-remove-this-friend = Odebrat tohoto přítele
 ui-profile-delete-this-classified = Smazat tento inzerát?
@@ -7137,6 +8171,8 @@ ui-emoji-favorites = Oblíbené
 ui-emoji-favorite = Oblíbené
 ui-emoji-no-favorites = Zatím žádné oblíbené: klikněte pravým tlačítkem myši na emoji, abyste ho zde ponechali.
 ui-options-vertical-synchronization = Vertikální synchronizace
+ui-options-direct-present = Přímé zobrazování
+ui-options-direct-present-tip = Snižuje latenci a může zvýšit snímkovou frekvenci. Při rychlém otáčení kamery se obraz může trhat. Ve výchozím stavu vypnuto.
 ui-options-borderless-fullscreen = Celá obrazovka
 ui-options-borderless-fullscreen-help = Vyplní aktuální monitor bez ohraničení. Alt+Enter zapne nebo vypne (ne během psaní).
 ui-options-graphics-card = Grafická karta
@@ -7223,6 +8259,13 @@ ui-options-sharp-textures-viewed-at-an-angle = Ostré textury při pohledu z úh
 ui-options-maximum-texture-resolution = Maximální rozlišení textury
 ui-options-world-textures-load-no-larger-more-fit-before-blurring = Textury světa se nenačítají větší než toto: více z nich se vejde do texturové paměti, než některé budou rozmazané
 ui-options-texture-resolution-pixels = { $size } pixely
+ui-options-pbr-rendering = Vykreslování PBR
+ui-options-pbr-rendering-hint = Vypnutím ušetříte videopaměť. Aurora zachová základní barvu a průhlednost (alfa) objektů a terénu a přeskočí sekundární mapy textur PBR.
+ui-options-adaptive-texture-loading = Adaptivní načítání textur
+ui-options-adaptive-texture-loading-auto = Automaticky
+ui-options-adaptive-texture-loading-hint = Aby se omezilo zasekávání při příchodu, rychlém pohybu nebo načítání mnoha objektů, nové textury světa začínají v nižších detailech a pak se zaostří. HUDy a zapečené textury vašeho avatara si detaily zachovávají. Volba Automaticky se uplatní u integrované grafiky (kromě Apple silicon), při méně než 2 GB VRAM, méně než 8 GB RAM nebo limitu textur 512 či 1024 pixelů.
+ui-options-world-texture-priority = Nejprve textury scenérie
+ui-options-world-texture-priority-hint = U textur podobné velikosti na obrazovce má přednost scenérie. Textury na ostatních avatarech a jejich outfitech se mohou objevit později.
 ui-options-textures-meshes-animations-shared-across-regions-objects-per-region = Textury, sítě, animace (sdílené napříč regiony), objekty v regionu, inventář
 ui-place-details-title = Název:
 ui-contacts-titles = Titulky
@@ -7297,6 +8340,16 @@ ui-options-camera-show-interface = Zobrazit rozhraní v pohledu první osoby
 ui-options-camera-show-avatar-mouselook = Zobrazit vlastního avatara v pohledu první osoby
 ui-options-camera-follow-eyes = Umístit kameru mezi oči
 ui-options-camera-follow-eyes-tip = V režimu myš-pohled sledujte animovanou pozici mezi očima. Myš si udržuje kontrolu nad směrem pohledu.
+ui-options-camera-over-the-shoulder = Pohled přes rameno
+ui-options-camera-over-the-shoulder-tip = Mouselook (M) se dívá přes rameno vašeho avatara místo jeho očima. Myší míříte a řídíte jako v mouselooku a avatar zůstává zobrazen. Přiblížení do hlavy zůstává pohledem z první osoby. Ve výchozím stavu vypnuto.
+ui-options-camera-ots-distance = Vzdálenost za avatarem
+ui-options-camera-ots-distance-tip = Jak daleko za vaším avatarem je kamera
+ui-options-camera-ots-side = Strana
+ui-options-camera-ots-side-tip = Pod nulou se kamera dívá přes pravé rameno, nad nulou přes levé
+ui-options-camera-ots-height = Výška
+ui-options-camera-ots-height-tip = Jak vysoko nad středem avatara je kamera, když se díváte přímo vpřed. Otáčí se spolu s mířením.
+ui-options-camera-ots-focus = Vzdálenost míření
+ui-options-camera-ots-focus-tip = Jak daleko před avatarem se pohled protíná s tím, na co míříte
 ui-options-camera-follow-joint = Sledujte část těla
 ui-options-camera-follow-joint-tip = V pohledu třetí osoby můžete pohybovat kamerou a zaostřovat pomocí této animované části těla, přičemž zachováte aktuální rámování záběru.
 ui-options-camera-follow-intensity = Sledujte intenzitu
@@ -7386,6 +8439,7 @@ ui-options-page-was-reset = { $page }: výchozí nastavení
 ui-options-all-were-reset = Každé nastavení se vrátí do výchozího stavu
 ui-options-modified-were-reset = Změněná nastavení jsou zpět na své výchozí hodnoty
 ui-options-changes-apply-immediately = Změny platí okamžitě
+ui-options-cache-folder-at-restart = Složka mezipaměti se změní po restartu Aurory
 ui-options-search-settings = Vyhledat nastavení…
 ui-options-search-title = Hledat
 ui-options-search-found =
@@ -7411,6 +8465,8 @@ ui-options-modified-reset-text = Každé nastavení, které změníte, se vrát�
 ui-options-modified-reset = Změněno: kliknutím se vrátíte na výchozí hodnotu
 ui-options-open-page = Otevřete stránku
 ui-options-go-to-setting = Přejít na toto nastavení
+ui-options-copy-setting-link = Zkopírovat odkaz na nastavení
+ui-options-setting-unavailable = Toto nastavení není k dispozici.
 ui-options-show-related = Zobrazit všechny { $count } Související nastavení
 ui-options-hide-related = Skrýt náhled { $count } Související nastavení
 ui-options-section-world = Svět a rendering
@@ -7439,6 +8495,7 @@ ui-options-section-extras = Doplňky
 ui-options-fun-plates = Jmenovky
 ui-options-fun-classic-tags = Tyto možnosti si hrají se jmennými štítky: klasické jmenovky vybrané na stránce Aurora zůstávají beze změny.
 ui-options-fun-reduced-motion = "Snížit animace" je zapnuto: desky se nehýbou a počítadlo se zobrazuje bez jeho efektů.
+ui-options-fun-classic-pay = Terminál je součástí platebního okna Aurora. V klasickém okně zvoleném na stránce Aurora se platba provede ihned po kliknutí.
 ui-options-fun-jiggle = Jiggly jmenovky
 ui-options-fun-jiggle-help = Deska se třese jako želé pokaždé, když na ni ukážete ukazatelem. Nečeká se: čím víc se budete třást, tím víc se bude třesat. Deska, která roste, překoná svou velikost a usadí se.
 ui-options-fun-click-combo = Klikněte na combo counter
@@ -7488,6 +8545,7 @@ ui-options-my-look-at-is-private = Co vidí ostatní o tom, kam se díváte: Př
 ui-options-look-at-distance = Vzdálenost
 ui-options-typing = Psaní
 ui-options-feet = Chodidla
+ui-options-ground-sit = Sezení na zemi
 ui-options-typing-and-voice = Psaní a hlas
 ui-options-conversations = Konverzace
 ui-options-recording = Nahrávání
@@ -7513,11 +8571,12 @@ ui-options-crash-github-hint = Zapomene autorizaci GitHubu uloženou v tomto po�
 ui-options-crash-github-forget = Zapomeň
 ui-options-your-data = Vaše data jsou zabezpečena
 ui-options-privacy-policy = Ochrana osobních údajů |
-ui-options-privacy-policy-hint = Co Aurora Viewer posílá, komu a co uchovává na tomto počítači, na aurora-viewer.org.
+ui-options-privacy-policy-hint = Co Aurora Viewer posílá, komu a co uchovává na tomto počítači, na auroraviewer.com.
 ui-options-privacy-policy-open = Číst
 ui-options-bars = Bary
 ui-options-at-startup = Při spuštění
 ui-options-no-system-font = Žádný (dodávané písmo)
+ui-options-system-fonts-searching = Hledám písma…
 ui-options-system-font-help = Písmo nainstalované v tomto počítači, místo dodávaných písem
 ui-options-preview = Náhled
 ui-options-skin-folder = Složka motivu
@@ -7529,6 +8588,8 @@ ui-options-asked-elsewhere = Otázky od ostatních stránek
 ui-options-warnings-and-notices = Varování a upozornění
 ui-options-confirm-hide-interface = Před skrytím rozhraní požádat o potvrzení
 ui-options-confirm-hide-interface-help = Při použití klasických lišt se před skrytím rozhraní zobrazí žádost o potvrzení s vysvětlením, jak rozhraní znovu zobrazit.
+ui-options-warn-live-preview = Upozornění, když texturu nebo materiál nelze zobrazit náhled
+ui-options-warn-live-preview-help = Ve výběru okna sestavení kliknutím na položku bez kopírování nepoužije nic, dokud nedojde k OK: řekněte to.
 ui-options-poser-confirm-close-help = Funkce Zeptat se před zavřením pózy zastaví pózu, jejíž klouby jste upravili.
 ui-options-debug-settings-warning = Upozornit při otevírání Debug Settings
 ui-options-debug-settings-warning-help = Zobrazit upozornění o změně nastavení ladění při každém otevření okna.
@@ -7620,17 +8681,24 @@ login-safe-graphics-use = Použijte bezpečnou grafiku
 login-safe-graphics-keep = Zapamatovat si moje nastavení
 login-safe-graphics-active-title = Bezpečná grafika je zapnutá
 login-safe-graphics-active = Aurora běží na úrovni Potato, protože grafická karta přestala reagovat.Poté, co je příčina opravena (ovladač aktualizován, překryvy vypnuty), vraťte se zpět k vlastnímu nastavení.
+login-safe-graphics-asked = Aurora se spustila s bezpečnou grafikou (úroveň Potato), jak požadoval parametr --safe. Vaše vlastní nastavení jsou odložena: po odstranění příčiny (aktualizovaný ovladač, vypnuté překryvy) je zde obnovte.
+login-safe-graphics-older = Aurora běží s bezpečnou grafikou (úroveň Potato), ale vaše současná nastavení se nepodařilo odložit. Obnovit moji grafiku vrátí starší, dříve odložená nastavení.
+login-safe-graphics-unread = Vaše odložená nastavení nebylo možné přečíst, takže se nic nezměnilo. Za chvíli zkuste Obnovit moji grafiku znovu (soubor může držet jiný program), nebo je zahoďte volbou Ponechat bezpečnou grafiku.
+login-safe-graphics-not-kept = Aurora běží s bezpečnou grafikou (úroveň Potato), ale vaše nastavení se nepodařilo odložit, takže není co obnovit. Po odstranění příčiny (aktualizovaný ovladač, vypnuté překryvy) zvolte úroveň znovu v Nastavení › Grafika.
 login-safe-graphics-restore = Obnovit moji grafiku
 login-safe-graphics-stay = Udržujte grafiku v bezpečí
 login-photo-quality-off-title = Kvalita fotografií vypnutá
 login-photo-quality-off = Aurora se naposledy neočekávaně ukončila, když byla veškerá grafická nastavení v části Kvalita fotografie nastavena na maximum. Tato funkce je nyní vypnutá, takže okno s fotografií se otevírá normálně; vaše vlastní grafické nastavení se nezměnilo.
 login-photo-quality-off-ok = OK
 login-photo-quality-off-back-on = Zapni to znovu
+login-vr-start-off-title = Spuštěno bez VR
+login-vr-start-off = Při minulém spuštění se Aurora neočekávaně ukončila, když váš software pro VR (například SteamVR) inicializoval grafickou kartu. Tentokrát se proto spustila bez VR. Volba „Nastavit VR při spuštění“ v části Předvolby › Kamera › VR je nyní vypnutá. Tlačítko VR nabídne restart v režimu VR. Až budete chtít znovu vyzkoušet spuštění s VR, můžete volbu opět zapnout.
+login-vr-start-off-ok = OK
+login-vr-start-off-back-on = Nastavit VR při spuštění
 login-camera-limits-title = Limity fotoaparátu jsou zpět
-login-camera-limits = Stejně jako v Legacy Vieweru, kamera zůstává opět v rozsahu kreslení a zastaví se před stěnami a objekty.Chcete-li tuto funkci vypnout: Předvolby › Kamera › Chování, "Neomezené kamery" a "Zakázat kolize kamer".
+login-camera-limits-stays-above-ground-again = Kamera opět zůstává nad zemí a kousek od objektů a zastavuje se před stěnami. Chcete-li tato omezení znovu vypnout, zapněte „Neomezená kamera“ a „Vypnout kolize kamery“ v Nastavení › Kamera › Chování.
 login-camera-limits-ok = OK
 login-camera-limits-preferences = Předvolby fotoaparátu
-ui-perf-downloaded = Staženo
 common-teleport-2 = Teleport
 common-teleport-accepted = Teleport přijat...
 world-mod-teleporting = Teleporting...
@@ -7649,10 +8717,13 @@ ui-inventory-thumbnail-image-uuid = UUID obrázku
 ui-inventory-thumbnail-invalid-image-uuid = Neplatné UUID obrázku.
 ui-texture-picker-invalid-uuid = Neplatné UUID
 ui-texture-picker-confirm-no-copy = Textura bez kopírování: potvrďte OK.
+ui-texture-picker-live-preview-texture = Nemůžeme zobrazit náhled této textury, protože se jedná o nekopii.
+ui-texture-picker-live-preview-material = Nemůžeme zobrazit náhled tohoto materiálu, protože se jedná o nekopírovaný materiál.
 ui-texture-picker-owner-only = Textura, která není přenosná, může být použita pouze na objekt, který vlastníte a není na prodej.
 ui-texture-picker-preview = Náhled
 ui-texture-picker-adjust-list-width = Upravit šířku seznamu
 ui-texture-picker-local-files = Místní soubory
+ui-texture-picker-copy-only = Povoleny jsou pouze textury, které můžete kopírovat.
 ui-texture-picker-local-add-tip = Vyberte soubory v tomto počítači, které chcete vyzkoušet bez nahrávání. Uvidíte je pouze vy.
 ui-texture-picker-local-upload-tip = Otevřete tento soubor v importéru a nahrajte jej.
 build-review-face-selection = Znovu zobrazit výběr
@@ -7712,7 +8783,6 @@ build-ui-features-glass = Sklo
 build-ui-object-locked = Zamčené
 ui-options-commands-to-an-avatar = K avataru
 ui-options-commands-to-a-region = Do regionu
-
 ui-perf-compact-version = Kompaktní verze
 ui-login-development-version = Vývojová verze
 ui-minimap-green = Zelená
@@ -7724,7 +8794,9 @@ common-empty-trash = Vysypat koš
 ui-options-clear-cache = Vymazat mezipaměť
 ui-options-cache-folder = Umístění
 ui-options-cache-folder-help = Složka cache. Nová složka se použije při příštím spuštění; cache ve staré je pak odstraněna a podle potřeby stažena znovu.
-ui-options-cache-folder-next-start = Při příštím startu: { $path } (aktuální cache bude odstraněna)
+ui-options-cache-move-text = Mezipaměť se po restartu Aurory přesune do { $path }. Pozor: mezipaměť se tím vymaže a poté se podle potřeby znovu stáhne.
+ui-options-cache-move-title = Mezipaměť bude přesunuta
+ui-options-cache-folder-pending = Po restartu Aurory se přesune sem. Do té doby zůstává mezipaměť v { $path }
 ui-options-change-folder = Změnit složku
 ui-options-default-folder = Výchozí složka
 ui-profile-real-life = Skutečný život
@@ -7736,6 +8808,9 @@ demo-toast-are-you-there = Přijďte se podívat na novou fontánu ✨
 demo-toast-group-message = Setkání začíná za deset minut na jevišti
 demo-toast-emote = Vlny z fontány 👋
 demo-toast-group-emote = Nastavuje scénu
+demo-gift-cardigan = Trnitý kardigan
+demo-gift-rings = Pečetní prsteny
+demo-gift-shorts = Šípkové šortky
 demo-friend-prompt-message = Ahoj! Potkali jsme se na laguně včera večer, chtěli bychom zůstat v kontaktu? 🌊
 demo-region-message-restart = Region se za 10 minut restartuje kvůli údržbě. Najděte si prosím bezpečné místo nebo se teleportujte do laguny, brzy budeme zpět. Děkujeme za trpělivost!
 demo-region-message-event = Taneční párty začíná na náměstí za 5 minut 🎶
@@ -7798,6 +8873,15 @@ demo-chat-range-stage = Stage Announcer
 demo-chat-range-object-far = Losování začíná na vzdálené scéně!
 demo-chat-range-kiosk = Info kiosek
 demo-chat-range-object-near = Dotkni se mě pro poznámku.
+demo-compact-wrap-shout = Všichni na taneční parket, další set začíná za pět minut, tak si dejte drink, najděte své kamarády a vraťte se do středu místnosti předtím, než zhasnou světla!
+demo-compact-wrap-paragraph = Některé sestavy trvá příprava déle než jiné. Prozatím, když se zobrazí upozornění na aktualizaci, nemusíte okamžitě ukončit a děkujeme vám za trpělivost, zatímco budeme pokračovat ve vylepšování prohlížeče.
+demo-compact-wrap-emote = Mávne všem a usadí se do velkého křesla u krbu s šálkem čaje a velmi silnou knihou.
+demo-compact-wrap-link = Poznámky pro toto uspořádání jsou zde:
+demo-compact-wrap-short = Díky!
+demo-compact-wrap-object-name = Uvítací tabule Dlouhého sálu
+demo-compact-wrap-object-text = Na této tabuli se dozvíte pravidla haly, události týdne a také orientační bod k obchodům na druhé straně mostu.
+demo-emotes-nova = /me položí lavičku u fontány
+demo-emotes-orion = Vypadá to skvěle odsud!
 demo-chat-bubbles-whisper = Psst, střešní zahrada je už otevřená
 demo-object-chat-greeter = Plaza Greeter
 demo-object-chat-welcome = Vítejte na náměstí! Dotkněte se mě pro poznámku s událostmi tohoto týdne.
@@ -7829,6 +8913,7 @@ demo-aurora-local-own-shout = Přehlídka začíná za pět minut!
 demo-aurora-local-emote = /já mávám na každého
 demo-can-i-join-you = Můžu se přidat?
 demo-no-teleport-offline = demo je offline, není kam jít
+demo-teleport-access-neighbour = Dospělý soused (demo)
 demo-experience-door = Klubové dveře
 demo-experience-door-hover = Klubové dveře: klikněte pro přechod nahoru
 demo-experience-pad = Teleport pad
@@ -7845,6 +8930,8 @@ common-blank = Prázdné
 demo-purple = Fialová
 ui-context-visit-link = Navštivte odkaz
 ui-context-visit-anyway = I přesto navštivte
+ui-context-open-in-your-web-browser = Otevřít ve webovém prohlížeči?
+ui-context-a-web-page-wants-to-open-this-address-in-your = Webová stránka chce otevřít tuto adresu ve vašem webovém prohlížeči. Otevírání webových stránek z neznámého zdroje může ohrozit váš počítač.
 ui-options-show-glow = Zobrazit záři
 ui-options-show-shadow-cascades = Zobrazit stínové kaskády
 ui-options-shadow-cascade-each-pixel-reads-instead-of-the-image = Stínová kaskáda každý pixel čte místo obrazu (červená, zelená, modrá od nejbližšího), tmavší tam, kde je ve stínu
@@ -7861,6 +8948,7 @@ ui-options-magenta-where-a-light-reaches-a-pixel-the-sort-missed = Purpurová, k
 ui-options-sort-of-the-reflection-probes = Druh reflexních sond
 ui-options-magenta-where-a-probe-covers-a-pixel-the-sort-missed = Purpurová, kde sonda pokrývá pixel, aniž by byla mezi těmi, které jsou pro něj seřazeny: nesmí být žádný
 ui-context-show-in-inventory = Zobrazit v inventáři
+ui-context-show-in-inventory-none = Žádný objekt ve vašem inventáři nemá přesně název tohoto objektu.
 ui-place-details-show-the-corresponding-location-on-the-map = Zobrazit odpovídající umístění na mapě
 common-view-conversation-history = Zobrazení historie konverzace
 common-view-profile = Zobrazit profil uživatele
@@ -7906,6 +8994,14 @@ hover-height-separate-on-object = Samostatná výška při sezení na objektu
 hover-height-separate-on-ground = Samostatná výška při sezení na zemi
 hover-height-separate-tip = Tato data jsou odesílána do oblasti při každém sezení nebo vstávání, pokud je funkce vypnutá, platí výška ve stoje.
 hover-height-follows-standing = Používá výšku stoje.
+hover-height-crouching = Dřepání
+hover-height-separate-crouching = Samostatná výška v podřepu
+hover-height-separate-crouching-tip = Výška se odešle do regionu při každém přechodu do podřepu i při narovnání, ať už stojíte na místě, nebo se v podřepu pohybujete. Při vypnutí platí výška ve stoje.
+hover-height-crouch-glide = Doba plynulého přechodu (v sekundách)
+hover-height-crouch-glide-tip = Doba, za kterou váš avatar v tomto prohlížeči přejde mezi výškou ve stoje a v podřepu. Hodnota 0 znamená okamžitou změnu. Ostatní obyvatelé vidí přechod tak, jak ho vykreslí jejich prohlížeč.
+hover-height-ground-automatic = Automatická výška při sezení na zemi
+hover-height-ground-automatic-tip = Pouze v Auroře. Kdykoli si sednete na zem, a to i na svahu nebo na podlaze z primů, upraví se výška odesílaná do regionu tak, aby tělo spočívalo na zemi a nevznášelo se nad ní ani se do ní nebořilo. Úpravu vidí všichni bez ohledu na prohlížeč. Omezuje ji „Maximální korekce výšky“ v části Předvolby › Avataři › Animace › Sezení na zemi (výchozí hodnota 0,25 m). Je-li funkce zapnutá, udržuje tělo na zemi a při příštím usednutí nebo animaci přepíše ruční změnu výšky nad zemí provedenou výše.
+hover-height-ground-automatic-now = Aktuální automatická korekce: { $value } m
 hover-tips-bubble = Bublina
 hover-tips-card = Karta
 hover-tips-readout = Čtení
@@ -7988,7 +9084,6 @@ photo-section-resolution = Rozlišení
 photo-section-destination = Destinace
 photo-section-in-image = V obraze
 photo-section-camera = Kamera
-photo-section-file = Soubor a složka
 photo-aspect-window = Okno
 photo-resolution-window = Okno
 photo-resolution-custom = Vlastní
@@ -8004,9 +9099,17 @@ photo-section-dof = Hloubka ostrosti
 photo-section-light = Světlo
 photo-light-time = Denní doba, pro fotografii
 photo-light-time-current = Aktuální
+photo-light-group-environment = Prostředí
+photo-light-group-sun = Slunce
+photo-light-group-shadows = Stíny a expozice
+photo-light-group-scene = Ve scéně
 photo-light-exposure = Expozice
 photo-light-exposure-reset = Zpět na expozici Předvoleb
+photo-light-shadow-softness = Měkkost stínu
+photo-light-shadow-intensity = Intenzita stínu
+photo-light-shadow-reset = Zpět k hodnotě Preference
 photo-light-pause-clouds = Pozastav mraky
+photo-light-pause-clouds-hint = Udrží oblohu bez pohybu. Pozastavení trvá do konce relace nebo do vypnutí.
 photo-light-attached = Opotřebená světla
 photo-light-attached-hint = Světla nošená avatary (světla na obličeji). Vše se vrátí, když toto okno zavřete.
 photo-light-sky = Obloha
@@ -8018,14 +9121,119 @@ photo-light-sun-azimuth-reset = Zpět k azimutům slunce ve tvém okolí
 photo-light-sun-elevation-reset = Zpět k výšce slunce ve tvém okolí
 photo-light-keep = Udržuj tohle světlo
 photo-light-keep-tip = Po zavření tohoto okna zachová denní dobu, oblohu, vodu, denní cyklus a slunce jako vlastní prostředí.
+photo-placed-title = Studiová světla
+photo-placed-none = Vlastní světla pro fotografii. Vidíte je jen vy a nic se nerezzuje.
+photo-placed-count = { $count } z { $most }
+photo-placed-add = Přidat světlo
+studio-lights-add-tip = Přidá světlo těsně před kameru, nejvýše 10 m od objektu. Míří na zaostřený objekt, nebo na vašeho avatara, pokud žádný není.
+studio-lights-settings = Nastavení světel: okolní světla a stíny
+photo-placed-only = Jen studiová světla
+photo-placed-only-hint = Vynechá lampy daného místa a nošená světla. Slunce, měsíc a obloha zůstávají.
+photo-placed-most = Nejvýše { $most } světel. Chcete-li přidat další, některé odeberte.
+photo-placed-number = Světlo { $number }
+photo-placed-switch-off = Vypnout světlo { $number }
+photo-placed-switch-on = Zapnout světlo { $number }
+photo-placed-summary = { $brightness } % · { $distance } m
+photo-placed-type = Typ
+photo-placed-bulb = Žárovka
+photo-placed-bulb-tip = Svítí všemi směry i skrz stěny a nevrhá stín, pokud lampy nepoužívají ray tracing.
+photo-placed-spot = Bodové
+photo-placed-spot-tip = Kulatý paprsek, který vrhá stíny. V interiéru lepší volba.
+photo-placed-softbox = Softbox
+photo-placed-softbox-tip = Široké světlo s vlastní velikostí a měkkými stíny. Vhodné pro portréty.
+photo-placed-bokeh = Bokeh
+photo-placed-bokeh-tip = Oblak malých světel za objektem, která hloubka ostrosti promění v kotoučky. Vašeho avatara neosvětluje.
+photo-placed-cloud-plain = Pro jasné kotoučky zvyšte Světlé tóny v nabídce Všechna nastavení › Hloubka ostrosti.
+photo-placed-cloud-off = Body jsou jen malé tečky: hloubka ostrosti je vypnutá. Zapněte ji v nabídce Všechna nastavení › Hloubka ostrosti.
+photo-placed-cloud-away = Body jsou zde jen malé tečky. Hloubka ostrosti fotorežimu je promění v kotoučky.
+photo-placed-cloud-cut-out = V této fotografii není: má průhledné pozadí.
+photo-placed-cloud-mix = Míchání barev
+photo-placed-cloud-mix-tip = Jak moc se barvy bodů mohou lišit od barvy světla. Při 0 % mají všechny tuto barvu, při 100 % jakoukoli.
+photo-placed-cloud-count = Body
+photo-placed-cloud-spread = Rozptyl
+photo-placed-cloud-point = Velikost bodu
+photo-placed-behind = Přesunout za objekt
+photo-placed-behind-tip = Umístí oblak za zaostřený objekt tak, jak ho vidí kamera, nebo za vašeho avatara, pokud žádný není. Vzdálenost zůstane stejná.
+photo-placed-no-shadows = Bez stínu: kvalita stínů pro fotografie je vypnutá.
+photo-placed-brightness = Jas
+photo-placed-brightness-tip = Pod 0 % světlo ztmavuje to, na co dopadá.
+photo-placed-shade-color-tip = Pod 0 % světlo ubírá všechny barvy stejně.
+photo-placed-color = Barva
+studio-lights-warmth-tip = Od teplé po studenou. Posunutím nahradíte zvolenou barvu.
+photo-placed-color-tip = Zvolit libovolnou barvu
+photo-placed-reach = Dosah
+photo-placed-size = Velikost
+photo-placed-beam = Šířka paprsku
+photo-placed-tilt = Úhel nahoru/dolů
+photo-placed-turn = Úhel doleva/doprava
+photo-placed-texture = Textura
+photo-placed-texture-none = Žádná: kulatý paprsek
+studio-lights-texture-tip = Promítne obrázek: gobo dodávané s Aurorou, texturu nebo snímek, které můžete kopírovat, nebo obrázek z počítače. Předvolby kamery a volba Nechat svítit obrázek z počítače neuchovávají.
+photo-placed-texture-title = Textura světla { $number }
+photo-placed-roll = Otočení textury
+photo-placed-blur = Rozmazání textury
+photo-placed-position = Poloha
+photo-placed-around = Kolem
+photo-placed-height = Výška
+photo-placed-distance = Vzdálenost
+photo-placed-to-camera = Přesunout ke kameře
+studio-lights-to-camera-tip = Umístí světlo těsně před kameru, nejvýše 10 m od objektu, a namíří ho na zaostřený objekt, nebo na vašeho avatara, pokud žádný není.
+photo-placed-aim = Namířit na objekt
+photo-placed-aim-tip = Namíří přímo na zaostřený objekt, nebo na vašeho avatara, pokud žádný není. Světlo zůstane na místě a jeho úhly se vrátí na 0.
+photo-placed-remove = Odebrat toto světlo
+studio-lights-none = Vlastní světla kolem vás. Vidíte je jen vy. Svítí, dokud je otevřené toto okno nebo fotorežim, a se zapnutou volbou Nechat svítit kdykoli.
+studio-lights-nearest = V okolí je jich více než { $most }: ze zapnutých svítí { $most } nejbližších.
+studio-lights-elsewhere = { $count ->
+    [one] { $count } světlo na jiném místě
+    [few] { $count } světla na jiných místech
+   *[other] { $count } světel na jiných místech
+    }
+studio-lights-elsewhere-remove = Odebrat je
+studio-lights-elsewhere-ask = { $count ->
+    [one] Odebrat { $count } světlo na jiném místě?
+    [few] Odebrat { $count } světla na jiných místech?
+   *[other] Odebrat { $count } světel na jiných místech?
+    }
+studio-lights-elsewhere-text = Odeberou se i ta, u kterých je zapnutá volba Nechat svítit. Tuto akci nelze vrátit zpět. Světla kolem vás zůstanou.
+studio-lights-keep = Nechat svítit
+studio-lights-keep-anytime-hint = Svítí kdykoli, kromě doby, kdy Režisér zobrazuje stopu s vlastními světly, a po dalším přihlášení se vrátí.
+studio-lights-keep-hint-studio = Zůstane zde i po dalším přihlášení.
+studio-lights-keep-most = Nechat svítit lze nejvýše { $most } světel.
+studio-lights-stays = Zůstává s
+studio-lights-stays-place = Tímto místem
+studio-lights-stays-place-tip = Zůstane na místě, i když odejdete.
+studio-lights-stays-avatar = Mým avatarem
+studio-lights-stays-avatar-tip = Pohybuje a otáčí se s vaším avatarem ve světě i v Avatar Studiu.
+studio-lights-stays-studio-tip = Zůstává kolem pódia při každém otevření Avatar Studia.
+studio-lights-softbox-plain = Zde má jednoduchý stín, aby vše zůstalo rychlé. Měkký je ve fotorežimu a v Avatar Studiu nebo s lampami s ray tracingem.
+studio-lights-no-projector-shadows = Bez stínu: stíny projektorů jsou v Nastavení vypnuté.
+studio-lights-track-view = Světla stopy v místě přehrávací hlavy. Chcete-li je upravit, přidejte změnu světla.
+studio-lights-track-whole = Zbytek platí pro celou stopu.
+studio-lights-track-unset = Ponechat jako dříve
+studio-lights-track-add-tip = Další světlo ve stopě, do této změny vypnuté.
+studio-lights-track-remove = Odebrat z celé stopy
+studio-lights-track-empty = V této stopě není žádné světlo.
+studio-lights-track-lacking = Vaše okolní světla, která nejsou ve stopě: { $count }
+studio-lights-track-take = Převzít moje
+studio-lights-track-take-tip = Zkopíruje je do stopy. Vaše zůstanou tak, jak jsou.
 photo-dof-enable = Hloubka ostrosti
 photo-dof-enable-hint = Pokud je toto okno otevřené, Předvolby › Grafika si ponechávají své vlastní nastavení.
+photo-dof-enable-short = Pouze ve fotorežimu
+photo-dof-reset-to = Zpět na { $value }, jako v Předvolbách
 photo-dof-aperture = Clona
 photo-dof-focus = Zaostření
 photo-dof-focus-click = Kliknutí
 photo-dof-focus-pointer = Pointer
 photo-dof-focus-manual = Manuál
 photo-dof-distance = Vzdálenost
+photo-dof-bokeh = Bokeh
+photo-dof-highlights = Světlé body
+photo-dof-highlights-tip = Malá neostrá světla se změní v jasné kotouče tak velké, jak určují Clona a Největší rozmazání. Při 0 splynou s rozmazáním.
+photo-dof-shape = Tvar
+photo-dof-shape-round = Kulatý
+photo-dof-shape-tip = Tvar kotoučů: kulatý, nebo s tímto počtem stran jako u částečně zavřeného objektivu.
+photo-dof-rim = Okraj
+photo-dof-rim-tip = Okraj kotoučů: pod 0 měkký, nad 0 jasný prstenec.
 photo-profile-caption = Popisek
 photo-profile-caption-hint = Řekněte něco o této fotografii…
 photo-profile-location = Zahrnout umístění
@@ -8065,7 +9273,6 @@ photo-cannot-afford = Potřebujete L$ { $cost } Pokud chcete uložit fotku do sv
 photo-encoding = Příprava textury…
 photo-uploading = Nahrávám do inventáře…
 photo-uploaded = Uloženo do fotoalba.
-photo-upload-price-changed = Cena uploadu se změnila na L$ { $cost }: zkuste to znovu a potvrďte.
 photo-upload-unknown = Výsledek nahrávání je neznámý: zkontrolujte si své fotoalbum před opakováním.
 photo-upload-refused = Server odmítl fotografii.
 photo-upload-failed = Fotka nebyla nahrána: { $error }
@@ -8074,20 +9281,24 @@ photo-file-format = Soubor
 photo-jpeg-quality = Kvalita JPEG
 photo-interface = Rozhraní
 photo-interface-hint = Pouze s proporcemi okna
+photo-interface-viewfinder-hint = Ne v hledáčku
 photo-huds = HUD
 photo-freeze = Zmrazit snímek
 photo-quality = Kvalita fotografií
 photo-quality-hint = Všechno v nejlepším stavu pro fotografii: vzdálenost, detaily, stíny, odrazy, ostré textury, MSAA 8x a kreslení na dvojnásobek velikosti.Vaše nastavení se vrátí při zavření.
+photo-quality-short = Všechna grafická nastavení na maximum
 photo-quality-warning-title = Tlačit grafiku na maximum?
 photo-quality-warning-text = Kvalita fotografie zvyšuje každé grafické nastavení na maximum, když je okno fotografie otevřené: kreslící vzdálenost, úroveň detailů (LOD), stíny, odrazy, textury v plném rozlišení, MSAA 8x a obrázek vykreslený ve dvojnásobné velikosti. Na skromném počítači nebo grafické kartě může prohlížeč hodně zpomalit, zamrznout nebo spadnout. Vaše nastavení se vrátí, když jej vypnete nebo zavřete okno fotografií.
 photo-quality-warning-ok = Zapnout stejně
 photo-quality-loading = Načítání podrobností… ({ $count } Textury (textures)
-
+photo-quality-capped = Kvalita snímku byla omezena kvůli zachování rezervy ve videopaměti
 photo-quality-off-after-crash = Vypnutí kvality fotografií po pádu
-photo-quality-off-after-crash-help = Pokud Aurora havaruje nebo je zastavena, zatímco je zapnutá kvalita fotografií, při dalším spuštění se vypne a na přihlašovací obrazovce se zobrazí zpráva.
+photo-quality-off-after-trouble-help = Když Aurora spadne nebo je ukončena se zapnutou kvalitou fotografií, při dalším spuštění ji vypne a oznámí to na přihlašovací obrazovce. Když se grafická karta během několika minut dvakrát resetuje, kvalita fotografií se vypne okamžitě, i když je toto nastavení vypnuté.
 photo-freeze-hint = Pořízeno teď a ponecháno na obrazovce dokud není uloženo
+photo-freeze-short = Pořízeno nyní, uchováno do uložení
 photo-freeze-world = Zmraz svět
 photo-freeze-world-hint = Avatary, animace a vše, co se pohybuje, zůstávají v klidu, zatímco kamera pokračuje.
+photo-freeze-world-short = Vše stojí, jen kamera ne
 photo-freeze-world-tip = Zmrazte svět: avatary, animace a vše, co se pohybuje, zůstává v klidu, kamera zůstane volná
 photo-auto-refresh = Automatické obnovení
 photo-auto-refresh-hint = Náhled sleduje kameru
@@ -8095,7 +9306,9 @@ photo-focal = Ohnisková vzdálenost
 photo-focal-hint = Ekvivalent Full-Frame, nastavení zorného pole
 photo-vf-menu = Rychlé menu
 photo-vf-menu-tip = Rychlé menu ({ $key })
-photo-vf-menu-hint = Kliknutí: další hodnota · { $key } nebo Escape: zavřít
+photo-vf-menu-close = Zavřete klávesou { $key } nebo Esc
+photo-vf-menu-scene = Scéna
+photo-vf-menu-viewfinder = Hledáček
 photo-vf-drawer = Všechna nastavení
 photo-vf-drawer-tip = Všechna nastavení fotografií
 photo-vf-light-tip = Světlo na fotografii: nebe, voda a slunce
@@ -8156,13 +9369,47 @@ photo-look-spotlight = Bodové světlo
 photo-look-the-matrix = Matrix
 photo-look-toy-camera = Dětský fotoaparát
 photo-look-video = Video
+photo-looks-replace = Nahradit
+photo-looks-empty = Najeďte myší na filtr níže, abyste ho vyzkoušeli, a potom na něj klikněte nebo jej přetáhněte sem.
 photo-looks-settings = Nastavení hry { $name }
+photo-looks-active = Aktivní
+photo-looks-count = { $count } nebo { $max }
+photo-looks-expand-all = Rozbalit vše
+photo-looks-collapse-all = Sbalit vše
+photo-looks-hint = Přetáhněte kartu, abyste změnili její pořadí, nebo na ni stiskněte Alt + ↑ ↓. Kliknutím pravým tlačítkem myši na kartu ji odstraňte.
+photo-looks-right-click-out = Kliknutí pravým tlačítkem myši: vytáhnout z aktivních efektů
+photo-looks-drop = Přetáhněte efekt sem nebo klikněte na jeden níže
+photo-looks-full = { $max } nebo { $max }: Vyjměte jeden nebo zapněte Nahradit a vyměňte jeden.
+photo-looks-catalogue = Katalog efektů
+photo-looks-catalogue-tip = Přesuňte ukazatel myši na efekt a vyzkoušejte jej na fotografii; kliknutím ho přidejte nebo přetáhněte mezi aktivní efekty.
+photo-looks-catalogue-fold = Zobrazit nebo skrýt katalog
+photo-looks-replace-tip = Nahradit: kliknutím v katalogu se vymění vybraná karta místo přidání nové karty
+photo-looks-replacing = Kliknutím swapy { $name }
+photo-looks-done = Hotovo
+photo-looks-take-out-zone = Spadnout sem, abych to vytáhl ven
+photo-looks-hide = Skrýt { $name } (drží se na svém místě)
+photo-looks-show = Zobrazit { $name }
+photo-looks-more = Další akce
+photo-looks-move-up = Pohyb nahoru
+photo-looks-move-down = Pohyb dolů
+photo-looks-replace-one = Nahradit…
+photo-looks-take-out = Odebrat
+photo-looks-not-in-360-tag = Ne v 360°
+photo-looks-all = Všechny
+photo-looks-favorites = Oblíbené: každý efekt, ve kterém jste hrál
+photo-looks-favorites-empty = Najeďte myší na efekt a klikněte na jeho hvězdičku: zobrazí se jako první v seznamu a zde.
+photo-looks-favorite = Přidat do oblíbených
+photo-looks-unfavorite = Odstranit z oblíbených
+photo-looks-card = { $name }, { $place } nebo { $count }. Alt + šipky pro pohyb.
 photo-looks-reset = Výchozí hodnoty
+photo-looks-legacy-note = Filtry starších verzí prohlížeče nemají žádná další nastavení.
 photo-looks-lut-note = LUT se aplikuje tak, jak je: pouze jeho síla.
 photo-knob-amount = Částka
 photo-knob-grain-size = Velikost zrna
 photo-knob-contrast = Kontrast
 photo-knob-grain = Obilí
+photo-knob-toning = Tónování
+photo-knob-local-contrast = Lokální kontrast
 photo-knob-shadows = Stíny
 photo-knob-lights = Světla
 photo-knob-middle = Střední tóny
@@ -8238,6 +9485,8 @@ ui-options-world-look-choose-help = Otevře okno filtrů světa: stejné filtry 
 ui-options-world-look-open = Vyberte si…
 photo-lut-mine = Moje LUTs
 photo-lut-failed = LUT není přečten: { $error }
+photo-lut-importing = Vybrané LUT se stále importují: zkuste to za chvíli znovu.
+photo-lut-import-stopped = Import LUT se zastavil před dokončením
 photo-look-a-fine-grain = Jemnozrnné
 photo-look-a-fine-grain-tip = Lehké zrnění filmu, nejvíce viditelné ve středních tónech
 photo-look-a-silver-grain = Stříbrná černobílá
@@ -8319,18 +9568,11 @@ photo-vf-third-person = Za avatarem
 photo-vf-view = Zobrazení
 photo-vf-sky-current = Aktuální obloha
 photo-vf-time = Denní doba
-photo-vf-clouds = Mraky
 photo-vf-clouds-frozen = Mraky zmrzlé
 photo-vf-world-frozen = Svět zmrazený
-photo-vf-clouds-moving = Pohyb
-photo-vf-clouds-still = Zmrazeno
 photo-vf-lights-off = Opotřebovaná světla vypnutá
-photo-vf-lights-on = Zapnuto
-photo-vf-lights-out = Vypnuto
-photo-vf-on = Zapnuto
+photo-vf-world-lights-off = Světla světa vypnutá
 photo-vf-off = Vypnuto
-photo-vf-visible = Viditelné
-photo-vf-hidden = Skryté
 photo-vf-peaking = Zvýšené napětí (MF)
 photo-vf-peaking-white = Bílá
 photo-vf-peaking-red = Červená
@@ -8351,6 +9593,16 @@ photo-vf-destination-tip = Cíl: disk, inventář nebo profil feed (kliknutím n
 photo-vf-quality-tip = Kvalita fotografií: vše v nejlepším stavu pro fotografie (kliknutím přepnout)
 photo-vf-hud-tip = HUDs na obrazovce a na fotografii (kliknutím přepnout)
 photo-vf-poser-tip = Poser: představit avatara bez opuštění záběru
+photo-vf-inventory-tip = Inventář: změňte, co máte na sobě, nebo přidejte položku, aniž byste opustili hledáček
+photo-vf-inventory-blocked-tip = Váš inventář je uzamčen omezením (RLVa)
+photo-vf-edit-tip = Úpravy: přesouvejte objekty a to, co máte na sobě, aniž byste opustili hledáček
+photo-vf-edit-blocked-tip = Úpravy jsou uzamčeny omezením (RLVa)
+photo-vf-dock-display = Zobrazení
+photo-vf-dock-pad = Ovladač kamery
+photo-vf-dock-inventory = Inventář
+photo-vf-dock-edit = Úpravy
+photo-vf-dock-show-all = Zobrazit vše
+photo-vf-window-waits = Otevřeno za fotorežimem: uvidíte to, až jej opustíte
 photo-vf-time-tip = Denní doba pro fotografii: kliknutím na další
 photo-vf-dof-off-tip = Hloubka ostrosti je vypnutá: kliknutím ji zapnete
 photo-vf-dof-on = Hloubka ostrosti na
@@ -8375,8 +9627,8 @@ photo-vf-cam-orbit = Obíhat
 photo-vf-cam-orbit-tip = Kamera se otočí kolem bodu, na který je zaměřena
 photo-vf-cam-free = Volná
 photo-vf-cam-free-tip = Volný fotoaparát: avatar zůstává, kamera letí
-photo-vf-cam-first = Pohled z první osoby
-photo-vf-cam-first-tip = Pohled z očí avatara (M)
+photo-vf-cam-first = První osoba
+photo-vf-cam-first-eyes-tip = Pohled očima avatara
 photo-vf-pad-turn = Otočit
 photo-vf-pad-turn-tip = Push: kamera se otočí (jako Ctrl + Alt + tažení v obrázku)
 photo-vf-pad-look = Podívejte se.
@@ -8467,7 +9719,7 @@ photo-vf-help-adjust = Nastavte bez odvracení pohledu
 photo-vf-help-wheel = Kolo
 photo-vf-help-wheel-text = Zoom fotoaparátu, jak je mimo hledáček (Ctrl nebo Shift samotné udržují výšku jejich kamery)
 photo-vf-help-alt-shift-wheel = Alt + Shift + kolečko
-photo-vf-help-alt-shift-wheel-text = Světelnost (f/1,4 až f/22)
+photo-vf-help-aperture-text = Clona (f/0.5 až f/128)
 photo-vf-help-alt-wheel = Alt + kolečko
 photo-vf-help-alt-wheel-text = Podtržená hodnota spodního sloupce (ohnisková vzdálenost na začátku). Kliknutím na hodnotu ji podtrhne, přetažením nebo kolečkem nad ní ji otočí; vzdálenosti se přepnou na manuální zaostření
 photo-vf-help-alt-ctrl-wheel = Alt + Ctrl + kolečko
@@ -8484,14 +9736,16 @@ photo-vf-help-disp-text = Zobrazení: Plné → Základní → Skryté
 photo-vf-help-guide-text = Průvodce: třetiny, zlatý řez, úhlopříčky, střed
 photo-vf-help-menu-text = Rychlé menu: formát, velikost, cíl, světlo, zvuky…
 photo-vf-help-first-person-text = Pohled první osoby a zpět
+photo-vf-help-dock = Kliknutí pravým tlačítkem na dok
+photo-vf-help-dock-text = Vyberte, která jeho tlačítka se zobrazí; spoušť a Ukončit se zobrazují vždy
 photo-vf-help-h = H nebo F1
 photo-vf-help-h-text = Tato pomoc
 photo-vf-help-escape = Útěk
-photo-vf-help-escape-text = Zavře nabídku a opustí režim fotografie
+photo-vf-help-escape-order = Zavře nabídku, výběr, Úpravy nebo inventář a poté opustí fotorežim
 photo-vf-help-free-camera = Volný fotoaparát: pohybová tlačítka, podržené pravé tlačítko pro hledání.Hledáček nebere žádná z těchto tlačítek.
 photo-vf-hints = Seznam ovládacích prvků
-photo-vf-shown = Zobrazeno
-photo-vf-hidden-one = Skryté
+photo-vf-keep-framing = Nechte si rámování
+photo-vf-keep-framing-tip = Režim fotografie se znovu otevře v zobrazení, které bylo zavřeno (kliknutím přepnete)
 photo-vf-dial-focal = ohnisková vzdálenost
 photo-vf-dial-aperture = clona
 photo-vf-dial-exposure = expozice
@@ -8521,17 +9775,20 @@ photo-vf-hints-hidden = Seznam ovládacích prvků skrytý · { $menu }: rychlé
 photo-focal-reset = Zpět do zorného pole diváka
 photo-free-camera = Volná kamera
 photo-free-camera-hint = Avatar zůstává na místě; { $key } nebo zavřením okna vrátíte fotoaparát zpět.
+photo-free-camera-short = { $key } vrátí kameru zpět
 photo-free-camera-controls = Ovládací prvky…
 photo-free-camera-controls-tip = Okno Ovládací prvky, které ovládá volnou kameru
 photo-look-at-camera = Podívej se na kameru
 photo-look-at-camera-hint = Hlava a oči sledují fotoaparát; lidé v okolí vidí, kam se díváte
+photo-look-at-camera-short = Vaše hlava a oči ji sledují
 photo-look-others = Jiní se dívají do kamery
 photo-look-others-hint = Lidé v okolí, kteří přijali vaši žádost o pózování, se také dívají do fotoaparátu, ale pouze ve vašem pohledu a pouze na fotkách.
+photo-look-others-short = Pouze ti, kdo souhlasili s pózováním
 photo-look-intensity = Intenzita vzhledu
 photo-look-intensity-hint = Jak daleko se hlava otočí k fotoaparátu, oči udělají zbytek: 100 % je směrem k fotoaparatu, 50 % otočení o tři čtvrtiny, 0 % boční pohled
+photo-look-intensity-short = Při 100 % se dívá přímo na ni
 photo-turn-to-camera = Otočte se na fotoaparát
 photo-turn-to-camera-tip = Váš avatar se jednou otočí a podívá se do kamery
-photo-turn-now = Otoč se teď
 photo-base-name = Název souboru
 photo-timestamp = Datum a čas v názvu
 photo-folder = Složka
@@ -8552,6 +9809,21 @@ photo-saved = Uloženo: { $name }
 photo-saved-title = Fotografie uložena
 photo-failed = Fotografie nebyla uložena: { $error }
 photo-draw-failed = Fotografie nemohla být nakreslena.
+photo-draw-why-memory =
+    { $failed }
+    Nedostatek video paměti.
+photo-draw-why-lost =
+    { $failed }
+    Grafická karta byla resetována.
+photo-draw-why-late =
+    { $failed }
+    Nebylo to připraveno včas.
+photo-draw-why-nothing =
+    { $failed }
+    Nevrátil se žádný obrázek.
+photo-draw-why-360 =
+    { $failed }
+    Probíhá pořizování 360° snímku.
 photo-open = Otevřít
 photo-exit-full-frame = Esc pro opuštění celého rámečku
 photo-guide-thirds = Pravidlo třetin
@@ -8561,6 +9833,7 @@ photo-guide-center = Centrum
 photo-guide-off = Bez průvodce
 photo-save-dialog = Uložte fotografii
 photo-folder-dialog = Složka fotografií
+photo-dialog-already-open = Okno „{ $dialog }“ je již otevřené: nejprve jej dokončete nebo zavřete.
 photo-images = Obrázky
 keybinds-photo-window = Foto okno
 keybinds-photo-to-disk = Pořízení fotografie na disk
@@ -8593,6 +9866,8 @@ ui-display-name-your-display-name-must-contain-characters-other-than-punctuation
 ui-display-name-your-name-is-not-yet-known = Vaše jméno zatím není známo…
 ui-contacts-do-you-want-to-revoke-s-edit-permissions = { "Chcete zrušit " }{ $value0 }Máte oprávnění k úpravám?
 ui-contacts-do-you-want-to-remove-multiple-residents-from-your = Chcete odebrat více obyvatel z vašeho seznamu přátel?
+ui-contacts-grant-modify-rights-selected = Udělením práv k úpravám umožníte ostatním obyvatelům měnit, mazat nebo brát jakékoli vaše objekty v Second Life. Než tato práva udělíte, dobře si to rozmyslete.{ "\u000A" }Udělit práva k úpravám vybraným obyvatelům?
+ui-contacts-revoke-modify-rights-selected = Odebrat vybraným obyvatelům práva k úpravám?
 ui-contacts-do-you-want-to-remove-from-your-friends-list = { "Chcete odebrat " }{ $value0 }{ " ze seznamu přátel?" }
 ui-places-do-you-really-want-to-clear-your-teleport-history = Opravdu chcete vymazat historii teleportů?
 ui-context-do-you-really-want-to-teleport-to = { "Opravdu se chceš teleportovat do " }{ $region }?
@@ -8632,6 +9907,13 @@ ui-places-all = Všechna místa
 ui-places-all-hint = Památky, oblíbené položky a navštívená místa
 ui-places-favorites-hint = Přetažením změníte pořadí na panelu oblíbených položek
 ui-places-history = Historie
+ui-places-legacy-history-import = Import ze zjištěných starších prohlížečů
+ui-places-legacy-history-folder = Vyberte složku Legacy Viewer…
+ui-places-legacy-history-imported-at-login =
+    { $count ->
+        [one] Importováno jedno místo historie teleportu z Legacy Viewers při přihlášení.
+       *[other] Importováno { $count } teleportních historických míst z Legacy Viewers při přihlášení.
+    }
 ui-places-history-hint = Každý teleport, nejnovější první
 ui-places-folder-hint = Složka orientačních bodů
 ui-places-folders = Landmark složky
@@ -8708,7 +9990,17 @@ ui-worldmap-layer-options = Možnosti vrstvy
 ui-worldmap-moderate-events = Středně závažné události
 ui-worldmap-adult-events = Akce pro dospělé
 ui-worldmap-grid-coordinates = Souřadnice mřížky
+ui-worldmap-globe = Glóbus
+ui-worldmap-globe-hint = Zobrazovat mapu jako glóbus při každém přiblížení
+ui-worldmap-sectors = Sektory
+ui-worldmap-sectors-hint = Zobrazit pojmenované oblasti gridu z komunitního atlasu od Veyrn Ashrynthal
+ui-worldmap-sectors-agni-only = Sektory jsou zmapovány pouze na hlavním gridu Second Life.
+ui-worldmap-scale-km = { $d }{ " km" }
+ui-worldmap-sector-tip = Sektor: { $name }
+ui-worldmap-region-borders = Hranice regionů
 ui-worldmap-double-click-teleport = Dvojklik pro teleport
+ui-worldmap-keep-place-on-teleport = Po teleportaci zachovat zobrazené místo
+ui-worldmap-keep-place-on-teleport-help = Po teleportaci zůstane na mapě zobrazené původní místo. Mapa se neposune na vaši novou polohu.
 ui-worldmap-zoom-in = Přiblížit
 ui-worldmap-zoom-out = Oddálit
 ui-worldmap-hide-card = Skrýt (značka zůstane)
@@ -8737,6 +10029,8 @@ ui-options-commands-cmd-dice-faces = cmd dice faces
 ui-options-commands-cmd-kbps = cmd kbps
 ui-options-commands-cmd-width = cmd width
 ui-options-commands-cmd-meters = cmd meters
+ui-options-commands-cmd-fps = cmd fps
+ui-options-commands-frame-rate-limit = Limit snímkové frekvence
 ui-options-commands-cmd-name = cmd name
 ui-options-commands-cmd-pos-focus-roll = cmd pos|focus|roll
 ui-options-commands-cmd-region = cmd region
@@ -8782,6 +10076,7 @@ build-ui-texture-suction = sání
 build-ui-texture-weave = Tkaní
 fetch-redirect-failed = Přesměrování se nezdařilo
 world-mod-declined = zamítnuto
+fetch-invalid-url = Neplatná adresa URL
 fetch-request-failed = Požadavek se nezdařil
 session-land-unreadable-response = nečitelná odpověď
 session-land-no-land-resources = Oblast neposkytuje možnost LandResources.
@@ -8792,6 +10087,8 @@ login-too-many-redirects = Příliš mnoho přesměrování
 login-next-server-refused = Přihlašovací server požádal o pokračování přihlášení bez šifrování nebo na neplatné adrese: přihláška byla zastavena.
 login-server-error = Přihlašovací server nemohl dokončit přihlášení (HTTP { $status }). Obvykle jde o problém na straně gridu. Zkuste to za několik minut znovu a na stránce se stavem gridu zkontrolujte, zda již nejde o známý problém. Pokud potíže trvají, zkontrolujte nastavení sítě a brány firewall.
 login-not-a-login-server = Tato adresa odpověděla, ale ne jako přihlašovací server: místo přihlášovací odpovědi poslala webovou stránku nebo něco jiného.Zkontrolujte přihlásovací URI gridu (často se liší od adresy webové stránky gridu) a zkuste to znovu.
+login-timed-out = Přihlašovací server neodpověděl do { $seconds } s. Zkontrolujte připojení k síti, například zda se během přihlašování nezapnula nebo nevypnula VPN či proxy, a zkuste to znovu. Pokud se potíže opakují, zkontrolujte na stránce se stavem gridu, zda již nejde o známý problém.
+login-not-https = Tento server na daném portu nepoužívá https, takže nebylo nic odesláno. Použijte přihlašovací URI přesně tak, jak ji uvádí grid: buď adresu http:// s portem (často :8002), nebo adresu https://, která obvykle port neobsahuje.
 build-ui-floaters-transfer = převod
 fetch-transport-error = Transportní chyba
 ui-debug-overlay-too-small = Je příliš malý
@@ -8857,6 +10154,19 @@ world-teleport-invites-offer-a-teleport = Nabídnout teleport?
 world-teleport-invites-offer-received = { $name }{ " nabízí teleportovat vás na jejich místo: " }{ $message }
 world-teleport-invites-rating-exceeded = { "Tato oblast obsahuje " }{ $rating }{ " Nemůžeme zobrazit obsah, ale vaše aktuální nastavení vylučuje zobrazení reklam. " }{ $rating }{ " Můžeme změnit vaše nastavení a pokračovat v teleportu, nebo můžete tento teleport zrušit." }
 world-teleport-invites-rating-blocked = Tato oblast však obsahuje obsah přístupný pouze dospělým.
+world-teleport-access-blocked-title = Teleport blokován
+world-teleport-access-adults-only = Region, který se pokoušíte navštívit, obsahuje { $rating } obsahu, který je přístupný pouze dospělým.
+world-teleport-access-change-and-reteleport = Oblast, kterou chcete navštívit, obsahuje obsah s hodnocením { $rating }. Ve svém aktuálním nastavení obsah s hodnocením { $rating } vylučujete. Můžete změnit nastavení a pokračovat v teleportu nebo jej zrušit.
+world-teleport-access-change = Oblast, kterou chcete navštívit, obsahuje obsah s hodnocením { $rating }. Ve svém aktuálním nastavení obsah s hodnocením { $rating } vylučujete. Můžete změnit nastavení nebo teleport zrušit. Po změně nastavení bude nutné teleport zkusit znovu.
+world-teleport-access-out-of-sync = Máme technické potíže s vaším teleportem, protože vaše preference nejsou synchronizovány se serverem.
+world-teleport-access-rated = Lokalita, kterou jste si vybrali, má hodnocení { $rating }.
+world-teleport-access-allow = Aktuální nastavení nepovoluje obsah s hodnocením { $rating }. Když jej povolíte, nastavení se aktualizuje.
+world-teleport-access-allow-button = Povolit { $rating } obsah
+world-teleport-access-not-on-account = Oblast, kterou se pokoušíte navštívit, má hodnocení { $rating }, které není pro váš typ účtu dostupné.
+world-teleport-access-change-and-continue = Změnit a pokračovat
+world-teleport-access-change-preferences = Změna předvoleb
+world-teleport-access-preference-changed-title = Hodnocení obsahu změněno
+world-teleport-access-preference-changed = Nebudete již dostávat žádná oznámení o tom, že se chystáte navštívit oblast s obsahem { $rating }.Nastavení obsahu můžete v budoucnu změnit v části Předvolby › Soukromí.
 world-teleport-invites-resident-cannot-visit = Rezidenti nemohou navštívit tento region.
 world-teleport-invites-request-received = { $name }{ " Požaduje teleportaci na vaši polohu. " }{ $message }
 ui-bars-click-to-copy-the-slurl-or-enter-a-destination = { $loc }{ "\u000AZkopírujte adresu SLurl nebo zadejte cíl" }
@@ -8881,7 +10191,6 @@ world-region-message-title = Zpráva od uživatele { $name }
 world-region-message-line = Zpráva od uživatele { $name }: { $message }
 app-was-unblocked-because-you-sent-them-an-im = { $name }{ " Byl odblokován, protože jste mu poslali rychlou zprávu." }
 ui-contacts-is-already-your-friend = { $name }{ " je již váš přítel." }
-# { $ending } is the agreement of the French participle: nothing in English
 ui-appearance-not-worn =
     { $name } Není nošeno{ $ending ->
        *[other] { "" }
@@ -8920,7 +10229,6 @@ ui-bars-conversations-open = Otevřené konverzace
 ui-bars-conversations-no-nearby-flash = Neblikejte pro chat v okolí
 ui-bars-unread = { $value0 }{ " (" }{ $unread }{ " (nepřečtené)" }
 ui-options-mb-of-video-memory-detected = { $value0 }{ " MB zjištěné grafické paměti" }
-ui-perf-active-queued = Aktivní: { $value0 } · ve frontě: { $value1 }
 ui-environment-skies-waters-day-cycles = Oblohy: { $value0 } · vody: { $value1 } · denní cykly: { $value2 }
 ui-land-access-entries-imported = { $value0 }{ " Všechny položky byly importovány." }
 build-mod-object-s-sent-to-trash = { $value0 }{ " Objekt(y) odeslán(y), do koše" }
@@ -8943,6 +10251,7 @@ common-for-sale = Na prodej
 ui-land-general-for-sale-to = Prodej do:
 ui-profile-coming-soon = Brzy se vrátíme
 ui-profile-aurora-my-profile = Můj profil -
+ui-profile-aurora-help = Profil obyvatele: kdo je, co s ním můžete dělat, pak jeho výběry, inzeráty, první život, webový profil a vaše poznámky.Preferences › Aurora › Profiles přináší zpět okno Legacy Viewer.
 ui-profile-aurora-conversation = Konverzace
 ui-profile-aurora-call = Zavolat
 ui-profile-aurora-add-friend = Přidat jako přítele
@@ -8974,6 +10283,7 @@ ui-profile-aurora-their-map = Najděte je na mapě
 ui-profile-aurora-their-objects = Upravit, smazat nebo převzít jejich objekty
 ui-profile-aurora-received-tip = { $right }: { $state }
 ui-profile-aurora-tab-profile = Profil
+ui-profile-aurora-tab-picks = Oblíbená místa
 ui-profile-aurora-tab-classifieds = Inzerce
 ui-profile-aurora-tab-first-life = První život
 ui-profile-aurora-tab-web = Web
@@ -9007,7 +10317,13 @@ ui-profile-aurora-unsaved = Neuložené změny ({ $parts })
 ui-profile-aurora-part-bio = profil
 ui-profile-aurora-part-first-life = První život
 ui-profile-aurora-part-notes = Poznámky
+ui-profile-aurora-part-places =
+    { $count ->
+        [one] Výběr: { $count }
+       *[other] Výběr: { $count }
+    }
 ui-profile-aurora-part-classified = utajené
+ui-profile-aurora-snapshot = Obrázek
 ui-profile-aurora-teleport = Teleport
 ui-profile-aurora-description = Popis
 ui-profile-aurora-category = Kategorie
@@ -9023,6 +10339,11 @@ ui-profile-aurora-copy-slurl = Zkopírujte URL
 ui-profile-aurora-here = Moje pozice zde
 ui-profile-aurora-add-here = Přidat místo, kde jsem
 ui-profile-aurora-picks-count = { $count } z { $limit } (limit účtu)
+ui-profile-aurora-picks-empty = Zatím žádné tipy
+ui-profile-aurora-picks-empty-text = { $name } nesdílel(a) žádné tipy.
+ui-profile-aurora-picks-empty-own = Sdílejte to, co je pro vás důležité
+ui-profile-aurora-picks-empty-own-text = Pomocí oblíbených míst můžete zvýraznit místa, lidi a věci, na kterých vám záleží.
+ui-profile-aurora-delete-pick = Smazat výběr "{ $name }"?
 ui-profile-aurora-classifieds-empty = Žádné inzeráty
 ui-profile-aurora-classifieds-empty-text = { $name } Tato stránka nemá žádné inzeráty.
 ui-profile-aurora-classifieds-empty-own = Uveďte místo nebo službu do povědomí
@@ -9065,6 +10386,9 @@ ui-options-balance-change-above-which-received-spent-l-sounds-are = Změna zůst
 keybinds-esc = Esc
 ui-options-camera-esc-keeps-the-camera-direction-and-turns-the-avatar = Esc udržuje směr kamery a otočí avatara k ní
 ui-options-camera-esc-turns-avatar = Esc změní avatara
+build-material-loading = Načítání materiálu Blinn-Phong této plochy…
+build-material-loading-wait = Nic nebylo změněno: materiál Blinn-Phong vybrané plochy se stále načítá. Zkuste to za chvíli znovu.
+build-material-loading-left = Materiál Blinn-Phong některé plochy se stále načítá: zůstala tak, jak byla.
 build-materials-send-failed = { "Odeslání se nezdařilo: " }{ $e }
 world-mod-teleport-failed = { "Teleport se nezdařil: " }{ $reason }
 world-mod-teleport-completed-from = Teleport dokončen z { $slurl }
@@ -9073,8 +10397,10 @@ common-scale = Měřítko
 demo-scale-scale-alpha-mask = Měřítko (SCALE), alfa maska
 ui-environment-hdr-scale = HDR
 ui-land-media-automatic-scaling = Automatické škálování
-
-
+ui-options-window-scale = Měřítko oken
+ui-options-window-scale-help = Tažením změníte velikost oken, dialogů a oznámení přímo na obrazovce. Uprostřed je výchozí velikost (100 %). Můžete také zadat procenta a stisknout Enter.
+ui-options-bar-scale = Měřítko lišt
+ui-options-bar-scale-help = Tažením změníte velikost horní lišty, panelů nástrojů, lišty chatu i nabídek, které se z nich otevírají. Změny uvidíte ihned. Uprostřed je výchozí velikost (100 %). Můžete také zadat procenta a stisknout Enter.
 ui-environment-personal-lighting = Osobní osvětlení
 common-personal-lighting = Osobní osvětlení…
 ui-options-listen = Poslouchej.
@@ -9183,6 +10509,7 @@ ui-env-editor-unable-to-edit = Tato položka nemůže být upravena: zatím nem�
 ui-env-editor-load-failed = Nelze načíst nastavení "{ $name }".
 ui-env-editor-applied = Platí pouze pro vás.
 ui-env-editor-saved = Uloženo do inventáře.
+ui-env-editor-away-not-saved = Při ukládání nastavení „{ $name }“ došlo k problému: { $error }
 ui-env-editor-copied = Kopie je na cestě do vašeho inventáře.
 ui-env-editor-source-unknown = Oprávnění zobrazených nastavení nejsou známa: lze je upravovat a použít pouze pro sebe.
 ui-env-editor-source-no-save = Zobrazená nastavení se nesmí ukládat: lze je použít pouze pro vás.
@@ -9340,11 +10667,10 @@ hud-move-locked = Zamknout rychlý pohyb
 hud-local-scale-reset = Reset na 100%
 hud-local-scale-forget = Zapomenout uloženou velikost
 hud-local-scale-help = Podržte klávesu HUD: levým tlačítkem myši přesuňte, kolečkem změníte velikost, Shiftem provedete jemnější kroky. Velikost je uložena na tomto PC podle jména a tvůrce, pro tento účet. Při editaci HUD, kolečko bez této klávesy přiblíží zobrazení všech HUDů.
-
+cli-usage-text = { "Aurora Viewer\u000A\u000APoužití: aurora-viewer [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                     [--login <first> <last>] [--safe] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>   Pojmenuje toto okno („Aurora Viewer <version> - <text>“) a jeho soubor\u000A                   protokolu (aurora-<text>.log, v demo režimu aurora-demo-<text>.log)\u000A  --fps-limit <fps>  Omezí tento proces na 1..500 FPS bez uložení předvoleb\u000A  --language <code>  Přepíše jazyk rozhraní tohoto procesu (" }{ $languages }{ ")\u000A  --grid <name>    Spustit na agni, aditi, uloženém názvu gridu nebo přihlašovací URI (také --loginuri <uri>)\u000A  --login <first> <last>  Ihned se přihlásit se zapamatovaným heslem tohoto účtu\u000A  <slurl>, --url <slurl>  Spustit na tomto místě; nic za ním se nečte. Již běžící\u000A                   prohlížeč jej převezme místo nového\u000A  --vr             Přejít do VR, jakmile se zobrazí svět (připojený headset)\u000A  --safe           Spustit s bezpečnou grafikou (úroveň Potato), vaše nastavení se odloží\u000A                   a lze je obnovit na přihlašovací obrazovce\u000A  -V, --version   Zobrazit zkompilovanou verzi prohlížeče bez spuštění\u000A  --uninstall      Odstranit, co Aurora zaregistrovala mimo své složky (obsluha odkazů,\u000A                   úložiště přihlašovacích údajů, doplněk pro Blender), vypsat to i zbylé složky a skončit\u000A  -h, --help       Zobrazit tuto nápovědu\u000A\u000ATestovací přepínače jsou proměnné prostředí (AURORA_DEMO=1, AURORA_CAPTURE=...):\u000Aviz README.md." }
 demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>Aurora media</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='Clicked!'\" style='font-size:48px;padding:10px 40px'>Click</button><br><input placeholder='Type here' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
 demo-nearby-media-page-cinema = { "data:text/html;charset=utf-8,<html><head><title>Plaza cinema</title></head><body style='margin:0;height:100vh;background:%23402060;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Cinema</h1></body></html>" }
 demo-nearby-media-page-next-door = { "data:text/html;charset=utf-8,<html><head><title>Parcel next door</title></head><body style='margin:0;height:100vh;background:%23205040;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Next door</h1></body></html>" }
-# Secondary labels and status messages
 status-none-touch-touch = NONE / DOTYK: dotykové ovládání
 status-close = × Zavřít
 status-back = « Zpět na stránku
@@ -9402,7 +10728,6 @@ status-other = (jiné)
 status-none-2 = (žádný)
 status-cmd-x-y-z-name = cmd <x, y, z> | name
 status-jeans-substance-textures-and-accessories-in = JEANS_SUBSTANCE — Textury a doplňky v původní složce
-# Counts use Fluent plural rules
 contents-count =
     { $count ->
         [0] Obsah (žádné položky)
@@ -9510,6 +10835,11 @@ monitor-status-cost = Monitor náklady: { $cost } Cena za rámeček
 monitor-status-exported = Zpráva: { $file }
 monitor-overview-sub = Vše, co divák spotřebuje za posledních 60 sekund
 monitor-alert-texture-pressure = Texturní rozpočet pod tlakem: snížení { $step } / { $steps }, { $lowered } Video paměť je blízko k rozpočtu řidiče.
+monitor-info-textures-given-back = { $place ->
+    [gaming] Herní režim: paměť grafické karty vyhrazená pro textury byla uvolněna pro jiné programy. Po ukončení herního režimu se textury znovu načtou.
+    [minimized] Okno je minimalizované. Paměť grafické karty vyhrazená pro textury byla uvolněna pro jiné programy. Až se vrátíte, textury se znovu načtou.
+   *[behind] Okno je na pozadí. Paměť grafické karty vyhrazená pro textury byla uvolněna pro jiné programy. Až se vrátíte, textury se znovu načtou.
+    }
 monitor-alert-vram-over = Video paměť nad rozpočet řidiče: { $usage } z { $budget }. Vykreslování může být zpomalené.
 monitor-alert-losses = Síťové ztráty: { $loss } z paketů za poslední sekundu.
 monitor-see-memory = Viz paměť
@@ -9524,6 +10854,13 @@ monitor-cores-used = { $used } barvy
 monitor-unit-pct-aurora = Aurora
 monitor-tile-cpu-sub = Média { $media } · strojní zařízení { $machine }
 monitor-fps = { $fps } FPS
+perf-drawn = { $drawn } drawn
+perf-drawn-ms = Vykresleno { $ms } ms
+monitor-fps-shown = { $fps } FPS/{ $shown }
+fg-tag = FG
+fg-tag-tip = Generování snímků zobrazuje tyto snímky: DLSS vytvoří jeden mezi každými dvěma, které divák kreslí.
+fg-tag-tip-fsr = Generování snímků ukazuje tyto snímky: FSR vytvoří jeden mezi každými dvěma, které divák kreslí.
+fg-tag-tip-metalfx = Tyto snímky zobrazuje generování snímků: MetalFX vytvoří jeden mezi každými dvěma, které prohlížeč vykreslí.
 monitor-unit-ms-frame = ms na snímek
 monitor-tile-gpu-sub = Stíny { $shadows } · objekty { $objects }
 monitor-peak = Peak { $value }
@@ -9710,6 +11047,7 @@ monitor-of-value = z { $value }
 monitor-vram-render = Renderování (cíle, stíny, tabulky)
 monitor-vram-driver = Volný pokoj a řidič
 monitor-no-reduction = bez snížení
+monitor-textures-given-back = uvolněno
 monitor-pages-target = { $pages } z cílového počtu { $target }
 monitor-lowered = Textury sníženy
 monitor-lowered-count = { $count } V této relaci
@@ -9731,6 +11069,14 @@ monitor-palettes-sent = Skeleton palety napsané
 monitor-cull-sent = Vyřazovací tabulky psané
 monitor-journal = Protokol vykreslovacího vlákna
 monitor-per-frame = { $value } Cena za rámeček
+monitor-network-circuits = { $circuits ->
+    [one] 1 okruh UDP
+    [few] { $circuits } okruhy UDP
+   *[other] { $circuits } okruhů UDP
+    }
+monitor-network-scope = Příchozí zahrnuje UDP simulátoru a těla sledovaných odpovědí HTTP, započtená po dokončení požadavků. Odchozí měří UDP simulátoru.
+monitor-asset-queue = Ve frontě na stažení assetů: { $count }
+monitor-asset-downloads = Stahování assetů
 monitor-network-sub =
     { $circuits ->
         [one] 1 UDP okruh
@@ -9793,11 +11139,12 @@ monitor-read-value = Číst { $value }
 monitor-written-value = Psané { $value }
 monitor-cache-title = Disková mezipaměť
 monitor-folder-objects = Objekty regionu
+monitor-folder-terrain = Vzdálený terén
 monitor-last-trim = Poslední uvolnění místa před { $minutes } min: počet souborů { $files }, uvolněno { $freed }
 monitor-hits-title = Hit rate cache
 monitor-since-open = od té doby, co se otevřel tento pohled
 monitor-hits-j2k = Textury (JPEG 2000)
-monitor-hits-bc7 = Textury již komprimované (BC7)
+monitor-hits-record = Textury (formát Aurora)
 monitor-reads = { $count } čtení
 monitor-origins-title = Čte a zapisuje podle původu
 monitor-last-seconds = Poslední sekundy
@@ -9892,7 +11239,6 @@ monitor-media-face = Média tvář · { $what }
 monitor-media-search = Stránka pro vyhledávání
 monitor-media-marketplace = Marketplace
 monitor-media-profile = Profilová webová stránka
-# Independent crash recovery window
 crash-title = Aurora Viewer — Zpráva o selhání
 crash-heading = Aurora Viewer se neočekávaně zastavil
 crash-explanation = Vaše relace skončila. Níže uvedené podrobnosti vám mohou pomoci identifikovat problém.
@@ -9946,10 +11292,9 @@ update-title = Je k dispozici aktualizace
 update-downloading-title = Stažení aktualizace
 update-ready-title = Připraveno k aktualizaci
 update-intro = Čeká na vás nová verze Aurora.
-
-
+update-installed-version = Máte verzi { $version }
+update-released-installed = Vydáno { $date } · máte verzi { $version }
 update-release-notes = Co je nového
-
 update-downloading = Probíhá stahování...
 update-transfer = { $downloaded } / { $total } MB
 update-ready = Stahování je dokončeno.
@@ -9969,6 +11314,7 @@ update-notice-title = Aurora { $version } Je k dispozici
 update-notice-ready-title = Aurora { $version } je připraven k instalaci
 update-notice-body = Čeká na vás nová verze Aurora: { $current } → { $version }.
 update-notice-install = Nainstalovat…
+update-notice-how = Jak aktualizovat…
 update-demo-finish = Ukončit ukázku
 update-check = Kontrola aktualizací
 update-check-hint = Zobrazit dostupné aktualizace, včetně přeskočených verzí.
@@ -9981,6 +11327,13 @@ update-login-required = Přihlášení blokováno: Chcete-li pokračovat, nainst
 update-login-checking = Kontrola aktualizací před přihlášením…
 update-login-test = Testovací instalace: Přihlášení do sítě je zakázáno.
 update-no-notes = Podívejte se na stránku vydání, co je nového.
+update-notes-breaking = Změny narušující kompatibilitu
+update-notes-features = Nové funkce
+update-notes-fixes = Opravy
+update-notes-performance = Výkon
+update-notes-maintenance = Údržba
+update-notes-docs = Dokumentace
+update-notes-other = Další změny
 update-preparing = Ověřování a příprava souborů…
 update-restart = Instalace a restart Aurora
 update-restarting = Příprava na restart…
@@ -9992,6 +11345,8 @@ update-error-filesystem = Zkontrolujte volné místo a oprávnění pro zápis d
 update-error-package = Balíček je neúplný nebo neplatný. Aktuální instalace bude zachována.
 update-error-unsupported = Tato verze se nedá automaticky nainstalovat z této složky, stáhněte si ji ze stránky a rozbalte do vyhrazené složky.
 update-error-protected = Aurora se zde nemůže nahradit sama: tato složka patří sandboxovému balíčku (Flatpak, Snap, AppImage) nebo do ní váš účet nemůže zapisovat.Aktualizovat ji tak, jak byla instalována, nebo stáhnout novou verzi z její stránky.
+update-packaged = Váš správce balíčků nainstaluje Aurora’s updates: aktualizace Aurora Přes to.
+update-packaged-settings = Váš správce balíčků nainstaluje Aurora’s aktualizace. Aurora pouze vám řekne o aktualizaci, kterou potřebuje přihlásit.
 update-error-drive-root = Aurora se nemůže sama aktualizovat ve složce přímo v kořenovém adresáři disku, například E:\Aurora Viewer. Přesuňte ji o úroveň níž, například do E:\Games\Aurora Viewer, spusťte ji odtud a poté ji aktualizujte.
 update-error-unsupported-macos = Na macOS se nová verze instaluje ručně, stáhněte si ji z její stránky a poté nahraďte Aurora Viewer ve složce Applications novou verzí.
 update-error-startup = Pomocník pro aktualizaci se nespustí. Aktuální instalace je zachována.
@@ -10092,6 +11447,7 @@ script-search-query = Najít
 script-search-replacement = Nahradit
 script-search-insensitive = Nerozlišuje velká a malá písmena
 script-search-up = Hledat nahoru
+script-search-whole-words = Celá slova
 script-search-find = Najít
 script-search-replace = Nahradit
 script-search-replace-all = Nahradit vše
@@ -10139,6 +11495,8 @@ script-preferences-include-path = Zahrnout adresář
 script-preferences-choose-directory = Vyberte složku…
 script-preferences-owner-say = Route llOwnerSay pro ladění skriptu
 script-preferences-recompile = Povolit rekompilaci bez změn zdroje
+script-recompile = Znovu zkompilovat
+script-recompile-hint = Znovu zkompilovat skript, i když se nezměnil
 script-preferences-external = Příkaz externího editoru
 script-preferences-external-hint = Použijte %s pro soubor; uveďte cesty, které obsahují mezery.
 script-preferences-websocket = Povolit WebSocket synchronizaci
@@ -10174,6 +11532,7 @@ script-color-control = Řízení toku
 script-color-preprocessor = Preprocesor
 script-color-variable = Proměnné
 script-preproc-processing = Předzpracování skriptu…
+script-error-in-include = (v souboru { $file } na řádku { $line })
 script-preproc-failed = Předzpracování selhalo. Váš zdroj je zachován.
 script-preproc-expression = Neplatný celočíselný výraz v podmínce preprocesoru.
 script-preproc-macro = Neplatná definice makra nebo argumenty.
@@ -10243,6 +11602,8 @@ replace-volume-only = Vyberte si prim nebo mesh.
 replace-independent = Náhrada musí být jeden nezávislý prim, bez odkazů nebo sedící avatary.
 replace-modify = Primy musí být vaše a modifikovatelné, bez sedícího avatara.
 replace-same-region = Cíl a náhrada musí být ve stejné oblasti a mít stejného vlastníka.
+replace-holds-selection = Nejprve v nástrojích pro stavění dokončete nebo zrušte „Nahradit tento prim“: drží výběr. S vybranými objekty se nic nestalo.
+area-search-select-only-left-out = Nic se nestalo: možnosti „Vybrat pouze“ v nástrojích pro stavění vylučují všechny vybrané objekty.
 replace-missing = Díl již není k dispozici. Načtěte výběr znovu.
 replace-identity-lost = Nahrazení bylo zastaveno; před pokračováním zkontrolujte stavy částí a skriptu.Replacement was stopped; check the parts and script states before continuing.
 replace-pick-first = Nejprve vyberte náhradní prim.
@@ -10262,7 +11623,6 @@ replace-timeout = Server nepotvrdil „{ $stage }„ během 30 sekund.
 replace-restored-after-error = { $reason } Původní konfigurace a stavy skriptů byly obnoveny, případné dočasné kopie byly uloženy v inventáři.
 replace-stopped-before-unlink = { $reason } Původní stavy skriptu byly obnoveny a všechny dočasné kopie byly uloženy v inventáři.
 replace-recovery-incomplete = Obnova je neúplná: { $reason } Zkontrolujte části scény a případné skripty, které jsou stále zastaveny.
-# Compact build workspace
 build-compact-title = Stavba
 build-workspace-title = Stavba
 build-workspace-object = OBJEKT
@@ -10290,6 +11650,9 @@ build-compact-summary-details = { " - " }{ $capacity }    { $counts }
 build-compact-link-action = Propojit
 build-compact-unlink-action = Odpojit
 build-compact-link-value = Link { $number }
+build-face-button = Stěna { $number }: vyberte ji na každém vybraném základním prvku. Shift + kliknutí ji přidá nebo odebere.
+build-face-invert = Převrácení vybraných ploch
+build-face-all = Výběr každé tváře
 build-compact-move = Pohyb
 build-compact-rotate = Otočit (Ctrl)
 build-compact-stretch = Roztáhnout (Ctrl + Shift)
@@ -10335,9 +11698,16 @@ build-compact-probes = Vybrané reflexní sondy
 build-compact-owned-only = Vybrat pouze mé objekty
 build-compact-movable-only = Vybrat pouze pohyblivé
 build-compact-surrounding = Vybrat podle okolí
+build-show-detailed-selection = Zobrazit podrobný výběr
+build-occlude-selection = Skrýt zakryté části výběru
+build-show-detailed-selection-tip = Zobrazí hrany sítě každého vybraného primu. Po vypnutí podrobného výběru se zobrazí pouze obrysy jednotlivých primů.
+build-occlude-selection-tip = Skryje čáry výběru za neprůhlednými objekty včetně dalších vybraných primů.
+build-selection-wireframe-unavailable = Toto grafické zařízení podporuje pouze zobrazení obrysů výběru.
 build-options-menu = Možnosti
 build-options-locked-only = Výběr pouze zamčených objektů
 build-options-copyable-only = Výběr pouze kopírovatelných objektů
+build-options-invisible = Vybírat neviditelné objekty
+build-options-invisible-tip = Dokud je otevřené okno Stavba, kliknutí, vytváření, kapátka i zaměření kamery berou v úvahu také neviditelné plochy a průhledné části textur.
 build-options-group-owned = Zahrnout objekty vlastněné skupinou
 build-options-hidden-selection = Zobrazit skrytý výběr
 build-options-light-radius = Zobrazit poloměr světla pro výběr
@@ -10352,6 +11722,22 @@ build-compact-paste-system = Vložení ze systémové schránky
 build-compact-paste-vector = Vložit zkopírovaný vektor
 build-compact-copy-vector = Zkopírujte vektor
 build-compact-camera = Kamera
+build-tool-in-use = V provozu
+build-create-options-toggle = Zobrazit / skrýt možnosti
+build-create-keep-creating = Pokračujte v tvorbě
+build-create-center-on-prim = Centrum na prim
+build-create-copy-prim-rotation = Kopírovat prim rotace
+build-create-align-to-surface = Zarovnání na povrch
+build-create-open-build-too = Otevřít Build too
+build-create-close-with-build = Zavřít s Build
+build-capture-shape-button = Zkopírujte tvar prim: klikněte na toto, pak na prim ve světě
+build-capture-shape-armed = Klikněte na prim pro kopírování jeho tvaru (Escape zruší)
+build-capture-shape-full = 20 tvarů je zachováno. Odstraňte jeden pro kopírování jiného
+build-capture-shape-remove = Odebrat tento obrazec
+build-capture-shape-tooltip = Kopírovaný tvar ({ $kind })
+build-capture-shape-not-a-prim = Kopírovat lze pouze tvar primátu
+build-capture-shape-mesh-or-sculpt = Tvar mřížky nebo tvarovaného prvku nelze kopírovat
+build-capture-shape-no-modify = Potřebujete oprávnění k úpravě tohoto prim pro kopírování jeho tvaru
 build-compact-move-tool = Pohyb
 build-compact-edit = Upravit
 build-compact-create = Vytvořit
@@ -10430,7 +11816,6 @@ build-compact-copy-hint = Shift + drag: kopírování
 build-compact-create-hint = Klikněte na: vytvořit
 build-compact-land-hint = Hold: barva na vlasy
 build-compact-drag-hint = Drag ve světě
-# Compact build inspector, C3
 build-c3-remaining = { $remaining } není k dispozici
 build-c3-emission-options = Emise a možnosti
 build-c3-maps-tints = Mapy a odstíny
@@ -10450,12 +11835,11 @@ workspace-outfit-items =
 ui-inventory-received-purchases = Obdržené položky
 ui-inventory-no-received-purchases = Zatím žádné položky.
 import-local-settings = Nastavení načítání sítě Mesh
-import-local-clear = Odebrat z výběru
-import-local-rez = Ohodnoťte tento náhled
 ui-context-sit-stand = Sedět / stát
 ui-context-save-backup = Zálohování
 ui-context-save-collada = Collada
 ui-context-save-obj = OBJ
+ui-context-save-gltf = glTF
 ui-context-remove-from-display-exceptions = Odebrat z výjimek zobrazení
 script-color-hint = Možná barva: kliknutím otevřete výběr barev.
 script-edit-line-comment = Přepnutí komentářů řádků (Ctrl+K nebo Ctrl+/)
@@ -10549,7 +11933,15 @@ people-view-sort-options = Nastavení zobrazení a řazení
 people-filter-by-name = Filtrovat podle jména…
 people-edit-contact-hold = Podržte levé tlačítko myši pro úpravu nastavení kontaktu.
 people-show-contact-sheet = Zobrazit podrobnosti kontaktu
+people-show-group-sheet = Zobrazit detaily skupiny
 people-contact-details-empty = Žádný kontakt k zobrazení
+people-group-details-empty = Žádná skupina k zobrazení
+people-contact-sheet-collapse = Sbalit kontaktní údaje
+people-contact-sheet-expand = Rozbalit kontaktní údaje
+people-contact-sheet-no-room = Podokno je příliš úzké na zobrazení kontaktních údajů vedle seznamu
+people-group-sheet-collapse = Sbalit podrobnosti skupiny
+people-group-sheet-expand = Rozbalte podrobnosti skupiny
+people-group-sheet-no-room = Podokno je příliš úzké na zobrazení podrobností skupiny vedle seznamu
 people-view-rich = Podrobné řádky
 people-view-compact = Kompaktní (jeden řádek na osobu)
 people-alerts-options = Upozornění a možnosti
@@ -10614,6 +12006,7 @@ people-groups-count-unlimited =
 people-groups-none = Žádná aktivní skupina
 people-groups-none-sub = Nad vaším jménem není zobrazen žádný titul
 people-groups-active-tag = aktivní
+people-groups-deactivate = Deaktivovat
 people-groups-active = Aktivní skupina
 people-groups-member = Člen
 people-groups-title = Název: { $title }
@@ -10670,11 +12063,31 @@ people-sets-priority-hint = Přetáhněte sadu nahoru nebo dolů: když dvě sad
 people-sets-no-sets = Žádný kontakt zatím nenastaven
 people-sets-edit = Upravit tuto sadu
 people-recent-ago = { $when } před
+people-recent-seconds =
+    { $count ->
+        [one] { $count } sekund
+       *[other] { $count } sekund
+    }
+people-recent-minutes =
+    { $count ->
+        [one] { $count } minut
+       *[other] { $count } minut
+    }
+people-recent-hours =
+    { $count ->
+        [one] { $count } hodin
+       *[other] { $count } hodin
+    }
+people-recent-last-interaction = Poslední interakce: { $date } v { $time } { $zone }
 people-recent-empty = Zatím nikdo: Zde se zobrazí obyvatelé, s nimiž mluvíte.
 people-blocked-all = Všechno
 people-blocked-voice = Hlas
 people-blocked-text = Text
 people-blocked-sounds = Zvuky
+people-blocked-worn-sounds = Zvuky nošených věcí
+people-blocked-rezzed-sounds = Zvuky vyrezzovaných objektů
+people-blocked-gesture-sounds = Zvuky gest
+people-blocked-sounds-derendered = Zvuky nevykreslovaného obyvatele nelze blokovat podle druhu. Nejprve je odeberte z černé listiny assetů.
 people-blocked-block = Blok
 ui-bars-invisible = Neviditelný
 ui-bars-invisible-tip = Vaši přátelé neuvidí, že jste online.
@@ -10694,6 +12107,10 @@ radar-col-seen-short = Jezera
 radar-col-range-short = Vzdál.
 ui-options-camera-reset-all = Resetování fotoaparátu
 ui-options-camera-reset-all-tip = Nastaví všechna nastavení této stránky zpět na výchozí hodnoty: pohled zezadu, poloha kamery a zaostření, úhel pohledu, vzdálenost, vyhlazení, limity a myš.
+ui-chat-close-all-ims = Zavřít všechny IM konverzace
+ui-chat-close-all-ims-question = Zavřít všechny IM konverzace a ukončit aktivní hovor?
+ui-chat-confirm-close-all-ims = Potvrdit před zavřením všech IM konverzací
+ui-chat-confirm-close-all-ims-help = Zeptat se před uzavřením všech IM konverzací, když má jeden aktivní hlasový hovor.
 ui-chat-close-conversation = Zavřít konverzaci
 ui-chat-close-conversation-leave = Zavřít konverzaci (opustí relaci)
 ui-chat-snooze = Pozastavit
@@ -10704,8 +12121,32 @@ ui-chat-snooze-invalid = Zadejte celý počet minut.
 ui-chat-menu-activate-group = Aktivovat skupinu
 ui-options-snap-windows = Přichytávat okna
 ui-options-snap-windows-help = Podržením Alt při přesouvání okna jej přichytíte k jinému oknu, panelu nebo okraji obrazovky. Bez Alt přesun nevytvoří žádnou přílohu. Připojená okna se přesouvají společně; Alt oddělí přetažené okno a umožní vám připojit ho jinde. Změna velikosti se přichytne automaticky; Alt vypne přichycení během změny velikosti.
+ui-options-display-recovery = Obnovení umístění okna při změně displeje
+ui-options-display-recovery-help = Obnoví prohlížeč i odpojená okna na uložených monitorech a upraví jejich polohu podle změn měřítka zobrazení. Je-li monitor odpojený nebo by se záhlaví ocitlo mimo obrazovku, přesune Aurora okno na dostupný monitor.
 ui-options-windows-stop-at-edges = Systém Windows se zastaví na okrajích obrazovky
 ui-options-windows-stop-at-edges-help = Pokud je zaškrtnuto, okno zůstane na obrazovce na této straně celé. Pokud není zaškrtáno, může být přesunuto za tuto hranu; část jeho titulní lišty vždy zůstává na obrazovku, aby se vrátila. Okno nikdy nepřekročí horní okraj obrazovky.
+ui-title-buttons-collapse = Sbalit nebo přepnout na kompaktní zobrazení
+ui-title-buttons-expand = Rozbalit nebo přepnout na úplné zobrazení
+ui-title-buttons-help = Nápověda
+ui-title-buttons-menu = Tlačítka v záhlaví okna
+ui-title-buttons-sync = Synchronizovat ve všech oknech
+ui-title-buttons-preferences = Předvolby záhlaví oken…
+ui-title-buttons-sample-title = Okno
+ui-options-title-bars = Záhlaví oken
+ui-options-title-bars-note = Tlačítko pro zavření a tlačítka specifická pro dané okno zůstanou vždy viditelná. Akci skrytého tlačítka najdete v nabídce po kliknutí pravým tlačítkem na záhlaví okna. V této nabídce můžete pro každý typ okna zvolit vlastní sadu tlačítek.
+ui-options-title-bars-sample = Všechna okna
+ui-options-title-bars-sample-hint = Takto vypadá záhlaví všech oken, která nemají nastavenou vlastní sadu tlačítek.
+ui-options-title-bars-sync-hint = Po zapnutí se změny v záhlaví kteréhokoli okna promítnou do všech oken a všude se zobrazí stejná tlačítka. Zapnete-li synchronizaci ze záhlaví, použijí se ve všech oknech tlačítka daného okna. Vlastní nastavení jednotlivých typů oken se uchovají a po vypnutí synchronizace se obnoví.
+ui-options-title-bars-button-hint = Tlačítko se zobrazí v záhlaví všech oken, která ho mají k dispozici, pokud pro daný typ okna není nastaveno jinak.
+ui-options-title-bars-windows-like = { $title } a okna stejného typu
+ui-options-title-bars-window-hint = Vlastní nastavení tohoto typu okna má přednost před společným nastavením všech oken. Změníte je kliknutím pravým tlačítkem na záhlaví. Obnovením výchozího nastavení řádku se vrátíte ke společnému nastavení.
+ui-options-title-bars-hidden = Skrytá tlačítka: { $buttons }
+ui-options-title-bars-shown = Zobrazená tlačítka: { $buttons }
+ui-options-title-bars-none = Žádný typ okna nemá vlastní sadu tlačítek. Chcete-li ji zvolit, klikněte pravým tlačítkem na záhlaví okna daného typu.
+ui-options-title-bars-synced = Všechna okna jsou synchronizovaná. Tyto volby se uchovají a obnoví se po vypnutí volby „Synchronizovat ve všech oknech“.
+ui-options-title-bars-reset = Všechna tlačítka ve všech oknech
+ui-options-title-bars-reset-hint = Znovu zobrazí všechna tlačítka ve všech oknech a odstraní vlastní nastavení jednotlivých typů oken.
+ui-options-title-bars-reset-button = Zobrazit vše
 ui-options-reset-windows = Polohy a velikosti oken
 ui-options-reset-windows-help = Vrátí každé okno zpět na výchozí místo a velikost, rozbalené. Vaše nastavení bude zachováno.
 ui-options-reset-windows-button = Resetovat okna…
@@ -10715,6 +12156,8 @@ ui-options-windows-were-reset = Okna jsou zpět na svých výchozích místech
 ui-options-edge-left = Vlevo
 ui-options-edge-right = Vpravo
 ui-options-edge-bottom = Dole
+ui-options-windows-tear-off = Přetahovat okna mimo okno prohlížeče
+ui-options-windows-tear-off-help = Po zapnutí můžete okno přetáhnout za záhlaví přes okraj prohlížeče. Vznikne samostatné okno, které můžete přesunout na jinou obrazovku. Po vypnutí se okno odsune mimo obraz jako ve Firestormu. Tlačítko „Přesunout mimo okno prohlížeče“ v záhlaví funguje v obou případech.
 ui-snap-alt-no-snap = Nezachycujte
 ui-snap-alt-snap = snap a připojit
 ui-snap-alt-detach = Oddělit toto okno
@@ -10777,7 +12220,7 @@ ui-options-aurora-people-help = Řádky s obrázkem, odznaky a rozsahem nebo tab
 ui-options-aurora-people-rows = Bohaté řádky
 ui-options-aurora-people-table = Tabulka (starší verze)
 ui-options-aurora-profiles = Profily
-ui-options-aurora-profiles-help = Záhlaví s obrázkem, odznaky a akcemi, obsah v kartách; nebo okna s Second Life, Feed, Favorites… záložkami jako Legacy Viewer.Pro avatary a skupiny.
+ui-options-aurora-profiles-styles-help = Záhlaví s obrázkem, odznaky a akcemi a obsah v kartách, nebo okna se záložkami jako Second Life, Feed a Oblíbená místa, jako ve Firestormu. Oba styly platí pro avatary i skupiny.
 ui-options-aurora-profiles-aurora = Aurora
 ui-options-aurora-profiles-classic = Klasické okno (Legacy)
 ui-options-aurora-profiles-rights = Práva přátelství
@@ -10822,11 +12265,17 @@ ui-options-aurora-pay-window = Platební okno
 ui-options-aurora-pay-window-help = Platící obyvatelé, skupiny a objekty.
 ui-options-aurora-pay-aurora = Aurora
 ui-options-aurora-pay-classic = Klasické okno (Legacy)
+ui-options-aurora-pay-contactless = Bezkontaktní platba
+ui-options-aurora-pay-contactless-help = V okně Aurora proveďte platbu podržením tlačítka na kartě, dokud se rozsvítí čtyři kontrolky terminálu, nebo pomocí tlačítek Pay (Platba), které kartu drží za vás. Pokud je dříve uvolníte, platba se zruší.
 ui-options-aurora-money-tracker-help = L$ obdržené a zaplacené během relace.
 ui-options-aurora-controls = Kamera a pohybové ovládání
 ui-options-aurora-controls-help = Okna Fotoaparát a Pohyb.
 ui-options-aurora-controls-aurora = Aurora
 ui-options-aurora-controls-classic = Klasická okna (Legacy)
+ui-options-aurora-controls-compact = Ovládací prvky kompaktního fotoaparátu
+ui-options-aurora-controls-compact-help = Okno Ovládací prvky se otevírá kompaktně na kameře: jeho joysticky, zoom a rolování. Jeho tlačítko v titulní liště přepíná mezi kompaktním a plným zobrazením a také toto nastavuje. U klasických oken se kamera místo toho otevře v malém okně kamery Legacy Viewer.
+ui-options-aurora-controls-compact-movement = Kompaktní řízení pohybu
+ui-options-aurora-controls-compact-movement-help = Záložka Pohyb v okně Ovládací prvky se otevře kompaktní: tlačítka pohybu a chůze, běhu a létání.Její tlačítko v titulku přepíná mezi kompaktním a plným zobrazením a také toto nastavuje.
 ui-options-aurora-restart-alert = Upozornění na restart
 ui-options-aurora-restart-alert-help = Karta s odpočítáváním nebo žlutá krabice Legacy Vieweru uprostřed.
 ui-options-aurora-restart-card = Karta
@@ -10867,6 +12316,12 @@ ui-options-aurora-ground-feet-avatars = Maximální počet ostatních avatarů
 ui-options-aurora-ground-feet-avatars-help = Použít korekci nohou na nejbližší avatary v zobrazení. Váš vlastní avatar se do tohoto limitu nezapočítává. 0: pouze váš avatar. Výchozí: 5.
 ui-options-aurora-ground-feet-height-help = Maximální svislý pohyb každé nohy vzhledem k animaci. Větší hodnota dosahuje více vzdálených podpěr. Výchozí: 0,4 m; maximální: 1 m.
 ui-options-aurora-ground-feet-help = Nahraďte standardní umístění nohou v Legacy Vieweru adaptací Aurora na svahy a jednotlivé kroky. Zvedání nohou a prioritní pózy zůstávají pod kontrolou. Když je vypnuto, nativní animace stojícího, dřepícího a zotavujícího se používají standardní chování.
+ui-options-aurora-ground-sit = Přizpůsobit sezení terénu
+ui-options-aurora-ground-sit-help = Pouze v Auroře. Vlastní animace sezení na zemi jsou vytvořené pro jednu velikost těla a rovný povrch, takže se avataři mohou vznášet nebo bořit do země. V každé fázi animace se tělo sníží, dokud se země nedotkne hýžděmi, kolenem nebo chodidlem. Pokud je noha na svahu stále ve vzduchu nebo pod povrchem, přizpůsobí se svahu ohnutím. Při dřepu i podřepu zůstává zapnuté přizpůsobení chodidel aktivní. Úprava platí pro vašeho avatara i nejbližší ostatní avatary podle volby „Maximální počet ostatních avatarů“ v části „Chodidla“. Vidí ji jen uživatelé Aurory. Volba „Automatická výška při sezení na zemi“ v okně „Výška nad zemí“ odesílá výšku vašeho sedu do regionu, takže ji vidí všichni. Ve výchozím nastavení vypnuto.
+ui-options-aurora-ground-sit-experimental = Přizpůsobit ruce, kolena a záda (experimentální)
+ui-options-aurora-ground-sit-experimental-help = Experimentální funkce pouze v Auroře. Rozšiřuje volbu „Přizpůsobit sezení terénu“. Ruce opřené o zem dosáhnou na povrch, zvednuté koleno se narovná, aby chodidlo dosáhlo na zem, a záda se vleže přizpůsobí svahu. Některé pózy mohou stále vypadat nepřirozeně. Upravují se pouze vzpřímené pózy a leh na zádech. Ve výchozím nastavení vypnuto.
+ui-options-aurora-ground-sit-height = Maximální korekce výšky
+ui-options-aurora-ground-sit-height-help = Největší povolené posunutí nahoru nebo dolů při sezení na zemi pro volby „Přizpůsobit sezení terénu“ a „Automatická výška při sezení na zemi“. Výchozí hodnota je 0,25 m, nejvýše 0,5 m.
 ui-options-aurora-animation-clock = Časování animace
 ui-options-aurora-animation-clock-experimental = Experimentální: Synchronizované přehrávání je stále ověřováno na mřížce pro avatary a animesh.Legacy zůstává výchozí.
 ui-options-aurora-clouds = Mraky
@@ -10914,6 +12369,9 @@ ui-options-chat-logs-show-help = Při otevření konverzace se konec jejího sou
 ui-options-chat-service-history = Historie služby Chat
 ui-options-chat-service-history-help = Mřížka uchovává historii vašich soukromých konverzací. Tato volba určuje, zda ji Aurora stáhne, uloží kopii s přepisy na tomto počítači (pouze pokud jsou ukládány rychlé zprávy) a zobrazí ji v konverzacích. Vypnutím se nic nesmaže z mřížky. Číst při přihlášení: změna se použije od příštího přihlážení.
 chat-service-delete-failed = Některé místní historie nebylo možné bezpečně odstranit. Historie zůstává skrytá, dokud Odstranit přepisy uspěje.
+chat-service-teleport-request-sent = Žádost o teleportaci byla odeslána. Příjemce: { $name }
+chat-service-inventory-offer-sent = Nabídli jste položku z inventáře „{ $item }“. Příjemce: { $name }
+chat-service-friendship-offer-sent = Nabídli jste přátelství uživateli { $name }
 ui-options-reopen-ims = Znovu otevřít konverzace při přihlášení
 ui-options-reopen-ims-help = Znovu otevře soukromé a skupinové konverzace, které zůstaly otevření na konci poslední relace (konferenční konverzací se to netýká, blokované skupinové chaty zůstávají zavřené).
 ui-options-history-fade = Viditelnost řádků přepisu
@@ -10922,15 +12380,28 @@ ui-options-open-on-offline = Otevření konverzace při příchodu offline zprá
 ui-options-open-on-offline-help = Otevře okno konverzace, když při přihlášení přijdou soukromé zprávy nebo pozvánky odeslané během vaší nepřítomnosti.
 ui-options-chat-logs-dated = Soubory s datem
 ui-options-chat-logs-dated-help = Pro každou konverzaci se místo jednoho stále rostoucího souboru vytváří samostatný soubor na každý měsíc (name-2026-10), pro místní chat na každý den (chat-2026-10-12).
+ui-options-chat-logs-dated-shared = Při sdílení Aurora připisuje zprávy do souborů, které čte Legacy Viewer, ať už mají v názvu datum, nebo ne. Volba „Soubory s datem“ se vztahuje jen na vlastní složku Aurory.
 ui-options-chat-logs-note = Soubory obsahují prostý text a může je číst kdokoli s přístupem k tomuto počítači. Zůstávají na tomto počítači odděleně pro každý účet a grid. Ke hlášením chyb se nikdy nepřikládají.
 ui-options-chat-logs-open = Otevřít složku
 ui-options-chat-logs-folder-help = Soubory tohoto účtu se přesunou do nové složky.
+ui-options-chat-logs-legacy-sharing = Složka { $folder } je sdílena s prohlížečem Legacy Viewer
+ui-options-chat-logs-legacy-append-only = Rozpoznávají se názvy First Last.txt i first_last.txt. Aurora do stávajících souborů pouze přidává nové řádky, nikdy je nepřepisuje ani nepřejmenovává.
+ui-options-chat-logs-legacy-found = Ve složce { $folder } byla nalezena historie chatu ({ $count ->
+    [one] { $count } soubor
+    [few] { $count } soubory
+   *[other] { $count } souborů
+    }). Sdílet ji s prohlížečem Legacy Viewer?
+ui-options-chat-logs-legacy-folder-found = Byla nalezena složka historie chatu prohlížeče Legacy Viewer ({ $folder }). Sdílet ji s tímto prohlížečem?
+ui-options-chat-logs-other-account = Tato složka patří jinému účtu ({ $folder }). Zůstane vybraná stávající složka.
+ui-options-chat-logs-main-grid-folder = Složka { $folder } obsahuje protokoly hlavního gridu místo protokolů Second Life Beta (Aditi). Zůstane vybraná stávající složka.
+ui-options-chat-logs-switch-to = Přepnout na { $folder }
 ui-options-chat-logs-moved = { $count ->
     [one] Byl přesunut { $count } soubor.
     [few] Byly přesunuty { $count } soubory.
    *[other] Bylo přesunuto { $count } souborů.
     }
 ui-options-chat-logs-move-failed = Soubory se nepodařilo přesunout. Používá se původní složka.
+ui-options-chat-logs-change-failed = Složku se nepodařilo změnit. Používá se původní složka.
 ui-options-chat-logs-erase = Odstranit historii chatu…
 ui-options-chat-logs-erase-title = Odstranit historii chatu tohoto účtu?
 ui-options-chat-logs-erase-text = Z tohoto počítače se odstraní všechny soubory konverzací daného účtu na tomto gridu. Patří sem soukromé zprávy, skupinové chaty, konference i místní chat. Odstranění nelze vrátit zpět. Ostatní účty nejsou dotčeny. Grid si ponechá svou kopii vašich soukromých konverzací. Aurora z této kopie přestane zobrazovat zprávy odeslané před odstraněním historie.
@@ -11068,6 +12539,7 @@ search-page = Page { $page }
 search-next-page = Další
 search-previous-page = Zpět
 search-no-results = Žádné výsledky
+search-results-list = Výsledky vyhledávání
 search-searching = Vyhledávání...
 search-not-found = '{ $text }Stránka nenalezena
 search-too-short = Vaše hledané termíny byly příliš krátké, takže nebylo provedeno žádné vyhledávání.
@@ -11076,6 +12548,11 @@ search-disabled = Starší vyhledávání bylo v této oblasti zakázáno.
 search-no-date-offset = Vyhledávání událostí nebylo přiřazeno žádné datum.
 search-no-event-category = Vyhledávání událostí nebylo přiřazeno žádné kategorii.
 search-no-query = Vyhledávání událostí nebylo zadáno žádný dotaz.
+search-places-relevance = Relevance
+search-places-traffic-desc = Provoz: od vysoké po nízkou
+search-places-name-asc = Název balíku: A až Z
+search-places-name-desc = Název balíčku: od Z do A
+search-places-traffic-fallback = Relevance není k dispozici; výsledky jsou seřazeny podle návštěvnosti.
 search-no-content = Zaškrtněte alespoň jedno hodnocení obsahu (Obecné, Střední nebo Pro dospělé), které chcete vyhledat.
 search-rating-not-allowed = Váš účet nebo vaše preference obsahu neumožňují přístup k tomuto hodnocení.
 search-maturity-gm = Obecné a středně těžké
@@ -11111,6 +12588,8 @@ web-browser-stop = Zastavit načítání
 web-browser-secure = Zabezpečené připojení (https)
 web-browser-not-secure = Připojení není zabezpečené
 web-browser-loading = Načítám...
+web-view-copy-link-address = Kopírovat adresu odkazu
+web-view-open-link-external = Otevřít odkaz v externím prohlížeči
 marketplace-unavailable = Marketplace se zde zobrazuje po připojení k Second Life.
 ui-bars-avatar-welcome-pack = Avatar uvítací balíček…
 avatar-welcome-unavailable = Tato mřížka nemá žádný avatár uvítací balíček.
@@ -11332,8 +12811,8 @@ search-aurora-remind = Připomeň mi
 ui-context-do-not-show-again = Nezobrazovat znovu
 ui-options-confirm-teleports = Před teleportací požádat o potvrzení
 ui-options-ask-before-teleporting-to-a-landmark-a-history-entry = Zeptat se před teleportováním na orientační bod, položku historie nebo odkaz na teleport
-ui-options-confirm-inventory-delete = Potvrzovat přesun položek inventáře do koše
-ui-options-confirm-inventory-delete-help = Před přesunem položek do koše se zobrazí žádost o potvrzení. Trvalé odstranění z koše vyžaduje potvrzení vždy.
+ui-options-confirm-delete-items = Ptát se před přesunutím položek do Koše nebo jejich smazáním z objektu
+ui-options-confirm-delete-items-help = Ptát se před přesunutím položek do Koše nebo před jejich smazáním z obsahu objektu. Trvalé mazání z Koše se ptá vždy.
 ui-options-warn-hypergrid-suitcase = Upozornění na opotřebované předměty zanechané za sebou
 ui-options-warn-hypergrid-suitcase-help = Před teleportem Hypergrid pojmenujte opotřebované předměty, které nejsou v My Suitcase: jiná síť je nemůže načíst
 ui-hypergrid-suitcase-title = Některé z toho, co nosíš, tu zůstává
@@ -11388,11 +12867,13 @@ ui-land-mod-objects-over-capacity = { $count ->
     }
 ui-land-overview-tab = Přehled
 ui-land-overview-manage-tab = Spravovat
-
 ui-land-overview-change-picture = Změna obrázku
 ui-land-overview-public-land = Veřejná půda
-
-
+ui-land-overview-objects-free = { $n ->
+    [one] K dispozici: { $count }
+    [few] K dispozici: { $count }
+   *[other] K dispozici: { $count }
+    }
 ui-land-overview-group-and-list = Skupina a seznam
 ui-land-overview-list-only = Pouze seznam
 ui-land-overview-arrival-blocked = Blokováno
@@ -11400,8 +12881,6 @@ ui-land-overview-arrival-fixed = Přistávací plocha
 ui-land-overview-arrival-fixed-at = Přistávací bod ({ $position })
 ui-land-overview-arrival-anywhere = Kdekoli
 ui-land-overview-build = Stavět
-
-
 ui-land-overview-fly = Létat
 ui-land-overview-no-fly = Ne létat
 ui-land-overview-push = Odstrkování
@@ -11411,20 +12890,17 @@ ui-land-overview-damage = Poškození
 ui-land-overview-damage-tip = Poškození povoleno: můžete být zraněni zde
 ui-land-overview-voice = Hlas
 ui-land-overview-no-voice = Žádný hlas
-
-
 ui-land-overview-no-object-entry-tip = Objekty z jiných balíků nemohou vstoupit do tohoto balíku
 ui-land-overview-go-to-landing-point = Přejděte na místo přistání
 ui-land-overview-go-to-parcel = Přejít na balíček
 ui-land-overview-slurl = SLURL
 ui-land-overview-landmark-here = Postavte se na tuto parcelu a vytvořte její orientační bod.
-
 ui-land-overview-report = Nahlásit
 ui-land-overview-more = Další akce
 ui-land-overview-copy-land-id = Zkopírujte ID pozemku
 ui-land-overview-description = Popis
 ui-land-overview-no-description = Žádný popis k dispozici.
-
+ui-land-overview-covenant = Pravidla panství
 ui-land-overview-read-all = Přečtěte si vše ›
 ui-land-overview-read-less = Zobrazit méně ‹
 ui-land-overview-resell =
@@ -11442,20 +12918,303 @@ ui-land-overview-never-modified = Nikdy nebyla změněna
 ui-land-overview-date = { $month } { $day }, { $year }
 ui-land-overview-info = Informace
 ui-land-overview-estate = Panství
-
-
+ui-land-overview-in-search = Ve vyhledávání
 ui-land-overview-traffic = Doprava
-
-
 ui-land-overview-land-id = ID země
-
-
 ui-land-overview-none = Žádný
-
 ui-land-overview-visitor = Návštěvník
 ui-land-overview-officer = Správce skupiny
 ui-land-overview-view-as = Zobrazit jako
-
+ui-land-state-on = Zapnuto
+ui-land-state-off = Vypnuto
+ui-land-head-rename-tip = Přejmenovat pozemek
+ui-land-head-region-tip = Otevřít okno Region / Panství
+ui-land-head-previewing-visitor = Náhled z pohledu návštěvníka. Změny nejsou možné.
+ui-land-head-previewing-officer = Náhled z pohledu správce skupiny { $group }. Změny nejsou možné.
+ui-land-manage-lock-preview-officer = Pozemek si prohlížíte jako správce skupiny { $group }. V tomto režimu nelze nic měnit. Chcete-li změnit nastavení, vraťte volbu „Zobrazit jako“ do původního stavu.
+ui-land-manage-officers-can-all = Správci mohou na této stránce měnit všechna nastavení.
+ui-land-manage-officers-cannot = Správci nemohou měnit: { $powers }.
+ui-land-who-can = Kdo smí
+ui-land-on-this-land = Na tomto pozemku
+ui-land-who-everyone = Všichni
+ui-land-who-group = Skupina
+ui-land-who-owner-only = Pouze vlastník
+ui-land-who-nobody = Nikdo
+ui-land-who-bring-objects = Přenášet objekty na pozemek
+ui-land-who-run-scripts = Spouštět skripty
+ui-land-who-edit-terrain = Upravovat terén
+ui-land-who-terrain-everyone-tip = Terén tohoto pozemku může upravovat kdokoli.
+ui-land-who-terrain-owner-tip = Terén může upravovat jen vlastník a členové skupiny s příslušným oprávněním.
+ui-land-who-terrain-region-tip = Region nepovoluje úpravy terénu nikomu.
+ui-land-who-comes-anyone = Všichni
+ui-land-who-comes-group-and-list = Členové skupiny a osoby na seznamu povolených
+ui-land-who-comes-list-only = Jen osoby na seznamu povolených
+ui-land-covenant-updated = Aktualizováno { $date }
+ui-land-covenant-none = Toto panství nemá žádnou smlouvu.
+ui-land-covenant-read = Přečíst pravidla panství
+ui-land-covenant-resale-allowed = Další prodej povolen
+ui-land-covenant-resale-not-allowed = Další prodej zakázán
+ui-land-covenant-join-allowed = Slučování a dělení povoleno
+ui-land-covenant-join-not-allowed = Slučování a dělení zakázáno
+ui-land-facts-owner = Vlastník
+ui-land-facts-passes = Vstupenky: L$ { $price } na { $hours } h
+ui-land-facts-area = Plocha
+ui-land-facts-whole-region = Celý region
+ui-land-facts-region-fraction = 1/{ $parts } regionu
+ui-land-facts-region-percent = { $percent } % regionu
+ui-land-facts-land-impact = Zatížení pozemku
+ui-land-facts-of = z { $max }
+ui-land-facts-for-sale = Na prodej
+ui-land-facts-rating = Hodnocení obsahu
+ui-land-facts-type = Typ
+ui-land-facts-claimed = Ve vlastnictví od
+ui-land-facts-category = Kategorie
+ui-land-foot-show-on-map = Zobrazit na mapě
+ui-land-foot-create-landmark = Přidat orientační bod
+ui-land-foot-home-here = Chcete-li zde nastavit domov, musíte stát na tomto pozemku.
+ui-land-foot-buy-pass = Koupit vstupenku
+ui-land-foot-buy-land = Koupit pozemek
+ui-land-overview-read-more = Více
+ui-land-covenant-view = Zobrazit
+ui-land-facts-traffic-daily = Aktualizuje se denně
+ui-land-details = Podrobnosti
+ui-land-details-access = Přístup
+ui-land-details-you = { $name } (vy)
+ui-land-foot-set-home = Nastavit jako domov
+ui-land-read-description = Popis
+ui-land-m-a-picture = Obrázek je nastaven
+ui-land-m-no-picture = Bez obrázku
+ui-land-m-access-all-sub = Vstoupit může kdokoli kromě obyvatel se zákazem vstupu.
+ui-land-m-access-group-sub = { $n ->
+    [one] A další { $n } osoba na seznamu povolených
+    [few] A další { $n } osoby na seznamu povolených
+   *[other] A dalších { $n } osob na seznamu povolených
+    }
+ui-land-m-people = { $n ->
+    [one] { $n } osoba
+    [few] { $n } osoby
+   *[other] { $n } osob
+    }
+ui-land-m-av-sounds-all = Gesta a připojené předměty všech obyvatel zde mohou přehrávat zvuky.
+ui-land-m-av-sounds-group = Zvuky zde mohou přehrávat jen gesta a připojené předměty členů skupiny.
+ui-land-m-av-sounds-none = Gesta ani připojené předměty zde nepřehrávají zvuky.
+ui-land-m-available = K dispozici: { $n }
+ui-land-m-build-all = Objekty zde může umisťovat kdokoli.
+ui-land-m-build-group = Objekty zde mohou umisťovat pouze členové skupiny.
+ui-land-m-build-you = Objekty zde můžete umisťovat pouze vy.
+ui-land-m-entry-all = Objekty z jiných pozemků sem mohou vstoupit.
+ui-land-m-entry-group = Z jiných pozemků sem mohou vstoupit pouze objekty členů skupiny.
+ui-land-m-entry-you = Objekty z jiných pozemků sem nemohou vstoupit.
+ui-land-m-scripts-all = Spouštějí se zde skripty všech uživatelů.
+ui-land-m-scripts-group = Spouštějí se zde pouze skripty členů skupiny.
+ui-land-m-scripts-here = Skripty na tomto pozemku
+ui-land-m-scripts-here-says = Zjistěte, které skripty zabírají nejvíce paměti a času procesoru.
+ui-land-m-scripts-you = Spouštějí se zde pouze vaše skripty.
+ui-land-m-buy-group-says = Koupit tento pozemek pro jednu z vašich skupin.
+ui-land-m-cap-allow = Kdo smí
+ui-land-m-cap-auto-return = Automatické vracení
+ui-land-m-cap-cannot-undo = Tuto akci nelze vrátit zpět
+ui-land-m-cap-damage = Bezpečnost
+ui-land-m-cap-day = Denní cyklus
+ui-land-m-cap-impact = Zatížení pozemku
+ui-land-m-cap-media = Média
+ui-land-m-cap-music = Hudba
+ui-land-m-cap-on-land = Na tomto pozemku
+ui-land-m-cap-owner = Vlastník · { $owner } · od { $date }
+ui-land-m-cap-owner-only = Vlastník · { $owner }
+ui-land-m-cap-owners = Vlastníci objektů
+ui-land-m-cap-search = Vyhledávání
+ui-land-m-cap-sell = Prodej
+ui-land-m-cap-xp-allowed = Povolené zážitky
+ui-land-m-cap-xp-blocked = Blokované zážitky
+ui-land-m-category = Kategorie
+ui-land-m-category-says = Kategorie, ve které se pozemek zobrazí ve vyhledávání.
+ui-land-m-count-of = Počet znaků: { $n } z { $max }
+ui-land-m-day-cycle = Denní cyklus
+ui-land-m-day-words = Délka dne: { $length } h, posun: { $offset } h
+ui-land-m-days = { $n ->
+    [one] { $n } den
+    [few] { $n } dny
+   *[other] { $n } dní
+    }
+ui-land-m-hours = { $n ->
+    [one] { $n } hodina
+    [few] { $n } hodiny
+   *[other] { $n } hodin
+    }
+ui-land-m-minutes = { $n ->
+    [one] { $n } minuta
+    [few] { $n } minuty
+   *[other] { $n } minut
+    }
+ui-land-m-deed-abandon = Převést na skupinu nebo se vzdát
+ui-land-m-deed-abandon-says = Pozemek můžete převést na jeho skupinu nebo vrátit regionu. Ani jednu z těchto akcí nelze vrátit zpět.
+ui-land-m-discard = Zahodit změny
+ui-land-m-discard-close = Zahodit změny a zavřít
+ui-land-m-edit-sale = Upravit podmínky prodeje
+ui-land-m-empty = Prázdný
+ui-land-m-env-custom-sub = Vlastní denní cyklus upravený zde.
+ui-land-m-env-info = Změny prostředí se odešlou při uložení.
+ui-land-m-env-inventory-sub = Denní cyklus z vašeho inventáře.
+ui-land-m-env-region-sub = Obloha a voda podle nastavení regionu.
+ui-land-m-fix-auto-return = Vrátit po uplynutí této doby: { $time }
+ui-land-m-fix-terrain = Pouze vy
+ui-land-m-fly-on = Létat zde může kdokoli.
+ui-land-m-fly-off = Létat zde můžete pouze vy.
+ui-land-m-foot-changes = { $n ->
+    [one] { $n } neuložená změna
+    [few] { $n } neuložené změny
+   *[other] { $n } neuložených změn
+    }
+ui-land-m-foot-locked = Zde nelze nic měnit.
+ui-land-m-foot-quiet = Změny se projeví po uložení.
+ui-land-m-foot-saved = Uloženo
+ui-land-m-foot-waiting = Čeká se na odpověď regionu…
+ui-land-m-for-sale = Na prodej
+ui-land-m-forget-stream = Zapomenout
+ui-land-m-group-says = Pro členy této skupiny platí níže uvedené skupinové volby.
+ui-land-m-impact-n = Zatížení pozemku: { $n }
+ui-land-m-in-search = Zobrazit ve vyhledávání
+ui-land-m-keep-old = Vrátit změny
+ui-land-m-media-desc = Popis média
+ui-land-m-media-none = Není nastaveno žádné médium.
+ui-land-m-media-url = URL médií
+ui-land-m-music-says = Hudbu uslyší všichni na pozemku.
+ui-land-m-music-url = Hudební stream
+ui-land-m-name = Název
+ui-land-m-no-group-choice = Toto nastavení nemá samostatnou volbu pro skupinu.
+ui-land-m-no-group-set = Pozemek nemá přiřazenou skupinu.
+ui-land-m-no-one = Nikdo
+ui-land-m-only-you = Pouze vy
+ui-land-m-out-of = z { $max }
+ui-land-m-owned-by-owner = Vlastník
+ui-land-m-set-to-group = Skupina
+ui-land-m-owned-by-others = Ostatní
+ui-land-m-selected = Vybrané
+ui-land-m-parcel-only = Pouze tento pozemek
+ui-land-m-pass-price = Cena
+ui-land-m-pass-to = Kupující
+ui-land-m-pass-words = L${ $price } na { $hours } h
+ui-land-m-passes-on = Návštěvníci mimo seznam si mohou zakoupit vstupenku.
+ui-land-m-passes-off = Návštěvníci mimo seznam si nemohou zakoupit vstupenku.
+ui-land-m-payment-says = Vstup je povolen jen obyvatelům s uloženými platebními údaji.
+ui-land-m-put-back = Dej to zpátky
+ui-land-m-rating = Hodnocení obsahu
+ui-land-m-rating-says = Označí pozemek ve vyhledávání kategorií „Střední“.
+ui-land-m-rating-region = Určuje se podle hodnocení obsahu regionu.
+ui-land-m-reclaim-says = Získat pozemek zpět pro vlastníka regionu.
+ui-land-m-recommended = { $value } (doporučeno)
+ui-land-m-remove = Odebrat
+ui-land-m-return = Vrátit
+ui-land-m-return-after = Vrátit po uplynutí doby
+ui-land-m-return-on = Objekty ostatních obyvatel se po uplynutí této doby vrátí vlastníkům: { $time }.
+ui-land-m-return-off = Objekty ostatních obyvatel zůstanou na místě, dokud je nevrátíte.
+ui-land-m-risk-access = Nyní může vstoupit každý, kdo nemá zákaz vstupu.
+ui-land-m-risk-auto-return = Při nastavení kratším než 15 minut se mohou objekty návštěvníkům vrátit, i když je ještě používají.
+ui-land-m-risk-build = Nyní zde může umisťovat objekty kdokoli.
+ui-land-m-risk-damage = Avataři zde nyní mohou utrpět zranění.
+ui-land-m-risk-sale-anyone = Tento pozemek může koupit kdokoli za L${ $price }.
+ui-land-m-risk-sale-buyer = Uživatel { $who } může tento pozemek koupit za L${ $price }.
+ui-land-m-risk-sale-objects = Objekty na pozemku se prodávají spolu s ním.
+ui-land-m-risk-scripts = Nyní se zde mohou spouštět skripty všech uživatelů.
+ui-land-m-risk-search = Zařazení do vyhledávání stojí L${ $fee } týdně.
+ui-land-m-risk-terrain = Nyní zde může kdokoli měnit tvar terénu.
+ui-land-m-routing-point = Návštěvníci dorazí vždy na místo přistání.
+ui-land-m-routing-anywhere = Návštěvníci dorazí na místo, kam se teleportují.
+ui-land-m-routing-blocked = Návštěvníci se sem nemohou teleportovat.
+ui-land-m-safe-on = Nikdo zde nemůže utrpět zranění.
+ui-land-m-safe-off = Avataři zde mohou utrpět zranění.
+ui-land-m-sale-words = L${ $price } · kupující: { $who }
+ui-land-m-save-stream = Uložit stream
+ui-land-m-saved-streams = Uložené streamy:
+ui-land-m-sec-rules = Pravidla
+ui-land-m-holds-general = Název, popis a vyhledávání.
+ui-land-m-holds-access = Kdo smí vstoupit a kam návštěvníci dorazí.
+ui-land-m-holds-rules = Co zde návštěvníci smějí dělat.
+ui-land-m-holds-objects = Kapacita a automatické vracení.
+ui-land-m-holds-media = Hlasový chat, hudba a média.
+ui-land-m-holds-experiences = Skripty, které mohou ovlivňovat návštěvníky.
+ui-land-m-holds-environment = Obloha a voda.
+ui-land-m-holds-ownership = Prodej, převod na skupinu nebo vzdání se pozemku.
+ui-land-m-save-first = Nejdříve změny uložte nebo zahoďte.
+ui-land-m-day-elsewhere = Změny nebyly uloženy. Denní cyklus lze měnit jen na pozemcích v regionu, ve kterém se právě nacházíte.
+ui-land-m-undo-elsewhere = Příkaz Zpět nebyl odeslán. Denní cyklus lze měnit jen na pozemcích v regionu, ve kterém se právě nacházíte.
+ui-land-env-other-region = Prostředí pozemku mimo aktuální region nelze změnit. Nejprve se přesuňte do příslušného regionu.
+ui-land-m-review-save = { $n ->
+    [one] Uložit { $n } změnu?
+    [few] Uložit { $n } změny?
+   *[other] Uložit { $n } změn?
+    }
+ui-land-m-access-allowed-only = Jen osoby na seznamu povolených
+ui-land-m-cap-visitors = Návštěvníci
+ui-land-m-cap-arrival = Příchod
+ui-land-m-people-row = Lidé
+ui-land-m-people-counts = Povoleno: { $allowed } · zákaz vstupu: { $banned }
+ui-land-m-pass-hours = Doba platnosti (hodiny)
+ui-land-m-env-source = Použití
+ui-land-m-sec-general = Obecné
+ui-land-m-sec-access = Přístup
+ui-land-m-sec-objects = Objekty
+ui-land-m-sec-media = Zvuk a média
+ui-land-m-sec-environment = Prostředí
+ui-land-m-sec-ownership = Vlastnictví
+ui-land-m-see-says = Avataři na jiných pozemcích mohou vidět zdejší avatary a chatovat s nimi.
+ui-land-m-sell-passes = Prodej průkazů
+ui-land-m-set = Nastavit
+ui-land-m-sound-local-on = Zvuky gest a objektů je slyšet jen na tomto pozemku.
+ui-land-m-sound-local-off = Zvuky gest a objektů je slyšet i za hranicemi pozemku.
+ui-land-m-teleport = Přejít na místo
+ui-land-m-terrain-on = Terén může upravovat kdokoli.
+ui-land-m-terrain-off = Terén můžete upravovat pouze vy.
+ui-land-m-type-name = Pro potvrzení zadejte „{ $name }“.
+ui-land-m-undo = Zpět
+ui-land-m-unit-minutes = minuty
+ui-land-m-unit-hours = hodiny
+ui-land-m-voice = Hlasový chat
+ui-land-m-voice-on = Avataři zde mohou používat hlasový chat.
+ui-land-m-voice-parcel = Hlasový chat je slyšet jen na tomto pozemku.
+ui-land-m-voice-off = Hlasový chat je zde vypnutý.
+ui-land-m-was = Původně: { $value }
+ui-land-m-who-comes-in = Kdo smí vstoupit
+ui-land-m-worth-a-look = Stojí za kontrolu
+ui-land-m-worth-build = Stavět zde může kdokoli a objekty se nevracejí. Mohou se tu hromadit odložené předměty.
+ui-land-m-worth-terrain = Kdokoli může měnit tvar terénu.
+ui-land-m-xp-allow = Povolit
+ui-land-m-xp-block = Blokovat
+ui-land-m-xp-info = Změny zážitků se odešlou při uložení.
+ui-land-manage-impact-region = Region: { $used } z { $max }
+ui-land-p-of-max = z { $max }
+ui-land-p-for = Na dobu
+ui-land-p-nearby = V okolí
+ui-land-p-nearby-tip = Zakázat jim vstup ihned na dobu zvolenou výše.
+ui-land-p-choose-tip = Vyberte z přátel, z lidí poblíž, vyhledáním podle jména nebo zadáním UUID.
+ui-land-p-permanent = Trvale
+ui-land-p-sent = Zákazy vstupu i změny seznamů se odesílají okamžitě. Každou změnu lze vrátit zpět.
+ui-land-people-tab = Lidé
+ui-land-p-undo-full = Po vrácení změny by seznam překročil povolený počet obyvatel ({ $max }). Nic se proto nezměnilo.
+ui-land-p-did-ban = Uživatel { $name } má zákaz vstupu.
+ui-land-p-did-ban-several = { $count ->
+    [one] { $count } obyvatel má zakázaný přístup.
+    [few] { $count } obyvatelé mají zakázaný přístup.
+   *[other] { $count } obyvatel má zakázaný přístup.
+    }
+ui-land-p-did-allow = Uživatel { $name } má vždy povolen vstup.
+ui-land-p-did-remove = { $count ->
+    [one] Ze seznamu byl odebrán { $count } obyvatel.
+    [few] Ze seznamu byli odebráni { $count } obyvatelé.
+   *[other] Ze seznamu bylo odebráno { $count } obyvatel.
+    }
+ui-land-p-ban-hint = Zadejte jméno pro zákaz vstupu a stiskněte Enter
+ui-land-p-allow-hint = Zadejte jméno pro povolení vstupu a stiskněte Enter
+ui-land-p-dur-hour = 1 hodina
+ui-land-p-dur-day = 1 den
+ui-land-p-dur-week = 1 týden
+ui-land-p-change-duration = Změnit dobu trvání
+ui-land-p-remove-tip = Odebrat ze seznamu
+ui-land-p-duration-tip = Změnit dobu trvání zákazu vstupu
+ui-land-p-searching = Vyhledávání…
+ui-land-p-type-more = Pro vyhledání podle jména zadejte alespoň 3 písmena.
+ui-land-p-nobody = Obyvatel s tímto jménem nebyl nalezen.
 region-title = Region / Panství
 region-help = Region, ve kterém se nacházíte a jeho panství: pravidla, zdraví simulátoru, smlouva
 region-people-tab = Lidé
@@ -11941,20 +13700,14 @@ region-grid-position = Pozice
 region-server = Server
 region-experiences-value = { $trusted } Důvěryhodný · { $allowed } povoleno
 ui-land-manage-access = Kdo může přijít
-
-
 ui-land-manage-experiences = Zážitky
-
 ui-land-manage-build = Stavět
 ui-land-manage-group = Skupina
 ui-land-manage-apparent-time = Zdánlivá denní doba
-
 ui-land-manage-replace-texture = Nahrazená textura
 ui-land-manage-avatar-sounds = Avatar zvuky
 ui-land-manage-size = Velikost
 ui-land-manage-type = Typ
-
-
 ui-land-scripts-parcel-tab = Tato země
 ui-land-scripts-mine-tab = Moje přílohy
 ui-land-scripts-waiting = Vyžádání informací...
@@ -11981,7 +13734,6 @@ ui-land-scripts-attachments-search = Název objektu…
 ui-land-scripts-results = Objekty: { $shown } / { $total }
 ui-land-scripts-sort-tip = Kliknutím seřadíte položky a kliknutím pořadí obrátíte.
 ui-land-manage-choose = Vyberte si…
-
 ui-land-picker-experience-title = Vyberte si zážitek
 ui-land-picker-experience-hint = Název zážitku
 ui-land-picker-experience-rating = Až do
@@ -12008,51 +13760,32 @@ ui-land-manage-lock-preview = Na balík se díváte jako návštěvník: nic nel
 ui-land-manage-lock-public = Nastavení vidíte, ale nemůžete je změnit: veřejné pozemky jsou spravovány společností Linden Lab.
 ui-land-manage-lock-group = Nastavení vidíte, ale nemůžete je změnit: pouze důstojníci z řad { $group } s odpovídajícími pravomocemi může.
 ui-land-manage-lock-owner = Nastavení vidíte, ale nemůžete je změnit: pouze majitel balíku to může.
+ui-land-manage-lock-but-ownership = Co s touto parcelou ještě můžete dělat, najdete v části „{ $section }“.
 ui-land-manage-missing-power = Jen pro čtení: to potřebuje skupinový výkon "{ $power }".
-
 ui-land-manage-access-estate = Na pozemku se nenechávají parcely omezovat jejich přístup.
 ui-land-manage-set-by-estate = Požadováno majetkem.
 ui-land-manage-see-in-region = Region / Estate ›
 ui-land-manage-age = Musí být 18 nebo více
 ui-land-manage-age-desc = Nastavení statku také: majitel statku může požadovat.
 ui-land-manage-payment = Platební informace v souboru
-
-
 ui-land-manage-routing = Směrování teleportace
-
 ui-land-manage-landing-point = Přistávací plocha
-
-
 ui-land-manage-clear = Vymazat
-
-
 ui-land-manage-object-entry = Přineste objekty dovnitř
 ui-land-manage-run-scripts = Spuštění skriptů
-
 ui-land-manage-safe = Žádné poškození (bezpečné)
-
 ui-land-manage-push-desc = Skripty jiných lidí vás nemohou tlačit.
 ui-land-manage-push-region = Pravidla regionu mají přednost.
 ui-land-manage-see-avatars = Vidění a mluvení ze sousedních parcel
-
-
 ui-land-manage-auto-return = Automatické vracení předmětů ostatních obyvatel
-
-
 ui-land-manage-show-tip = Zvýrazněte tyto objekty ve světě
 ui-land-people-show-tip = Zvýrazněte objekty tohoto majitele ve světě
 ui-land-manage-search-desc = L$ { $fee } Pro výsledky vyhledávání se používá kategorie, hodnocení, obrázek a popis.
-
-
 ui-land-manage-picture-desc = Zobrazeno ve vyhledávání a v záhlaví.
-
-
 ui-land-manage-env-region = V regionu
 ui-land-manage-env-inventory = Z inventáře
 ui-land-manage-env-custom = Vlastní
-
 ui-land-manage-environment-advanced = Pokročilé: délka a posun dne, výška oblohy
-
 ui-land-manage-experiences-count =
     { $allowed ->
         [one] { $allowed } povoleno
@@ -12061,11 +13794,8 @@ ui-land-manage-experiences-count =
         [one] { $blocked } blokováno
        *[other] { $blocked } blokováno
     }
-
-
 ui-land-people-allowed = Vždy povoleno
 ui-land-people-banned = Se zákazem vstupu
-
 ui-land-people-left = { $left } vlevo
 ui-land-people-allowed-hint = Přicházejí i v případě, že je přístup omezen.
 ui-land-people-banned-hint = Obyvatelé se zákazem vstupu nemohou na pozemek vstoupit ani ho přeletět.
@@ -12075,7 +13805,6 @@ ui-land-people-selected =
        *[other] { $count } selected
     }
 ui-land-people-remove = Odstranit
-
 ui-land-people-owners = Objekty podle majitele
 ui-land-people-owners-count =
     { $objects ->
@@ -12102,6 +13831,8 @@ ui-land-dialogs-return-objects-of-owners = { $owners ->
    *[other] Vrátit objekty v počtu { $count } těmto vlastníkům (celkem { $owners })?
     }
 ui-land-dialogs-objects-of-owners-returned = Objekty vybraných vlastníků byly vráceny.
+ui-group-profile-title-loading = Profil skupiny - Načítání...
+ui-group-profile-title-named = Profil skupiny - { $name }
 ui-group-profile-view = Zobrazit profil skupiny
 ui-group-profile-members-and-roles = Členové a role
 ui-group-profile-leave = Dovolená
@@ -12227,6 +13958,7 @@ ui-group-profile-online-now-title = Online nyní
 ui-group-profile-all-members = Členové ›
 ui-group-profile-nobody-online = Nikdo není online právě teď.
 ui-group-profile-me = Já v této skupině
+ui-group-profile-my-settings = Moje nastavení skupiny
 ui-group-profile-title-shown = Zobrazený název
 ui-group-profile-receive-notices = Přijímat oznámení
 ui-group-profile-receive-chat = Přijmout chat
@@ -12274,6 +14006,20 @@ ui-group-notices-message = Zpráva...
 ui-group-notices-drop = Přetáhněte položku nebo orientační bod z Inventáře, Oblíbených nebo Míst (musí být možné kopírovat a předat)
 ui-group-notices-not-attachable = Tato položka nemůže být připojena: musí být kopírovatelná a přenosná, a nesmí být nošena.
 ui-group-notices-remove-attachment = Odstranění přílohy
+ui-group-notices-copy-tip = Zkopírujte toto oznámení do dalších skupin, kterým můžete posílat oznámenia: každá se otevře ve vlastním okně, připravena k odeslání
+ui-group-notices-copy-to = Zkopírujte toto oznámení na
+ui-group-notices-copy-replaces = { $group } (nahrazuje psanou zprávu)
+ui-group-notices-copy-limit = Až { $count } skupin najednou: pro více kopií znovu.
+ui-group-notices-copy-tick-pinned = Zaškrtněte připnuté skupiny
+ui-group-notices-copy-others = Ostatní skupiny
+ui-group-notices-copy-copied = { $group } (zkopírováno)
+ui-group-notices-copy-clear = Vymazat výběr
+ui-group-notices-copy-do =
+    { $count ->
+        [0] Kopírovat
+        [one] Kopírovat do skupiny { $shown }
+       *[other] Kopírovat do { $shown } skupin
+    }
 ui-group-notices-send =
     { $count ->
         [one] Poslat na email { $shown } člen
@@ -12349,6 +14095,10 @@ ui-group-admin-nobody = Žádná role nemá tuto schopnost.
 ui-group-admin-bans-count = { $count } zakázáno { $max } nanejvýš
 ui-group-admin-ban-residents = Banové
 ui-group-admin-no-bans = Nikdo není z této skupiny vyloučen.
+ui-group-admin-bans-filter = Filtrovat obyvatele se zákazem vstupu do skupiny…
+ui-group-admin-bans-col-resident = Obyvatel
+ui-group-admin-bans-col-date = Datum zákazu
+ui-group-admin-bans-none-found = Nebyl nalezen žádný obyvatel se zákazem vstupu do skupiny.
 ui-group-admin-unban = Zrušit zákaz vstupu do skupiny
 ui-group-admin-already-banned = Již zakázáno: { $names }
 ui-group-admin-cannot-ban-yourself = Nemůžete se zakázat.
@@ -12633,8 +14383,6 @@ demo-buy-land-plan-annual = Premium, US$ 99.00/rok, účtováno ročně
 demo-buy-land-land-use-up = Zvyšte své měsíční poplatky za využívání pozemků na US$ 15.00/měsíc.
 demo-buy-land-land-use-same = Vaše poplatky za užívání pozemků se nemění.
 demo-buy-land-bought = Simulovaný nákup pozemku: parcela je vaše (demo).
-import-permissions-tab = Oprávnění
-import-permissions-help = Tato nastavení se vztahují na nahrané textury, zvuky, animace, materiály a sítě.
 import-permissions-sharing = Sdílení
 import-preview-enlarge = Zvětšit náhled
 import-preview-enlarged = Zvětšený náhled — { $name }
@@ -12643,13 +14391,9 @@ import-permissions-basic-help = Nastavte oprávnění pro každý typ. Oprávně
 import-permissions-type = Typ importu
 import-permissions-fair-use = Přenos zůstává povinný, i když je kopírování zakázáno.
 import-alpha-cutoff-short = Mezní hodnota
-import-triangles-unit = trojúhelníky
-import-lod-count-short = { $count } trojúhelníky
-import-lod-retained = { $percent } % zadržených
 import-mesh-account-denied = Tento účet není oprávněn nahrávat sítě.
 import-fix-errors-before-upload = Opravte chyby souboru před nahráním.
 import-price-pending = Cena za odeslání není pro tento typ datového zdroje k dispozici.
-# Gesture manager and editor
 gesture-title = Gesta
 gesture-trigger = Spouštěč
 gesture-key = Klíč
@@ -12711,6 +14455,7 @@ gesture-demo-animation-name = Demo póza
 gesture-demo-sound-name = Ukázkové zazvonění
 gesture-demo-clap-name = Demo clap
 gesture-demo-hug-name = Demo Hug
+gesture-demo-voice-level = Úroveň hlasu { $level }
 gesture-demo-channel-name = Demo kanál příkaz
 gesture-demo-channel-replace-name = Demo kanál výměna
 demo-channel-listener-name = Demo listener
@@ -12785,7 +14530,6 @@ gesture-builtin-wink-hollywood = Wink (Hollywood)
 gesture-builtin-express-worry = Bojím se.
 gesture-builtin-yes-happy = Ano (šťastný)
 gesture-builtin-yes-head = Ano
-# Shape editor
 shape-title = Upravit tvar
 shape-less = Méně
 shape-more = Více
@@ -13076,7 +14820,6 @@ shape-param-880-max = Koutky nahoru
 shape-param-11001-label = Výška nad zemí
 shape-param-11001-min = Dolní
 shape-param-11001-max = Výše
-# Physics wearable editor (LLPanelEditWearable, panel_edit_physics.xml)
 physics-title = Editovat fyziku
 physics-help = Nastavte, jak vaše prsa, břicho a zadek odrazí a houpat při pohybu, sledovat svého avatara, pak uložit fyzikální vrstvu do inventáře.
 physics-group-breasts-bounce = Prsa se odrazí
@@ -13119,7 +14862,6 @@ physics-other-editor = Nejprve uložte nebo odstraňte změny v otevřeném edit
 physics-new-name = Nová fyzika
 physics-creating = Vytvoření fyzikální vrstvy…
 physics-demo-name = Aurora Physics
-# Compact texture and material library
 texture-library-title = Knihovna
 resource-preview-fit = Fit okno
 resource-preview-custom-ratio = Vlastní poměr stran
@@ -13145,6 +14887,20 @@ resource-preview-map-rights = Náhradní textura vyžaduje oprávnění ke kopí
 resource-preview-map-protected = Chráněná textura
 resource-preview-local-maps = Tento materiál používá lokální textury, které zůstávají lokálně i po uložení a zobrazují se na objektech v tomto prohlížeči.
 resource-preview-upload-map = Zkontrolujte si její poplatek v Importu; tato mapa je nahrazena po dokončení nahrávání.
+material-variants-title = Varianty
+material-variants-count = { $count ->
+    [one] { $count } varianta
+    [few] { $count } varianty
+   *[other] { $count } variant
+    }
+material-variants-original = { $name } (Originál)
+material-variants-add = Nová varianta: kopie originálu otevřená zde
+material-variants-new = Varianta
+material-variants-duplicate = Duplikovat tuto variantu i s neuloženými změnami
+material-variants-delete = Přesunout tuto variantu do koše
+material-variants-locked = Chcete-li přepnout variantu, uložte nebo zrušte změny.
+material-variants-elsewhere = Varianty se ukládají vedle originálu: nejprve tento materiál zkopírujte do svého inventáře.
+material-variants-failed = { $name }: { $reason }
 texture-library-side = Zobrazit na straně
 texture-library-bottom = Zobrazit v dolní části
 texture-library-empty = Umístěte zdroje do #Aurora/Auroras knihovny nebo některé z jejích podsložek.
@@ -13191,7 +14947,6 @@ texture-library-no-copy-multiple = Nekopírovatelnou texturu nebo materiál lze 
 texture-library-wait-selection = Načítání obsahu objektu. Po dokončení načítování znovu klikněte na zdroj.
 texture-library-material-drag = Odpor
 texture-library-material-drag-hint = Přetáhněte tento úchyt na plochu, abyste použili materiál.Přetáhnutí samotného náhledu jej otočí.
-# Object editor presentation
 build-compact-general = Obecné
 build-compact-select-face = Vyberte obličej
 build-compact-grab = Pohyb
@@ -13357,10 +15112,8 @@ bridge-request-http = Simulátor odmítl požadavek na bridge (HTTP { $status })
 bridge-request-gone = Adresa mostu se změnila s regionem.
 bridge-request-response = Most vrátil nečitelný nebo neúplný stav. Znovu se zkouší.
 bridge-request-sequence = Odpověď můstku neodpovídá odeslanému příkazu.
-# Integrated AO movement tab.
 ao-movement-help = Pohybové pomůcky jsou nakonfigurovány nezávisle na ostatních animacích AO.
 movement-pass-enable = Překážkový průchod
-# Authenticated read-only Aurora bridge queries.
 radar-opt-bridge = Oprava chybějících výšek pomocí mostu Aurora
 bridge-script-info-loading = Načítání informací o skriptu přes Aurora bridge…
 bridge-script-info-region = Informace o skriptu jsou k dispozici pouze pro objekt v aktuální oblasti.
@@ -13396,13 +15149,25 @@ bridge-object-info-result = Informace o objektu „{ $name }“:
     Vaše aktuální poloha: { $observer }
 bridge-query-timeout = Můstek nevrátil požadované informace včas. Zkuste to znovu.
 bridge-query-interrupted = Požadavek na informace byl přerušen změnou připojení oblasti nebo mostu. Zkuste to znovu.
-# Guided AO editor
+ao-import-unfinished-retry = Nedokončený příběh AO import již existuje v #Aurora/{ $folder }. Použijte upozornění na obnovení v AO Před opakováním zavřete okno.
+ao-unfinished-import = Nedokončený import AO do složky #Aurora/{ $folder }: { $count ->
+    [one] { $count } sada.
+    [few] { $count } sady.
+   *[other] { $count } sad.
+    }
+ao-finish-import = Dokončit import
+ao-show-in-inventory = Zobrazit v inventáři
+ao-duplicate-native =
+    { $count ->
+        [one] Další nalezená složka: #Aurora/{ $folder }. Počet sad: { $count }. Sloučit ji s aktivní složkou AO?
+       *[other] Další nalezená složka: #Aurora/{ $folder }. Počet sad: { $count }. Sloučit ji s aktivní složkou AO?
+    }
+ao-native-already-exists = Vestavěná animace s tímto názvem již existuje
 ao-combine-title = Kombinování animací
 ao-combine-existing = Přesun animací sem z { $state }
 ao-combine-existing-help = Zaškrtnuté animace budou odstraněny z hlavního seznamu.
 ao-combine-empty = Přidejte animace zde.
 ao-combine-group-choice = Přehrávání několika animací současně
-# Construction inspector and resource picker
 numeric-increase = Zvýšení
 numeric-decrease = Snížení
 build-status-no-mod = Není modifikovatelný
@@ -13413,15 +15178,38 @@ build-linked-previous = Předchozí propojený prim
 picker-inventory-tab = Inventář
 picker-local-tab = Místní
 picker-aurora-tab = Aurora Library
+picker-gobos-tab = Goba
+picker-gobos-hint = Obrázky pro světlo bodového reflektoru. Jsou součástí Aurory.
+picker-gobos-filter = Filtrovat goba
+picker-gobos-none = Filtru neodpovídá žádné gobo.
+gobo-sharp-circle = Ostrý kruh
+gobo-soft-circle = Měkký kruh
+gobo-window = Okno
+gobo-window-blinds = Okenní žaluzie
+gobo-sixteen-panes = Šestnáct tabulek
+gobo-georgian-window = Georgiánské tabulky
+gobo-dappled-leaves = Světlo skrz listí
+gobo-bare-branches = Holé větve
+gobo-clouds = Mraky
+gobo-water-ripples = Vlnky na vodě
+gobo-flames = Plameny
+gobo-bark = Kůra
+gobo-dots = Tečky
+gobo-grain = Zrno
+gobo-art-deco = Art deco
+gobo-moroccan-tiles = Marocké dlaždice
+gobo-honeycomb = Včelí plástev
+gobo-star = Hvězda
+gobo-beauty-dish = Beauty dish
+gobo-strip-light = Strip light
 picker-empty-library = Vaše Aurora knihovna je prázdná.
 build-link-pending = Žádost o odkaz odeslána — čeká se na simulátor.
 build-link-unconfirmed = Propojení nebylo potvrzeno simulátorem.
-# Local visual water
 water-effects-title = Voda
 water-effects-enabled = Vylepšené vodní efekty
 water-effects-help = Lokální vodní efekty pro regionální vody. Objekty a avatary si zachovávají fyziku simulátoru.
 water-effects-quality = Kvalita efektů
-
+water-effects-quality-detail-help = Určuje vzdálenost, na kterou lze s vodou interagovat, podrobnost simulace a počet kapek a bublin. Při nízké kvalitě se tvar vln zachovává jen do vzdálenosti 500 m, zblízka se zobrazuje jednodušší pěna bez nejjemnějších vlnek a na plážích zůstává stálý mokrý pruh místo jednotlivých vln vybíhajících na písek. Vlastní nastavení jednotlivých voleb se zachovají.
 water-effects-waves = Geometrické vlny
 water-effects-shore = Pěna u břehu
 water-effects-contact = Pěna kolem objektů
@@ -13430,11 +15218,12 @@ water-effects-interactions = Objekt a avatar zvlnění / sledy
 water-effects-caustics = Podvodní žíraviny
 water-effects-splashes = Šplouchání a vodní tříšť
 water-effects-bubbles = Podvodní bubliny
+water-effects-wet-avatars = Mokří avataři
+water-effects-wet-avatars-help = Části těla avatarů, které byly ve vodě, zůstanou mokré. Jsou tmavší a lesklé a přibližně za minutu uschnou.
 water-effects-medium = Médium
 water-effects-absorption = Hloubka barvy a podvodní mlha
 water-effects-fresnel = Odrazy s pozorovacím úhlem
 water-effects-wet-ground = Mokrá půda podél břehu
-# Unified inventory library type filter
 texture-library-animations = Animace
 texture-library-sounds = Zvuky
 texture-library-notecards = Poznámkové karty
@@ -13444,15 +15233,9 @@ texture-library-types-all = Všechny typy
 texture-library-types-none = Vymazat typy
 texture-library-types-count = { $count } typy
 texture-library-open-hint = Přetáhněte do obsahu objektu nebo s podrženou klávesou Ctrl přetáhnout na objekt.
-# Import inspector layout and actual model diagnostics.
 import-preview-settings = Možnosti náhledu
 import-section-avatar = Avatar
 import-section-journal = Protokol
-import-collision-step-source = Úroveň detailu
-import-collision-step-hulls = Vytvoření konvexních trupů
-import-collision-use-triangles = Použijte trojúhelníkovou síť
-import-collision-results = Výsledky — trojúhelníky: { $triangles } · Vrcholy: { $vertices } · Trupy: { $hulls }
-import-collision-results-pending = Výsledky — Trojúhelníky: N/A · Vrcholy: N / A · Trup: N
 import-avatar-joints = Klouby:
 import-avatar-model = Model
 import-avatar-positions = Přepsání polohy pro kloub „{ $joint }”:
@@ -13475,11 +15258,8 @@ import-log-loaded =
 import-log-calculating = Výpočet modelových dat.
 import-log-lod-ready = LOD{ $level }: { $triangles } Trojúhelníky připravené.
 import-log-model-detail = Model { $model }, LOD{ $level }: { $vertices } vrcholy, { $faces } tváře.
-import-collision-analyze = Analyzujte
 import-collision-analyzing = Analyzování...
 import-fill-mode = Režim výplně
-# Local skeletal authoring
-# Local photo poser
 poser-title = Poser
 poser-new-name = Nová póza
 poser-local-hint = Uložte si soubor .anim s opakováním nebo připravte náhled pro import.
@@ -13552,9 +15332,13 @@ poser-finger-col-middle = uprostřed
 poser-finger-col-tip = typ
 poser-hint-rotation = stupně, rodičovský rám
 poser-hint-position = metry, osy avatara · řetězec sleduje pohyb
+poser-hint-position-only = meters, avatar axes · pouze tento kloub
+poser-move-joint-only = Pohybovat pouze tímto kloubem
+poser-move-joint-only-hint = Tento kloub se pohybuje přímo bez ohýbání řetězu. Zrcadlový režim také pohybuje opačný kloub.
 poser-hint-scale = faktory · střední kostka = jednotná
 poser-ball-rotation = Přetáhněte pro otočení · zarovnáno s fotoaparátem
 poser-ball-position = Přetáhněte rukojeť ve světě · řetěz se ohýbá
+poser-ball-position-only = Přetáhněte rukojeť v světě · pouze tento kloub
 poser-ball-scale = Kostky ve světě: jedna osa · střed: jednotný
 poser-whole-pose = Celá póza
 poser-save-options = Možnosti uložení
@@ -13661,7 +15445,7 @@ poser-bone-toe = Prsty na noze
 poser-mode-rotation = Rotace
 poser-mode-position = Pozice
 poser-mode-scale = Měřítko
-
+poser-scale-change = Na posuvnících zobrazit pouze mé změny (beze změny je hodnota 1)
 poser-mirror = Zrcadlo na druhou stranu
 poser-flip = Převrátit
 poser-symmetry-lr = Vlevo → vpravo
@@ -13691,12 +15475,18 @@ poser-sensitivity-hint = Váhy přetahují citlivost pro trackball a pohyb, rota
 poser-fine-adjustment = Numerické otáčení se nastavuje v krocích po 0,01°; poloha se nastaví v krocích po 1 mm.
 poser-unlock-pelvis = Odemknout pánev v .bvh
 poser-overwrite = Potvrzení před přepsáním pózy
+poser-replace-ask = Nahradit to, co už tam je?
+poser-replace = Nahradit
 poser-file-filter = Aurora nebo Legacy Viewer pose, nativní animace nebo BVH
 poser-import-legacy = Importujte pózy z Legacy Viewer nebo Alchemy…
 poser-import-legacy-title = Složka Legacy Viewer nebo Alchemy pózy
 poser-legacy-invalid = Tento soubor není Legacy Viewer nebo Alchemy póza.
 poser-imported = Pózy přidané do knihovny: { $added }. Již tam, udržoval: { $kept }. Nečitelný: { $unreadable }.
 poser-saved-to = Póza uložená do { $path }.
+poser-saved-with-bvh = Póza byla uložena do { $path } a soubor .bvh do { $bvh }.
+poser-save-not-undone = Po neúspěšném uložení se nepodařilo vrátit { $path } do původního stavu. Na disku zůstalo: { $kept }
+poser-export-shown = Upravené klouby teď ukazují stav uložený v exportu, tedy vaše změny bez animace, která se přehrávala.
+poser-lock-needs-export = Je zapnutá i volba „Také .bvh“. Kloub lze zamknout, až všechny klouby, které se při jeho zamknutí ohnou, zobrazí stav odpovídající exportu. Nejprve pootočte tyto klouby: { $joints }.
 poser-save-as = Uložit jako …
 poser-pose-filter = Aurora pose
 poser-format-limits = Místní formát pózy zachovává měřítka a objemy kolizí. Nativní animace a BVH neobsahují stopy měřítek; BVH také vynechává objemy kolize.Odeslání vždy otevře normální náhled a potvrzení ceny.
@@ -13705,6 +15495,7 @@ poser-face = Obličej
 poser-hands = Ruky
 poser-misc = Ostatní kosti
 poser-search = Najdi kost…
+poser-face-position-drag = Tažením posuňte kloub o 0,1 mm na pixel nebo kliknutím zadejte pozici.
 poser-position = Místní poloha (metry)
 poser-rotation = Lokální rotace (stupně)
 poser-markers = Zobrazit společné značky a gizmos
@@ -13735,6 +15526,7 @@ poser-misc-short = Ostatní
 poser-subject-tip = Vyberte si, kdo bude pózovat: vy, váš animesh nebo nedaleký obyvatel
 poser-switch-to = Póza { $name }
 poser-pick-joint = Klikněte na kloub na avatara, abyste ho postavili.
+poser-pick-joint-hidden = Kliknutím na oko zobrazíte klouby.
 poser-ask-tip = Požádejte ho, aby pózoval jako avatár. Pouze vy uvidíte pózu.
 poser-asked = Vyžádáno
 poser-accepted = Přijaté
@@ -13746,12 +15538,6 @@ poser-part-hints = Ctrl+kliknutí na jinou část těla pro její polohu
 poser-avatar-hints = Klikněte na další avatara, který souhlasil s pózováním
 poser-start-short = Spustit
 poser-stop-short = Zastavit
-poser-tip-joints-always = Klouby: vždy zobrazeny
-poser-tip-joints-always-detail = Kliknutím je zobrazíte pouze v případě, že je ukazatel nad avatarem.
-poser-tip-joints-hover = Klouby: zobrazeno při přejetí myší
-poser-tip-joints-hover-detail = Kliknutím je zobrazíte po celou dobu.
-poser-tip-joints-off = Spoje: skryté spoje
-poser-tip-joints-off-detail = Skryté z plného okna. Kliknutím je zobrazíte.
 poser-tip-dof = Hloubka ostrosti
 poser-tip-dof-detail = Rozmaže, co je před a za avatarem, když pózujete.
 poser-tip-switch = Ctrl + kliknutí na avatary
@@ -13774,6 +15560,7 @@ poser-tip-reset-pose-detail = Každý spoj se vrátí tam, kde začal. Ctrl+Z je
 poser-options-closing = Když se okno zavře
 poser-options-stop = Přestaň pózovat
 poser-options-confirm-close = Zeptej se předtím, než ztratíš pózu
+poser-options-markers = Značky kloubů
 poser-options-handles = Rukojeti
 poser-options-natural = Přirozená rotace
 poser-options-files = Úspora
@@ -13781,8 +15568,8 @@ poser-options-overwrite = Zeptejte se před výměnou pózy
 poser-show-gizmo = Zobrazit úchyty na vybraném kloubu
 poser-handles = Rukojeti
 poser-values-total = Celkem
-
-
+poser-tip-values-total-scale = Každý posuvník zobrazuje celkovou velikost kloubu včetně jeho počáteční velikosti.
+poser-tip-values-change-scale = Každý posuvník zobrazuje pouze změnu od začátku nastavování pózy. Beze změny je hodnota 1.
 poser-values-change = Změna
 poser-handles-show = Zobrazit
 poser-handles-hide = Skrýt
@@ -13949,6 +15736,8 @@ ik-edit-options = Možnosti
 ao-underwater-swimming = Plavání pod vodou
 ao-underwater-swimming-fallback = Používá seznam povrchového plavání, dokud zde nejsou přiřazeny animace.
 ao-quick-manager = Nastavení
+ao-mini-title = Malé okno AO
+ao-quick-pin = Otevřete okno mini AO
 ao-quick-previous = Předchozí animace ({ $state })
 ao-quick-next = Další animace ({ $state })
 ao-quick-cycle = Automaticky přepnout ({ $state }, každý { $seconds } s)
@@ -13958,7 +15747,6 @@ ao-category-ground = Zem
 ao-category-jumping = Skok
 ao-category-flight = Létání
 ao-category-water = Plavání
-# Experimental received inventory filing.
 received-filing-title = Obdržené položky
 received-filing-enabled = Třídit nové dodávky podle odesílatele
 received-filing-help = Soubor nové položky a složky v #Aurora/Received items/<název starší verze>, přepíše obvyklé cíle podle typu. Skriptované doručení používají vlastníka objektu. Offline doručit jsou archivovány po přihlášení. Prázdné odesílatel složky přesunout do koše. Existující položky zůstanou tam, kde jsou.
@@ -13983,6 +15771,9 @@ received-delivery-several =
     }
 received-delivery-demo = Příklad nákupu na Marketplace
 received-marketplace-folder = MarketPlace
+received-inbox-destination-blocked = Pro vložení položky do složky Přijaté položky zkopírujte položku a vyberte v ní složku nákupu, kde se nachází položka.
+received-inbox-copy-only = Zkopírujte jednu položku s oprávněním Kopírovat a vložte ji do této složky nákupů.
+received-inbox-edit-move-out = Přesuňte tuto položku z části Marketplace Received Items, abyste mohli upravit její vlastnosti.
 received-filing-demo-gift = Příklad dárku
 received-filing-demo-photo = Příklad fotografie
 received-filing-demo-object = Dárek ze skriptovaného objektu
@@ -14025,7 +15816,6 @@ anti-spam-blocked-burst =
         [one] { $count } Zdroj blokován antispamovým programem pro tuto relaci ({ $kinds }Blokování můžete spravovat v části Předvolby > Ochrana > Anti-spam.
        *[other] { $count } Zobrazit zdroje blokované antispamovým programem pro tuto relaci ({ $kinds }Blokování můžete spravovat v části Předvolby > Ochrana > Anti-spam.
     }
-# IK Edit animation layers
 ik-profile-drag-animation = Přetáhněte pro změnu pořadí
 ik-project-replace-animation = Nahradit chybějící animaci (zachovat její rámeček a pořadí)
 rlva-title = RLVa — Skriptovaná omezení
@@ -14033,6 +15823,10 @@ rlva-hidden-region = (Skrytý region)
 rlva-hidden-parcel = (Skrytý balíček)
 rlva-enable = Povolit RLVa
 rlva-enable-hint = Povolit objektům ovládat akce prohlížeče pomocí příkazů RestrainedLove. Uzamčená relace může vyžadovat přihlášení na poslední pozici. Ve výchozím nastavení je zakázáno.
+rlva-restart-hint = RLVa se spustí, když se přihlásíte.Po jeho spuštění se zapnutí nebo vypnutí projeví při příštím spuštěni prohlížeče: objekty omezení zůstanou do té doby zachované.Objects restrictions hold remain until then.
+rlva-toggle-title = RLVa
+rlva-toggle-enabled-restart = RLVa bude povolen po restartování.
+rlva-toggle-disabled-restart = RLVa bude zakázán po restartování.
 rlva-blocked = Tato akce je omezena RLVa.
 rlva-active = Aktivní omezení
 rlva-none = Žádné aktivní omezení
@@ -14044,6 +15838,7 @@ rlva-im-query-title = Máte nějaká omezení?
 rlva-im-query-body = Uživatel { $name } žádá o seznam vašich aktivních omezení nebo výjimek nastavených skripty. Povolit odeslání těchto údajů soukromou zprávou?
 rlva-im-share-once = Sdílejte jednou
 rlva-im-share-always = Sdílejte a pamatujte si
+rlva-im-ended-local = { $name } Vzdáleně zavřel okno. IM Konverzace s paní doktorkou @stopim
 rlva-shared-wear = Nosit sdílené objekty bez názvů bodů
 rlva-auto-rename = Pojmenování sdílených příloh při nošení
 rlva-shared-offers = Povolit inventář dárky na #RLV
@@ -14121,7 +15916,9 @@ rlva-env-locks-hint = Příkazy pro vynucení prostředí zůstávají k dispozi
 rlva-temp-controllers = Povolit dočasné přílohy RLVa
 rlva-temp-controllers-hint = Povolit dočasným přílohám jakéhokoli původu vydávat příkazy RLVa.Přílohy zkušeností také dodržují minimální hodnocení a blokovaný seznam.
 rlva-im-blocked-receive = *** IM blokováno vaším prohlížečem
+rlva-blocked-script-dialog = Nelze zobrazit dialog skriptu nebo textové pole kvůli omezením RLV
 rlva-blocked-autopilot = Nelze použít autopilota kvůli omezením RLVa.
+rlva-blocked-nearby = Nelze vidět přítomnost blízkých avatarů kvůli omezením RLV
 rlva-hidden-generic = (Skryté)
 rlva-experience-maturity = Minimální zkušenosti pro kontrolory
 rlva-experience-maturity-hint = Výchozí nastavení přijímá prostředí pro dospělé a středně pokročilé uživatele.
@@ -14139,7 +15936,21 @@ rlva-hide-layers-hint = Nahlašovat vrstvu oděvu jako chybějící, pokud ji ne
 rlva-add-prefix = Prefix složky pro přidání
 rlva-replace-prefix = Prefix složky pro nahrazení
 rlva-prefix-hint = Přepsat skriptovaný režim opotřebení pro složky začínající tímto textem.Empty vypne; skryté složky předpony jako .name jsou ignorovány.
-# Contact-set visual overrides (#408)
+rlva-tools-retained = Uchováváno do přihlášení
+rlva-read-at-login = Změny se projeví při příštím přihlášení.
+rlva-debug-commands-chat = Každý příkaz také dostane řádek v nedalekém chatu, pod názvem objektu: co provádí, co selže a proč, co čeká na přihlášení.
+rlva-blocked-start-im = Kvůli omezením RLV nelze zahájit soukromý chat s uživatelem { $recipient }
+rlva-blocked-start-conference = Nelze zahájit konferenci s [RECIPIENT] kvůli RLV omezení
+rlva-anonym-waiting = Načítám další...
+rlva-anonym-unknown = (Neznámý)
+rlva-blocked-teleport = Nelze zahájit teleport kvůli omezením RLV
+rlva-blocked-permission-attach = Pokus o připojení '{ $object }' byl zamítnut kvůli RLV omezení
+rlva-blocked-permission-teleport = '{ $object }' bylo odepřeno oprávnění k teleportování vás kvůli RLV omezení
+rlva-blocked-view-notecard = Notecard nelze otevřít kvůli omezením RLVa.
+rlva-blocked-view-script = Skript nelze otevřít z důvodu omezení RLVa.
+rlva-blocked-view-texture = Texturu nelze otevřít kvůli omezením RLVa.
+rlva-debug-explicit-point = Ignorovat názvy bodů připojení na položkách inventáře a složek
+rlva-debug-explicit-point-hint = Zatímco je bod připojení zamčený, Wear and Add odešle objekt do výchozího bodu namísto bodu, který dává jeho název nebo jméno složky (neúplný).
 contact-visual-priority = Priorita { $rank } z { $total }
 contact-visual-higher = Zvýšit prioritu
 contact-visual-lower = Nižší priorita
@@ -14282,7 +16093,6 @@ quick-sort-skip = Loď
 quick-sort-done-title = Každý byl viděn
 quick-sort-done = Do sad bylo zařazeno { $placed } z { $total } přátel. Ostatní zůstávají v části „Mimo sady“.
 quick-sort-again = Začněte znovu
-# Personal construction layout
 build-layout-settings = Nastavení konstrukce
 build-layout-ruler = Nastavení pravítka
 build-layout-distances = Omezení vzdálenosti
@@ -14290,6 +16100,16 @@ build-ui-floaters-limit-select-distance = Limitní vzdálenost výběru (metry)
 build-ui-floaters-limit-drag-distance = Limitní vzdálenost (metry)
 build-layout-handles = Upravit úchyty
 build-ui-floaters-handle-size = Velikost (%)
+build-layout-clicks = Kliknutí na objekty
+build-ui-floaters-shift-click = Shift + kliknutí
+build-ui-floaters-ctrl-click = Ctrl + kliknutí
+build-ui-floaters-click-object = Přidání nebo odebrání objektu
+build-ui-floaters-click-face = Vyberte obličej
+build-ui-floaters-clicks-hint = S nástrojem Úpravy, mimo Zarovnat, Ctrl + Shift + kliknutí přidá klepnutou plochu nebo ji odebere.
+build-ui-floaters-ctrl-right-click = Ctrl + kliknutí pravým tlačítkem
+build-ui-floaters-right-click-menu = Otevřete nabídku
+build-ui-floaters-right-click-edit = Upravit objekt
+build-ui-floaters-double-click-linked = Dvojklik na prim: přepínač „Upravit propojené části“
 build-layout-hidden = Skryté možnosti
 build-layout-organize = Možnosti uspořádání…
 build-layout-finish = Dokončit uspořádání
@@ -14309,32 +16129,50 @@ build-layout-loading = Načítání nastavení…
 build-layout-drop-hidden = Spadnout sem, abych se schoval
 build-layout-drop-here = Drop tady
 build-layout-drag-hint = Přetáhněte pro pohyb. Uvolněte na zvýrazněný cíl.
+build-layout-button-icon = Ikona
+build-layout-button-label = Popisek
+build-layout-button-both = Ikona a štítek
+build-detach-shown = V jeho vlastním okně: kliknutím ho skryjete, přetažením za název okna do okna sestavy jej vrátíte zpět.
+build-detach-hidden = Ve vlastním okně, skryté: kliknutím jej zobrazíte.
 build-layout-export = Export
-# Compact material layout
 build-material-diffuse-tint = Difúzní odstín
 build-material-specular-tint = Zrcadlový odstín
 build-material-base-tint = Základní odstín
 build-material-emissive-tint = Emisní odstín
 build-material-tint-needs-specular = Chcete-li tento odstín upravit, použijte zrcadlovou mapu.
 build-material-tint-needs-pbr = Chcete-li tyto odstíny upravit, použijte na každou vybranou plochu materiál PBR.
+build-material-save-as = Uložit materiál jako
+build-material-save-name = Název nového materiálu v inventáři:
+build-material-new-material = Nový materiál
+build-material-save-not-allowed = Uložení vyžaduje PBR materiál na každé vybrané ploše, kopírovací a modifikační oprávnění k objektu a kopii materiálu ve vašem inventáři s kopírovacími a modifikujícími právy.
+build-material-saved = Materiál "{ $name }" byl uložen do vašeho inventáře.
+build-material-save-failed = Materiál se nepodařilo uložit do vašeho inventáře.
 blender-live-title = LiveMesh
 blender-live-invalid-source = Neplatný nebo duplicitní identifikátor živého objektu.
 blender-live-connection = Připojení
 blender-live-objects = Objekty
-blender-live-plugins = Pluginy
-blender-shape-send = Přidej kostru s mým tvarem
+livemesh-import-connect = Připojte Blender s pluginem 0.11.0 nebo novějším, nebo Maya s plugin 0,2,0 nebo pozdější, abyste připravili import LODs.
+livemesh-import-preparing = Příprava objektu a jeho LOD v Blenderu nebo Mayi…
+livemesh-import-ready = Připraveno v importéru.
+livemesh-import-failed = Příprava importu selhala: { $error }
+livemesh-import-timeout = Blender nebo Maya nedokončily přípravu importu, zkontrolujte připojení (v Blenderu použijte objektový režim) a zkuste to znovu.
 import-preview-bend = Test ohýbání (°)
-blender-shape-apply = Použít můj tvar na vybranou kostru
+livemesh-shape-apply-tooltip = Zaškrtněte Upravit práva, pak upravte kostru vybranou v Blenderu nebo Mayi a její vázané sítě (prostřednictvím MayaStar pro MayaStar rig).Vyberte lokální Second Life kompatibilní kostru.
+livemesh-shape-update-apply = Aktualizujte zásuvný modul Blender na verzi 0.10.0 nebo novější, případně zásuvné moduly Maya na verze 04.0 a novější a poté je znovu připojte.
+livemesh-shape-applied = Tvar aplikovaný na vybranou kostru.
+livemesh-shape-tooltip = Zaškrtněte možnost Modifikace u opotřebovaného tvaru a vytvořte nové upravené referenční tělo v Blenderu nebo Mayi.
 blender-shape-missing = Nejprve je třeba načíst opotřebovaný tvar a jeho inventární práva.
 blender-shape-no-modify = Tento tvar nelze ve Second Life změnit. Převod není k dispozici.
+livemesh-shape-connect = Nejprve připojte Aurora plug-in v Blenderu nebo Maya.
+livemesh-shape-update-plugin = Aktualizujte zásuvný modul Blender na verzi 0.9.0 nebo novější, případně zásuvné moduly Maya na verze 03.0 a novější a poté je znovu připojte.
 blender-shape-sending = Přenos tvaru…
 blender-shape-changed = Opotřebený tvar nebo jeho části jsou vystaveny riziku poškození.
+livemesh-shape-timeout = Blender nebo Maya nepotvrdily import, zkuste to znovu (v Blenderu přepněte do režimu objektů).
+livemesh-shape-success = Tvar je importován jako nové referenční těleso.
 blender-shape-failed = Přenos tvaru se nezdařil: { $error }
 blender-shape-invalid = Tento obrazec neobsahuje platnou, použitelnou definici avatara.
 blender-shape-too-large = Tento obrazec překračuje limit přenosu 8 MiB.
-blender-live-bundled-version = Aurora LiveMesh { $version }
 blender-live-detect = Hledat Blender
-blender-live-choose-blender = Instalace v Blenderu…
 blender-live-choose-executable = Vyberte spustitelný soubor Blenderu pro instalaci pluginu
 blender-live-choosing = Vyberte spustitelný soubor Blenderu…
 blender-live-checking = Kontrola vybraného Blenderu…
@@ -14359,7 +16197,6 @@ blender-live-invalid-executable = Vyberte spustitelný soubor Blenderu (blender.
 blender-live-installer-timeout = Blender nebyl dokončen včas. Zkuste operaci znovu. Předchozí soubory jsou během instalace zálohovány.
 blender-live-installer-no-report = Blender nemohl dokončit tuto operaci. Zkontrolujte, zda se spustitelný soubor spustí normálně a zkuste to znovu.
 blender-live-empty = V tomto náhledu nejsou žádné objekty.
-blender-live-visible = Zobrazit tento objekt na mém avataru
 blender-live-upload = Import
 blender-live-restore = Obnovení odebraných objektů
 blender-live-upload-frozen = Další úpravy v reálném čase tento koncept nezmění. Pro vytvoření nového snímku použijte znovu příkaz Importovat.
@@ -14372,6 +16209,9 @@ blender-live-package-extension = Blender 4.2+ (rozšíření)
 blender-live-package-legacy = Blender 2.93–4.1 (klasický doplněk)
 blender-live-addon-saved = Plugin uložen. Nainstalujte tento ZIP do předvoleb Blendru.
 blender-live-addon-error = Nelze uložit plugin: { $error }
+blender-live-maya-instructions = Uložte ZIP a rozbalte ho, pak přetáhněte install.mel do zobrazení Maya Otevřete LiveMesh z police Aurora, přidejte své sítě a klikněte na tlačítko Connect.
+blender-live-save-maya = Uložení zásuvného modulu Maya…
+blender-live-maya-saved = Rozbalte ZIP soubor a přetáhněte install.mel do okna Maya viewport.
 blender-live-invalid-size = Snímek LiveMesh překračuje limit velikosti pro přenos nebo dekódování.
 blender-live-invalid-compression = Neplatný nebo neúplný komprimovaný snímek LiveMesh.
 blender-live-invalid-packed = Neplatná zabalená geometrie LiveMesh.
@@ -14386,7 +16226,9 @@ blender-live-invalid-color = Prázdný povrch nebo neplatná barva materiálu.
 blender-live-invalid-weights = Nevážený vrchol, neplatná normála nebo neplatný index kloubu.
 blender-live-invalid-revision = Revize musí být v rámci spojení zvětšeny.
 blender-live-port = Port
-blender-live-addon-outdated = Plugin Blenderu je zastaralý a nemůže se připojit, aktualizujte jej v záložce Plugins a restartujte Blender.
+livemesh-plugin-connected = Plug-in připojen
+livemesh-token-refused = Program se pokusil připojit bez klíče tohoto náhledu.Připojit se může pouze plugin Aurora v Blenderu nebo Maya.
+livemesh-waiting-plugin = Čekání na Blender nebo Maya…
 blender-live-stopped = Náhled zakázán
 blender-live-start = Povolit náhled
 blender-live-stop = Zastavit a odstranit
@@ -14399,7 +16241,6 @@ blender-live-counts =
         [one] { $triangles } trojúhelník
        *[other] { $triangles } trojúhelníky
     }
-blender-live-revision = Revize { $revision }
 blender-live-error = Náhled: { $error }
 blender-live-no-avatar = Váš avatar není zatím k dispozici, odešlete jej znovu poté, co se objeví.
 blender-live-instructions = V Blenderu nainstalujte Aurora LiveMesh, vyberte sítě a pak otevřete Sidebar › Aurora › Connect to Aurora.
@@ -14463,19 +16304,152 @@ blender-live-invalid-link = Neplatné rodičovství živého objektu.
 blender-object-root = { $name } (root)
 blender-object-child = { $name } — propojené s { $root }
 blender-object-child-frame = Pozice a rotace vzhledem ke kořeni: { $root }
-blender-live-linkset-counts =
-    { $objects ->
-        [one] { $objects } objekt
-       *[other] { $objects } objekty
-    } · { $prims ->
-        [one] { $prims } Prim
-       *[other] { $prims } prvočísla
-    } · { $triangles ->
-        [one] { $triangles } trojúhelník
-       *[other] { $triangles } trojúhelníky
-    }
 blender-object-linkset = { $name } — root #1 · { $prims } prvočísla
 blender-object-linked-prim = #{ $number } · { $name }
+blender-live-tab-avatar = Avatar
+blender-live-more = Více
+blender-live-linked-prims = Zobrazení nebo skrytí propojených prvků
+blender-live-tag-rigged = S kostrou
+blender-live-where = Kde
+blender-live-size-note = Velikost násobí to, co zásuvný modul odešle, takže pozdější úpravy v Blenderu nebo Maya ji zachovají.
+livemesh-shape-section = Váš tvar v Blenderu nebo Maya
+blender-live-plugins-help = Aurora instaluje odpovídající plugin do každého Blendru, udržuje zálohu předchozího a nikdy nenainstaluje starší verzi.
+blender-live-ago-seconds = { $count } s
+blender-live-ago-minutes = { $count } min
+blender-live-ago-hours = { $count } h
+blender-live-show-all = Zobrazit všechny produkty
+blender-live-hide-all = Skrýt vše »
+blender-live-bend-section = Zkontrolujte závaží
+blender-live-elbows = Lokty
+blender-live-knees = Koleno
+blender-live-bend-hold = Drž tuto pózu místo mých animací
+blender-live-bend-note = Ohyb vidíte pouze vy, na vašem avatarovi, animace, pohled ostatních obyvatel a import zůstávají nezměněny.
+fit-lab-section = Oděvní fitovací laboratoř
+fit-lab-help = Před vámi stojí figuríny oblečené do toho, co máte na sobě, každá s jiným tělem, aby vám ukázaly, jak se oděv hodí k různým tvarům, vidíte je jen vy: nic není odesláno ani uloženo.
+fit-lab-body-me = Můj avatar
+fit-lab-body-slim = Štíhlý tvar těla
+fit-lab-body-curvy = Tvar těla Curvy
+fit-lab-body-full = Tvar celého těla
+fit-lab-body-athletic = Atletika
+fit-lab-body-tall = Vysoký tvar těla
+fit-lab-body-petite = Tvar těla Petite
+fit-lab-motion = Pohyb
+fit-lab-motion-stand = Stojím tiše
+fit-lab-motion-walk = Chůze
+fit-lab-motion-sit = Sedni si.
+fit-lab-motion-range = Rozsah pohybu
+fit-lab-pose = Póza
+fit-lab-pose-all = Všechny, v pořadí
+fit-lab-pose-arms-up = Ruce nahoru.
+fit-lab-pose-reach = Natáhni se dopředu
+fit-lab-pose-hug = Zkřížené ruce
+fit-lab-pose-squat = Dřep
+fit-lab-pose-kneel = Poklekni.
+fit-lab-pose-knee-up = Koleno zvednuté
+fit-lab-pose-twist = Otočte trup
+fit-lab-pose-bend = Ohněte se dopředu
+fit-lab-motion-like-me = Jako já
+fit-lab-show = Ukázat figuríny
+fit-lab-place = Přiveď je sem
+fit-lab-remove = Odstraňte figuríny
+fit-lab-choose = Vyberte alespoň jedno tělo.
+fit-lab-clip = Ukažte, kde tělo prochází
+fit-lab-clip-note = Červená: tělo vychází z oděvu. Jantarová: Tělo a oděv se setkávají. Na vašem avatarovi a figurínách, jak je vidět z kamery. Všechno ostatní, co máte na sobě, se počítá jako tělo: sundat sako nebo vlasy nošené přes oděvy.
+blender-live-levels-note = Připraveno v Blenderu nebo Maya z nastavení LiveMesh každého objektu.
+blender-live-quick-look-drag = Přetáhněte ji otočit, poklepejte na obličej znovu.
+blender-live-quick-look-bend = Ohnuté jako v záložce Avatar: lokty { $elbows }°, kolena { $knees }°.
+blender-live-undo = Zpět
+blender-live-warning-textures = Textury přeskočeny, zobrazena prostá barva
+blender-live-warning-not-sent = Není v náhledu
+blender-live-undo-derez = Derezzed { $name } · stále v seznamu pluginů
+blender-live-undo-detach = Detached { $name } · stále v seznamu pluginů
+blender-live-undo-drop = Spustil { $name } na zem
+blender-live-undo-attach = Objekt { $name } byl přesunut na { $point }
+livemesh-tab-setup = Nastavení
+livemesh-connected-blender = Blender { $version } připojen
+livemesh-connected-maya = Maya { $version } připojena
+livemesh-summary-changed = Revize { $revision } · změněno před { $ago }
+livemesh-summary-nothing = Zatím nic neodesláno
+livemesh-summary-waiting = Připojte se z panelu Aurora v Blenderu nebo Maye
+livemesh-summary-off = Zapněte a uvidíte své meshe na sobě v reálném čase
+livemesh-figure-objects = Objekty
+livemesh-figure-prims = Primy
+livemesh-figure-triangles = Trojúhelníky
+livemesh-figure-joints = Klouby
+livemesh-figure-materials = Materiály
+livemesh-figure-changed = Poslední změna
+livemesh-footer = Tento náhled vidíte jen vy
+livemesh-addon-outdated = Plugin pro Blender je zastaralý a nemůže se připojit. Aktualizujte jej na záložce Nastavení a poté restartujte Blender.
+livemesh-view = Zobrazení
+livemesh-search-objects = Hledat objekty
+livemesh-sort-by = Řadit podle
+livemesh-sort-name = Název
+livemesh-sort-changed = Naposledy změněné
+livemesh-sort-triangles = Trojúhelníky
+livemesh-show = Zobrazit
+livemesh-show-all = Vše
+livemesh-show-rigged = Rigované
+livemesh-show-static = Statické
+livemesh-no-match = Hledání neodpovídá žádný objekt.
+livemesh-no-match-filter = Žádný objekt tohoto druhu: Zobrazení ukazuje pouze rigované nebo pouze statické objekty.
+livemesh-empty-off = Náhled je vypnutý
+livemesh-empty-off-text = Zapněte jej výše a poté se připojte z Blenderu nebo Mayi. Vaše meshe se na vás zobrazí v reálném čase.
+livemesh-empty-waiting = Z pluginu zatím nic nepřišlo
+livemesh-empty-waiting-text = V Blenderu vyberte své meshe a otevřete Sidebar › Aurora › Connect to Aurora. V Maye otevřete LiveMesh z police Aurora.
+livemesh-open-setup = Otevřít Nastavení
+livemesh-hide-object = Skrýt z náhledu
+livemesh-show-object = Zobrazit v náhledu
+livemesh-row-open-tip = Otevřít: Rychlý náhled, umístění a údaje
+livemesh-thousands = { $count }k
+livemesh-row-prims = { $prims ->
+        [one] { $prims } prim
+        [few] { $prims } primy
+       *[other] { $prims } primů
+    } · { $triangles }
+livemesh-follows-avatar = Sleduje vašeho avatara
+livemesh-follows-avatar-text = Rigované meshe máte na sobě jen lokálně. Ohněte lokty a kolena a zkontrolujte váhy.
+livemesh-check-weights = Zkontrolovat váhy
+livemesh-import-note = Otevře se v importéru s úrovněmi detailu, připravené k nacenění.
+livemesh-import-tip = Blender nebo Maya připraví úrovně detailu a poté se s nimi otevře importér
+livemesh-import-busy = Importér je zaneprázdněn jiným modelem.
+livemesh-placing = Umisťování objektu…
+livemesh-bend-only-you = ohyb vidíte jen vy
+livemesh-bend-shown = Lokty { $elbows }°, kolena { $knees }° na vašem avatarovi a v Rychlém náhledu
+livemesh-shape-create-title = Přidat kostru s mým tvarem postavy
+livemesh-shape-create-text = Nové rigované referenční tělo pro modelování
+livemesh-shape-apply-title = Použít můj tvar postavy na vybranou kostru
+livemesh-shape-apply-text = Přizpůsobí kostru vybranou v Blenderu nebo Maye a její meshe
+livemesh-get-started = Začínáme
+livemesh-get-started-note = asi minuta
+livemesh-step-install = Nainstalujte plugin
+livemesh-step-install-text = Aurora najde Blender a nainstaluje jej za vás
+livemesh-step-connect = Připojte se z Blenderu
+livemesh-step-connect-text = Vyberte své meshe a poté Sidebar › Aurora › Connect to Aurora
+livemesh-step-see = Uvidíte to na sobě v reálném čase
+livemesh-step-see-text = Každá úprava v Blenderu se zde za okamžik projeví. Vidíte ji jen vy.
+livemesh-blender = Blender
+livemesh-maya = Maya
+livemesh-blender-included = Součástí je LiveMesh { $version }
+livemesh-maya-included = LiveMesh pro Mayu { $version }
+livemesh-not-searched = Blender se zatím nehledal.
+livemesh-up-to-date = Aktuální
+livemesh-install-in-blender = Nainstalovat do Blenderu
+livemesh-maya-plugin = Aurora LiveMesh pro Mayu
+livemesh-save-plugin = Uložit plugin
+livemesh-save-blender-plugin = Uložit plugin pro Blender
+livemesh-port-local = na 127.0.0.1, jen tento počítač
+livemesh-port-note = Port lze změnit pouze při vypnutém náhledu.
+fit-lab-note = figuríny, které vidíte jen vy
+fit-lab-bodies = Těla oblečená do toho, co máte na sobě
+fit-lab-motion-range-short = Rozsah
+fit-lab-clip-out = Tělo prostupuje ven
+fit-lab-clip-meet = Tělo a oděv se dotýkají
+fit-lab-place-short = Přenést sem
+fit-lab-standing = { $count ->
+        [one] Před vámi stojí jedna figurína
+        [few] Před vámi stojí { $count } figuríny
+       *[other] Před vámi stojí { $count } figurín
+    }
 inventory-bulk-permissions = Hromadná oprávnění
 inventory-bulk-adjust = Úprava oprávnění položky
 inventory-bulk-reading = Čtení vybraných složek a podsložek…
@@ -14500,6 +16474,17 @@ parcel-visibility-always-visible = Vždy viditelné balíčky
 parcel-visibility-always-visible-help = Tyto parcely zůstávají při filtrování viditelné bez ohledu na vlastníka nebo skupinu. Přidejte aktuální parcelu nebo vyberte souseda v O pozemku a přidejte vybranou parcelu. Odstraněním položky obnovíte normální pravidla filtrování.
 parcel-visibility-add-selected = Přidat vybraný balík
 parcel-visibility-empty = Žádné balíčky přidány
+parcel-environment-apply-save = Použít pouze na sebe, pro tento balíček
+parcel-environment-save = Uložte toto prostředí pro tento balíček: vrátí se, kdykoli jste zde
+parcel-environment-forget = Zapomenout na prostředí uložené pro tento balík
+parcel-environment-not-saved = Tato parcela ještě nebyla známá, takže její prostředí nebylo uloženo. Zkuste to za chvíli znovu.
+parcel-environment-left = Balíček jste opustili dříve, než bylo možné uložit jeho prostředí, takže nebyl uložen.
+parcel-environment-title = Prostředí uložená pro parcely
+parcel-environment-help = Vaše vlastní prostředí pro parcelu: nahradí vaše lokální prostřední, když tam stojíte a to, co jste měli předtím se vrátí, když odejdete. Uložte si je z okna Prostředí nebo z menu položky prostředku v inventáři.
+parcel-environment-empty = Žádná prostředí uložena
+parcel-environment-remove-all = Odstranit vše
+parcel-environment-remove-all-title = Odstranit všechna prostředí uložená pro parcelu?
+parcel-environment-remove-all-text = Odstraní se prostředí uložená pro parcely na této síti. Ostatní sítě zůstanou beze změny. Tuto akci nelze vrátit.
 demo-parcel-visibility-pinned = Vždy viditelný soused
 demo-parcel-visibility-long = Aurora Observatory and Northern Gardens – návštěvnické centrum a výstavní pavilon
 portal-title = Portály
@@ -14519,7 +16504,6 @@ portal-destination-hidden = Skrytá destinace
 portal-step-away = Pohni se pryč, pak se vrať a vstoupíš
 portal-walk-through = Projděte k teleportu
 ui-appearance-selected-outfits = Počet vybraných outfitů: { $count }
-# Spell checker and auto-replace (#675)
 spelling-add-to-dictionary = Přidat do slovníku
 spelling-glossary = Second Life slovník
 spelling-ignore = Přidat do košíku
@@ -14556,6 +16540,14 @@ ui-options-auto-replace-new-list = Nový seznam
 ui-options-auto-replace-new-list-hint = Název nového seznamu
 ui-options-auto-replace-import = Import seznamu…
 ui-options-auto-replace-defaults = Výchozí seznamy
+ui-options-auto-replace-delete-title = Smazat seznam „{ $name }“?
+ui-options-auto-replace-delete-text = { $count ->
+    [one] Spolu s ním se smaže jeho klíčové slovo.
+    [few] Spolu s ním se smažou jeho { $shown } klíčová slova.
+   *[other] Spolu s ním se smaže jeho { $shown } klíčových slov.
+    } Tuto akci nelze vrátit zpět.
+ui-options-auto-replace-defaults-title = Obnovit výchozí seznamy?
+ui-options-auto-replace-defaults-text = Nahradí všechny zdejší seznamy včetně klíčových slov, která jste přidali nebo změnili. Seznamy, které si chcete ponechat, nejprve exportujte.
 ui-options-auto-replace-imported = List { $name } importováno
 ui-options-auto-replace-exported = Uloženo do { $path }
 ui-options-auto-replace-no-list = Žádný seznam
@@ -14582,6 +16574,10 @@ inventory-new-outfit = Nový outfit
 inventory-listing-refresh = Obnovit výpis
 inventory-recover-folder = Ztracené a nalezené
 inventory-show-main = Zobrazit v hlavním zobrazení
+inventory-open-current = Otevřít
+inventory-folder-back = Zpět
+inventory-folder-forward = Jdi dopředu
+inventory-folder-up = Přechod o úroveň výš
 inventory-copy-outfit-list = Zkopírovat seznam outfitů do schránky
 appearance-outfit-copy-entry = { $item } - { $creator }
 appearance-outfit-copy-preparing = Připravuji outfitový seznam…
@@ -14605,7 +16601,7 @@ wearable-not-worn = Před úpravou položky ji noste.
 wearable-changed = Tato položka vzhledu se změnila nebo již není nošena. Otevřete ji znovu pro úpravu.
 wearable-error = Tento vzhledový prvek nelze číst ani uložit.
 wearable-readonly = Tato položka nemůže být změněna.
-
+wearable-texture-not-material = Do slotu pro texturu nelze vložit soubor materiálu. Vyberte texturu.
 wearable-local-preview = Uložení zachová místní reference textury bez nahrání obrázků.
 wearable-loading = Načítání vzhledu položky...
 wearable-saving = Uložení...
@@ -14788,10 +16784,25 @@ scene-nav-flags = Modifikovatelné: { $modify } · Skriptované: { $scripts }
 scene-nav-character-detail = CPU: { $cpu } µs · délka: { $length } m · poloměr: { $radius } m
 scene-nav-horizontal = Horizontální znak
 scene-nav-vertical = Vertikální znak
-# About Aurora Viewer (#1126)
 about-tab-info = Informace
 about-tab-licences = Licence
 about-tab-libraries = Knihovny
+about-tab-credits = Poděkování
+about-credits-team = Tým Aurora Viewer
+about-credits-team-intro = Aurora Viewer vytváří jeho tým a přispěvatelé:
+about-credits-founders = Zakladatelé
+about-credits-project-management = Řízení projektu
+about-credits-development = Vývoj
+about-credits-infrastructure-management = Správa infrastruktury
+about-credits-quality-assurance = Zajištění kvality
+about-credits-community-management = Správa komunity
+about-credits-community-mediation = Mediace v komunitě
+about-credits-every-contributor = Všichni přispěvatelé
+about-credits-authors = Autoři kódu, z něhož Aurora vychází
+about-credits-authors-intro = Aurora Viewer přejímá kód vieweru Second Life, Firestormu a Alchemy. Ti, kdo napsali nebo upravili kód, z něhož vychází, jak je uvádějí jeho licence:
+about-credits-who-wrote-what = Kdo co napsal
+about-credits-secondlife = Přispěvatelé vieweru Second Life
+about-credits-secondlife-intro = Second Life vám přinášejí Lindenové, s open-source příspěvky od:
 about-copy = Kopírovat do schránky
 about-copied = Kopírováno
 about-copy-hint = Zkopíruje vše výše uvedené v angličtině, pro žádost o podporu nebo hlášení chyby.
@@ -14811,7 +16822,8 @@ about-commit = Commit sestavení
 about-build = Vytvořit profil
 about-language = Jazyk
 about-window-size = Velikost okna
-
+about-window-scale = Měřítko oken
+about-bar-scale = Měřítko lišt
 about-rlva = RestrainedLove API
 about-off = Vypnuto
 about-os = Verze operačního systému
@@ -14846,6 +16858,7 @@ ui-appearance-folders-delete-confirm =
        *[other] Přesunout složku "{ $name }" a jeho { $count } Jak vyhodit oblečení do koše?
     }
 ui-appearance-folders-holds-current = Tato složka obsahuje oblečení, které máte na sobě.
+ui-appearance-folders-cannot-move = Složka oblečení se přesune pouze tehdy, když obsahuje pouze oblečení a složky: maximálně 255 z nich a maximálě čtyři úrovně složek.
 ui-appearance-folders-move = Přesunout do složky
 ui-appearance-folders-other = Ostatní outfity
 ui-appearance-folders-empty = Prázdná složka
@@ -14861,9 +16874,14 @@ object-export-collada = Soubor Collada (.dae)
 object-export-obj = Obrázky ve formátu Wavefront OBJ (.obj)
 object-export-collada-files = Soubor Collada
 object-export-obj-files = Wavefront OBJ soubor
+object-export-gltf = Binární glTF (.glb)
+object-export-gltf-files = Binární soubor glTF
+object-export-gltf-png = Soubor glTF má textury uložené uvnitř, ve formátu PNG.
 object-export-object-info = Info o objektu
 object-export-prims = Exportovatelné primy: { $count }/{ $total }
 object-export-textures = Exportovatelné textury: { $count }/{ $total }
+object-export-materials = Exportovatelné PBR materiály: { $count }/{ $total }
+object-export-materials-gltf-only = PBR materiály ukládá pouze formát glTF; ostatní zachovají texturu každé stěny, nebo její barvu, když se textura neukládá.
 object-export-waiting = Čtení vlastností a tvarů objektů…
 object-export-nothing = Žádný z těchto primů nelze uložit: pouze ty, které vlastníte a vytvořili jste sami (mřížka nebo skulptura, kterou jste také nahráli).
 object-export-options = Možnosti
@@ -14880,10 +16898,20 @@ object-export-writing = Zapsat soubor…
 object-export-saving-textures = Uložení textur ({ $count } (zbývající)
 object-export-success = Úspěšně uloženo { $object } to { $file }.
 object-export-failure = Export zboží { $object } to { $file } selhalo.
+object-export-shapes-missing = { $count ->
+    [one] { $count } prim se nepodařilo exportovat.
+    [few] { $count } primy se nepodařilo exportovat.
+   *[other] { $count } primů se nepodařilo exportovat.
+    }
 object-export-textures-missing =
     { $count ->
         [one] { $count } Textura nemohla být uložena.
        *[other] { $count } Textury nebylo možné uložit.
+    }
+object-export-materials-missing = { $count ->
+    [one] { $count } PBR materiál se nepodařilo načíst.
+    [few] { $count } PBR materiály se nepodařilo načíst.
+   *[other] { $count } PBR materiálů se nepodařilo načíst.
     }
 particle-editor-title = Editor částic
 particle-editor-menu-tip = Vyberte objekt, který vlastníte pro ladění jeho částic.
@@ -14964,14 +16992,16 @@ inventory-hover-pictures-help = Náhled fotografií a uložených položek nebo 
 inventory-favorites-show-parent-folders = Zobrazit nadřazené složky v Oblíbených položkách
 inventory-favorites-show-parent-folders-help = Zobrazit oblíbené položky v původním stromu složek. Standardně vypnuto: oblíbených položek se zobrazí přímo v seznamu; složka oblíbenech položek si ponechá svůj obsah.
 inventory-folder-colors = Barvy složek
-inventory-folder-colors-help = Přidejte do nabídky složky "Barva složky...", abyste jí dali barvu podle vašeho výběru. Barvy jsou zachovávány pouze v tomto prohlížeči: nikdo jiný je nevidí.
-inventory-folder-color = Barva složky…
+inventory-folder-colors-help = Přidejte do nabídky složky „Barva složky“, abyste její ikoně dali barvu podle svého výběru. Barvy jsou uchovávány pouze v tomto vieweru: nikdo jiný je nevidí.
+inventory-folder-colors-inherit = Nové složky přebírají barvu nadřazené složky
+inventory-folder-colors-inherit-help = Složka, kterou vytvoříte uvnitř obarvené složky, dostane stejnou barvu.
 inventory-folder-color-title = Barva složky
 inventory-folder-color-custom = Vlastní barva
 inventory-folder-color-restore = Obnovit výchozí nastavení
 inventory-folder-color-private = Jen ty vidíš tyto barvy.
 inventory-folder-color-many = { $count } složky
 inventory-folder-color-none = Vyberte složku, kterou chcete vybarvit.
+inventory-folder-color-subfolders = Obarvit i podsložky ({ $count })
 area-search-group = Skupina
 area-search-last-owner = Poslední majitel
 area-search-land-impact = Dopad na půdu
@@ -14993,7 +17023,92 @@ area-search-copy-link = Kopírovat jako odkaz
 area-search-reset-columns = Resetovat sloupce
 area-search-regex-limit = Limit shody překročen. Zjednodušte výraz.
 area-search-reset-columns-tip = Obnovení výchozích sloupců.
-# Applied local textures and materials (#1375).
+area-search-metres = { $n } m
+area-search-band-reach = Na dosah ruky
+area-search-band-close = V blízkosti
+area-search-band-around = Kolem tebe
+area-search-band-further = Dále
+area-search-band-far = Daleko pryč
+area-search-band = Plocha
+area-search-within = V rámci { $distance }
+area-search-within-across = V rámci { $distance } přes
+area-search-between = { $from }–{ $to }
+area-search-any-distance = Zobrazit každou vzdálenost
+area-search-from = Vzdálenost od centra
+area-search-to = Vzdálenost do centra
+area-search-bar-tip = { $count ->
+    [one] Jeden objekt, od { $from } do { $to }
+    [few] { $count } objekty, od { $from } do { $to }
+   *[other] { $count } objektů, od { $from } do { $to }
+    }
+area-search-of-objects = z { $total } objektů
+area-search-li = { $value } LI
+area-search-li-count = { $value } pozemní dopad
+area-search-owner-count =
+    { $count ->
+        [one] jeden majitel
+       *[other] { $count } majitelů
+    }
+area-search-object-count =
+    { $count ->
+        [one] Jeden objekt
+       *[other] { $count } objektů
+    }
+area-search-objects-word = objekty
+area-search-in-reach = Tady
+area-search-tab-objects = Objekty
+area-search-tab-owners = Majitelé
+area-search-hint-wide = Objekty, vlastníci, tvůrci nebo UUID
+area-search-kind-heading = Druh objektu
+area-search-kind-tip = Klikněte na: pouze tyto. Opět: skryté.
+area-search-kind-any = jakýkoli
+area-search-kind-only = pouze tyto
+area-search-kind-hidden = Skryté
+area-search-kind-attached = Připojeno k avataru
+area-search-kind-probes = Sondy
+area-search-click-all = Všechny
+area-search-click-any-short = Jakákoli akce kliknutí
+area-search-permissions = Oprávnění
+area-search-price-heading = Prodejní cena, pro objekty na prodej
+area-search-price-to = až do
+area-search-price-tip = Nejprve vyberte „Na prodej“
+area-search-linked = Propojené primitivní tvary
+area-search-one-field = Vyhledávání v jednom poli
+area-search-regex-switch = Regulární výrazy
+area-search-regex-invalid = Neplatný regulární výraz
+area-search-reset-filters-tip = Obnovit všechny filtry; vyhledávací text zůstane
+area-search-save-defaults-tip = Otevřít s těmito filtry od nynějška
+area-search-reset-search = Resetování vyhledávacích textů
+area-search-reset-filters = Resetovat možnosti filtru
+area-search-reset-ranges = Resetovat vzdálenost a cenu
+area-search-reset-all = Resetovat vše
+area-search-more = Více
+area-search-several = Vyberte několik položek
+area-search-several-tip = Kliknutí přidává do výběru (také Ctrl nebo Shift + kliknutí, Ctrl+A)
+area-search-actions = Akce
+area-search-nothing = Zatím nebyly přijaty žádné objekty.
+area-search-nothing-for-sale = Zde není nic na prodej.
+area-search-not-for-sale = Není na prodej
+area-search-from-price = od { $price }
+area-search-nearest = Nejbližší první
+area-search-heaviest = Nejtěžší první
+area-search-order-tip = Změna pořadí: nejbližší nebo nejtěžší jako první
+area-search-rank = #{ $rank } nebo { $all }
+area-search-rank-here = #{ $rank } zde
+area-search-card-more = Zobrazit každý obrázek
+area-search-card-less = Zobrazit méně
+area-search-open-group = Otevřete skupinu
+area-search-spoken = Objekt: { $name }. Vzdálenost: { $distance }Dopad na půdu: { $li }. Majitel firmy: { $owner }.
+area-search-owner-spoken = { $name }, { $count } objekty, dopad na zemi { $li }
+area-search-stage-line = Vzdálenost: { $distance } · zatížení pozemku: { $li } · { $owner }
+area-search-tile-3d = 3D pohled
+area-search-on = Povoleno: { $count }
+area-search-on-word = Povoleno
+area-search-more-on =
+    { $count ->
+        [one] Přidejte ještě jeden filtr
+       *[other] { $count } více filtrů na
+    }
 local-appearance-warning =
     { $count ->
         [one] Místní textury / materiály: { $count } objekt
@@ -15008,22 +17123,11 @@ local-appearance-library = Otevření místních náhledů
 local-appearance-remove = Odstraňte všechny místní textury / materiály…
 local-appearance-confirm-title = Odstranit místní textury a materiály?
 local-appearance-confirm-body = Obnovit vzhled serveru pro zapamatované objekty v tomto účtu a mřížce (celkem: { $count }), včetně objektů, které momentálně chybí. Tyto aplikace již nebudou po opětovném připojení obnoveny. Vaše místní soubory, knihovna náhledů a náhledy mřížky zůstanou zachovány.
-# Bulk upload folder plan
-import-folders = Složky
 import-choose-folder = Přidat složku…
-import-folders-enable = Uspořádání složek pro odesílání
 import-folders-arrange = Struktura
 import-folders-mirror = Zrcadlení zdrojových složek
 import-folders-type = Skupina podle typu
 import-folders-flat = Jednotlivá destinace
-import-folders-preview = Náhled inventáře
-import-folders-path = Cesta ke složce
-import-folders-path-help = Relativní složky oddělené znakem /. Nechte prázdné, pokud chcete použít samotný cíl.
-import-folders-edit-help = Upravte tento cíl na kartě Složky.
-import-folders-summary = { $folders } Složky · { $files } Zobrazit vybrané soubory
-import-folders-create = Vytvoření složek
-import-folders-ready = Zkontrolujte soubory a potvrďte jejich nahrání níže.
-import-folders-prepare-first = Vytvořte plánované složky před výpočtem poplatků nebo nahráním.
 import-folders-invalid-path = Použijte neprázdné názvy složek o maximální délce 63 bajtů, oddělené znakem /. Ovládací znaky |, . a .. nejsou povoleny.
 import-folders-failed = Vytvoření složky se nezdařilo. Potvrzené složky jsou ponechány; před dalším pokusem zkontrolujte cíl. Nebylo zahájeno žádné nahrávání.
 import-folders-empty = Tato složka neobsahuje žádné podporované soubory pro hromadné odesílání.
@@ -15035,29 +17139,22 @@ import-folders-animations = Animace
 import-folders-materials = Materiály
 import-folders-meshes = Sítě
 import-folders-other = Ostatní
-# Unified import window
 import-window-title = Import
-import-queue = Fronta importu
 import-queue-empty = Ve frontě nejsou žádné viditelné soubory.
 import-queue-clear = Vymazat frontu
-import-queue-resize = Přetažením změníte velikost seznamu souborů. Dvojitým kliknutím obnovíte jeho šířku.
-import-tab-batch = Soubory
-import-tab-folder = Náhled složky
-import-tab-permissions = Oprávnění
-import-use-default-folders = Použití výchozích složek
 import-folders-auto-create = Chybějící cílové složky budou vytvořeny po potvrzení nahrání.
 import-include-source-folder = Zahrnout zdrojovou složku
 import-create-folder = Vytvořit složku
 import-create-folder-help = Přidané soubory umístí přímo do nové složky pod vybraným cílem, která se vytvoří po potvrzení importu.
 import-folder-name = Název složky
 import-source-folder-name-help = Název inventární složky pro { $source }. Složka v počítači zůstává nezměněna.
-import-local-stage-upload = Přidat k nahrání ({ $count })
-import-local-stage-upload-help = Udržování lokálních náhledů a příprava nahrávání kontrolovaných souborů, včetně skrytých souborów.Poplatky za nahrání jsou potvrzeny zvlášť.
 vr-view = Zobrazení ve VR
 vr-unavailable = VR není k dispozici. Zkontrolujte, zda je připojen runtime OpenXR a headset.
 vr-restart-title = Headset je připojen
 vr-restart-body = Vaše sluchátka byla připojena po spuštění Aurora. Aurora nastaví VR, když se spustí: restartujte ji pro použití VR. Vstoupí do VR sama, jakmile jste zpět ve světě.
 vr-restart-body-set-up = Aurora nastavuje VR při spuštění a pouze poté, co jste použili VR: restartujte ji pro použití VR. Vstoupí do VR sama, jakmile se vrátíte do světa. Od nynějška bude Aurora také načítat váš VR software (například SteamVR) při každém spuštěni: Předvolby › Kamera › VR › Nastavit VR při startu vypne tuto možnost.
+vr-restart-crashed-title = Restartovat v režimu VR?
+vr-restart-crashed-body = Aurora se tentokrát spustila bez VR, protože minule se neočekávaně ukončila, když software pro VR inicializoval grafickou kartu. Restartem můžete VR vyzkoušet znovu. Volba „Nastavit VR při spuštění“ se opět zapne a po návratu do světa Aurora automaticky přejde do VR. Pokud se znovu neočekávaně ukončí, příště se opět spustí bez VR.
 vr-restart-confirm = Restartovat ve VR
 ui-options-camera-vr = VR
 ui-options-camera-vr-at-start = Nastavit VR při spuštění
@@ -15128,10 +17225,11 @@ ui-weather-northern-lights-direction-tip = Kde stojí polární záře, jako na 
 ui-weather-northern-lights-height = Výška
 ui-weather-northern-lights-height-tip = Jak vysoko je jeho noha viděna: nízko nad obzorem nebo vysoko nad hlavou
 ui-weather-northern-lights-colours = Barvy
-
+ui-weather-northern-lights-colours-choice-tip = Zelená v celé ploše, zelená pod fialovou, zelená pod červenou jako při silné bouři nebo tyrkysová pod fialovou v barvách Aurory
 ui-weather-northern-lights-green = Zelená
 ui-weather-northern-lights-violet = Fialová
 ui-weather-northern-lights-red = Červená
+ui-weather-northern-lights-aurora = Aurora
 ui-weather-window-tip = Déšť, sníh, vítr, hromy a polární záře, nakreslené jen pro tebe
 ui-weather-window-help = Počasí Aurora kreslí jen pro vás: co padá a jak silně, vítr, bouře a polární záře.Jiní lidé vidí své vlastní počasí
 ui-weather-amount = Částka
@@ -15143,6 +17241,77 @@ ui-weather-gusts-tip = Jak tvrdě vítr fouká ve svých nárazech
 ui-weather-wind-from = Vítr z jihu
 ui-weather-wind-from-tip = Odkud vítr přichází, jako na kompasu; nebo regionální vlastní vítr
 ui-weather-wind-region = Regiony
+ui-sea = Moře
+ui-sea-tab-weather = Počasí
+ui-sea-source = Zdroj vln
+ui-sea-source-tip = Určuje, který vítr vytváří vlny při zapnutém vylepšeném vykreslování vody. Automaticky se používá vítr z nastavení počasí, dokud fouká, jinak vítr regionu. Můžete také trvale používat vítr regionu, vítr z nastavení počasí nebo zde nastavit vlastní stav moře.
+ui-sea-source-auto = Automaticky
+ui-sea-source-region = Vítr regionu
+ui-sea-source-weather = Vítr podle počasí
+ui-sea-source-mine = Nastavit zde
+ui-sea-state = Stav moře
+ui-sea-state-tip = Míra rozbouření moře od zrcadlově klidné hladiny po bouři, vyjádřená rychlostí větru, který by takové vlny vyvolal (při volbě „Nastavit zde“).
+ui-sea-state-value = { $speed } m/s · Beaufortova stupnice: { $force }
+ui-sea-from-tip = Směr, ze kterého vítr zvedající vlny vane, podle světových stran (při volbě „Nastavit zde“).
+ui-sea-preset = Přednastavení
+ui-sea-preset-tip = Přednastavené nebo vámi uložené moře. Nastaví stav moře i všechny pokročilé volby.
+ui-sea-preset-calm = Klidné jezero
+ui-sea-preset-breeze = Vánek
+ui-sea-preset-swell = Dlouhé vlny na otevřeném moři
+ui-sea-preset-storm = Bouře
+ui-sea-preset-stylized = Stylizované
+ui-sea-preset-custom = Vlastní
+ui-sea-forget-tip = Odstranit tuto uloženou předvolbu
+ui-sea-style = Styl
+ui-sea-style-tip = Způsob vykreslení vln zvedaných větrem. Můžete zvolit moře, na němž se vlny ještě zvětšují, plně rozvinuté vlnění otevřeného oceánu nebo několik zřetelných křížících se vln.
+ui-sea-style-natural = Přirozený
+ui-sea-style-ocean = Oceán
+ui-sea-style-stylized = Stylizovaný
+ui-sea-swell = Dlouhé vlny
+ui-sea-swell-tip = Výška dlouhých vln, které přicházejí z dálky a lámou se u břehu
+ui-sea-chop = Krátké vlny
+ui-sea-chop-tip = Výška krátkých vln zvedaných větrem
+ui-sea-fetch = Délka rozběhu vln
+ui-sea-fetch-tip = Vzdálenost, po kterou vítr vane nad otevřenou vodou. Při krátkém rozběhu zůstanou vlny malé a krátké, při dlouhém mohou narůst.
+ui-sea-sharpness = Hřebeny
+ui-sea-sharpness-tip = Ostrost hřebenů vln od zaoblených až po strmé a překlápějící se
+ui-sea-foam = Pěna
+ui-sea-foam-tip = Množství pěny na zpěněných hřebenech vln
+ui-sea-spray = Vodní tříšť
+ui-sea-spray-tip = Množství vody, které vlny vymrští do vzduchu. Vyšší hodnoty vytvářejí více tříště i na klidnějším moři. Hodnota 100 % odpovídá skutečnému moři.
+ui-sea-save = Uložit jako
+ui-sea-save-tip = Uložit aktuální stav moře jako předvolbu. Předvolba se stejným názvem se přepíše.
+ui-sea-save-hint = Název předvolby
+ui-sea-limit = Omezení výšky
+ui-sea-limit-tip = Největší povolená výška vln od údolí po hřeben bez ohledu na sílu větru a nastavení posuvníků. V krajní horní poloze se výška neomezuje.
+ui-sea-limit-none = Bez omezení
+ui-sea-extreme = Extrémní vlny
+ui-sea-extreme-tip = Umožní nastavit hodnoty daleko za hranicemi skutečného moře. Dlouhé i krátké vlny lze zvětšit až šestkrát, vítr může dosáhnout síly hurikánu a vlny výšky desítek metrů. Vlny nadnášejí i lodě a plavce.
+ui-sea-now = Aktuální stav moře
+ui-sea-now-tip = Boční pohled na moře při vylepšeném vykreslování vody. Dlouhé vlny i krátké vlny zvedané větrem jsou znázorněny ve stejném měřítku. Přerušovaná jantarová čára označuje výškový limit.
+ui-sea-now-summary = Beaufortova stupnice: { $force } · { $speed } m/s · dlouhé vlny: výška { $swell } m, délka { $length } m · krátké vlny: výška { $chop } m
+ui-sea-shape = Tvar
+ui-sea-foam-spray = Pěna a vodní tříšť
+ui-sea-limits = Limity
+ui-sea-water-on = Vlastní vykreslování vody v Auroře zobrazí moře podle nastavení na této stránce. Stejný přepínač najdete v části Předvolby › Grafika.
+ui-sea-water-off = Při vypnutí se používá voda ze Second Life. Zapnutím se uplatní nastavení moře na této stránce a avataři budou moci zmoknout.
+ui-sea-wet-darken = Ztmavnutí
+ui-sea-wet-darken-tip = Míra ztmavnutí mokré pokožky a oblečení. Hodnota 100 % odpovídá běžnému vykreslení, vlevo je povrch světlejší a vpravo tmavší.
+ui-sea-wet-shine = Lesk
+ui-sea-wet-shine-tip = Intenzita lesku a odlesků vodního filmu na mokré pokožce a nepropustných površích. Hodnota 100 % odpovídá polovině efektu mokrého povrchu v Radiance Vieweru, hodnota 200 % jeho plnému efektu včetně látky.
+ui-sea-wet-drying = Schnutí
+ui-sea-wet-drying-tip = Jak dlouho zůstanou avataři po opuštění vody mokří. Při rychlém schnutí uschnou oproti běžnému za poloviční dobu, při pomalém za dvojnásobnou.
+ui-sea-wet-drying-quick = Rychlé
+ui-sea-wet-drying-normal = Běžné
+ui-sea-wet-drying-slow = Pomalé
+ui-sea-wet-beads = Kapky
+ui-sea-wet-beads-tip = Kapky vody se tvoří a stékají po pokožce, kůži a dalších nepropustných površích.
+ui-sea-wet-drips = Odkapávání
+ui-sea-wet-drips-tip = Z mokrých avatarů odkapává voda a z promočených rukou proudí. Vyžaduje zapnutou volbu „Šplouchání a vodní tříšť“ v části Předvolby › Grafika.
+ui-sea-wet-line = Linie hladiny
+ui-sea-wet-line-tip = Tenká světlá čára v místech, kde se hladina dotýká avatarů a objektů stojících ve vodě. Pohybuje se spolu s vlnami.
+ui-sea-wet-others = Navlhnou i ostatní
+ui-sea-wet-others-tip = Při vypnutí navlhne jen váš avatar.
 ui-weather-wind-follow-region-tip = Vítr fouká stejným způsobem jako vítr v regionu; mimo, přichází ze směru nastaveného níže
 ui-weather-compass-n = N
 ui-weather-compass-ne = NE
@@ -15194,9 +17363,105 @@ ui-weather-thunder-snow-note = Hrom přichází s silným deštěm: odpočívá,
 ui-weather-strikes-seldom = Zřídka
 ui-weather-strikes-storm = Tempo bouře
 ui-weather-strikes-often = Často
+ui-weather-fog = Mlha
+ui-weather-fog-on-tip = Mlha, která se hromadí v nízkých místech, unáší ji vítr a září kolem světel.
+ui-weather-fog-look = Režim vykreslování mlhy
+ui-weather-fog-look-tip = Výšková mlha má velmi nízké provozní náklady. Objemová mlha zobrazuje sluneční světlo a stíny uvnitř mlhy, režim se světly také umožňuje, aby lampy a neonové nápisy svítily skrz mlhu.
+ui-weather-fog-look-height = Výšková mlha
+ui-weather-fog-look-volume = Volumetrická mlha
+ui-weather-fog-look-lights = Volumetrická mlha se světly
+ui-weather-fog-density = Hustota mlhy
+ui-weather-fog-density-tip = Jak hustá je mlha: lehká mlha vlevo, mlha, kterou nemůžete vidět vpravo
+ui-weather-fog-mist = Mlha
+ui-weather-fog-light = Světlá mlha
+ui-weather-fog-thick = Hustá mlha
+ui-weather-fog-dense = Velmi hustá mlha
+ui-weather-fog-height = Výška
+ui-weather-fog-height-tip = Jak vysoko mlha dosahuje nad zemí, na které leží předtím, než se zředí
+ui-weather-fog-low = Nízko k zemi
+ui-weather-fog-high = Dosahuje výše
+ui-weather-fog-drift = Pohyb s větrem
+ui-weather-fog-drift-tip = Nastaví, kolik rychlosti větru bude mlha následovat.Používá Aurora Weather wind, pokud je povoleno, jinak regionální vítr.
+ui-weather-fog-still = Stacionární mlha
+ui-weather-fog-windblown = Pohybuje se s větrem
+ui-weather-fog-glow = Svítí kolem světel
+ui-weather-fog-glow-tip = Ovládá rozptyl světla v mlze. Levý konec rozptyluje světlo rovnoměrně, pravý konec koncentruje záři kolem slunce a jednotlivých světel.
+ui-weather-fog-glow-soft = Rovnoměrný rozptyl světla
+ui-weather-fog-glow-tight = Koncentrovaná záře
+ui-weather-fog-from-sky = Silnější pod mlhavou oblohou
+ui-weather-fog-from-sky-tip = Mlha na obloze ovlivňuje hustotu mlhy: zamlžená obloha způsobuje, že mlha je hustší a jasná oblohy způsobuje její řídnutí.
+ui-weather-fog-follow-sky = Použijte barvu světla oblohy
+ui-weather-fog-follow-sky-tip = Pokud je povoleno, mlha bere svou barvu od světla oblohy, jako opar.Pokud je zakázáno, mlhovina používá vlastní barvu.
+ui-weather-fog-colour-tip = Vlastní barva mlhy
+ui-weather-tint = Barva
+ui-weather-rain-colour = Barva deště
+ui-weather-snow-colour = Barva sněhu
+ui-weather-fall-colour-tip = Barva srážek i jejich stop na zemi a na avatarech. Bílá odpovídá běžnému dešti nebo sněhu.
+ui-weather-presets = Předvolby
+ui-weather-presets-tip = Nastaví najednou barvu a způsob padání srážek, kaluže, mlhu, sílu větru i poletující částice. Volba „Výchozí“ obnoví původní nastavení všech těchto vlastností.
+ui-weather-preset-saved-tip = Vaše uložená předvolba nastaví celé počasí včetně směru větru a obrázků. Vzdálenost ani kvalita vykreslení se nezmění.
+ui-weather-preset-forget-tip = Odstranit tuto uloženou předvolbu
+ui-weather-preset-save = Uložit jako
+ui-weather-preset-save-tip = Uložit aktuální počasí jako předvolbu. Předvolba se stejným názvem se přepíše.
+ui-weather-preset-save-hint = Název předvolby
+ui-weather-fall-opacity = Neprůhlednost
+ui-weather-fall-opacity-tip = Viditelnost srážek. Hodnota 100 % odpovídá dosavadnímu vzhledu, nižší hodnoty srážky zeslabí. Viditelnost lze zvýšit až na dvojnásobek.
+ui-weather-thickness = Hustota mlhy
+ui-weather-thickness-tip = Hustota kapaliny při dešti. Čirá voda je průhledná a odráží oblohu. Hustá kapalina, například krev nebo barva, je neprůhledná a její kaluže mají vlastní, tmavší a matnější barvu.
+ui-weather-thickness-clear = Čirá voda
+ui-weather-thickness-thick = Hustá kapalina
+ui-weather-fall-speed = Rychlost pádu
+ui-weather-fall-speed-tip = Jak rychle vločky padají. Popel se snáší pomaleji než sníh.
+ui-weather-flutter = Poletování
+ui-weather-flutter-tip = Jak daleko se vločky při pádu vychylují ze strany na stranu
+ui-weather-fall-melts = Tání
+ui-weather-fall-melts-tip = Po skončení srážek vrstva na zemi roztaje. Při vypnutí zůstane ležet jako popel, déšť ji však i tak spláchne.
+ui-weather-fog-follows-fall = Zbarvit mlhu podle srážek
+ui-weather-fog-follows-fall-tip = Během srážek se mlha zbarví podle deště nebo sněhu, pokud nejsou bílé.
+ui-weather-debris = Poletující částice
+ui-weather-debris-on-tip = Vítr nastavený na kartě „Vítr“ unáší listí, písek, papír nebo žhavé uhlíky. Písek a papír se pohybují pouze za větru. Tyto efekty vidíte pouze vy.
+ui-weather-debris-leaves = Listí
+ui-weather-debris-sand = Písek
+ui-weather-debris-paper = Papír
+ui-weather-debris-embers = Žhavé uhlíky
+ui-weather-debris-motes = Prach
+ui-weather-debris-pictures = Obrázky
+ui-weather-debris-pictures-tip = Vyberte až 8 vlastních obrázků. Pro každou částici se náhodně zvolí jeden z nich a její tvar určí průhlednost obrázku. U listů umístěte řapík k dolnímu okraji obrázku. Bez vlastních obrázků prohlížeč vykreslí listí a papír sám. Soubory zůstanou na tomto počítači.
+ui-weather-debris-pictures-add = Přidat…
+ui-weather-debris-pictures-type = Obrázky
+ui-weather-debris-pictures-remove = Odebrat tento obrázek
+ui-weather-debris-density = Množství
+ui-weather-debris-density-tip = Množství částic unášených větrem. Při silném větru a poryvech jich poletuje více.
+ui-weather-debris-few = Málo
+ui-weather-debris-many = Hodně
+ui-weather-debris-stream = Listí ve větru
+ui-weather-debris-stream-tip = Vítr přinese po směru proudění několik listů i tam, kde poblíž nejsou stromy. Při vypnutí padá listí jen z okolních stromů.
+ui-weather-tumbleweeds = Stepní běžci
+ui-weather-tumbleweeds-tip = Vítr žene po otevřeném terénu suché keře, které se zastaví u zdí.
+weather-preset-clear = Výchozí
+weather-preset-blood-rain = Krvavý déšť
+weather-preset-ash = Popel
+weather-preset-acid-rain = Kyselý déšť
+weather-preset-dust-storm = Prachová bouře
+weather-preset-autumn = Podzim
 ui-weather-northern-lights-faint = Slabá záře
 ui-weather-northern-lights-display = Skvělý displej
 ui-weather-northern-lights-night = Viděno pouze po západu slunce.
+ui-weather-pillars = Světelné sloupy
+ui-weather-pillars-tip = Za mrazivých bezvětrných nocí ledové krystalky ve vzduchu protáhnou každou lampu do vysokého slabého paprsku. Funguje za každého počasí, se sněhem i bez něj. Pouze v tomto vieweru.
+ui-weather-pillars-brightness = Jas
+ui-weather-pillars-brightness-tip = Jak jasné jsou sloupy nad lampami.
+ui-weather-pillars-faint = Slabé
+ui-weather-pillars-bright = Jasné
+ui-weather-pillars-height = Výška
+ui-weather-pillars-height-tip = Jak vysoko sloupy stoupají ve vašem zobrazení.
+ui-weather-pillars-short = Nízké
+ui-weather-pillars-tall = Vysoké
+ui-weather-pillars-variation = Rozmanitost
+ui-weather-pillars-variation-tip = Jak moc se sloupy od jedné lampy k druhé liší: jak vysoko nad ní visí a jak jsou široké.
+ui-weather-pillars-alike = Stejné
+ui-weather-pillars-varied = Různé
+ui-weather-pillars-night = Viditelné jen po západu slunce, nad skutečnými světly pod širým nebem.
 ui-weather-clean-up = Uklidit
 ui-weather-snow-fill = Naplňte sněhem
 ui-weather-enabled-tip = Aurora Weather zapnuto: déšť nebo sníh, vítr, bouře a polární záře podle nastavení níže.Off, nic z toho není vykresleno; nastavení jsou zachována
@@ -15204,11 +17469,180 @@ ui-weather-now-off = Počasí off
 ui-weather-precipitation-on-tip = Déšť nebo sníh padá, jak je uvedeno níže; vypnuto, nic nepadne a není hrom
 ui-weather-wind-on-tip = Počasí vítr fouká déšť a sníh a je slyšet venku; vypnuto, vzduch je klidný
 ui-weather-wind-follow-region = Region's wind
+ui-options-legacy-lists = Importovat seznamy z prohlížeče Legacy Viewer
+ui-options-legacy-lists-help = Přidá historii teleportací, černou listinu zdrojů, seznam filtrů médií a sady kontaktů tohoto účtu. Soubory prohlížeče Legacy Viewer se pouze čtou.
+ui-options-legacy-lists-button = Import z původního prohlížeče…
+ui-options-legacy-lists-no-account = Přihlaste se pro import seznamů tohoto účtu.
+ui-options-legacy-lists-title = Import z původního prohlížeče
+ui-options-legacy-lists-policy = Toto okno přidá vybrané seznamy k aktuálnímu účtu. Historii teleportací lze také jednorázově importovat automaticky při prvním přihlášení do Second Life, které splňuje podmínky. Dříve odstraněné návštěvy se neobnoví. Opakovaným importem jiných seznamů se mohou obnovit odebrané položky. Objekty na importované černé listině zdrojů okamžitě zmizí ze zobrazení světa.
+ui-options-legacy-lists-searching = Hledání složek Legacy Viewer...
+ui-options-legacy-lists-none = Pro tento účet nebyla nalezena žádná složka Legacy Viewer se seznamy.
+ui-options-legacy-lists-teleports = Teleport historie ({ $count })
+ui-options-legacy-lists-derender = Černá listina aktiv ({ $count })
+ui-options-legacy-lists-media = Seznam filtrů médií ({ $count })
+ui-options-legacy-lists-contact-set-entries = Položky sady kontaktů ({ $count })
+ui-options-legacy-lists-confirm = Import vybraných seznamů
+ui-options-legacy-lists-added = Přidány nebo aktualizovány položky. Teleport historie: { $teleports }. skryté objekty: { $derender }Filtr médií: { $media }. Kontaktní skupiny: { $sets }.
+ui-options-legacy-lists-nothing = Nic nového: tento účet již tyto seznamy má.
+ui-options-legacy-lists-failed = Nelze číst: { $files }.
+ui-options-legacy-lists-unsaved = Nepodařilo se uložit změny. Původní soubory zůstaly zachovány: { $files }.
+ui-options-legacy-lists-other-grid = Na této mřížce může složka se stejným názvem patřit do jiné mříže: zkontrolujte, že je to ta správná.
 picker-pipette-hint = Kliknutím na plochu objektu vyberte texturu nebo materiál z inventáře.
 picker-pipette-no-texture = Ve vašem inventáři nebyla nalezena žádná kopírovatelná textura.
 picker-pipette-no-material = Ve vašem inventáři nebyl nalezen žádný kopírovatelný materiál.
 local-texture-preview-hint = Místní textura — náhled ze souboru v tomto počítači.
-# 360° snapshots: a format of the photo window (LLFloater360Capture, app/capture_360.rs)
+toolbar-button-icons = Pouze ikona
+toolbar-button-text = Pouze štítek
+toolbar-button-icons-text = Ikona a štítek
+toolbar-icon-default = Obnovit výchozí ikonu
+toolbar-icon-choose = Vyberte ikonu
+toolbar-icon-change = Změnit ikonu
+toolbar-presets = Přednastavení
+toolbar-interfaces = Rozhraní
+toolbar-interfaces-shown = Zobrazeno v bloku Rozhraní
+toolbar-interfaces-hidden = Skryto z bloku Rozhraní
+toolbar-preset-light = Aurora
+toolbar-preset-old-school = Aurora OldSchool
+toolbar-preset-photographer = Aurora Fotograf
+toolbar-preset-legacy = Klasické
+toolbar-import-textures = Import textur
+toolbar-import-sounds = Import zvuků
+toolbar-import-animations = Import animací
+toolbar-import-materials = Import materiálů
+toolbar-import-meshes = Import sítí
+toolbar-import-local = Místní soubory
+toolbar-import-advanced = Pokročilý import
+toolbar-import-settings = Nastavení importu
+toolbar-import-bar = Panel importu
+toolbar-icon-search = Najděte ikonu…
+toolbar-in-top = Na horním panelu nástrojů
+toolbar-bar-top = Horní panel nástrojů
+toolbar-drop-here = Drop tady
+toolbar-separator = Separátor
+toolbar-interface-edit = Přizpůsobení rozhraní
+toolbar-edit-done = Hotovo
+toolbar-edit-top = Nahoře
+toolbar-edit-bottom = Dole
+toolbar-edit-left = Vlevo
+toolbar-edit-right = Pravá
+toolbar-edit-help = Kliknutím vyberte položku, přetažením ji přesuňte nebo klikněte pravým tlačítkem myši a zobrazí se možnosti úprav.
+toolbar-edit-lock-paused = Rozhraní je zamknuté. Dokud je toto okno otevřené, můžete rozhraní upravovat. Po zavření okna se opět zamkne.
+toolbar-edit-move = Přesunout do
+toolbar-edit-split-before = Split předtím
+toolbar-edit-split-after = Rozdělit za touto položkou
+toolbar-edit-merge-before = Sloučit s předchozím blokem
+toolbar-edit-merge-after = Sloučit s dalším blokem
+toolbar-edit-merge-groups = Sloučit tyto bloky
+toolbar-drawer = Zásuvka
+toolbar-drawer-default-mode = Výchozí zobrazení tlačítek
+toolbar-drawer-closes = Zavřít po kliknutí na tlačítko
+toolbar-block-shortcut = Zkratka:
+toolbar-drawer-hides-needs-shortcut = Vyžaduje zkratku
+toolbar-floating-close-button = Přidání tlačítka zavřít
+toolbar-block-name = Název bloku:
+toolbar-block-button-mode = Blok tlačítko zobrazení
+toolbar-button-inherited = Zděděné
+toolbar-drawer-hides-button = Skrýt tlačítko při plovoucím zobrazení
+toolbar-floating-new = Plovoucí blok
+toolbar-floating-orientation = Orientace
+toolbar-floating-horizontal = Horizontální
+toolbar-floating-vertical = Vertikální
+toolbar-floating-empty = Drop tlačítka zde
+toolbar-shortcut-title = Zkratka
+toolbar-shortcut-block-name = Blok: { $name }
+toolbar-shortcut-none = Žádná zkratka
+toolbar-shortcut-press-key = Stisknutí klávesy
+toolbar-shortcut-esc = Esc pro zrušení
+toolbar-shortcut-clear = Odstranit
+toolbar-shortcut-overrides = Takes over { $name }: tato zkratka spustí panel nástrojů namísto jeho výchozího použití.
+toolbar-shortcut-overrides-gesture = Tuto klávesu používá gesto { $names }. Klávesová zkratka nyní spustí akci z panelu nástrojů a gesto se již nepřehraje.
+toolbar-shortcut-used = Již zkratka { $names }.
+toolbar-shortcut-replace = Nahradit
+toolbar-shortcut-add = Přidat
+toolbar-shortcut-save = Uložit
+toolbar-shortcut-choose-key = Vyberte si klíč
+toolbar-shortcut-help = Zapněte nebo vypněte klávesy Ctrl, Alt a Shift a kliknutím na klávesu ji změňte (Ctrl nebo Alt jsou vyžadovány s výjimkou kláves F1 až F24).
+toolbar-shortcut-inactive = Toto tlačítko není v žádném panelu: jeho zkratka funguje, jakmile je umístěna znovu.
+toolbar-shortcut-refused-keyboard = Zkratkou mohou být pouze klávesy na klávesnici.
+toolbar-shortcut-refused-modifier = Samotná modifikační klávesa nemůže být zkratkou.
+toolbar-shortcut-refused-needs-modifier = Přidejte Ctrl nebo Alt: klávesa samotná, nebo pouze se Shiftem, zadejte do textových polí.
+toolbar-shortcut-refused-altgr = Ctrl+Alt s touto klávesou je AltGr, který zadává znaky na mnoha klávesnicích.
+toolbar-shortcut-refused-editing = Textová pole používají tuto zkratku (vybrat vše, kopírovat, vyjmout, vložit, vrátit zpět, opakovat).
+toolbar-shortcut-refused-navigation = Textová pole se přesouvají a mažou pomocí této klávesy.
+toolbar-shortcut-refused-typing = Chat a dialogy používají tuto klávesu.
+toolbar-shortcut-refused-system = Systém si tuto zkratku ponechá.
+toolbar-shortcut-refused-window = Tato zkratka zavře nebo přepne okna.
+toolbar-shortcut-refused-zoom = Tato zkratka přiblíží rozhraní.
+toolbar-spacer = Blokový prostor
+toolbar-add-spacer = Přidání blokových mezer
+toolbar-button-settings = Nastavení tlačítek
+toolbar-button-edit = Tlačítko Upravit…
+toolbar-button-edit-title = Tlačítko Upravit
+toolbar-button-name = Název tlačítka:
+toolbar-button-display = Tlačítkový displej
+toolbar-shortcut-fixed-block-help = Zkratka pevného bloku ji zobrazuje a skrývá; zatímco je rozhraní upravováno, zůstává zobrazeno.
+toolbar-block-settings = Nastavení bloku
+toolbar-parent-block-settings = Nastavení rodičovského bloku
+toolbar-block-edit = Upravit blok…
+toolbar-block-edit-title = Blok úprav
+toolbar-block-alignment = Zarovnání
+toolbar-block-sizing = Velikost tlačítka
+toolbar-block-fixed-options = Možnosti pevného režimu
+toolbar-block-floating-options = Možnosti plovoucího režimu
+toolbar-block-kind-fixed = Pevný blok
+toolbar-block-kind-drawer = Zásuvka
+toolbar-block-kind-floating = Plovoucí blok
+toolbar-block-remove = Odstranit blok
+toolbar-move-block = Přetažením přesuňte celý blok
+toolbar-remove-block = Odstranit blok
+toolbar-drawer-empty = Tato zásuvka je prázdná.
+toolbar-drawer-drop = Přetáhněte tlačítka sem, abyste je přidali nebo změnili jejich pořadí.
+toolbar-separator-settings = Nastavení rozestupů bloků
+toolbar-separator-size = Velikost / minimum (px)
+toolbar-separator-stretch = Vyplnění dostupného místa
+toolbar-separator-help = Flexibilní mezery sdílejí prostor ponechaný bloky.Velikost je jejich minimální šířka nebo výška v postranním panelu.
+toolbar-block-navigation = Navigace a vyhledávání
+toolbar-block-account = Účet a zůstatek
+toolbar-block-system = Hodiny, indikátory a zvuk
+toolbar-block-status = Stav dostupnosti
+toolbar-block-balance = Bilance
+toolbar-block-clock = Hodiny
+toolbar-block-ping = Regionální latence
+toolbar-block-fps = Snímková frekvence (FPS)
+toolbar-block-network = Síťový provoz
+toolbar-block-media = Média
+toolbar-block-music = Hudba
+toolbar-block-volume = Objem
+toolbar-block-notifications = Oznámení
+toolbar-block-conversations = Ikony pro konverzace
+toolbar-block-chat = Nearby chat vstup
+toolbar-category-all = Všechny kategorie
+toolbar-section-main = Hlavní
+toolbar-section-advanced = Pokročilé
+toolbar-search-all = Vyhledávání zahrnuje pokročilé příkazy.
+toolbar-category-avatar = Avatar a pohyb
+toolbar-category-communication = Komunikace
+toolbar-category-world = Svět a cestování
+toolbar-category-creation = Tvorba a obsah
+toolbar-category-interface = Rozhraní a fotoaparát
+toolbar-category-advanced = Pokročilé nástroje
+toolbar-category-help = Nápověda
+toolbar-category-custom = Vlastní příkazy
+toolbar-bar-settings = Nastavení panelu nástrojů
+toolbar-menu-group = Menu: { $name }
+toolbar-location-bar = Adresní řádek SLURL
+toolbar-add-from-menu = Přidat do panelu nástrojů
+toolbar-remove-from-menu = Odebrat z panelu nástrojů
+toolbar-command-build-focus = Zaměřit kameru
+toolbar-command-build-grab = Přesunutí objektů
+toolbar-command-build-edit = Úprava objektů
+toolbar-command-build-create = Vytvořit primy
+toolbar-command-build-land = Editovat zemi
+toolbar-command-build-tool-focus = Sestavit - fotoaparát
+toolbar-command-build-tool-grab = Stavět - pohyb
+toolbar-command-build-tool-edit = Sestavit - upravit
+toolbar-command-build-tool-create = Sestavit - vytvořit
+toolbar-command-build-tool-land = Stavba - pozemky
 capture-360-quality-preview = Náhled (rychlý)
 capture-360-quality-medium = Médium
 capture-360-quality-high = Vysoká
@@ -15248,7 +17682,6 @@ wearable-favorites-delete-unloaded = Složka "{ $name }" nedokončil načítán�
 wearable-favorites-invalid-name =
     Nelze vytvořit složku Oblíbené Wearables "{ $name }".
     Folder names cannot contain / or \.
-# Conversation log (ui/conversation_log.rs)
 conversation-log-filter = Filtrovat lidi
 conversation-log-actions = Akce na vybrané osobě nebo skupině
 conversation-log-im = IM…
@@ -15275,7 +17708,6 @@ ui-options-chat-logs-clear = Vymazat přehled konverzací…
 ui-options-chat-logs-clear-title = Vymazat přehled konverzací?
 ui-options-chat-logs-clear-text = Odstraní se přehled konverzací i jeho zálohy. Historie chatu zůstane zachována. Tuto akci nelze vrátit zpět.
 ui-options-chat-logs-clear-confirm = Vymazat
-# Parcel radio state and stream failures
 music-state-error = Nemůže hrát: { $reason }
 music-error-web-page = Tato webová stránka nenabízí žádný radio stream
 music-error-playlist = Tento playlist nelze přehrát
@@ -15295,7 +17727,6 @@ music-certificate-wrong-name = Bezpečnostní certifikát tohoto rádia patří 
 music-certificate-revoked = Bezpečnostní certifikát tohoto rádia byl odvolán
 music-certificate-other = Bezpečnostní certifikát tohoto rádia není platný
 music-certificate-warning = { $reason }. Rádio hraje, ale jeho připojení není zabezpečené.
-# Object linking: LLSelectMgr::linkObjects
 build-link-error-title = Nelze propojit objekty
 build-link-downloading = Informace o objektu se stále stahují. Počkejte prosím a zkuste odkaz znovu.
 build-link-too-many = Nelze propojit tolik primů ({ $count }). Povolené maximum je { $max }.
@@ -15305,7 +17736,6 @@ build-link-owners = Objekty musí mít stejného vlastníka, aby mohly být prop
 build-link-regions = Objekty musí být ve stejné oblasti, aby byly propojeny.
 build-link-animesh = Výběr překračuje limit animovaného trojúhelníku objektu.
 build-link-restricted = Omezení brání propojení tohoto výběru.
-# Debug Settings window (LLFloaterSettingsDebug)
 debug-settings-search = Nastavení vyhledávání
 debug-settings-changed-only = Zobrazit pouze změněná nastavení
 debug-settings-none-selected = Vyberte nastavení ze seznamu.
@@ -15325,11 +17755,12 @@ debug-settings-warning-title = Varování
 debug-settings-warning-text = Používání okna s nastavením ladění není podporováno. Změny těchto nastavení mohou závažně ovlivnit používání prohlížeče a vést ke ztrátě dat, funkčnosti nebo i přístupu ke službě. Hodnoty měňte pouze tehdy, pokud přesně víte, co děláte.
 debug-settings-warning-ignore = Nezobrazovat toto varování znovu
 debug-settings-type-color = Barva
-# Preferences › Graphics: the trees' detail (RenderTreeLODFactor)
 ui-options-trees = Stromy
 ui-options-trees-hint = Detail lípy ve vzdálenosti (výchozí hodnota je 0,5) Při hodnotě 0 nejsou stromy a tráva vykresleny.
-# Preferences › Build (the Legacy Viewer's Build preferences)
-ui-options-about-build = Jaké prim vytvořené pomocí nástroje Create začíná jako.
+ui-options-smooth-lod = Plynulé změny úrovně detailů
+ui-options-smooth-lod-hint = Když se změní úroveň detailů objektu, obě úrovně během čtvrt sekundy plynule splynou. U objektů na hranici vykreslovací vzdálenosti už nedochází k neustálému přepínání mezi úrovněmi.
+ui-options-object-fade = Plynulé zobrazování a skrývání objektů
+ui-options-object-fade-help = Objekty, které se dostanou do vykreslovací vzdálenosti nebo ji překročí, se postupně objeví nebo zmizí. Totéž platí pro objekty, které se načtou přímo před vámi. Efekt se nevztahuje na avatary ani na to, co mají na sobě. Nejpřirozeněji působí s TAA nebo FSR. Funkce se liší od Firestormu.
 ui-options-build-new-objects = Nové objekty
 ui-options-build-new-objects-note = Prim vytvořený nástrojem Vytvořit převezme tato nastavení, když se objeví.
 ui-options-build-size-hint = Šířka, hloubka a výška v metrech (0.01 až 10)
@@ -15338,32 +17769,85 @@ ui-options-build-flesh = Tělesná tkáň
 ui-options-build-physical = Fyzikální
 ui-options-build-temporary = Dočasné
 ui-options-build-new-faces = Vzhled nových objektů
+ui-options-build-uploads = Nahrávání
+ui-options-build-import-bar = Nahrávat pomocí plovoucí lišty importu
+ui-options-build-import-bar-hint = Okno importu pak nemá tlačítka Přidat soubory a Složka: soubory se přidávají z plovoucí lišty importu (zobrazí se její klávesovou zkratkou nebo tlačítkem na panelu nástrojů), nebo se přetahují na okno.
 ui-options-build-editing = Editace
+ui-options-about-build-page = Jak začínají nové objekty, jak stavební nástroje vybírají a upravují, a editor skriptů.
+ui-options-build-tab-editing = Výběr a úpravy
+ui-options-build-create-tool = Nástroj Vytvořit
+ui-options-build-keep-creating-hint = Nástroj Vytvořit zůstane vybraný po každém novém objektu.
+ui-options-build-create-opens-build-hint = Otevřením okna Vytvořit se otevře i okno Stavba. Styl Aurory.
+ui-options-build-create-closes-hint = Zavřením okna Stavba se zavře i okno Vytvořit. Styl Aurory.
+ui-options-build-selection = Výběr
+ui-options-build-limit-select = Omezit vzdálenost výběru
+ui-options-build-limit-select-hint = Objekty vzdálenější od vašeho avatara než tato vzdálenost nelze vybrat a výběr, od kterého odejdete, se zruší.
+ui-options-build-limit-drag = Omezit vzdálenost tažení
+ui-options-build-limit-drag-hint = Jeden posun nástrojem Upravit se zastaví v této vzdálenosti od místa, kde začal.
+ui-options-build-max-distance = Maximální vzdálenost
+ui-options-build-handle-size = Velikost úchytů
+ui-options-build-decimal-precision-hint = Počet desetinných míst polohy, velikosti a rotace na záložce Objekt.
+ui-options-build-ruler-opacity = Neprůhlednost
+ui-options-scripts-editor = Editor skriptů
+ui-options-scripts-colors-note = Barvy editoru se vybírají v jeho vlastním nastavení, vedle jejich náhledu.
+ui-options-scripts-help-follows = Nápověda LSL sleduje textový kurzor
+ui-options-scripts-preprocessor = Preprocesor LSL
+ui-options-scripts-external-editor = Externí editor
+ui-options-scripts-messages = Zprávy skriptů
 ui-options-build-auto-material-tab = Otevřete záložku materiálu, která odpovídá výběru
 ui-options-build-auto-material-tab-hint = Výběrem objektu se otevře záložka PBR, pokud jedna z jeho ploch ukazuje materiál PBR. V opačném případě Blinn-Phong. Vypnuto: poslední vybraná záložky zůstává.
 ui-options-build-show-beams = Zobrazit výběrové paprsky
+ui-options-build-show-beams-hint = Zobrazit paprsky výběru a paprsku ostatních avatarů při editaci, chytání nebo předávání. Toto ovládá pouze zobrazení. Použijte Soukromí > Skrýt editační paprsek pro zastavení editace lokálně a přes síť.
 ui-options-build-beam-color = Barva paprsku
 ui-options-build-beam-color-hint = Barva tvých paprsků, jak je vidí i ostatní.
-# Preferences › Protections: large surface protection (RenderVolumeSAProtection)
 large-surface-title = Velké plochy
 large-surface-enable = Skrýt objekty s obrovským povrchem
 large-surface-enable-hint = Chrání vaši grafickou kartu před objekty, které ji přetěžují: po překročení níže uvedeného součtu nejsou vykreslovány primární a skulpturální prvky s největší plochou. Může skrýt některé legitimní objekty.
 large-surface-frame-max = Celková plocha kreslení
 large-surface-frame-max-hint = Povrch velkých objektů nakreslených před největšími je skrytý (standardně 5000).
-# Preferences › Graphics: RenderAttachedParticles
 ui-options-attached-particles = Částice z opotřebovaných předmětů
 ui-options-attached-particles-hint = Nakreslete částice toho, co avatary nosí: jiskřičky, kouř, oheň.
-# Preferences › Graphics: progressive draw distance (FSRenderFarClipStepping)
 ui-options-draw-distance-stepping = Progresivní kreslení vzdálenosti
 ui-options-draw-distance-stepping-hint = Po přihlášení a po teleportu do jiného regionu začíná tažná vzdálenost na 32 m a zdvojnásobí se zpět na vaši, takže to, co je blízko, se načte jako první.
-# Panorama viewer (ui/panorama.rs)
+ui-options-lod-repair = Opravovat nekvalitní úrovně detailů
+ui-options-lod-repair-hint = Pokud jsou vzdálenější verze sítě polygonů téměř prázdné (objekt se už po několika metrech zbortí či zmizí), mají jiný tvar než verze zblízka nebo jsou stejně náročné, Aurora je nahradí vlastními verzemi s odchylkou od originálu přibližně o jeden pixel. Při prvním zobrazení sítě je procesor vypočítá na pozadí a uloží do mezipaměti. Při příchodu na nové místo je proto procesor více vytížený.
+lod-repair-bar-show = { $count ->
+    [0] V záběru není žádný opravený objekt
+    [one] Ukázat opravený objekt
+    [few] Ukázat { $count } opravené objekty
+   *[other] Ukázat { $count } opravených objektů
+    }
+lod-repair-bar-show-hint = Krátce zvýrazní objekty vykreslené s opravenou úrovní detailů.
+lod-repair-bar-repaired = Po opravě, faktor LOD { $factor }: { $fps } FPS · počet trojúhelníků: { $triangles }
+lod-repair-bar-uploaded = Původní verze, faktor LOD { $factor }: { $fps } FPS · počet trojúhelníků: { $triangles }
+ui-options-lod-lighten = Zjednodušovat husté sítě polygonů z dálky
+ui-options-lod-lighten-hint = Sítě s mnoha trojúhelníky, které nevyplňují celou obrazovku, a předměty na avatarech vzdálených několik metrů se vykreslí ve zjednodušené verzi vytvořené Aurorou s odchylkou od originálu přibližně o jeden pixel. Zblízka se vykreslí tak, jak byly nahrány. Při prvním zobrazení sítě vypočítá zjednodušené verze procesor na pozadí a uloží je do mezipaměti. Při příchodu na nové místo je proto procesor více vytížený.
+lod-repair-bar-show-light = { $count ->
+    [0] V záběru není žádný zjednodušený objekt
+    [one] Ukázat zjednodušený objekt
+    [few] Ukázat { $count } zjednodušené objekty
+   *[other] Ukázat { $count } zjednodušených objektů
+    }
+lod-repair-bar-show-light-hint = Krátce zvýrazní objekty vykreslené se zjednodušenou verzí vysoké úrovně detailů.
+lod-repair-bar-both = Po opravě a zjednodušení, faktor LOD { $factor }: { $fps } FPS · počet trojúhelníků: { $triangles }
+lod-repair-bar-lightened = Po zjednodušení, faktor LOD { $factor }: { $fps } FPS · počet trojúhelníků: { $triangles }
+lod-repair-bar-gpu = GPU: { $ms } ms
+lod-repair-bar-jobs = Za posledních { $seconds } s: zpracování sítí zabralo procesoru { $ms } ms ({ $levels ->
+    [one] { $levels } úroveň
+    [few] { $levels } úrovně
+   *[other] { $levels } úrovní
+    }) · počet snímků nad { $slow } ms: { $count }, nejpomalejší snímek: { $worst } ms
+ui-options-lod-worn-original = Zblízka zobrazovat vybavení avatarů v původní podobě
+ui-options-lod-worn-original-hint = Při zapnuté volbě „Zjednodušovat husté sítě polygonů z dálky“ se u avatarů blíže než níže nastavená vzdálenost zobrazí sítě tak, jak byly nahrány. Při vypnutí se zjednodušená verze zobrazuje v jakékoli vzdálenosti.
+ui-options-lod-worn-distance = Vzdálenost pro zobrazení avatarů zblízka
+ui-options-lod-worn-distance-hint = Pod touto vzdáleností se předměty na avatarech zobrazí tak, jak byly nahrány. Výchozí vzdálenost je 2,5 m. Přiblížení pomocí zoomu se počítá jako menší vzdálenost.
+lod-repair-bar-worn-original = Původní podoba vybavení avatarů do vzdálenosti
+lod-repair-bar-worn-original-hint = Při vypnutí se předměty na avatarech vykreslují ve zjednodušené verzi v jakékoli vzdálenosti.
 panorama-reset = Resetovat zobrazení
 panorama-enlarge = Zvětšit
 panorama-leave-full = Opusťte zvětšený pohled
 panorama-help = Přetáhněte pro rozhlížení, kolečko pro přiblížení, dvojklik pro resetování.Klikněte na něj, pak šipky pro pohledu a + / - pro přibližování.
-# Texture preview: look into a 2:1 texture as a panorama
 resource-preview-360 = 360°
-# Photo window: the 360° format
 photo-format-360 = 360°
 photo-not-in-360 = Ne v 360° snímcích.
 photo-360-inventory-size = Panorama: { $width } × { $height } (největší textura)
@@ -15371,7 +17855,6 @@ photo-360-output = Panorama: { $width } × { $height }
 photo-360-format = JPEG · 360°
 photo-360-placeholder = Stiskněte spoušť: panorama se objeví zde.
 photo-looks-not-in-360 = Není nakreslena v 360° obrázku: pouze barevné vzhledy jsou.
-# macOS Window menu (mac_window_menu.rs)
 app-mac-window-menu = Okno
 app-mac-minimize = Minimalizovat
 app-mac-enter-full-screen = Vstoupit na celou obrazovku
@@ -15395,7 +17878,75 @@ joystick-linux-layout-help = Zvolte rozložení vstupního ovladače, pokud jsou
 joystick-layout-positional = Poziční
 joystick-layout-auto = Automatické
 joystick-layout-xinput = XInput
-# Preferences › Network › Proxy, and its login messages (aurora-proxy)
+bug-copy-version = Kopírovat verzi prohlížeče
+toolbar-notecard-save = Uložit do poznámkového bloku…
+toolbar-notecard-load = Načíst z poznámkové karty…
+toolbar-notecard-name = Rozhraní Aurora
+toolbar-notecard-help = Uspořádání a vzhled panelů nástrojů, tlačítek, zásuvek a nabídek.
+toolbar-notecard-saved = Rozvržení rozhraní uložené ve vašem inventáři.
+toolbar-notecard-invalid = Tento poznámkový blok neobsahuje kompatibilní rozložení rozhraní.
+toolbar-notecard-unavailable = Tato poznámka již není k dispozici nebo ji nelze kopírovat.
+toolbar-notecard-demo-valid = Rozhraní pro fotografy
+toolbar-notecard-demo-invalid = Ostatní notecard
+toolbar-notecard-too-large = Tato konfigurace rozhraní je příliš velká pro poznámkovou kartu.
+toolbar-saved-interfaces = Uložená rozhraní
+toolbar-saved-interfaces-empty = Zatím žádná uložená rozhraní.
+toolbar-notecard-destination = Složka: { $path }
+toolbar-notecard-folder-error = Složka interfaces nemohla být načtena nebo vytvořena. Zkuste to prosím znovu.
+toolbar-current-preset = Zvolené rozhraní: { $name }
+toolbar-preset-custom = Vlastní rozhraní
+toolbar-preset-unsaved = Neuložené změny
+interface-notice-title = Rozhraní je nyní modulární
+interface-notice-intro = Tyče, bloky a zásuvky lze nyní přesouvat a přeuspořádávat a prohlížeč je dodáván s předem připravenými rozhraními.
+interface-notice-offer = Aplikace { $interface } Změní vaše panely nástrojů a dá okna Aurora Vaše stávající panely nástrojů jsou uloženy. Chcete-li je obnovit, zvolte možnost „{ $previous }„ pod „{ $customize }”.
+interface-notice-later = Možnosti rozhraní jsou vždy k dispozici pod „{ $customize }” v Aurora menu.
+interface-notice-try = Zkuste rozhraní { $interface }
+interface-notice-keep = Nech si mou
+toolbar-previous-interface = Předchozí rozhraní
+toolbar-previous-interface-tip = Přineste zpět ty pruhy, které jste měli před vyzkoušením rozhraní { $interface }
+toolbar-preset-save-title = Uložit rozhraní
+toolbar-preset-save-name = Název rozhraní
+toolbar-preset-save-new = Nové osobní rozhraní
+toolbar-preset-save-replace = Nahradit toto osobní rozhraní
+toolbar-preset-save-unavailable = Toto rozhraní zde nelze uložit. Zvolte jiný název nebo dostupné, editovatelné osobní rozhranní.
+toolbar-saved-missing = Toto rozložení rozhraní už v seznamu není.
+toolbar-saved-not-written = Rozvržení vašeho rozhraní se nepodařilo uložit na tomto počítači. Aurora to bude zkoušet, dokud ji nezavřete.
+toolbar-saved-delete-confirm = Odstranit rozložení rozhraní „{ $name }“? Odstraní se pro všechny účty na tomto počítači. Poznámkové karty v inventáři zůstanou beze změny.
+toolbar-import-notecard = Importovat z poznámkové karty
+toolbar-import-notecard-short = Importovat
+toolbar-import-notecard-tip = Přidá rozhraní uložené na poznámkové kartě v inventáři mezi rozložení rozhraní.
+toolbar-import-notecard-confirm = Importovat
+toolbar-imported = Rozhraní „{ $name }“ bylo přidáno mezi rozložení rozhraní.
+toolbar-import-existing = Rozhraní „{ $name }“ už mezi rozloženími rozhraní je.
+toolbar-export-notecard = Exportovat na poznámkovou kartu
+toolbar-export-notecard-short = Exportovat
+toolbar-export-notecard-tip = Zapíše vybrané rozložení rozhraní na poznámkovou kartu ve složce { $folder }. Můžete je tak sdílet nebo přenést na jiný počítač.
+toolbar-export-notecard-select = Vyberte rozložení rozhraní, které chcete exportovat. Před exportem se uloží případná předvolba nebo dosud neuložené změny.
+toolbar-exported = Rozhraní „{ $name }“ bylo exportováno na poznámkovou kartu ve složce { $folder }.
+toolbar-export-failed = Rozhraní se nepodařilo exportovat na poznámkovou kartu.
+toolbar-export-unavailable = Rozhraní „{ $name }“ nelze exportovat. Složka { $folder } obsahuje poznámkovou kartu se stejným názvem, kterou nelze přepsat. Přejmenujte rozhraní nebo kartu.
+teleport-failed-title = Teleport selhal.
+teleport-error-invalid-tport = Pokusy o teleportaci jsou omezeny na 6 za minutu. Pokud máte potíže, počkejte jednu minutu a zkuste se teleportovat znovu.Pokud problém přetrvává, odhlaste se a přihlaste znova.
+teleport-error-invalid-region-handoff = Došlo k problému při zpracování přechodu regionu. Možná se budete muset před přechodem regionu znovu přihlásit. Pokud se tato zpráva zobrazuje i nadále, kontaktujte prosím podporu.
+teleport-error-blocked-tport = Omlouváme se, ale teleport je momentálně zablokován. Pokud stále nemůžete teleportovat, odhlaste se a znovu se přihlaste, abyste problém vyřešili.
+teleport-error-nolandmark-tport = Je nám líto, ale systém nebyl schopen najít cíl orientačního bodu.
+teleport-error-timeout-tport = Je nám líto, ale systém nebyl schopen dokončit teleport spojení. Zkuste to prosím za chvíli znovu.
+teleport-error-no-help-island = Nemůžete se teleportovat zpět na Welcome Island.
+teleport-error-noaccess-tport = Omlouváme se, ale nemáte přístup k tomuto teleportnímu cíli.
+teleport-error-missing-attach-tport = Vaše přílohy ještě nepřišly, zkuste počkat několik sekund nebo se odhlaste a znovu přihlaste před pokusem o teleport.
+teleport-error-too-many-uploads-tport = Fronta aktiv v této oblasti je momentálně ucpaná, takže váš požadavek na teleport nebude úspěšný. Zkuste to znovu za několik minut nebo přejděte do méně rušné oblasti.
+teleport-error-expired-tport = Je nám líto, ale systém nebyl schopen dokončit váš požadavek na teleport včas. Zkuste to prosím znovu za několik minut.
+teleport-error-expired-region-handoff = Omlouváme se, ale systém nebyl schopen dokončit překročení vašeho regionu včas.Zkuste to prosím znovu za několik minut.
+teleport-error-preexisting-tport = Omlouváme se, ale systém nebyl schopen spustit váš teleport. Zkuste to prosím za pár minut znovu.
+teleport-error-no-host = Nepodařilo se najít cíl teleportu. Cíl může být dočasně nedostupný nebo již neexistuje. Zkuste to prosím znovu za několik minut.
+teleport-error-no-inventory-host = Stránka je momentálně nedostupná.
+teleport-error-must-get-age-region = Abyste mohli vstoupit do tohoto regionu, musíte být starší 18 let.
+teleport-error-special-usage-blocked = Nelze zadat region. '{ $region }' je Skill Gaming Region a pro vstup do něj musíte splnit určitá kritéria.Podrobnosti naleznete v často kladených otázkách o Skill Gaming: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
+teleport-error-special-usage-blocked-unnamed = Nemůžete zadat region. Jedná se o region pro dovednostní hry a pro vstup do něj musíte splnit určitá kritéria.Podrobnosti najdete v nejčastějších dotazech k dovednostním hrám: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
+teleport-hint-hypergrid-home-refused = Vaše domácí síť odmítla váš návrat, což obvykle znamená, že nastavení adresy Hypergrid neodpovídá adrese, kterou pro ni používají jiné sítě. Obraťte se na operátory vaší domácí siete; opětovné přihlášení vás mezitím vrátí domů.
+teleport-hint-hypergrid-unreachable = Další mřížka nebyla nalezena, je možné, že je offline nebo odkaz směřuje na starou adresu.
+teleport-hint-hypergrid-visitors-refused = Tato síť umožňuje vstup pouze obyvatelům některých sítí.
+teleport-hint-hypergrid-destination-gone = Cílová oblast již neexistuje nebo byla přemístěna, orientační body a odkazy na jiné mřížky mohou být zastaralé.
 proxy-socks-invalid-host = Neplatná adresa nebo port proxy serveru SOCKS 5. Zkontrolujte Předvolby › Síť a mezipaměť › Proxy.
 proxy-socks-host-connect-failed = Nelze se připojit k proxy serveru SOCKS 5.
 proxy-socks-connect-error = Proxy server SOCKS 5 odmítl spojení: nelze otevřít žádný kanál TCP.
@@ -15448,11 +17999,20 @@ ui-options-proxy-direct-voice-confirm-text = Hlasový chat se z tohoto počíta�
 ui-options-proxy-direct-voice-confirm = Připojit hlasový chat přímo
 media-off-proxy = Media is off while proxy is on: připojí se bez proxy serveru. Předvolby › Síť a cache › Proxy můžete znovu zapnout.
 media-off-proxy-invalid = Média jsou vypnuta: nastavení proxy serveru nelze použít.Zkontrolujte Předvolby › Síť a mezipaměť › Proxy.
+media-video-no-protection = Webové stránky a video jsou vypnuté, protože tento systém neumožňuje vestavěnému prohlížeči před nimi chránit vaše soubory.
+media-video-administrator = Webové stránky a video jsou vypnuté, dokud Aurora běží jako správce, protože škodlivá stránka by pak mohla ovládnout celý počítač.
+media-video-other-plugins = Webové stránky a video jsou vypnuté, protože složka pluginů zvolená v nastavení neobsahuje prohlížeč, který by před nimi chránil vaše soubory.
+media-video-not-started = Tato webová stránka nebo video se nezobrazuje, protože se nespustil vestavěný prohlížeč.
+media-page-memory = Tato stránka využívala příliš mnoho paměti a byla zastavena.
+media-page-memory-in-world = Tato stránka využívala příliš mnoho paměti a byla zastavena: { $page }
+media-page-guide = Jak je zapnout
+media-page-open-outside = Otevřít ve vlastním prohlížeči
+media-video-old-plugins = Webové stránky a video jsou vypnuté, protože nainstalovaný balíček pluginů pro média je příliš starý na to, aby před nimi chránil vaše soubory.
 ui-options-proxy-direct-media = Média bez proxy
-ui-options-proxy-direct-media-help = Webové stránky na objektech a v profilech nemohou používat proxy SOCKS 5 a video nepoužívá proxy nikdy. Při zapnuté proxy se proto vypnou. Touto volbou jim povolíte přímé připojení. Používáte-li pro webové stránky proxy HTTP, stránky se nadále zobrazují přes ni.
+ui-options-proxy-direct-browser-media-help = Webové stránky, video a zvuk na objektech a v profilech nemohou procházet přes proxy SOCKS 5, proto jsou při zapnuté proxy vypnuté. Zapnutím této volby je přesto přehrajete, napřímo. S HTTP proxy pro webové stránky zůstávají zapnuté a jdou přes ni.
 ui-options-proxy-direct-media-warning = Média se připojují přímo mimo proxy. Vlastník pozemku nebo objektu může vidět vaši skutečnou IP adresu.
 ui-options-proxy-direct-media-confirm-title = Přehrávat média bez proxy?
-ui-options-proxy-direct-media-confirm-text = Video a webové stránky mimo proxy HTTP se připojují přímo z tohoto počítače. Ten, kdo vybral média pro pozemek nebo objekt, může vidět vaši skutečnou IP adresu. Ostatní provoz bude nadále procházet přes proxy. Chcete-li přehrávat média bez proxy, restartujte prohlížeč.
+ui-options-proxy-direct-browser-media-confirm-text = Webové stránky, video a zvuk mimo HTTP proxy se připojují přímo z tohoto počítače. Ten, kdo vybral média pro parcelu nebo objekt, může vidět vaši skutečnou IP adresu. Vše ostatní nadále prochází přes proxy. Chcete-li přehrávat média bez proxy, restartujte viewer.
 ui-options-proxy-direct-media-confirm = Přehrávat média přímo
 game-control-title = Ovládání hry -
 game-control-about = Mapujte vstupy herního ovladače na akce v každém režimu a odesílejte je do skriptů v regionu.
@@ -15601,160 +18161,12 @@ game-control-action-boom-down = Snížení kamery ↓
 game-control-action-escape = ESC
 picker-local-newest = Nejnovější první
 picker-local-name = Název A-Z
-
-### Phototools
-
 phototools-environment-settings = Nastavení prostředí
 phototools-quick-environments = Rychlá volba prostředí
 phototools-environment-presets = Předvolby prostředí
 phototools-general-render = Obecné nastavení vykreslování
 phototools-render-options = Možnosti vykreslování
 ui-bars-clouds-paused = Pohyb mraků pozastaven
-photo-light-pause-clouds-hint = Udrží oblohu bez pohybu. Pozastavení trvá do konce relace nebo do vypnutí.
-
-ui-appearance-date-newest-first = Datum: od nejnovějších
-ui-appearance-date-oldest-first = Datum: od nejstarších
-ui-appearance-favorites-to-top = Oblíbené nahoru
-ui-appearance-images-to-top = Oděvy s obrázkem nahoru
-ui-options-group-emotes = Seskupit emoty se zprávami odesílatele
-
-### Release translations
-
-ui-options-planet-curvature = Křivka planety
-ui-options-planet-curvature-help = Nakreslí svět na kulaté planetě: otevřená voda padá k reálnému horizontu místo toho, aby vytekla do výšky očí, s nebem pod ní. Změní se pouze pohled: oblasti, fyzika a to, co vidí ostatní, zůstávají ploché. Na Zemi je kapka v kreslené vzdálenosti několik centimetrů; zobrazuje se na vzdáleném moři.
-ui-options-planet-radius = Poloměr planety
-ui-options-planet-radius-help = Poloměr planety je nakreslen v kilometrech. Země má poloměr 6371 km: z výšky 10 metrů končí moře asi 11 km daleko. Menší planeta přibližuje horizont
-ui-options-camera-frame-while-posing = Rámování avatara při pózování
-ui-options-camera-frame-while-posing-tip = Když otevřete pózu, avatar se rámuje a kliknutím na kloub se k němu přiblíží kamera.Tažení kloubu nikdy nepohybuje kamerou.
-ui-options-camera-still-while-posing = Udržujte fotoaparát při pózování v klidu
-ui-options-camera-still-while-posing-tip = Když pózujete, fotoaparát přestane sledovat avatara, jeho zaostření a části těla. Při chůzi fotoaparátu se nezresetuje. Orbit, zoom, pan a presety stále fungují.
-ui-options-group-emotes-hint = Ve stylu chatu Aurora se emote, například „/me waves“, zobrazí pod stejným záhlavím jako zprávy stejného uživatele těsně před ním nebo po něm. Nevytváří vlastní záhlaví.
-content-perms-nested = Zahrnutí objektů uvnitř objektů
-content-perms-nested-help = Upraví také obsah objektů vnořených až do 5 úrovní. Každý objekt se umístí do světa 2 m nad základní prvek (prim), který jej obsahuje. Běžící skripty se zastaví, obsah se upraví, skripty se znovu spustí a objekt se uloží zpět. Oprávnění vráceného objektu se nastaví a ověří ještě před smazáním dočasné kopie ze světa. Objekty bez práv ke kopírování, předání nebo úpravám zůstanou zavřené. V místě umístění objektů musíte mít právo stavět.
-content-perms-nested-preview =
-    { $objects ->
-        [one] { $objects } objekt v obsahu bude otevřen, přeskočen: { $skipped }.
-       *[other] { $objects } objekty v obsahu budou otevřeny, přeskočené: { $skipped }.
-    }
-content-perms-nested-entry = { $name } ({ $reason })
-content-perms-nested-separator = { ", " }
-content-perms-nested-skip-no-copy = žádné kopírování ani převod
-content-perms-nested-skip-no-modify = nelze změnit
-content-perms-nested-skip-depth = více než 5 úrovní hluboké
-content-perms-nested-rezzing = Umístění objektu „{ $name }„ ve světě (úroveň hnízdění { $level })…
-content-perms-nested-stopping = Zastavení skriptů „{ $name }“…
-content-perms-nested-applying = Změna obsahu stránky „{ $name }“…
-content-perms-nested-restoring = Spuštění skriptů „{ $name }“ znovu…
-content-perms-nested-saving = Ukládání objektu „{ $name }“ zpět do jeho kontejneru…
-content-perms-nested-deleting = Mazání dočasné kopie ve světě „{ $name }“…
-content-perms-nested-finished = Aktualizované položky: { $count }. Vnořené objekty: { $objects }. Přeskočeno: { $skipped }.
-content-perms-nested-kept-next =
-    { $kept ->
-        [one] { $kept } byl ponechán vedle svého originálu: názvy se lišily.
-       *[other] { $kept } udržovány vedle svých originálů: názvy se lišily.
-    }
-content-perms-nested-stopped = Zastaveno: dočasné kopie ve světě byly smazány, původní položky byly ponechány tak, jak byly.
-content-perms-nested-stop-help = Zastaví operaci a odstraní dočasné kopie, které ještě zůstaly ve světě. Původní položky zůstanou beze změny. Změny již uložených objektů zůstanou zachovány.
-content-perms-nested-scripts-warning = Každý objekt se nejprve umístí do světa (rezne). Ještě před zastavením skriptů se proto mohou spustit jejich akce při umístění, například výbuch, teleport nebo předání předmětu. Chcete-li tomu zabránit, na regionu, který spravujete, nejprve zapněte volbu Zakázat skripty v nastavení Region / Panství a po dokončení ji vypněte.
-content-perms-nested-original-kept = „{ $name }“ byl uložen zpět, ale jeho původní položka nemohla být odstraněna: oba jsou v obsahu.
-content-perms-nested-copy-left = Dočasná kopie ve světě „{ $name }“ nemohla být smazána: smažte ji ručně.
-content-perms-nested-save-unconfirmed = Uložení zpět nebylo potvrzeno
-content-perms-nested-saved-perms-unconfirmed = Zastaveno: oprávnění objektu uloženého zpět do jeho kontejneru nemohla být potvrzena.Dočasné pracovní kopie ve světě byly ponechány; zkontrolujte je před jejich odstraněním.
-content-perms-nested-timeout = Simulátor neodpověděl včas
-content-perms-nested-rez-refused = Zastaveno: simulátor odmítl umístit do světa “{ $name }” ({ $reason }).
-content-perms-nested-rez-timeout = Zastaveno: „{ $name }“ se neobjevil do 15 sekund, pokud se objeví později nad primitivním objektem, smažte jej.
-content-perms-nested-not-ours = Zastaveno: objekt umístěný do světa pro „{ $name }“ nepochází z tohoto obsahu, byl ponechán ve světě.
-content-perms-nested-unverified = Zastaveno: objekt, který se objevil pro „{ $name }“, nemohl být zkontrolován jako umístěný ve světě z tohoto obsahu, takže byl ponechán ve světe.
-content-perms-nested-group-split = Zastaveno: „{ $name }“ (několik objektů uložených jako jeden) se vrátil jako jediný objekt, jeho části umístěné ve světě byly ponechány ve světe: vyberte je všechny a vezměte je k vytvoření skupiny znovu.
-content-perms-nested-failed = “{ $name }” zůstal beze změny: { $reason }.
-content-perms-nested-original-gone = „{ $name }“ je uložen ve světě: jeho uložení nebylo potvrzeno a původní položka je pryč.
-content-perms-nested-gone = Objekt opustil svět
-content-perms-nested-land-denied = Operace byla zastavena. Nad tímto primem, kam by se umístily objekty, nemáte oprávnění stavět.
-content-perms-nested-parcel-full = Zastaveno: v balíčku nezbývá místo pro dočasné kopie na světě.
-content-perms-nested-rlva = Zastaveno: umístění objektů ve světě je omezeno (RLVa).
-content-perms-nested-too-many = Příliš mnoho skriptů
-content-perms-nested-unreadable = Stránka nebyla nalezena.
-content-perms-demo-chest = Úložná truhla
-content-perms-demo-notes = Poznámky uvnitř úložného boxu
-content-perms-demo-outer = Vnější krabice
-content-perms-demo-glow = Skript, který dělá objekt září
-content-perms-demo-readme = Přečtěte si mě jako první
-content-perms-demo-inner = Vnitřní nádoba
-content-perms-demo-inner-note = Poznámka uvnitř vnitřní krabice
-content-perms-demo-tiny = Velmi malá krabička
-content-perms-demo-spin = Skript, který otočí objekt
-content-perms-demo-heirloom = Rodinný dědictví
-content-perms-demo-sealed = Uzavřená krabice
-content-perms-demo-linked = Skupina spojených objektů
-content-perms-demo-pebble = Malý zaoblený kámen
-content-perms-demo-stack = Přepravka
-dev-toolbox-o10 = Hitboxy k Avatarovi
-rlva-selftest-confirm-wear = Nosí své předměty na pravé zadní noze, levé zadní nohy a špičce ocasu a ve dvou z nich píše malý štafetový skript.Co nosíte na těchto třech bodech, můžete sundat.
-ui-environment-sort-by-name = Třídit podle abecedy
-ui-environment-sorted-by-name = Aktuálně seřazené podle názvu. Kliknutím obnovíte pořadí z inventáře.
-ui-environment-in-inventory-order = V pořadí vašeho inventáře. Kliknutím je seřaďte A–Z.
-ui-chat-contacts-groups-sub = Skupiny uživatelů · { $count }
-ui-options-soft-shadows = Měkké stíny
-ui-options-soft-shadows-help = Sluneční stíny s měkčími hranami, čím je objekt vzdálenější od toho, co stínuje, stejně jako v reálném životě: stín vysokého sloupu se rozostřuje směrem k jeho špičce, zatímco noha zůstává ostrá. Experimentální, standardně vypnuto; stojí zlomek milisekundy na grafické kartě
-ui-options-shadow-softness = Měkkost stínu
-ui-options-shadow-softness-help = Velikost světla pro měkké stíny: 1 je světlo o průměru 2,3 stupňů, 2 je větší světlo, které změkčuje stínu dvakrát tolik (skutečné slunce má asi 0,2), 0 světlo bez velikosti: stíni jsou stejní jako předtím, včetně projektorů
-ui-options-shadow-softness-needs-soft = Chcete-li použít tuto funkci, zapněte možnost Měkké stíny.
-ui-options-shadow-intensity = Intenzita stínu
-ui-options-shadow-intensity-help = Jak tmavé jsou sluneční stíny: 1 je normální temnota, nižší propustí do nich více světla
-ui-options-system-fonts-searching = Hledám písma…
-demo-emotes-nova = /me položí lavičku u fontány
-demo-emotes-orion = Vypadá to skvěle odsud!
-demo-teleport-access-neighbour = Dospělý soused (demo)
-photo-light-shadow-softness = Měkkost stínu
-photo-light-shadow-intensity = Intenzita stínu
-photo-light-shadow-reset = Zpět k hodnotě Preference
-world-teleport-access-blocked-title = Teleport blokován
-world-teleport-access-adults-only = Region, který se pokoušíte navštívit, obsahuje { $rating } obsahu, který je přístupný pouze dospělým.
-world-teleport-access-change-and-reteleport = Oblast, kterou chcete navštívit, obsahuje obsah s hodnocením { $rating }. Ve svém aktuálním nastavení obsah s hodnocením { $rating } vylučujete. Můžete změnit nastavení a pokračovat v teleportu nebo jej zrušit.
-world-teleport-access-change = Oblast, kterou chcete navštívit, obsahuje obsah s hodnocením { $rating }. Ve svém aktuálním nastavení obsah s hodnocením { $rating } vylučujete. Můžete změnit nastavení nebo teleport zrušit. Po změně nastavení bude nutné teleport zkusit znovu.
-world-teleport-access-out-of-sync = Máme technické potíže s vaším teleportem, protože vaše preference nejsou synchronizovány se serverem.
-world-teleport-access-rated = Lokalita, kterou jste si vybrali, má hodnocení { $rating }.
-world-teleport-access-allow = Aktuální nastavení nepovoluje obsah s hodnocením { $rating }. Když jej povolíte, nastavení se aktualizuje.
-world-teleport-access-allow-button = Povolit { $rating } obsah
-world-teleport-access-not-on-account = Oblast, kterou se pokoušíte navštívit, má hodnocení { $rating }, které není pro váš typ účtu dostupné.
-world-teleport-access-change-and-continue = Změnit a pokračovat
-world-teleport-access-change-preferences = Změna předvoleb
-world-teleport-access-preference-changed-title = Hodnocení obsahu změněno
-world-teleport-access-preference-changed = Nebudete již dostávat žádná oznámení o tom, že se chystáte navštívit oblast s obsahem { $rating }.Nastavení obsahu můžete v budoucnu změnit v části Předvolby › Soukromí.
-people-show-group-sheet = Zobrazit detaily skupiny
-people-group-details-empty = Žádná skupina k zobrazení
-ao-import-unfinished-retry = Nedokončený příběh AO import již existuje v #Aurora/{ $folder }. Použijte upozornění na obnovení v AO Před opakováním zavřete okno.
-ao-unfinished-import = Nedokončený import AO do složky #Aurora/{ $folder }: { $count ->
-    [one] { $count } sada.
-    [few] { $count } sady.
-   *[other] { $count } sad.
-    }
-ao-finish-import = Dokončit import
-ao-show-in-inventory = Zobrazit v inventáři
-ao-duplicate-native =
-    { $count ->
-        [one] Další nalezená složka: #Aurora/{ $folder }. Počet sad: { $count }. Sloučit ji s aktivní složkou AO?
-       *[other] Další nalezená složka: #Aurora/{ $folder }. Počet sad: { $count }. Sloučit ji s aktivní složkou AO?
-    }
-ao-native-already-exists = Vestavěná animace s tímto názvem již existuje
-rlva-im-ended-local = { $name } Vzdáleně zavřel okno. IM Konverzace s paní doktorkou @stopim
-rlva-blocked-script-dialog = Nelze zobrazit dialog skriptu nebo textové pole kvůli omezením RLV
-rlva-blocked-nearby = Nelze vidět přítomnost blízkých avatarů kvůli omezením RLV
-rlva-tools-retained = Uchováváno do přihlášení
-rlva-read-at-login = Změny se projeví při příštím přihlášení.
-rlva-debug-commands-chat = Každý příkaz také dostane řádek v nedalekém chatu, pod názvem objektu: co provádí, co selže a proč, co čeká na přihlášení.
-rlva-blocked-start-im = Kvůli omezením RLV nelze zahájit soukromý chat s uživatelem { $recipient }
-rlva-blocked-start-conference = Nelze zahájit konferenci s [RECIPIENT] kvůli RLV omezení
-rlva-anonym-waiting = Načítám další...
-rlva-anonym-unknown = (Neznámý)
-rlva-blocked-teleport = Nelze zahájit teleport kvůli omezením RLV
-rlva-blocked-permission-attach = Pokus o připojení '{ $object }' byl zamítnut kvůli RLV omezení
-rlva-blocked-permission-teleport = '{ $object }' bylo odepřeno oprávnění k teleportování vás kvůli RLV omezení
-rlva-blocked-view-notecard = Notecard nelze otevřít kvůli omezením RLVa.
-rlva-blocked-view-script = Skript nelze otevřít z důvodu omezení RLVa.
-rlva-blocked-view-texture = Texturu nelze otevřít kvůli omezením RLVa.
-rlva-debug-explicit-point = Ignorovat názvy bodů připojení na položkách inventáře a složek
-rlva-debug-explicit-point-hint = Zatímco je bod připojení zamčený, Wear and Add odešle objekt do výchozího bodu namísto bodu, který dává jeho název nebo jméno složky (neúplný).
 ui-bars-clouds-paused-tip = Mraky jsou pro tuto relaci drženy nehybně. Kliknutím je necháte znovu se pohybovat.
 phototools-tab-dof-glow = Hloubka ostrosti a záře
 phototools-lights-shadows = Nastavení světel a stínů
@@ -15770,1265 +18182,6 @@ phototools-director-lens = Objektiv režiséra je zobrazen, když je jeho okno o
 phototools-view-angle-viewfinder = Hledáček vlastní zorný úhel: ten váš se vrátí, když se zavře.
 ui-options-dof-show-focus-point = Zobrazit bod zaostření
 ui-options-dof-show-focus-point-help = Malý zaměřovací kříž na místě, kde se objektiv zaostřuje: žlutý, když je volný, červený, když se uzamkne.
-
-### Updated release translations
-
-render-features-menu = Funkce vykreslování
-render-features-ui = Rozhraní
-toolbar-command-ao-mini = Malé okno AO
-keybinds-ui-feature = Zobrazit / skrýt celé rozhraní (Vlastnosti vykreslování › UI)
-import-image-size-limit = Maximální velikost obrázku
-import-image-size-single = Maximální velikost obrázku
-import-image-size-inherit = Globální nastavení ({ $size } px)
-import-image-size-pixels = { $size } px
-import-image-size-inherit-help = Globální nastavení následuje limit vedle Import v dolní části a jeho aktuální hodnota je zobrazena v závorkách. Větší obrázky jsou automaticky zmenšeny na zvolený limit.
-import-image-size-global-help = Maximální velikost obrázku pro import. Přednost mají individuální volby obrázků a materiálů. Větší obrázky se automaticky zmenšují.
-ui-chat-applink-preferences-tip = Otevřete toto nastavení v Předvolbách
-ui-options-bento-idle = Fix Bento nečinná animace
-ui-options-bento-idle-hint = Hraje prioritní animaci Bento pod všemi ostatními, takže ruce, ústa, křídla a ocas se vrátí do přirozené polohy místo toho, aby zůstaly po animaci uvízlé; ostatní to také vidí
-build-ui-copied-object-uuids =
-    { $count ->
-        [one] Objekt UUID kopírován
-       *[other] Zkopírované UUID objektů
-    }
-ui-appearance-batch-choose-folder = Oblečení k fotografování v { $folder }
-ui-appearance-batch-all = Všechny outfity
-ui-appearance-batch-chosen = { $chosen } nebo { $total }
-ui-appearance-batch-select-missing = Bez obrázku
-ui-inventory-dialogs-detach-and-delete = Sejmout a odstranit
-ui-inventory-dialogs-detach-and-delete-body = Některé z těchto položek má váš avatar nasazené. Nejprve se sejmou a potom se přesunou do koše.
-ui-inventory-delete-detach-cannot = Nasazené položky už nelze sejmout a odstranit.
-ui-inventory-delete-detach-refused = Tuto položku nelze sundat a smazat.
-ui-inventory-delete-detach-busy = Probíhá další změna inventáře. Zkuste to znovu, jakmile bude dokončena.
-ui-inventory-delete-detach-timeout = Nasazené položky se nepodařilo sejmout, proto se nesmazaly.
-common-modify = Změnit
-build-ui-contents-filters = Filtry obsahu
-build-ui-contents-next-owner-permissions = Oprávnění dalšího vlastníka
-ui-options-voice-output = Hlasový výstup
-ui-options-voice-output-used-for-voice-chat = Používá se pro hlasový chat; svět zvuku, hudby a médií používá Audio výstup
-ui-options-same-as-audio-output = Stejné jako zvukový výstup
-ui-options-copy-setting-link = Zkopírovat odkaz na nastavení
-ui-options-setting-unavailable = Toto nastavení není k dispozici.
-ui-context-show-in-inventory-none = Žádný objekt ve vašem inventáři nemá přesně název tohoto objektu.
-photo-vf-keep-framing = Nechte si rámování
-ui-profile-aurora-help = Profil obyvatele: kdo je, co s ním můžete dělat, pak jeho výběry, inzeráty, první život, webový profil a vaše poznámky.Preferences › Aurora › Profiles přináší zpět okno Legacy Viewer.
-ui-profile-aurora-tab-picks = Oblíbená místa
-ui-profile-aurora-part-places =
-    { $count ->
-        [one] Výběr: { $count }
-       *[other] Výběr: { $count }
-    }
-ui-profile-aurora-snapshot = Obrázek
-ui-profile-aurora-picks-empty = Zatím žádné tipy
-ui-profile-aurora-picks-empty-text = { $name } nesdílel(a) žádné tipy.
-ui-profile-aurora-picks-empty-own = Sdílejte to, co je pro vás důležité
-ui-profile-aurora-picks-empty-own-text = Pomocí výběrů můžete zvýraznit místa, lidi a věci, na kterých vám záleží.
-ui-profile-aurora-delete-pick = Smazat výběr "{ $name }"?
-script-search-whole-words = Celá slova
-people-groups-deactivate = Deaktivovat
-ao-mini-title = Malé okno AO
-ao-quick-pin = Otevřete okno mini AO
-build-layout-button-icon = Ikona
-build-layout-button-label = Popisek
-build-layout-button-both = Ikona a štítek
-build-detach-shown = V jeho vlastním okně: kliknutím ho skryjete, přetažením za název okna do okna sestavy jej vrátíte zpět.
-build-detach-hidden = Ve vlastním okně, skryté: kliknutím jej zobrazíte.
-build-material-save-as = Uložit materiál jako
-build-material-save-name = Název nového materiálu v inventáři:
-build-material-new-material = Nový materiál
-build-material-save-not-allowed = Uložení vyžaduje PBR materiál na každé vybrané ploše, kopírovací a modifikační oprávnění k objektu a kopii materiálu ve vašem inventáři s kopírovacími a modifikujícími právy.
-build-material-saved = Materiál "{ $name }" byl uložen do vašeho inventáře.
-build-material-save-failed = Materiál se nepodařilo uložit do vašeho inventáře.
-toolbar-add-from-menu = Přidat do panelu nástrojů
-toolbar-remove-from-menu = Odebrat z panelu nástrojů
-toolbar-command-build-edit = Úprava objektů
-toolbar-command-build-create = Vytvořit primy
-toolbar-command-build-land = Editovat zemi
-
-### Updated release translations
-
-inventory-search-no-copy = nelze kopírovat
-inventory-search-no-modify = nelze upravovat
-inventory-search-no-transfer = nelze převést
-ui-options-chat-keep-focus-hint = Enter odešle zprávu a chatový řádek zůstane připravený na další zprávu, i když Enter stisknete v prázdném řádku. Esc nebo kliknutí do světa vrátí ovládání pohybu.
-ui-options-chat-enter-toggles-hint = Stisknutí Enteru v prázdném poli okna Konverzace vrátí ovládání pohybu v chatu nablízku, soukromých zprávách i skupinových chatech. Enter ze světa znovu spustí psaní.
-build-ui-features-physics-none-root-hint = Pouze podřízené primy linkset mohou použít fyzikální tvar None: kořenový prim, nebo prim sám o sobě, udržuje Prim nebo Convex hull.
-controls-position-tip = Pozice kamery: nastavte, kde kamera spočívá za avatara, přesně
-camera-position-hint = V metrech od avatara: X dopředu, Y doleva, Z nahoru. Ctrl + kolečko zvedne kameru, Shift + kolečka zaostří bod.
-camera-position-save = Uložit jako pozici kamery…
-photo-looks-replace = Nahradit
-photo-looks-empty = Najeďte myší na filtr níže, abyste ho vyzkoušeli, a potom na něj klikněte nebo jej přetáhněte sem.
-photo-looks-active = Aktivní
-photo-looks-count = { $count } nebo { $max }
-photo-looks-expand-all = Rozbalit vše
-photo-looks-collapse-all = Sbalit vše
-photo-looks-hint = Přetáhněte kartu, abyste změnili její pořadí, nebo na ni stiskněte Alt + ↑ ↓. Kliknutím pravým tlačítkem myši na kartu ji odstraňte.
-photo-looks-right-click-out = Kliknutí pravým tlačítkem myši: vytáhnout z aktivních efektů
-photo-looks-drop = Přetáhněte efekt sem nebo klikněte na jeden níže
-photo-looks-full = { $max } nebo { $max }: Vyjměte jeden nebo zapněte Nahradit a vyměňte jeden.
-photo-looks-catalogue = Katalog efektů
-photo-looks-catalogue-tip = Přesuňte ukazatel myši na efekt a vyzkoušejte jej na fotografii; kliknutím ho přidejte nebo přetáhněte mezi aktivní efekty.
-photo-looks-catalogue-fold = Zobrazit nebo skrýt katalog
-photo-looks-replace-tip = Nahradit: kliknutím v katalogu se vymění vybraná karta místo přidání nové karty
-photo-looks-replacing = Kliknutím swapy { $name }
-photo-looks-done = Hotovo
-photo-looks-take-out-zone = Spadnout sem, abych to vytáhl ven
-photo-looks-hide = Skrýt { $name } (drží se na svém místě)
-photo-looks-show = Zobrazit { $name }
-photo-looks-more = Další akce
-photo-looks-move-up = Pohyb nahoru
-photo-looks-move-down = Pohyb dolů
-photo-looks-replace-one = Nahradit…
-photo-looks-take-out = Odebrat
-photo-looks-not-in-360-tag = Ne v 360°
-photo-looks-all = Všechny
-photo-looks-favorites = Oblíbené: každý efekt, ve kterém jste hrál
-photo-looks-favorites-empty = Najeďte myší na efekt a klikněte na jeho hvězdičku: zobrazí se jako první v seznamu a zde.
-photo-looks-favorite = Přidat do oblíbených
-photo-looks-unfavorite = Odstranit z oblíbených
-photo-looks-card = { $name }, { $place } nebo { $count }. Alt + šipky pro pohyb.
-photo-looks-legacy-note = Filtry starších verzí prohlížeče nemají žádná další nastavení.
-photo-knob-toning = Tónování
-photo-knob-local-contrast = Lokální kontrast
-build-face-button = Stěna { $number }: vyberte ji na každém vybraném základním prvku. Shift + kliknutí ji přidá nebo odebere.
-build-face-invert = Převrácení vybraných ploch
-build-face-all = Výběr každé tváře
-ui-options-aurora-controls-compact = Ovládací prvky kompaktního fotoaparátu
-ui-options-aurora-controls-compact-movement = Kompaktní řízení pohybu
-ui-options-aurora-controls-compact-movement-help = Záložka Pohyb v okně Ovládací prvky se otevře kompaktní: tlačítka pohybu a chůze, běhu a létání.Její tlačítko v titulku přepíná mezi kompaktním a plným zobrazením a také toto nastavuje.
-poser-face-position-drag = Tažením posuňte kloub o 0,1 mm na pixel nebo kliknutím zadejte pozici.
-build-layout-clicks = Kliknutí na objekty
-build-ui-floaters-shift-click = Shift + kliknutí
-build-ui-floaters-ctrl-click = Ctrl + kliknutí
-build-ui-floaters-click-object = Přidání nebo odebrání objektu
-build-ui-floaters-click-face = Vyberte obličej
-build-ui-floaters-clicks-hint = S nástrojem Úpravy, mimo Zarovnat, Ctrl + Shift + kliknutí přidá klepnutou plochu nebo ji odebere.
-build-ui-floaters-ctrl-right-click = Ctrl + kliknutí pravým tlačítkem
-build-ui-floaters-right-click-menu = Otevřete nabídku
-build-ui-floaters-right-click-edit = Upravit objekt
-build-ui-floaters-double-click-linked = Dvojklik na prim: přepínač „Upravit propojené části“
-blender-live-tab-place = Místo
-blender-live-tab-avatar = Avatar
-blender-live-more = Více
-blender-live-place = Místo
-blender-live-linked-prims = Zobrazení nebo skrytí propojených prvků
-blender-live-tag-rigged = S kostrou
-blender-live-card-rigged =
-    { $triangles ->
-        [one] Trojúhelníky: { $triangles }
-       *[other] Trojúhelníky: { $triangles }
-    }
-blender-live-card-static =
-    Statické · { $triangles ->
-        [one] Trojúhelníky: { $triangles }
-       *[other] Trojúhelníky: { $triangles }
-    }
-blender-live-card-linkset =
-    Statické · { $prims ->
-        [one] Základní prvky: { $prims }
-       *[other] Základní prvky: { $prims }
-    } · { $triangles ->
-        [one] Trojúhelníky: { $triangles }
-       *[other] Trojúhelníky: { $triangles }
-    }
-blender-live-triangles =
-    { $triangles ->
-        [one] Trojúhelníky: { $triangles }
-       *[other] Trojúhelníky: { $triangles }
-    }
-blender-live-place-help = Kde je vybraná statická síť. Rigged sítě vždy následují váš avatar.
-blender-live-place-none = Vyberte statický objekt, který chcete umístit.
-blender-live-where = Kde
-blender-live-transform = Pozice, rotace a velikost
-blender-live-from = Od
-blender-live-plugins-help = Aurora instaluje odpovídající plugin do každého Blendru, udržuje zálohu předchozího a nikdy nenainstaluje starší verzi.
-blender-live-ago-seconds = { $count } s
-blender-live-ago-minutes = { $count } min
-blender-live-ago-hours = { $count } h
-blender-live-show-all = Zobrazit všechny produkty
-blender-live-hide-all = Skrýt vše »
-blender-live-bend-section = Zkontrolujte závaží
-blender-live-elbows = Lokty
-blender-live-knees = Koleno
-blender-live-bend-hold = Drž tuto pózu místo mých animací
-blender-live-bend-note = Ohyb vidíte pouze vy, na vašem avatarovi, animace, pohled ostatních obyvatel a import zůstávají nezměněny.
-blender-live-levels = Úrovně detailů
-blender-live-quick-look-tip = Rychlý pohled: zobrazit tento objekt větší
-blender-live-quick-look-drag = Přetáhněte ji otočit, poklepejte na obličej znovu.
-blender-live-quick-look-bend = Ohnuté jako v záložce Avatar: lokty { $elbows }°, kolena { $knees }°.
-blender-live-undo = Zpět
-blender-live-undo-drop = Spustil { $name } na zem
-blender-live-undo-attach = Objekt { $name } byl přesunut na { $point }
-parcel-environment-apply-save = Použít pouze na sebe, pro tento balíček
-parcel-environment-save = Uložte toto prostředí pro tento balíček: vrátí se, kdykoli jste zde
-parcel-environment-forget = Zapomenout na prostředí uložené pro tento balík
-parcel-environment-not-saved = Tato parcela ještě nebyla známá, takže její prostředí nebylo uloženo. Zkuste to za chvíli znovu.
-parcel-environment-left = Balíček jste opustili dříve, než bylo možné uložit jeho prostředí, takže nebyl uložen.
-parcel-environment-title = Prostředí uložená pro parcely
-parcel-environment-help = Vaše vlastní prostředí pro parcelu: nahradí vaše lokální prostřední, když tam stojíte a to, co jste měli předtím se vrátí, když odejdete. Uložte si je z okna Prostředí nebo z menu položky prostředku v inventáři.
-parcel-environment-empty = Žádná prostředí uložena
-parcel-environment-remove-all = Odstranit vše
-parcel-environment-remove-all-title = Odstranit všechna prostředí uložená pro parcelu?
-parcel-environment-remove-all-text = Odstraní se prostředí uložená pro parcely na této síti. Ostatní sítě zůstanou beze změny. Tuto akci nelze vrátit.
-
-### Updated release translations
-
-anim-timeline-channels-hint = Zobrazit rotaci a umístění této kosti na vlastních řádcích
-anim-timeline-channel-rotation = Rotace
-anim-timeline-channel-location = Umístění
-anim-timeline-keying-hint = Co klíčové záznamy. S Location, Move bere joint sám, z jeho IK řetězce. Second Life animace nemají žádné stupnice kláves.
-anim-timeline-keying-auto = Auto: rotace a poloha pánve a pohyblivých kloubů
-anim-timeline-keying-auto-short = Automaticky
-anim-timeline-keying-loc-rot = Umístění a rotace
-anim-timeline-keying-loc-rot-short = Pozice a rotace
-anim-timeline-keying-rot-short = Červená
-anim-timeline-keying-loc-short = Místo
-anim-edit-shortcut-play = Přehrát nebo pozastavit
-area-search-scope-heading = Kde
-area-search-scope-parcel = Aktuální pozemek
-area-search-scope-region = Aktuální region
-area-search-scope-neighbours = Sousední regiony
-area-search-objects-heading = Které objekty
-inventory-copy-selection-count =
-    { $count ->
-        [one] Kopírovat 1 položka
-       *[other] Kopírovat { $count } položek
-    }
-inventory-link-selection-count =
-    { $count ->
-        [one] Link 1 položka
-       *[other] Link { $count } položek
-    }
-inventory-drop-move-here = Přesuň se sem
-inventory-drop-copy-here = Zkopírujte sem
-inventory-drop-link-here = Vytvořit odkazy zde
-inventory-sort-description = Popis
-inventory-sort-reversed = { $order } (reverzní)
-inventory-column-creator = Tvůrce položky
-inventory-column-count = Položky
-inventory-columns-fit = Velikost všech sloupců, aby se vešly
-inventory-columns-reset-widths = Obnovení šířek sloupců
-inventory-back = Zpět
-inventory-forward = Jdi dopředu
-inventory-up = O úroveň výš
-keybinds-inventory-root = Přejít na hlavní stránku
-keybinds-inventory-search = Hledat v inventáři
-keybinds-inventory-filter = Filtrování složky
-keybinds-inventory-preview = Zobrazení podokna náhledu
-keybinds-inventory-view-large = Velké obrázky
-keybinds-inventory-view-medium = Střední obrázky
-keybinds-inventory-view-small = Malé obrázky
-keybinds-inventory-view-compact = Kompaktní zobrazení
-keybinds-inventory-view-details = Zobrazení podrobností
-keybinds-inventory-view-tiles = Zobrazení dlaždic
-keybinds-inventory-toggle = Výběr nebo zrušení výběru řádku ve fokusu
-keybinds-inventory-menu = Otevření nabídky výběru
-keybinds-inventory-purge = Čištění z odpadků
-keybinds-inventory-refused = { $keys } zůstává vlastním klíčem inventáře: zvolte jiný.
-inventory-path-edit = Zadejte cestu
-inventory-path-subfolders = Podsložky
-inventory-copy-path = Kopírovat cestu
-inventory-show-in-folder = Zobrazit ve složce
-inventory-pin = Rychlý přístup
-inventory-unpin = Rychlý přístup
-inventory-quick-access = Rychlý přístup
-inventory-quick-access-drop = Přetáhněte sem složku, kterou chcete připnout
-inventory-invert-selection = Invertovat výběr
-inventory-undo = Vrácení poslední akce zpět
-inventory-redo = Znovu
-inventory-undo-step = Zrušit tuto akci: { $what }
-inventory-redo-step = Znovu { $what }
-inventory-history-move =
-    { $count ->
-        [one] Zobrazeno 1 - 1 z 1 položek
-       *[other] Zobrazeno 1 - 8 z { $count } položek
-    }
-inventory-history-delete =
-    { $count ->
-        [one] Zobrazeno 1 - 1 z 1 položek
-       *[other] Zobrazeno 1 - 8 z { $count } položek
-    }
-inventory-history-rename = přejmenovat
-inventory-history-new-folder = Vytvořit novou složku
-inventory-history-copy =
-    { $count ->
-        [one] kopie 1 položky
-       *[other] kopie { $count } položek
-    }
-inventory-history-link =
-    { $count ->
-        [one] odkaz na 1 položku
-       *[other] odkazy na { $count } položek
-    }
-inventory-undo-nothing = Nezbývá nic, co by bylo možné vrátit zpět: tyto položky byly přesunuty nebo jsou pryč.
-inventory-redo-nothing = Nezbývá nic, co byste mohli opakovat: tyto položky byly přesunuty nebo jsou pryč.
-inventory-undo-empty = Není co vracet zpět.
-inventory-redo-empty = Není co opakovat.
-inventory-undo-dropped = Položky posledního kroku se přesunuly nebo jsou pryč: byl vynechán. Zrušte akci znovu pro předchozí krok.
-inventory-redo-dropped = Položky následujícího kroku se přesunuly nebo jsou pryč: byl vynechán. Opakujte to pro další krok.
-inventory-undo-folder-not-empty = Tato nová složka obsahuje položky, které tam byly umístěny od té doby: nejprve je přesuňte nebo složku smažte sami.
-inventory-undo-kept-out = Tyto předměty jsou nyní v aktuálním outfitu nebo na trhu: změňte je tam.
-inventory-restore-to = Obnovit na “{ $folder }”
-inventory-restore-to-origins = Obnovení do jejich složek
-inventory-purge-no-undo = Undo je nemůže vrátit zpět.
-inventory-new-tab = Nová záložka
-inventory-close-tab = Zavřít kartu
-inventory-next-tab = Další karta
-inventory-previous-tab = Předchozí karta
-inventory-open-in-new-tab = Otevřít v novém okně
-inventory-tabs-limit = Maximálně { $count } karet.
-inventory-copy-to-other-pane = Kopírování do jiného podokna
-inventory-move-to-other-pane = Přechod do jiného podokna
-inventory-resize-columns = Dvojitým kliknutím přizpůsobte sloupec vlevo tak, aby odpovídal jeho obsahu.
-inventory-resize-columns-first = Změna velikosti sloupců přetažením. Dvojitým kliknutím nastavte první sloupec na obvyklou šířku.
-inventory-sort-by-column = Kliknutím seřadíte podle tohoto sloupce, opětovným kliknutím pořadí změníte. Přetažením sloupec přesuňte.
-inventory-filter-hint = Filtrovat tuto složku…
-inventory-filter-close = Zavřít filtr (Esc)
-inventory-filter-nothing = Nic zde neodpovídá filtru
-inventory-view-compact = Kompaktní zobrazení
-inventory-view-tiles = Zobrazení dlaždic
-inventory-view-per-folder = Zapamatovat si zobrazení každé složky
-inventory-group-by = Seskupit podle
-inventory-group-none = Žádný
-inventory-group-folders = Složky
-inventory-group-unknown-creator = Tvůrce zatím není znám
-inventory-group-today = Dnes
-inventory-group-yesterday = Včera
-inventory-group-this-week = V posledních 7 dnech
-inventory-group-this-month = V posledních 30 dnech
-inventory-group-this-year = Začátkem tohoto roku
-inventory-group-earlier = Před dlouhou dobou
-inventory-group-no-date = Žádné datum
-cmdline-mod-zoffset-usage = Nastavte výšku pohybu avatara (použití: /zoffset value nebo +delta).
-dev-toolbox-n4 = Nakládání inventáře
-dev-toolbox-what-n4 = Složky čte, selhal a odešel, nakladač čte za běhu a znovu; žádné názvy
-ui-context-inspect-avatar = Zkontrolovat avatara
-inspect-window = Inspekce
-inspect-tab-objects = Objekty
-inspect-objects-title =
-    { $count ->
-        [one] Objekt { $count }
-       *[other] { $count } objektů
-    }
-inspect-summary-items =
-    { $count ->
-        [one] { $count } položka
-       *[other] { $count } položek
-    }
-inspect-open-profile = Otevřete profil
-inspect-over-limit = Nad tvým limitem
-inspect-limit-tip = Váš limit složitosti: { $limit }
-inspect-search = Hledat položky nebo tvůrce
-inspect-outlined = { $name } je nastíněn ve světě
-inspect-area-head = Hlava
-inspect-area-body = Avatarové tělo
-inspect-area-arms = Paže a ruce
-inspect-area-legs = Nohy a chodidla
-inspect-area-hud = HUD
-inspect-area-other = Ostatní
-inspect-area-world = Objekty
-inspect-own-eyes = Systémové oči
-inspect-own-body = Systémové těleso
-inspect-own-description = Součást samotného avatara, ne příloha
-inspect-own-maker = Avatar · Second Life
-inspect-own-place = Avatar
-inspect-thousands = { $n }k
-inspect-megabytes = { $n } MB
-inspect-section-complexity = { $value } složitost
-inspect-no-match = Nic neodpovídá „{ $query }“.
-inspect-spoken-worn = { $name }, nošené na { $point }, složitost { $complexity }, vyrobeno podle { $creator }
-inspect-spoken-object = { $name }, ve vlastnictví { $owner }, složitost { $complexity }, vyrobeno podle { $creator }
-inspect-look-at-tip = Přesuňte fotoaparát k němu
-inspect-profile-tip = Otevřete profil autora
-inspect-made-by = Vyrobeno v ČR
-inspect-owned-by = Vlastněno společností
-inspect-worn-on = Nosí se na
-inspect-prims-count =
-    { $count ->
-        [one] Základní prvky: { $count }
-       *[other] Základní prvky: { $count }
-    }
-inspect-percent = { $percent }%
-inspect-tile-tmem = Texturová paměť
-inspect-tile-vram = VRAM
-inspect-tile-prims = Základní prvky
-board-close = Zavřít { $title }
-board-grow = Zvětšit obrázek { $title }
-board-remove = Odstranit { $name }
-board-more = a { $count } více
-board-more-short = +{ $count }
-board-some-of = { $shown } nebo { $all }
-board-of-all = z { $all }
-stage-turn-left = Odbočte doleva
-stage-turn-right = Odbočte vpravo
-stage-higher = Podívej se z výšky
-stage-lower = Podívejte se zdola
-stage-nearer = Bližší
-stage-further = Dále pryč
-stage-reset = Zpět na začátek
-stage-hint = Tažením otočíte, tažením doprava se přesunete
-stage-light = Světlé pozadí
-stage-dark = Tmavé pozadí
-stage-playing = AO
-stage-paused = 3D pohled pozastaven
-stage-pause-tip = Pozastavení jejich animace
-stage-play-tip = Přehrát jejich animaci
-stage-loading = Příprava 3D pohledu…
-stage-nothing = Zatím není nic k zobrazení ve 3D.
-stage-refused = 3D zobrazení je vypnuto, zatímco RLVa omezuje to, co můžete vidět.
-inspect-your-limit = Váš limit: { $limit }
-inspect-without-it = { $value } bez ní
-inspect-you = Ty
-inspect-person = Lidé
-inspect-difference = Rozdíl
-inspect-drawn-in-full = Kreslené v plném rozsahu
-inspect-nobody = Nikoho složitost není zatím známa.
-inspect-aside-count = { $count } půda vyňatá z produkce
-inspect-is-aside = vyčleněno
-inspect-set-aside = Odložit stranou
-inspect-set-aside-tip = Podívejte se na složitost bez této položky. Pouze v tomto okně: ve světě se nic nemění.
-inspect-put-back = Dej to zpátky
-inspect-put-back-tip = Započítat tuto položku znovu
-inspect-complexity-spoken = Složitost { $value }, číslo { $rank } nebo { $count } Lidé tady
-inspect-stage-outfit = O outfitu
-inspect-stage-objects = O objektech
-inspect-stage-back = Zpět ke všemu
-inspect-place-made-by = { $place } · vyrobeno podle { $name }
-inspect-owned-by-name = Vlastní { $name }
-inspect-tile-items = Položky
-inspect-tile-figures = Obrázky
-inspect-col-item = Název
-inspect-point = Připojovací bod
-inspect-look-at = Podívej se na to.
-inspect-selected-count = { $count } vybraných položek
-inspect-worn-count = { $count } opotřebený
-inspect-creators-word = tvůrci
-inspect-areas-word = oblasti těla
-inspect-owners-word = majitelé
-inspect-triangles-word = trojúhelníky
-inspect-made-of = { $count } nebo { $all } Položky
-inspect-kilobytes = { $n } KB
-inspect-linkset-order = { $count }, in linksset order
-inspect-reset-columns = Resetovat sloupce
-inspect-by-creators = { $count ->
-    [one] { $items } od jednoho tvůrce
-    [few] { $items } od { $count } tvůrců
-   *[other] { $items } od { $count } tvůrců
-    }
-inspect-owner-button = Profil majitele
-inspect-group-button = Profil skupiny
-inspect-creator-button = Profil autora
-inspect-land-others = Ostatní { $n }
-inspect-land-these = Tyto objekty: { $n }
-inspect-land-free = Zdarma { $n }
-inspect-land-unknown = Místnost balíku ukazuje, kdy jsou všechny objekty na balíčku, na kterém jste.
-ui-login-unencrypted = Nešifrované přihlášení
-ui-login-unencrypted-body = Přihlašovací adresa serveru { $server } začíná http:// místo https://, takže přihlášení nebude šifrované. Kdo vidí síťový provoz, například na veřejné Wi-Fi nebo cestou do gridu, může přečíst heslo a použít váš účet. Zatím se nic neodeslalo. Můžete požádat provozovatele gridu o adresu https://. Volba se pro tento server uloží.
-ui-login-unencrypted-accept = Přihlásit se bez šifrování
-world-appearance-clothing-layers-full = Používá se všech 60 vrstev oblečení. Před použitím tohoto výrobku jednu vrstvu sejměte.
-ui-options-ray-tracing = Grafické vykreslování s ray tracingem
-ui-options-ray-traced-shadows = Ray-traced sluneční stíny
-ui-options-ray-traced-shadows-help = Sluneční a měsíční stíny jsou sledovány paprsek po paprsku místo čtení z map stínů: přesně tam, kde se věci dotýkají a v libovolné vzdálenosti.Vyžaduje stínu a grafickou kartu s ray-tracingem a stojí více na grafické kartě
-ui-options-ray-traced-lights = Místní světelné stíny
-ui-options-ray-traced-lights-help = Stíny od bodových světel kolem (lampy, svíčky), které jinak nevrhají žádné stíny, a od projektorů, když je zapnutá funkce Projector shadows, namísto jejich map stínů.Nejdrahší z možností ray-tracingu: nejlépe ponechat na integrované grafice
-ui-options-rt-quality = Kvalita ray tracingu
-ui-options-rt-quality-help = Každý sledovaný efekt zůstane zapnutý: nižší úrovně sledují méně vzorků a nepřímé světlo na hrubší mřížce, což umožňuje více snímků za sekundu na menší grafické kartě. Vysoká úroveň je plnohodnotný obraz Deluxe (RT).
-ui-options-rt-sun-softness = Měkkost slunečního stínu
-ui-options-rt-sun-softness-help = Jak měkké jsou okraje slunečních stínů: 1 je skutečné slunce, 0 ostré hrany, více pro mlhavější slunce
-ui-options-rt-lamp-softness = Místní měkkost světelného stínu
-ui-options-rt-lamp-softness-help = Jak měkké jsou okraje stínů lampy: 1 odpovídá velikosti každé lampy, 0 ostrým okrajům
-ui-options-rt-shadow-lamps = Světla, která vrhají stíny
-ui-options-rt-shadow-lamps-help = Kolik z nejbližších světel vrhá sledované stíny; ostatní stále svítí, bez stínu.Méně stojí méně na grafické kartě
-ui-options-ray-traced-indirect = Ray-traced nepřímé světlo
-ui-options-ray-traced-indirect-help = Světlo odražené od povrchů kolem, sledované za to, co obrazovka ukazuje, namísto nepřímého světla GTAO
-ui-options-gi-probes = Sondy globálního osvětlení
-ui-options-gi-probes-help = Sondy se rozprostírají scénou, které udržují světlo několika odrazů a oblohu, kterou vidí: uzavřené místnosti zůstávají tmavé, světlo jde kolem rohů.Okolo 0,8 ms na grafické kartě
-ui-options-ray-traced-reflections = Raytracing
-ui-options-ray-traced-reflections-help = Odrazy toho, co obrazovka neukazuje, namísto odrazů v prostoru obrazovky, které musí být na
-ui-options-ray-tracing-unsupported = Tato grafická karta nebo její ovladač nemá ray-tracing
-ui-options-ray-tracing-vr = Není k dispozici v relaci spuštěné pro VR
-ui-options-tab-ray-tracing = Nastavení ray tracingu
-ui-options-deluxe-rt-warning-title = Zapnout Deluxe (RT)?
-ui-options-deluxe-rt-warning-text = Deluxe (RT) je High se stíny a nepřímým světlem sledovaným grafickou kartou. Vyžaduje kartu s hardwarovým ray tracingem (NVIDIA RTX, AMD Radeon RX 6000 nebo novější, Intel Arc) a aktuální ovladač a stojí mnohem víc než High: na středně výkonné kartě může v přeplněných místech snímková frekvence výrazně klesnout. Ray tracing je stále testován: pokud obraz vypadá špatně nebo se prohlížeč zpomaluje, vraťte se zpět na High. Na záložce Ray Tracing jsou uložena její nastavení.
-ui-options-deluxe-rt-warning-turn-on = Zapnout
-ui-options-ray-tracing-needs-shadows = Potřebuje stíny
-ui-options-ray-tracing-needs-ssr = Potřebuje odrazy na obrazovce
-ui-options-preset-deluxe = Pokoj typu Deluxe (RT)
-ui-options-normal-precision = Přesnost odrazu
-ui-options-normal-precision-help = Jak jemně je zachován směr každého povrchu pro odrazy. Standardní může zobrazit kroky v odrazech hladkých, zakřivených povrchů, jako je lak automobilu; Vysoká je odstraňuje a využívá více videopaměti. Automatické používá vysoké s ray-traced odrazy, kde jsou kroky nejvíce vidět, a standardní jinak
-ui-options-normal-precision-automatic = Automatické
-ui-options-normal-precision-standard = Standardní přesnost
-ui-options-normal-precision-high = Vysoká
-ui-options-private-point-at-help = Skrýt objekt, který upravujete, ponechat rameno pro úpravy spuštěné a skrýt paprsek pro úpravu.
-ui-options-private-edit-beam = Skrýt editační paprsek
-ui-options-private-edit-beam-help = Při úpravách nebo uchopení objektů se paprsek zcela skryje vám i ostatním uživatelům. Nápověda k cíli výběru a paprsky při předávání či odkládání předmětů se nezmění.
-common-window-outside = Přesunout mimo okno prohlížeče
-common-window-inside = Přivést zpět do okna prohlížeče
-common-window-rename-name = Poklepejte pro přejmenování
-common-carry-hint = Klikněte pro umístění sem, Esc pro uvolnění
-common-window-paused-photo = Pozastaveno, když je otevřen režim fotografie
-common-window-paused-director = Pozastaveno, zatímco režisér hraje
-common-window-paused-interface = Pozastaveno, když je rozhraní vypnuté
-ui-options-warn-live-preview = Upozornění, když texturu nebo materiál nelze zobrazit náhled
-ui-options-warn-live-preview-help = Ve výběru okna sestavení kliknutím na položku bez kopírování nepoužije nic, dokud nedojde k OK: řekněte to.
-ui-texture-picker-live-preview-texture = Nemůžeme zobrazit náhled této textury, protože se jedná o nekopii.
-ui-texture-picker-live-preview-material = Nemůžeme zobrazit náhled tohoto materiálu, protože se jedná o nekopírovaný materiál.
-fetch-invalid-url = Neplatná adresa URL
-ui-chat-close-all-ims = Zavřít všechny IM konverzace
-ui-chat-close-all-ims-question = Zavřít všechny IM konverzace a ukončit aktivní hovor?
-ui-chat-confirm-close-all-ims = Potvrdit před zavřením všech IM konverzací
-ui-chat-confirm-close-all-ims-help = Zeptat se před uzavřením všech IM konverzací, když má jeden aktivní hlasový hovor.
-ui-options-aurora-controls-compact-help = Okno Ovládací prvky se otevírá kompaktně na kameře: jeho joysticky, zoom a rolování. Jeho tlačítko v titulní liště přepíná mezi kompaktním a plným zobrazením a také toto nastavuje. U klasických oken se kamera místo toho otevře v malém okně kamery Legacy Viewer.
-rlva-restart-hint = RLVa se spustí, když se přihlásíte.Po jeho spuštění se zapnutí nebo vypnutí projeví při příštím spuštěni prohlížeče: objekty omezení zůstanou do té doby zachované.Objects restrictions hold remain until then.
-rlva-toggle-title = RLVa
-rlva-toggle-enabled-restart = RLVa bude povolen po restartování.
-rlva-toggle-disabled-restart = RLVa bude zakázán po restartování.
-livemesh-import-connect = Připojte Blender s pluginem 0.11.0 nebo novějším, nebo Maya s plugin 0,2,0 nebo pozdější, abyste připravili import LODs.
-livemesh-import-preparing = Příprava objektu a jeho LOD v Blenderu nebo Mayi…
-livemesh-import-ready = Připraveno v importéru.
-livemesh-import-failed = Příprava importu selhala: { $error }
-livemesh-import-timeout = Blender nebo Maya nedokončily přípravu importu, zkontrolujte připojení (v Blenderu použijte objektový režim) a zkuste to znovu.
-livemesh-shape-apply-tooltip = Zaškrtněte Upravit práva, pak upravte kostru vybranou v Blenderu nebo Mayi a její vázané sítě (prostřednictvím MayaStar pro MayaStar rig).Vyberte lokální Second Life kompatibilní kostru.
-livemesh-shape-update-apply = Aktualizujte zásuvný modul Blender na verzi 0.10.0 nebo novější, případně zásuvné moduly Maya na verze 04.0 a novější a poté je znovu připojte.
-livemesh-shape-applied = Tvar aplikovaný na vybranou kostru.
-livemesh-shape-tooltip = Zaškrtněte možnost Modifikace u opotřebovaného tvaru a vytvořte nové upravené referenční tělo v Blenderu nebo Mayi.
-livemesh-shape-connect = Nejprve připojte Aurora plug-in v Blenderu nebo Maya.
-livemesh-shape-update-plugin = Aktualizujte zásuvný modul Blender na verzi 0.9.0 nebo novější, případně zásuvné moduly Maya na verze 03.0 a novější a poté je znovu připojte.
-livemesh-shape-timeout = Blender nebo Maya nepotvrdily import, zkuste to znovu (v Blenderu přepněte do režimu objektů).
-livemesh-shape-success = Tvar je importován jako nové referenční těleso.
-blender-live-maya-version = Aurora LiveMesh pro Maya { $version }
-blender-live-maya-instructions = Uložte ZIP a rozbalte ho, pak přetáhněte install.mel do zobrazení Maya Otevřete LiveMesh z police Aurora, přidejte své sítě a klikněte na tlačítko Connect.
-blender-live-save-maya = Uložení zásuvného modulu Maya…
-blender-live-maya-saved = Rozbalte ZIP soubor a přetáhněte install.mel do okna Maya viewport.
-livemesh-plugin-connected = Plug-in připojen
-livemesh-token-refused = Program se pokusil připojit bez klíče tohoto náhledu.Připojit se může pouze plugin Aurora v Blenderu nebo Maya.
-livemesh-waiting-plugin = Čekání na Blender nebo Maya…
-blender-live-objects-help = Mřížky, které Blender nebo Maya posílají. Vyberte jednu pro umístění, nebo ji importujte z menu.
-blender-live-size-note = Velikost násobí to, co zásuvný modul odešle, takže pozdější úpravy v Blenderu nebo Maya ji zachovají.
-blender-live-avatar-help = Pro rigged sítě: pošlete svůj tvar do Blenderu nebo Maya k modelování na něm.
-livemesh-shape-section = Váš tvar v Blenderu nebo Maya
-blender-live-import-help = Zmrazí snímek objektu pro normální import: recenze, cena, pak potvrzení Pozdější úpravy v Blenderu nebo Maya jej nemění.
-blender-live-changed-tip = Čas od poslední změny tohoto objektu v Blenderu nebo Maya
-fit-lab-section = Oděvní fitovací laboratoř
-fit-lab-help = Před vámi stojí figuríny oblečené do toho, co máte na sobě, každá s jiným tělem, aby vám ukázaly, jak se oděv hodí k různým tvarům, vidíte je jen vy: nic není odesláno ani uloženo.
-fit-lab-body-me = Můj avatar
-fit-lab-body-slim = Štíhlý tvar těla
-fit-lab-body-curvy = Tvar těla Curvy
-fit-lab-body-full = Tvar celého těla
-fit-lab-body-athletic = Atletika
-fit-lab-body-tall = Vysoký tvar těla
-fit-lab-body-petite = Tvar těla Petite
-fit-lab-motion = Pohyb
-fit-lab-motion-stand = Stojím tiše
-fit-lab-motion-walk = Chůze
-fit-lab-motion-sit = Sedni si.
-fit-lab-motion-range = Rozsah pohybu
-fit-lab-pose = Póza
-fit-lab-pose-all = Všechny, v pořadí
-fit-lab-pose-arms-up = Ruce nahoru.
-fit-lab-pose-reach = Natáhni se dopředu
-fit-lab-pose-hug = Zkřížené ruce
-fit-lab-pose-squat = Dřep
-fit-lab-pose-kneel = Poklekni.
-fit-lab-pose-knee-up = Koleno zvednuté
-fit-lab-pose-twist = Otočte trup
-fit-lab-pose-bend = Ohněte se dopředu
-fit-lab-motion-like-me = Jako já
-fit-lab-show = Ukázat figuríny
-fit-lab-place = Přiveď je sem
-fit-lab-remove = Odstraňte figuríny
-fit-lab-choose = Vyberte alespoň jedno tělo.
-fit-lab-clip = Ukažte, kde tělo prochází
-fit-lab-clip-note = Červená: tělo vychází z oděvu. Jantarová: Tělo a oděv se setkávají. Na vašem avatarovi a figurínách, jak je vidět z kamery. Všechno ostatní, co máte na sobě, se počítá jako tělo: sundat sako nebo vlasy nošené přes oděvy.
-blender-live-levels-pending = Blender nebo Maya připraví úrovně detailů, když kliknete na Import.
-blender-live-levels-note = Připraveno v Blenderu nebo Maya z nastavení LiveMesh každého objektu.
-blender-live-quick-look-changed = Změněno v Blender nebo Maya před { $ago }.
-blender-live-warning-textures = Textury přeskočeny, zobrazena prostá barva
-blender-live-warning-not-sent = Není v náhledu
-blender-live-undo-derez = Derezzed { $name } · stále v seznamu pluginů
-blender-live-undo-detach = Detached { $name } · stále v seznamu pluginů
-inventory-open-current = Otevřít
-inventory-folder-back = Zpět
-inventory-folder-forward = Jdi dopředu
-inventory-folder-up = Přechod o úroveň výš
-area-search-metres = { $n } m
-area-search-band-reach = Na dosah ruky
-area-search-band-close = V blízkosti
-area-search-band-around = Kolem tebe
-area-search-band-further = Dále
-area-search-band-far = Daleko pryč
-area-search-band = Plocha
-area-search-within = V rámci { $distance }
-area-search-within-across = V rámci { $distance } přes
-area-search-between = { $from }–{ $to }
-area-search-any-distance = Zobrazit každou vzdálenost
-area-search-from = Vzdálenost od centra
-area-search-to = Vzdálenost do centra
-area-search-bar-tip = { $count ->
-    [one] Jeden objekt, od { $from } do { $to }
-    [few] { $count } objekty, od { $from } do { $to }
-   *[other] { $count } objektů, od { $from } do { $to }
-    }
-area-search-of-objects = z { $total } objektů
-area-search-li = { $value } LI
-area-search-li-count = { $value } pozemní dopad
-area-search-owner-count =
-    { $count ->
-        [one] jeden majitel
-       *[other] { $count } majitelů
-    }
-area-search-object-count =
-    { $count ->
-        [one] Jeden objekt
-       *[other] { $count } objektů
-    }
-area-search-objects-word = objekty
-area-search-in-reach = Tady
-area-search-tab-objects = Objekty
-area-search-tab-owners = Majitelé
-area-search-hint-wide = Objekty, vlastníci, tvůrci nebo UUID
-area-search-kind-heading = Druh objektu
-area-search-kind-tip = Klikněte na: pouze tyto. Opět: skryté.
-area-search-kind-any = jakýkoli
-area-search-kind-only = pouze tyto
-area-search-kind-hidden = Skryté
-area-search-kind-attached = Připojeno k avataru
-area-search-kind-probes = Sondy
-area-search-click-all = Všechny
-area-search-click-any-short = Jakákoli akce kliknutí
-area-search-permissions = Oprávnění
-area-search-price-heading = Prodejní cena, pro objekty na prodej
-area-search-price-to = až do
-area-search-price-tip = Nejprve vyberte „Na prodej“
-area-search-linked = Propojené primitivní tvary
-area-search-one-field = Vyhledávání v jednom poli
-area-search-regex-switch = Regulární výrazy
-area-search-regex-invalid = Neplatný regulární výraz
-area-search-reset-filters-tip = Obnovit všechny filtry; vyhledávací text zůstane
-area-search-save-defaults-tip = Otevřít s těmito filtry od nynějška
-area-search-reset-search = Resetování vyhledávacích textů
-area-search-reset-filters = Resetovat možnosti filtru
-area-search-reset-ranges = Resetovat vzdálenost a cenu
-area-search-reset-all = Resetovat vše
-area-search-more = Více
-area-search-several = Vyberte několik položek
-area-search-several-tip = Kliknutí přidává do výběru (také Ctrl nebo Shift + kliknutí, Ctrl+A)
-area-search-actions = Akce
-area-search-nothing = Zatím nebyly přijaty žádné objekty.
-area-search-nothing-for-sale = Zde není nic na prodej.
-area-search-not-for-sale = Není na prodej
-area-search-from-price = od { $price }
-area-search-nearest = Nejbližší první
-area-search-heaviest = Nejtěžší první
-area-search-order-tip = Změna pořadí: nejbližší nebo nejtěžší jako první
-area-search-rank = #{ $rank } nebo { $all }
-area-search-rank-here = #{ $rank } zde
-area-search-card-more = Zobrazit každý obrázek
-area-search-card-less = Zobrazit méně
-area-search-open-group = Otevřete skupinu
-area-search-spoken = Objekt: { $name }. Vzdálenost: { $distance }Dopad na půdu: { $li }. Majitel firmy: { $owner }.
-area-search-owner-spoken = { $name }, { $count } objekty, dopad na zemi { $li }
-area-search-stage-line = Vzdálenost: { $distance } · zatížení pozemku: { $li } · { $owner }
-area-search-tile-3d = 3D pohled
-area-search-on = Povoleno: { $count }
-area-search-on-word = Povoleno
-area-search-more-on =
-    { $count ->
-        [one] Přidejte ještě jeden filtr
-       *[other] { $count } více filtrů na
-    }
-ui-options-legacy-lists = Importovat seznamy z prohlížeče Legacy Viewer
-ui-options-legacy-lists-help = Přidá historii teleportací, černou listinu zdrojů, seznam filtrů médií a sady kontaktů tohoto účtu. Soubory prohlížeče Legacy Viewer se pouze čtou.
-ui-options-legacy-lists-button = Import z původního prohlížeče…
-ui-options-legacy-lists-no-account = Přihlaste se pro import seznamů tohoto účtu.
-ui-options-legacy-lists-title = Import z původního prohlížeče
-ui-options-legacy-lists-searching = Hledání složek Legacy Viewer...
-ui-options-legacy-lists-none = Pro tento účet nebyla nalezena žádná složka Legacy Viewer se seznamy.
-ui-options-legacy-lists-teleports = Teleport historie ({ $count })
-ui-options-legacy-lists-derender = Černá listina aktiv ({ $count })
-ui-options-legacy-lists-media = Seznam filtrů médií ({ $count })
-ui-options-legacy-lists-contact-set-entries = Položky sady kontaktů ({ $count })
-ui-options-legacy-lists-confirm = Import vybraných seznamů
-ui-options-legacy-lists-added = Přidány nebo aktualizovány položky. Teleport historie: { $teleports }. skryté objekty: { $derender }Filtr médií: { $media }. Kontaktní skupiny: { $sets }.
-ui-options-legacy-lists-nothing = Nic nového: tento účet již tyto seznamy má.
-ui-options-legacy-lists-failed = Nelze číst: { $files }.
-ui-options-legacy-lists-unsaved = Nepodařilo se uložit změny. Původní soubory zůstaly zachovány: { $files }.
-ui-options-legacy-lists-other-grid = Na této mřížce může složka se stejným názvem patřit do jiné mříže: zkontrolujte, že je to ta správná.
-ui-options-build-show-beams-hint = Zobrazit paprsky výběru a paprsku ostatních avatarů při editaci, chytání nebo předávání. Toto ovládá pouze zobrazení. Použijte Soukromí > Skrýt editační paprsek pro zastavení editace lokálně a přes síť.
-teleport-failed-title = Teleport selhal.
-teleport-error-invalid-tport = Pokusy o teleportaci jsou omezeny na 6 za minutu. Pokud máte potíže, počkejte jednu minutu a zkuste se teleportovat znovu.Pokud problém přetrvává, odhlaste se a přihlaste znova.
-teleport-error-invalid-region-handoff = Došlo k problému při zpracování přechodu regionu. Možná se budete muset před přechodem regionu znovu přihlásit. Pokud se tato zpráva zobrazuje i nadále, kontaktujte prosím podporu.
-teleport-error-blocked-tport = Omlouváme se, ale teleport je momentálně zablokován. Pokud stále nemůžete teleportovat, odhlaste se a znovu se přihlaste, abyste problém vyřešili.
-teleport-error-nolandmark-tport = Je nám líto, ale systém nebyl schopen najít cíl orientačního bodu.
-teleport-error-timeout-tport = Je nám líto, ale systém nebyl schopen dokončit teleport spojení. Zkuste to prosím za chvíli znovu.
-teleport-error-no-help-island = Nemůžete se teleportovat zpět na Welcome Island.
-teleport-error-noaccess-tport = Omlouváme se, ale nemáte přístup k tomuto teleportnímu cíli.
-teleport-error-missing-attach-tport = Vaše přílohy ještě nepřišly, zkuste počkat několik sekund nebo se odhlaste a znovu přihlaste před pokusem o teleport.
-teleport-error-too-many-uploads-tport = Fronta aktiv v této oblasti je momentálně ucpaná, takže váš požadavek na teleport nebude úspěšný. Zkuste to znovu za několik minut nebo přejděte do méně rušné oblasti.
-teleport-error-expired-tport = Je nám líto, ale systém nebyl schopen dokončit váš požadavek na teleport včas. Zkuste to prosím znovu za několik minut.
-teleport-error-expired-region-handoff = Omlouváme se, ale systém nebyl schopen dokončit překročení vašeho regionu včas.Zkuste to prosím znovu za několik minut.
-teleport-error-preexisting-tport = Omlouváme se, ale systém nebyl schopen spustit váš teleport. Zkuste to prosím za pár minut znovu.
-teleport-error-no-host = Nepodařilo se najít cíl teleportu. Cíl může být dočasně nedostupný nebo již neexistuje. Zkuste to prosím znovu za několik minut.
-teleport-error-no-inventory-host = Stránka je momentálně nedostupná.
-teleport-error-must-get-age-region = Abyste mohli vstoupit do tohoto regionu, musíte být starší 18 let.
-teleport-error-special-usage-blocked = Nelze zadat region. '{ $region }' je Skill Gaming Region a pro vstup do něj musíte splnit určitá kritéria.Podrobnosti naleznete v často kladených otázkách o Skill Gaming: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
-teleport-error-special-usage-blocked-unnamed = Nemůžete zadat region. Jedná se o region pro dovednostní hry a pro vstup do něj musíte splnit určitá kritéria.Podrobnosti najdete v nejčastějších dotazech k dovednostním hrám: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
-teleport-hint-hypergrid-home-refused = Vaše domácí síť odmítla váš návrat, což obvykle znamená, že nastavení adresy Hypergrid neodpovídá adrese, kterou pro ni používají jiné sítě. Obraťte se na operátory vaší domácí siete; opětovné přihlášení vás mezitím vrátí domů.
-teleport-hint-hypergrid-unreachable = Další mřížka nebyla nalezena, je možné, že je offline nebo odkaz směřuje na starou adresu.
-teleport-hint-hypergrid-visitors-refused = Tato síť umožňuje vstup pouze obyvatelům některých sítí.
-teleport-hint-hypergrid-destination-gone = Cílová oblast již neexistuje nebo byla přemístěna, orientační body a odkazy na jiné mřížky mohou být zastaralé.
-toolbar-edit = Přizpůsobení tlačítek a nabídek…
-toolbar-title = Tlačítka a nabídky
-
-toolbar-help = Přetáhněte tlačítka nebo položky nabídek na horní, dolní nebo postranní panely. Pokud chcete tlačítko odstranit, přetáhnete ho zpět sem. Klepnutím pravým tlacítkem myši změníte vzhled libovolného tlacítka.
-toolbar-help-classic = Přetáhněte tlačítka nebo položky nabídek na horní, dolní nebo postranní panely. Pokud chcete tlačítko odstranit, přetáhnete ho zpět sem. Klepnutím pravým tlacítkem myši změníte vzhled libovolného tlacítka.
-toolbar-help-modes = Vyberte ikony, popisky, obojí nebo výchozí bar pro každé tlačítko.Tažením položek v menu Aurora změníte jeho uspořádání.
-import-menu-textures = Textury
-import-menu-animations = Animace
-import-menu-sounds = Zvuky
-import-menu-materials = Materiály
-import-menu-meshes = Sítě
-import-menu-options = Možnosti importu
-import-upload-payment-title = Nahrání
-import-upload-payment = Za nahrání jste zaplatili L${ $cost }.
-import-quick-textures =
-    { $count ->
-        [one] Import · Textury: 1 · L${ $cost }?
-       *[other] Import · Textury: { $count } · L${ $cost }?
-    }
-import-quick-materials =
-    { $count ->
-        [one] Import · Materiály: 1 · L${ $cost }?
-       *[other] Import · Materiály: { $count } · L${ $cost }?
-    }
-import-quick-sounds =
-    { $count ->
-        [one] Import · Zvuky: 1 · L${ $cost }?
-       *[other] Import · Zvuky: { $count } · L${ $cost }?
-    }
-import-quick-textures-size =
-    { $count ->
-        [one] Vyberte velikost importu. Podporované textury lze importovat ve velikosti 2048 × 2048:
-       *[other] ({ $count }) Vyberte velikost importu. Podporované textury lze importovat ve velikosti 2048 × 2048:
-    }
-import-quick-materials-size =
-    { $count ->
-        [one] Vyberte velikost importu. Podporované obrázky materiálů lze importovat ve velikosti 2048 × 2048:
-       *[other] ({ $count }) Vyberte velikost importu. Podporované obrázky materiálů lze importovat ve velikosti 2048 × 2048:
-    }
-import-quick-size-choice = { $size } px · L${ $cost }
-import-quick-free-full-size = Nahrávat obrázky zdarma ve velikosti 2048 × 2048 bez dotazu
-import-quick-free-full-size-help = "Import textures" a "Impor materiálů" se pak ptají na 1024 nebo 2048 pouze v případě, že upload stojí L$.
-ui-bars-customize-bars = Přizpůsobení rozhraní
-build-tool-in-use = V provozu
-build-create-options-toggle = Zobrazit / skrýt možnosti
-build-create-keep-creating = Pokračujte v tvorbě
-build-create-center-on-prim = Centrum na prim
-build-create-copy-prim-rotation = Kopírovat prim rotace
-build-create-align-to-surface = Zarovnání na povrch
-build-capture-shape-button = Zkopírujte tvar prim: klikněte na toto, pak na prim ve světě
-build-capture-shape-armed = Klikněte na prim pro kopírování jeho tvaru (Escape zruší)
-build-capture-shape-full = 20 tvarů je zachováno. Odstraňte jeden pro kopírování jiného
-build-capture-shape-remove = Odebrat tento obrazec
-build-capture-shape-tooltip = Kopírovaný tvar ({ $kind })
-build-capture-shape-not-a-prim = Kopírovat lze pouze tvar primátu
-build-capture-shape-mesh-or-sculpt = Tvar mřížky nebo tvarovaného prvku nelze kopírovat
-build-capture-shape-no-modify = Potřebujete oprávnění k úpravě tohoto prim pro kopírování jeho tvaru
-import-other-options = Další možnosti
-toolbar-button-icons = Pouze ikona
-toolbar-button-text = Pouze štítek
-toolbar-button-icons-text = Ikona a štítek
-toolbar-icon-default = Obnovit výchozí ikonu
-toolbar-icon-choose = Vyberte ikonu
-toolbar-icon-change = Změnit ikonu
-toolbar-presets = Přednastavení
-toolbar-interfaces = Rozhraní
-toolbar-interfaces-shown = Zobrazeno v bloku Rozhraní
-toolbar-interfaces-hidden = Skryto z bloku Rozhraní
-toolbar-preset-light = Aurora
-toolbar-preset-old-school = Aurora OldSchool
-toolbar-preset-photographer = Aurora Fotograf
-toolbar-preset-legacy = Klasické
-toolbar-import-textures = Import textur
-toolbar-import-sounds = Import zvuků
-toolbar-import-animations = Import animací
-toolbar-import-materials = Import materiálů
-toolbar-import-meshes = Import sítí
-toolbar-import-local = Místní soubory
-toolbar-import-advanced = Pokročilý import
-toolbar-import-settings = Nastavení importu
-toolbar-import-bar = Panel importu
-toolbar-icon-search = Najděte ikonu…
-toolbar-in-top = Na horním panelu nástrojů
-toolbar-bar-top = Horní panel nástrojů
-toolbar-drop-here = Drop tady
-toolbar-separator = Separátor
-toolbar-interface-edit = Přizpůsobení rozhraní
-toolbar-edit-done = Hotovo
-toolbar-edit-top = Nahoře
-toolbar-edit-bottom = Dole
-toolbar-edit-left = Vlevo
-toolbar-edit-right = Pravá
-toolbar-edit-help = Kliknutím vyberte položku, přetažením ji přesuňte nebo klikněte pravým tlačítkem myši a zobrazí se možnosti úprav.
-
-toolbar-edit-move = Přesunout do
-toolbar-edit-split-before = Split předtím
-toolbar-edit-split-after = Rozdělit za touto položkou
-toolbar-edit-merge-before = Sloučit s předchozím blokem
-toolbar-edit-merge-after = Sloučit s dalším blokem
-toolbar-edit-merge-groups = Sloučit tyto bloky
-toolbar-drawer = Zásuvka
-toolbar-drawer-default-mode = Výchozí zobrazení tlačítek
-toolbar-drawer-closes = Zavřít po kliknutí na tlačítko
-toolbar-block-shortcut = Zkratka:
-toolbar-drawer-hides-needs-shortcut = Vyžaduje zkratku
-toolbar-floating-close-button = Přidání tlačítka zavřít
-toolbar-block-name = Název bloku:
-toolbar-block-button-mode = Blok tlačítko zobrazení
-toolbar-button-inherited = Zděděné
-toolbar-drawer-hides-button = Skrýt tlačítko při plovoucím zobrazení
-toolbar-floating-new = Plovoucí blok
-toolbar-floating-orientation = Orientace
-toolbar-floating-horizontal = Horizontální
-toolbar-floating-vertical = Vertikální
-toolbar-floating-empty = Drop tlačítka zde
-toolbar-shortcut-title = Zkratka
-toolbar-shortcut-block-name = Blok: { $name }
-toolbar-shortcut-none = Žádná zkratka
-toolbar-shortcut-press-key = Stisknutí klávesy
-toolbar-shortcut-esc = Esc pro zrušení
-toolbar-shortcut-clear = Odstranit
-toolbar-shortcut-overrides = Takes over { $name }: tato zkratka spustí panel nástrojů namísto jeho výchozího použití.
-toolbar-shortcut-used = Již zkratka { $names }.
-toolbar-shortcut-replace = Nahradit
-toolbar-shortcut-add = Přidat
-toolbar-shortcut-save = Uložit
-toolbar-shortcut-choose-key = Vyberte si klíč
-toolbar-shortcut-help = Zapněte nebo vypněte klávesy Ctrl, Alt a Shift a kliknutím na klávesu ji změňte (Ctrl nebo Alt jsou vyžadovány s výjimkou kláves F1 až F24).
-toolbar-shortcut-inactive = Toto tlačítko není v žádném panelu: jeho zkratka funguje, jakmile je umístěna znovu.
-toolbar-shortcut-refused-keyboard = Zkratkou mohou být pouze klávesy na klávesnici.
-toolbar-shortcut-refused-modifier = Samotná modifikační klávesa nemůže být zkratkou.
-toolbar-shortcut-refused-needs-modifier = Přidejte Ctrl nebo Alt: klávesa samotná, nebo pouze se Shiftem, zadejte do textových polí.
-toolbar-shortcut-refused-altgr = Ctrl+Alt s touto klávesou je AltGr, který zadává znaky na mnoha klávesnicích.
-toolbar-shortcut-refused-editing = Textová pole používají tuto zkratku (vybrat vše, kopírovat, vyjmout, vložit, vrátit zpět, opakovat).
-toolbar-shortcut-refused-navigation = Textová pole se přesouvají a mažou pomocí této klávesy.
-toolbar-shortcut-refused-typing = Chat a dialogy používají tuto klávesu.
-toolbar-shortcut-refused-system = Systém si tuto zkratku ponechá.
-toolbar-shortcut-refused-window = Tato zkratka zavře nebo přepne okna.
-toolbar-shortcut-refused-zoom = Tato zkratka přiblíží rozhraní.
-toolbar-spacer = Blokový prostor
-toolbar-add-spacer = Přidání blokových mezer
-toolbar-button-settings = Nastavení tlačítek
-toolbar-button-edit = Tlačítko Upravit…
-toolbar-button-edit-title = Tlačítko Upravit
-toolbar-button-name = Název tlačítka:
-toolbar-button-display = Tlačítkový displej
-toolbar-shortcut-fixed-block-help = Zkratka pevného bloku ji zobrazuje a skrývá; zatímco je rozhraní upravováno, zůstává zobrazeno.
-toolbar-block-settings = Nastavení bloku
-toolbar-parent-block-settings = Nastavení rodičovského bloku
-toolbar-block-edit = Upravit blok…
-toolbar-block-edit-title = Blok úprav
-toolbar-block-alignment = Zarovnání
-toolbar-block-sizing = Velikost tlačítka
-toolbar-block-fixed-options = Možnosti pevného režimu
-toolbar-block-floating-options = Možnosti plovoucího režimu
-toolbar-block-kind-fixed = Pevný blok
-toolbar-block-kind-drawer = Zásuvka
-toolbar-block-kind-floating = Plovoucí blok
-toolbar-block-remove = Odstranit blok
-toolbar-move-block = Přetažením přesuňte celý blok
-toolbar-remove-block = Odstranit blok
-toolbar-drawer-empty = Tato zásuvka je prázdná.
-toolbar-drawer-drop = Přetáhněte tlačítka sem, abyste je přidali nebo změnili jejich pořadí.
-toolbar-separator-settings = Nastavení rozestupů bloků
-toolbar-separator-size = Velikost / minimum (px)
-toolbar-separator-stretch = Vyplnění dostupného místa
-toolbar-separator-help = Flexibilní mezery sdílejí prostor ponechaný bloky.Velikost je jejich minimální šířka nebo výška v postranním panelu.
-toolbar-block-navigation = Navigace a vyhledávání
-toolbar-block-account = Účet a zůstatek
-toolbar-block-system = Hodiny, indikátory a zvuk
-toolbar-block-status = Stav dostupnosti
-toolbar-block-balance = Bilance
-toolbar-block-clock = Hodiny
-toolbar-block-ping = Regionální latence
-toolbar-block-fps = Snímková frekvence (FPS)
-toolbar-block-network = Síťový provoz
-toolbar-block-media = Média
-toolbar-block-music = Hudba
-toolbar-block-volume = Objem
-toolbar-block-notifications = Oznámení
-toolbar-block-conversations = Ikony pro konverzace
-toolbar-block-chat = Nearby chat vstup
-toolbar-category-all = Všechny kategorie
-toolbar-section-main = Hlavní
-toolbar-section-advanced = Pokročilé
-toolbar-search-all = Vyhledávání zahrnuje pokročilé příkazy.
-toolbar-category-avatar = Avatar a pohyb
-toolbar-category-communication = Komunikace
-toolbar-category-world = Svět a cestování
-toolbar-category-creation = Tvorba a obsah
-toolbar-category-interface = Rozhraní a fotoaparát
-toolbar-category-advanced = Pokročilé nástroje
-toolbar-category-help = Nápověda
-toolbar-category-custom = Vlastní příkazy
-toolbar-bar-settings = Nastavení panelu nástrojů
-toolbar-menu-group = Menu: { $name }
-toolbar-location-bar = Adresní řádek SLURL
-toolbar-command-build-tool-focus = Sestavit - fotoaparát
-toolbar-command-build-tool-grab = Stavět - pohyb
-toolbar-command-build-tool-edit = Sestavit - upravit
-toolbar-command-build-tool-create = Sestavit - vytvořit
-toolbar-command-build-tool-land = Stavba - pozemky
-bug-copy-version = Kopírovat verzi prohlížeče
-toolbar-notecard-save = Uložit do poznámkového bloku…
-toolbar-notecard-load = Načíst z poznámkové karty…
-toolbar-notecard-name = Rozhraní Aurora
-toolbar-notecard-help = Uspořádání a vzhled panelů nástrojů, tlačítek, zásuvek a nabídek.
-toolbar-notecard-saved = Rozvržení rozhraní uložené ve vašem inventáři.
-toolbar-notecard-invalid = Tento poznámkový blok neobsahuje kompatibilní rozložení rozhraní.
-toolbar-notecard-unavailable = Tato poznámka již není k dispozici nebo ji nelze kopírovat.
-
-toolbar-notecard-demo-valid = Rozhraní pro fotografy
-toolbar-notecard-demo-invalid = Ostatní notecard
-toolbar-notecard-too-large = Tato konfigurace rozhraní je příliš velká pro poznámkovou kartu.
-toolbar-saved-interfaces = Uložená rozhraní
-toolbar-saved-interfaces-empty = Zatím žádná uložená rozhraní.
-toolbar-notecard-destination = Složka: { $path }
-toolbar-notecard-folder-error = Složka interfaces nemohla být načtena nebo vytvořena. Zkuste to prosím znovu.
-toolbar-current-preset = Zvolené rozhraní: { $name }
-toolbar-preset-custom = Vlastní rozhraní
-toolbar-preset-unsaved = Neuložené změny
-toolbar-preset-save-title = Uložit rozhraní
-toolbar-preset-save-name = Název rozhraní
-toolbar-preset-save-new = Nové osobní rozhraní
-toolbar-preset-save-replace = Nahradit toto osobní rozhraní
-toolbar-preset-save-unavailable = Toto rozhraní zde nelze uložit. Zvolte jiný název nebo dostupné, editovatelné osobní rozhranní.
-
-
-### Weather, graphics, chat and contacts refresh
-
-director-motion-blur = Pohybové rozmazání
-director-motion-blur-hint = Kamera Director má vlastní závěrku. Pohyblivé objekty a otočení kamery vytvářejí rozmazání pohybu, když je toto okno otevřené, včetně živých filmů. Vykreslování vzorkuje více okamžiků na snímek k simulaci skutečné závěrky, takže trvá poměrně déle.
-director-shutter = Závěrka fotoaparátu
-director-shutter-tip = Úhel závěrky při filmové snímkové frekvenci. 180° je standard pro kino. Menší úhel umožňuje ostření pohybujících se objektů. Nad 360° trvají stopy pohybu déle než jeden snímek.
-ui-options-sun-rays = Sluneční a měsíční paprsky
-ui-options-sun-rays-help = Při pohledu na obrázek se světlo slunce a měsíce v noci rozptyluje po celém obrázku, přičemž je přerušováno tím, co stojí před ním: stromy, budovami, mraky. Žádná viditelná mlha.
-ui-options-sun-rays-strength = Síla
-ui-options-sun-rays-strength-help = Jak jasné jsou paprsky
-ui-options-show-recent-emojis-legacy-places-hint = U staršího stylu chatu: vaše naposledy použité emotikony jako řádek pod polem Konverzace a nad panelem chatu.Ve výchozím nastavení vypnuto, protože starší prohlížeč ponechává svůj řádeček zavřený.
-ui-options-chat-lines-direction = Pozice okolních chatových linek
-ui-options-chat-lines-direction-hint = V automatickém režimu se čáry pohybují nad chatovací lištou, nebo pod ní, pokud je pod ní více místa.V automatických režimech se čára pohybuje pod chatovacím panelem, pokud není pod ním místo.
-ui-options-chat-lines-direction-auto = Automatické
-ui-options-chat-lines-direction-up = Nad panelem chatu
-ui-options-chat-lines-direction-down = Pod panelem chatu
-ui-chat-recent-emojis-show = Zobrazit nedávné emoji
-ui-chat-recent-emojis-hide = Skrýt nedávné emoji
-ui-options-motion-blur = Pohybové rozmazání
-ui-options-motion-blur-enable = Pohybové rozmazání
-ui-options-motion-blur-enable-help = Rozmazává to, co se pohybuje, a celý pohled, když se kamera otočí, jako závěrka kamery; Aurora vlastní, vypnuto ve výchozím nastavení.
-ui-options-motion-blur-strength = Síla
-ui-options-motion-blur-strength-help = Jak dlouho závěrka zůstane otevřená, měřeno jako procento jedné šedesátiny sekundy při libovolné snímkové frekvenci.Výchozí hodnota je 50 %, což odpovídá 180° závěrce.
-common-window-reset = Reset pozice a velikosti
-people-contact-sheet-collapse = Sbalit kontaktní údaje
-people-contact-sheet-expand = Rozbalit kontaktní údaje
-people-contact-sheet-no-room = Podokno je příliš úzké na zobrazení kontaktních údajů vedle seznamu
-people-group-sheet-collapse = Sbalit podrobnosti skupiny
-people-group-sheet-expand = Rozbalte podrobnosti skupiny
-people-group-sheet-no-room = Podokno je příliš úzké na zobrazení podrobností skupiny vedle seznamu
-ui-weather-fog = Mlha
-ui-weather-fog-on-tip = Mlha, která se hromadí v nízkých místech, unáší ji vítr a září kolem světel.
-ui-weather-fog-look = Režim vykreslování mlhy
-ui-weather-fog-look-tip = Výšková mlha má velmi nízké provozní náklady. Objemová mlha zobrazuje sluneční světlo a stíny uvnitř mlhy, režim se světly také umožňuje, aby lampy a neonové nápisy svítily skrz mlhu.
-ui-weather-fog-look-height = Výšková mlha
-ui-weather-fog-look-volume = Volumetrická mlha
-ui-weather-fog-look-lights = Volumetrická mlha se světly
-ui-weather-fog-density = Hustota mlhy
-ui-weather-fog-density-tip = Jak hustá je mlha: lehká mlha vlevo, mlha, kterou nemůžete vidět vpravo
-ui-weather-fog-mist = Mlha
-ui-weather-fog-light = Světlá mlha
-ui-weather-fog-thick = Hustá mlha
-ui-weather-fog-dense = Velmi hustá mlha
-ui-weather-fog-height = Výška
-ui-weather-fog-height-tip = Jak vysoko mlha dosahuje nad zemí, na které leží předtím, než se zředí
-ui-weather-fog-low = Nízko k zemi
-ui-weather-fog-high = Dosahuje výše
-ui-weather-fog-drift = Pohyb s větrem
-ui-weather-fog-drift-tip = Nastaví, kolik rychlosti větru bude mlha následovat.Používá Aurora Weather wind, pokud je povoleno, jinak regionální vítr.
-ui-weather-fog-still = Stacionární mlha
-ui-weather-fog-windblown = Pohybuje se s větrem
-ui-weather-fog-glow = Svítí kolem světel
-ui-weather-fog-glow-tip = Ovládá rozptyl světla v mlze. Levý konec rozptyluje světlo rovnoměrně, pravý konec koncentruje záři kolem slunce a jednotlivých světel.
-ui-weather-fog-glow-soft = Rovnoměrný rozptyl světla
-ui-weather-fog-glow-tight = Koncentrovaná záře
-ui-weather-fog-from-sky = Silnější pod mlhavou oblohou
-ui-weather-fog-from-sky-tip = Mlha na obloze ovlivňuje hustotu mlhy: zamlžená obloha způsobuje, že mlha je hustší a jasná oblohy způsobuje její řídnutí.
-ui-weather-fog-follow-sky = Použijte barvu světla oblohy
-ui-weather-fog-follow-sky-tip = Pokud je povoleno, mlha bere svou barvu od světla oblohy, jako opar.Pokud je zakázáno, mlhovina používá vlastní barvu.
-ui-weather-fog-colour-tip = Vlastní barva mlhy
-
-### Current interface and animation override updates
-
-toolbar-undo = Zpět (Ctrl+Z)
-toolbar-redo = Znovu (Ctrl+Y)
-toolbar-confirm-restore-undoable = Obnovit výchozí tlačítka a panely nástrojů? Zpět přinese zpět rozhraní, které máte nyní.
-toolbar-confirm-clear-undoable = Vrátit všechna tlačítka do tohoto okna a nechat panely nástrojů prázdné? Undo vrátí rozhraní, které máte nyní.
-import-sound-seek = Přesunutí přehrávací hlavy náhledu
-import-wav-file-size-limit = WAV soubor je příliš velký. Maximální velikost je { $limit } MiB na soubor.
-build-default-object-permissions-failed = Došlo k problému při ukládání výchozích oprávnění objektu: { $reason } Zkuste nastavit výchozí oprávění později.
-import-confirm-sound-pieces =
-    { $count ->
-        [one] 1 audio klip bude nahrán.
-       *[other] { $count } audio klipy budou nahrány.
-    }
-import-sound-mp3-info = MP3 · { $duration } s · { $channels } kanál(y)
-ao-saved = Sada je uložena.
-rez-marketplace-listed-stock = Použijte položku ze svého běžného inventáře, abyste ji mohli zredukovat nebo přidat do obsahu objektu.Používejte předměty z vašeho inventáři k vytvoření nových předmětů.
-build-ui-texture-align-current-layer = Zarovnání aktuální vrstvy textury na vybraných plochách
-ui-options-dlss-note = NVIDIA DLSS kreslí svět menší, pak ho znovu vytvoří ostrý na velikost okna, pro vyšší snímkovou frekvenci.Pouze grafické karty NVIdia, se soubory DLСС, které jste nainstalovali.
-ui-options-dlss-quality = DLSS
-ui-options-dlss-quality-help = DLAA ponechává velikost okna a vyhlazuje pouze okraje, takže se svět zobrazí jako obdélník s různými barvami.
-ui-options-dlss-dlaa = DLAA (100%)
-ui-options-dlss-fallback = DLSS nemůže začít, takže FSR kreslí místo toho: { $why }
-ui-options-dlss-no-device = Soubory DLSS jsou nainstalovány, ale tato grafická karta nebo její ovladač nespustily služeb DLSD.V protokolu je uvedeno proč.
-ui-options-dlss-failed = Knihovna NVIDIA odmítla DLSS na této grafické kartě, když byl prohlížeč spuštěn. Protokol uvádí důvod.
-ui-options-dlss-off = DLSS je pro tento run vypnuto (AURORA_DLSS=0).
-ui-options-dlss-model = Model DLSS
-ui-options-dlss-model-help = Neuronová síť DLSS čerpá z. Automatické umožňuje NVIDIA vybrat jeden pro každý režim, a aktualizace ovladače může změnit. K je nejlehčí. L a M poskytují ostřejší, stabilnější obraz za vyšší cenu, nejlepší na RTX 40 karty a později.
-ui-options-dlss-model-auto = Automaticky (volitelné)
-ui-options-dlss-model-k = K (lehčí)
-ui-options-dlss-model-l = L (nejostřejší)
-ui-options-dlss-model-m = M (ostrý, lehčí než L)
-ui-options-dlss = NVIDIA DLSS
-ui-options-dlss-vr = Soubory DLSS jsou nainstalovány, ale zařízení VR brýlí bylo otevřeno bez toho, co DLSD potřebuje, takže FSR kreslí, když je brýle používána.
-ui-options-dlss-busy = Grafická karta byla resetována, když byla knihovna NVIDIA stále zaneprázdněná, takže DLSS je vypnuto dokud se prohlížeč nespustí znovu.
-ui-options-dlss-retry = Zkuste DLSS znovu
-ui-options-dlss-retry-help = Požádá knihovnu NVIDIA, aby znovu spustila DLSS, například po aktualizaci ovladače nebo jakmile je grafická paměť volná.FSR pokračuje v kreslení, pokud to odmítne znovu.
-ui-options-dlss-retry-button = Zkuste to znovu
-ui-options-dlss-rr = Ray Reconstruction
-ui-options-dlss-rr-help = Při zapnutém ray-tracingu DLSS také vyčistí sledované stíny, světla, nepřímé světlo a odrazy, navíc k vlastnímu filtrování Aurora: stabilnější světlo, jemnější detaily, za vyšší cenu. Při vypnutém Ray-Tracingu nebo stínů, DLSD kreslí jako obvykle. Experimentální, standardně vypnuto.
-ui-options-dlss-rr-unavailable = Tato grafická karta nebo její ovladač nemá funkci DLSS Ray Reconstruction.
-ui-options-dlss-rr-refused = Knihovna NVIDIA odmítla Ray Reconstruction, zatímco prohlížeč běží: DLSS kreslí bez ní.
-ui-options-dlss-rr-idle = Nekreslit teď: Rekonstrukce paprsku vyčistí, co je sledováno paprsky, takže kreslí, když je sledování paprskového toku zapnuté a stíny jsou zapnutá.
-ui-options-dlss-rr-snapshot-refused = Rekonstrukce paprsku byla u fotografie nebo filmu zamítnuta: Fotografie a filmy používají DLSS bez ní, dokud to znovu nezkusíte; zobrazení ji zachová.
-ui-options-dlss-rr-model = Ray Rekonstrukční model
-ui-options-dlss-rr-model-help = Neurální síť Ray Reconstruction odstraňuje šum a zvyšuje rozlišení pomocí. Automatic umožňuje NVIDIA vybrat, a aktualizace ovladače může změnit. F je Ray Reconaction 2, současná volba NVIDIO. D a E jsou první transformátorové modely.
-ui-options-dlss-rr-model-d = D (první transformátor)
-ui-options-dlss-rr-model-e = E (transformátor)
-ui-options-dlss-rr-model-f = F (Ray rekonstrukce 2)
-ui-options-dlss-fg = Generování rámců
-ui-options-dlss-fg-help = DLSS vytvoří snímek mezi každými dvěma, které prohlížeč nakreslí a zobrazí je, pro plynulejší pohyb při stejné ceně kreslení. Obrazovka snímky zrychluje: prohlížce kreslí poloviční obnovovací frekvencí a zobrazuje každé obnovení, se zapnutou vertikální synchronizací a omezením snímkové frekvence odloženým stranou, když běží. Přidá malou vstupní latenci. Experimentální, ve výchozím nastavení vypnuto.
-ui-options-dlss-fg-help-windows = DLSS vytvoří snímek mezi každými dvěma, které prohlížeč kreslí a zobrazí jej, aby byl pohyb plynulejší při stejné ceně kreslení. Knihovna NVIDIA prezentuje snímky sama, s Reflexem k udržení nízké vstupní latence; vertikální synchronizace není během provozu použita. Zapnutí se projeví po restartu; vypnutí ji okamžitě zastaví a knihovna NVDIA opustí okno při příštím restartu. Vyžaduje Windows 10 (20H1) nebo novější se zapnutým plánováním hardwarově akcelerovaného GPU. Experimentální, ve výchozím nastavení vypnuté.
-ui-options-dlss-fg-restart = Restartujte prohlížeč, aby se tato změna projevila.
-ui-options-dlss-fg-unavailable = Generování snímků DLSS zde není k dispozici: vyžaduje grafickou kartu NVIDIA, která ji má a knihovnu DLSSI s generováním snímku.
-ui-options-dlss-fg-unavailable-gpu-scheduling = Generování snímků DLSS vyžaduje hardwarově akcelerované plánování GPU systému Windows, které je vypnuté: zapněte ho v Nastavení › Systém › Zobrazení › Grafika a restartujte počítač.
-ui-options-dlss-fg-unavailable-windows = Generování snímků DLSS vyžaduje Windows 10 (20H1) nebo novější.
-ui-options-dlss-fg-unavailable-driver = Generování snímků DLSS vyžaduje novější ovladač NVIDIA.
-ui-options-dlss-fg-unavailable-files = Generování snímků DLSS zde není k dispozici: složka DLSD nemá knihovnu pro generování snímek, jinak by se nenačítala.Spusťte nastavení DLDD znovu.
-ui-options-dlss-fg-unavailable-other = Generování snímků DLSS není k dispozici zde: knihovna NVIDIA odpověděla { $reason }.
-ui-options-dlss-fg-status-not-running = Momentálně neběží: generování snímků běží, když je okno prohlížeče před vámi a DLSS kreslí svět.
-ui-options-dlss-fg-status-presenter = Běh: DLSS frame generace, ukázána prezentátorem sl-ngx na vlastním swapchainu.
-ui-options-dlss-fg-status-streamline = Běh: DLSS frame generation, zobrazeno NVIDIA Streamline.
-ui-options-dlss-fg-status-streamline-off = Neběhá: Streamline vypnul generování snímků při této velikosti okna ({ $status }), vrátí se při jiné velikosti.
-ui-options-dlss-fg-status-fallback = Spuštění záložní cesty: prohlížeč prezentuje oba snímky sám, takže kreslí na polovinu obnovovací frekvence obrazovky a Reflex je vypnutý. { $why }
-ui-options-dlss-fg-why-old-sl-ngx = Nainstalovaný sl-ngx je starší než jeho prezentér.
-ui-options-dlss-fg-why-no-queue = Grafická karta neposkytla pro prezentujícího žádnou druhou frontu.
-ui-options-dlss-fg-why-second-camera = Druhá kamera drží okno. Prezentace se spustí, jakmile se okno zavře.
-ui-options-dlss-fg-why-stalled = Pokud chcete zkusit přehrávání znovu, vypněte a zapněte generování snímků.
-ui-options-dlss-fg-why-failed = Přednášející nemohl spustit ({ $detail }).
-ui-options-dlss-fg-why-none = Tato sestava nemá žádný prezentér.
-ui-options-dlss-fg-status-reflex-off = Reflex: vypnuto, protože grafickému ovladači chybí VK_NV_low_latency2; vstupní latence je trochu vyšší.
-ui-options-dlss-fg-status-held-small = Neběhá: okno je menší než { $min } pixelů na straně, nejmenší generování snímků trvá a vrátí se ve větší velikosti.
-ui-options-dlss-fg-status-held-memory = Neběhá: videopaměť neměla dostatek místa pro kopie hloubky a pohybu generované v rámci snímků.
-ui-options-dlss-fg-status-held-no-copy = Neběží: Čtení hloubky nebo pohybu DLSS nelze kopírovat pro generování snímků.
-ui-options-dlss-fg-status-present-mode = Spuštění záložní cesty: AURORA_PRESENT_MODE vynutí prezentační režim jiný než Fifo prezentujícího, takže divák prezentuje oba snímky sám, v tomto režimu a Reflex je vypnut.
-ui-options-dlss-fg-status-reflex-failed = Reflex: vypnuto, protože jedno z jeho volání selhalo (log uvádí které); vstupní latence je o něco vyšší.
-ui-options-dlss-reflex = Reflex
-ui-options-dlss-reflex-help = NVIDIA Reflex zkracuje čas mezi vaším vstupem a obrazovkou, tím že zabrání grafické kartě v frontování snímků. Zapnuto + Boost také udržuje hodiny karty nahoru, zatímco procesor je drží dolů, spotřebovává více energie. Generování snímek udrží Reflex alespoň zapnutý, jak NVIdia vyžaduje. Na Windows, zapnutí z Vypnuto se projeví po restartu, pokud nebylo generování sníchků zapnuté na začátku. Na Linuxu, prezentér sl-ngx běží na swapchain vlastní, který představuje pod vertikální synchronizací jakékoli nastavení, s kopií každého snímku. Experimentální, vypnuto ve výchozím nastavení.
-ui-options-dlss-reflex-off = Vypnuto
-ui-options-dlss-reflex-on = Zapnuto
-ui-options-dlss-reflex-boost = Zapnuto + Boost
-ui-options-dlss-reflex-kept-on = Generování snímků běží, takže Reflex zůstává zapnutý: NVIDIA to vyžaduje.
-ui-options-dlss-reflex-present-mode = Reflex je vypnutý: AURORA_PRESENT_MODE vynucuje jiný prezentační režim než Fifo prezentátoru sl-ngx, který běží Reflex na Linuxu.
-ui-options-dlss-reflex-refused = Reflex je vypnutý, protože prezentér sl-ngx, který ho spouští na Linuxu, nemůže běžet. Proč: { $why }
-ui-options-dlss-reflex-unavailable = Reflex zde není k dispozici: potřebuje grafickou kartu NVIDIA a ovladač, který ji má, a NVIDIO sl.reflex.dll, sl.pcl.dll a NvLowLatencyVk.dll ve složce DLSS (instalační skript DLSSI je přidá: spusťte jej znovu).
-ui-options-dlss-reflex-unavailable-linux = Reflex zde není k dispozici: na Linuxu běží na prezentéru sl-ngx, který potřebuje slo-ng x sestavený s ním, druhou frontu na grafické kartě a grafický ovladač s VK_NV_low_latency2.
-ui-options-dlss-update-running = Na pozadí se vytváří sl-ngx pro tuto verzi prohlížeče, který je použit od příštího spuštění.
-ui-options-dlss-update-done = sl-ngx byl aktualizován pro tuto verzi prohlížeče. Restartujte prohlížení, abyste jej mohli použít.
-ui-options-dlss-update-licence = sl-ngx nebyl aktualizován: NVIDIA DLSS licence se změnila od té doby, co byla nainstalována.Spusťte { $script } pro její čtení a aktualizaci.
-ui-options-dlss-update-failed = Nepodařilo se aktualizovat sl-ngx pro tuto verzi prohlížeče. Důvod: { $why }Chcete-li aktualizovat, spusťte příkaz { $script } --update.
-ui-options-dlss-not-installed = Soubory NVIDIA DLSS nejsou zatím nainstalovány. Instalace NVIdia DLSD níže je stáhne z NVIDIE, jakmile přijmete licenci NVIDIO a DLDD se spustí po restartu. { $folder }.
-ui-options-dlss-install = Instalace NVIDIA DLSS
-ui-options-dlss-install-help = Stáhne DLSS z NVIDIA a nastaví jej, poté co přijmete licenci NVIDIO.
-ui-options-dlss-install-button = Nainstalovat…
-ui-options-dlss-install-fetching = Získání licence NVIDIA…
-ui-options-dlss-install-intro-windows = DLSS je vytvořeno společností NVIDIA a není součástí Aurora. Prohlížeč si jej stáhne z NVIDIO (cca 58 MB) a nastaví ho. Nejprve si přečtěte a přijměte licenci společnosti NVIDIAN:
-ui-options-dlss-install-intro-linux = DLSS je vytvořeno NVIDIA a není součástí Aurora. Prohlížeč si jej stáhne z NVIDIO (asi 118 MB) a sestaví jeho knihovnu pomocí g++. Nejprve si přečtěte a přijměte licenci NVIDIE:
-ui-options-dlss-install-accept = Přijmout a nainstalovat
-ui-options-dlss-install-starting = Začínáme…
-ui-options-dlss-install-downloading = Stahování DLSS…
-ui-options-dlss-install-building = Budování knihovny DLSS…
-ui-options-dlss-install-installing = Instalace...
-ui-options-dlss-install-done = NVIDIA DLSS je nainstalováno. Restartujte prohlížeč, abyste jej zapnuli.
-ui-options-dlss-install-restart = Restartovat nyní
-ui-options-dlss-install-later = Později
-ui-options-dlss-install-failed = DLSS nelze nainstalovat: { $why }
-ui-options-dlss-install-needs-gxx = K sestavení knihovny DLSS je potřeba g++, který není nainstalován, nainstalujte jej a zkuste to znovu (Debian, Ubuntu: sudo apt install g++; Fedora: sudo dnf install gcc-c++; Arch: sudo pacman -S gcc).
-dlss-update-title = NVIDIA DLSS aktualizováno
-dlss-update-failed-title = NVIDIA DLSS není aktualizováno
-dlss-update-logout = Restartování vás nejprve odhlásí ze světa.
-dlss-update-restart = Restartovat nyní
-dlss-update-later = Později
-ui-options-fsr-fg = Generování snímků pomocí FSR
-ui-options-fsr-fg-help = AMD FidelityFX frame interpolation: až dvojnásobný počet snímků na obrazovce (při vertikální synchronizaci se kreslené snímky usazují při poloviční obnovovací frekvenci). Přidává asi půl snímku zpoždění a rychlý pohyb nebo nové částice mohou zanechat artefakty.Není používáno ve VR ani pro fotografie.
-ui-options-fsr-fg-needs = FSR Frame Generation potřebuje TAA nebo FSR 3.1 v Anti-aliasingu.
-ui-options-commands-change-frame-rate-limit = Změna limitu snímkové frekvence (+n nebo -n: relativní, 0: žádný limit)
-app-chat-commands-frame-rate-limit-set = Limit snímkové frekvence nastaven na { $limit } FPS.
-app-chat-commands-frame-rate-limit-off = Limit snímkové frekvence vypnutý.
-ui-options-pointer = Ukazatel myši
-ui-options-pointer-size = Velikost ukazatele
-ui-options-pointer-size-help = Velikost ukazatele Aurora vypadá ve fyzických pixelech. Systém používá velikost ukazatele vašeho operačního systému.
-ui-options-pointer-look = Pointer look
-ui-options-pointer-look-help = Obrazec použitý v případě, že není aktivní žádný kurzor speciální akce.Šipka motivu používá barvy aktivního motivu.
-ui-options-pointer-original = Šipka tématu
-ui-options-pointer-arrow = Šipka
-ui-options-pointer-crosshair = Ukazatel zaměřovací
-ui-options-pointer-ring = Kruhový ukazatel
-ui-options-pointer-system = Původní systémový kurzor
-ui-options-touch-cursor = Dotykový kurzor
-ui-options-touch-size = Velikost kurzoru dotykem
-ui-options-touch-size-help = Velikost kurzoru ruky zobrazeného, když se lze dotknout objektu.
-ui-options-touch-look = Dotykový kurzor vzhled
-ui-options-touch-look-help = Vyberte kurzor ruky, který se zobrazí, když se objektu můžete dotknout.
-ui-options-touch-finger = Ukazovátko
-ui-options-touch-click = Kliknutí rukou
-ui-options-touch-move = Pohyblivá ruka
-ui-options-touch-pointer = Normální ukazatel myši
-ui-bars-tip-fps-fg = { $shown } ukázáno, { $drawn } drawn
-ui-bars-fps-fg = Generace rámu: { $rates }
-world-status-auto-reply-rejects-friendship = Obyvatelé, kterým jste poslali zprávu, mají zapnutý režim odmítání žádostí o přátelství. Nechtějí být žádostmi o přítele rušeni. Můžete jim ale i tak poslat zprávy na číslo IM.
-world-status-auto-reply-rejects-teleports = Obyvatelé, kterým jste poslali zprávu, mají zapnutý režim, který odmítá všechny nabídky a žádosti o teleport.Nechtějí být rušeni žádostmi o teleportaci, ale můžete jim stále poslat IM.
-world-status-auto-reply-mode = Obyvatelé, kterým jste poslali zprávu, mají zapnutý režim automatické odpovědi a nechtějí být rušeni.Vaše zpráva se stále zobrazí v jejich okně IM pro pozdější přečtení.
-inventory-give-protected = Tato položka je v chráněné složce inventáře.
-inventory-give-take-off-first = Před rozdáním tuto položku svlékněte.
-inventory-give-transfer-required = Tato položka nemůže být dána bez povolení k převodu.
-inventory-give-trash = Obnovte tuto položku z koše předtím, než ji dáte.
-inventory-give-use-original = Místo odkazu uveďte původní položku nebo složku.
-ui-pay-terminal-ready = Bezkontaktní
-ui-pay-terminal-ready-help = Podržte kliknutí na vaší kartě pro zaplacení
-ui-pay-terminal-reading = Čtení karty
-ui-pay-terminal-reading-help = Držte se…
-ui-pay-terminal-playing-help = Zrušit bere kartu zpět
-ui-pay-terminal-sending = Odesílání
-ui-pay-terminal-sending-help = Kartu čtu, čekám na odpověď…
-ui-pay-terminal-accepted = Přijatá platba
-ui-pay-terminal-accepted-help = { $name } přijato { $amount }
-ui-pay-terminal-cancelled = Platba byla zrušena
-ui-pay-terminal-cancelled-help = Karta byla odebrána příliš brzy: nic nebylo zaplaceno
-ui-pay-terminal-amount = Částka
-ui-pay-terminal-amount-help = Zadejte částku k zaplacení
-ui-pay-terminal-price-help = Vyberte si cenu, kterou chcete zaplatit
-ui-pay-terminal-short = Zůstatek je příliš nízký
-demo-compact-wrap-shout = Všichni na taneční parket, další set začíná za pět minut, tak si dejte drink, najděte své kamarády a vraťte se do středu místnosti předtím, než zhasnou světla!
-demo-compact-wrap-paragraph = Některé sestavy trvá příprava déle než jiné. Prozatím, když se zobrazí upozornění na aktualizaci, nemusíte okamžitě ukončit a děkujeme vám za trpělivost, zatímco budeme pokračovat ve vylepšování prohlížeče.
-demo-compact-wrap-emote = Mávne všem a usadí se do velkého křesla u krbu s šálkem čaje a velmi silnou knihou.
-demo-compact-wrap-link = Poznámky pro toto uspořádání jsou zde:
-demo-compact-wrap-short = Díky!
-demo-compact-wrap-object-name = Uvítací tabule Dlouhého sálu
-demo-compact-wrap-object-text = Na této tabuli se dozvíte pravidla haly, události týdne a také orientační bod k obchodům na druhé straně mostu.
-photo-vf-keep-framing-tip = Režim fotografie se znovu otevře v zobrazení, které bylo zavřeno (kliknutím přepnete)
-ui-places-legacy-history-import = Import ze zjištěných starších prohlížečů
-ui-places-legacy-history-folder = Vyberte složku Legacy Viewer…
-ui-places-legacy-history-imported-at-login =
-    { $count ->
-        [one] Importováno jedno místo historie teleportu z Legacy Viewers při přihlášení.
-       *[other] Importováno { $count } teleportních historických míst z Legacy Viewers při přihlášení.
-    }
-ui-options-commands-cmd-fps = cmd fps
-ui-options-commands-frame-rate-limit = Limit snímkové frekvence
-perf-drawn = { $drawn } drawn
-perf-drawn-ms = Vykresleno { $ms } ms
-monitor-fps-shown = { $fps } FPS/{ $shown }
-fg-tag = FG
-fg-tag-tip = Generování snímků zobrazuje tyto snímky: DLSS vytvoří jeden mezi každými dvěma, které divák kreslí.
-fg-tag-tip-fsr = Generování snímků ukazuje tyto snímky: FSR vytvoří jeden mezi každými dvěma, které divák kreslí.
-update-notice-how = Jak aktualizovat…
-update-packaged = Váš správce balíčků nainstaluje Aurora’s updates: aktualizace Aurora Přes to.
-update-packaged-settings = Váš správce balíčků nainstaluje Aurora’s aktualizace. Aurora pouze vám řekne o aktualizaci, kterou potřebuje přihlásit.
-build-create-open-build-too = Otevřít Build too
-build-create-close-with-build = Zavřít s Build
-people-recent-seconds =
-    { $count ->
-        [one] { $count } sekund
-       *[other] { $count } sekund
-    }
-people-recent-minutes =
-    { $count ->
-        [one] { $count } minut
-       *[other] { $count } minut
-    }
-people-recent-hours =
-    { $count ->
-        [one] { $count } hodin
-       *[other] { $count } hodin
-    }
-people-recent-last-interaction = Poslední interakce: { $date } v { $time } { $zone }
-ui-options-display-recovery = Obnovení umístění okna při změně displeje
-ui-options-display-recovery-help = Obnoví prohlížeč i odpojená okna na uložených monitorech a upraví jejich polohu podle změn měřítka zobrazení. Je-li monitor odpojený nebo by se záhlaví ocitlo mimo obrazovku, přesune Aurora okno na dostupný monitor.
-ui-options-aurora-pay-contactless = Bezkontaktní platba
-ui-options-aurora-pay-contactless-help = V okně Aurora proveďte platbu podržením tlačítka na kartě, dokud se rozsvítí čtyři kontrolky terminálu, nebo pomocí tlačítek Pay (Platba), které kartu drží za vás. Pokud je dříve uvolníte, platba se zruší.
-ui-options-chat-logs-dated-shared = Při sdílení Aurora připisuje zprávy do souborů, které čte Legacy Viewer, ať už mají v názvu datum, nebo ne. Volba „Soubory s datem“ se vztahuje jen na vlastní složku Aurory.
-ui-options-chat-logs-legacy-sharing = Složka { $folder } je sdílena s prohlížečem Legacy Viewer
-ui-options-chat-logs-legacy-append-only = Rozpoznávají se názvy First Last.txt i first_last.txt. Aurora do stávajících souborů pouze přidává nové řádky, nikdy je nepřepisuje ani nepřejmenovává.
-ui-options-chat-logs-legacy-found = Ve složce { $folder } byla nalezena historie chatu ({ $count ->
-    [one] { $count } soubor
-    [few] { $count } soubory
-   *[other] { $count } souborů
-    }). Sdílet ji s prohlížečem Legacy Viewer?
-ui-options-chat-logs-legacy-folder-found = Byla nalezena složka historie chatu prohlížeče Legacy Viewer ({ $folder }). Sdílet ji s tímto prohlížečem?
-ui-options-chat-logs-other-account = Tato složka patří jinému účtu ({ $folder }). Zůstane vybraná stávající složka.
-ui-options-chat-logs-main-grid-folder = Složka { $folder } obsahuje protokoly hlavního gridu místo protokolů Second Life Beta (Aditi). Zůstane vybraná stávající složka.
-ui-options-chat-logs-switch-to = Přepnout na { $folder }
-ui-options-chat-logs-change-failed = Složku se nepodařilo změnit. Používá se původní složka.
-search-places-relevance = Relevance
-search-places-traffic-desc = Provoz: od vysoké po nízkou
-search-places-name-asc = Název balíku: A až Z
-search-places-name-desc = Název balíčku: od Z do A
-search-places-traffic-fallback = Relevance není k dispozici; výsledky jsou seřazeny podle návštěvnosti.
-ui-group-profile-title-loading = Profil skupiny - Načítání...
-ui-group-profile-title-named = Profil skupiny - { $name }
-ui-group-notices-copy-tip = Zkopírujte toto oznámení do dalších skupin, kterým můžete posílat oznámenia: každá se otevře ve vlastním okně, připravena k odeslání
-ui-group-notices-copy-to = Zkopírujte toto oznámení na
-ui-group-notices-copy-replaces = { $group } (nahrazuje psanou zprávu)
-ui-group-notices-copy-limit = Až { $count } skupin najednou: pro více kopií znovu.
-ui-group-notices-copy-tick-pinned = Zaškrtněte připnuté skupiny
-ui-group-notices-copy-others = Ostatní skupiny
-ui-group-notices-copy-copied = { $group } (zkopírováno)
-ui-group-notices-copy-clear = Vymazat výběr
-ui-group-notices-copy-do =
-    { $count ->
-        [0] Kopírovat
-        [one] Kopírovat do skupiny { $shown }
-       *[other] Kopírovat do { $shown } skupin
-    }
-poser-hint-position-only = meters, avatar axes · pouze tento kloub
-poser-move-joint-only = Pohybovat pouze tímto kloubem
-poser-move-joint-only-hint = Tento kloub se pohybuje přímo bez ohýbání řetězu. Zrcadlový režim také pohybuje opačný kloub.
-poser-ball-position-only = Přetáhněte rukojeť v světě · pouze tento kloub
-received-inbox-destination-blocked = Pro vložení položky do složky Přijaté položky zkopírujte položku a vyberte v ní složku nákupu, kde se nachází položka.
-received-inbox-copy-only = Zkopírujte jednu položku s oprávněním Kopírovat a vložte ji do této složky nákupů.
-received-inbox-edit-move-out = Přesuňte tuto položku z části Marketplace Received Items, abyste mohli upravit její vlastnosti.
-ui-appearance-folders-cannot-move = Složka oblečení se přesune pouze tehdy, když obsahuje pouze oblečení a složky: maximálně 255 z nich a maximálě čtyři úrovně složek.
-ui-options-legacy-lists-policy = Toto okno přidá vybrané seznamy k aktuálnímu účtu. Historii teleportací lze také jednorázově importovat automaticky při prvním přihlášení do Second Life, které splňuje podmínky. Dříve odstraněné návštěvy se neobnoví. Opakovaným importem jiných seznamů se mohou obnovit odebrané položky. Objekty na importované černé listině zdrojů okamžitě zmizí ze zobrazení světa.
-toolbar-command-build-focus = Zaměřit kameru
-toolbar-command-build-grab = Přesunutí objektů
-interface-notice-title = Rozhraní je nyní modulární
-interface-notice-intro = Tyče, bloky a zásuvky lze nyní přesouvat a přeuspořádávat a prohlížeč je dodáván s předem připravenými rozhraními.
-interface-notice-offer = Aplikace { $interface } Změní vaše panely nástrojů a dá okna Aurora Vaše stávající panely nástrojů jsou uloženy. Chcete-li je obnovit, zvolte možnost „{ $previous }„ pod „{ $customize }”.
-interface-notice-later = Možnosti rozhraní jsou vždy k dispozici pod „{ $customize }” v Aurora menu.
-interface-notice-try = Zkuste rozhraní { $interface }
-interface-notice-keep = Nech si mou
-toolbar-previous-interface = Předchozí rozhraní
-toolbar-previous-interface-tip = Přineste zpět ty pruhy, které jste měli před vyzkoušením rozhraní { $interface }
 ao-status-off = Animace Přepsání je vypnuto
 ao-turn-on = Zapněte AO
 ao-turn-off = Vypněte AO
@@ -17196,720 +18349,6 @@ ao-cycle-off = Vypnuto
 ao-switches-every = Přepínač každých { $time }
 ao-tile-swimming = Plavání
 ao-tile-water-walk = Chůze po vodě
-
-# Carried forward from the existing language pack.
-ui-contacts-message-optional-hint = Vaše zpráva (volitelné)
-login-vr-start-off-back-on = Nastavit VR při spuštění
-hover-height-crouching = Dřepání
-update-notes-maintenance = Údržba
-ui-land-overview-covenant = Pravidla panství
-ui-land-covenant-none = Toto panství nemá žádnou smlouvu.
-ui-land-facts-rating = Hodnocení obsahu
-ui-land-facts-category = Kategorie
-ui-land-foot-create-landmark = Přidat orientační bod
-ui-land-m-category = Kategorie
-ui-land-m-empty = Prázdný
-ui-land-m-media-url = URL médií
-ui-land-m-selected = Vybrané
-ui-land-m-pass-price = Cena
-ui-land-m-put-back = Dej to zpátky
-ui-land-m-rating = Hodnocení obsahu
-ui-land-m-sec-rules = Pravidla
-ui-land-m-env-source = Použití
-ui-land-m-sec-ownership = Vlastnictví
-ui-land-m-sell-passes = Prodej průkazů
-ui-land-p-nearby = V okolí
-ui-sea-tab-weather = Počasí
-ui-sea-source-mine = Nastavit zde
-ui-sea-preset = Přednastavení
-ui-sea-preset-breeze = Vánek
-ui-sea-limits = Limity
-ui-sea-wet-darken = Ztmavnutí
-ui-weather-fall-opacity = Neprůhlednost
-ui-weather-thickness = Hustota mlhy
-vehicle-drift = Pohyb s větrem
-world-ban-wall-group = Pouze členové skupiny
-
-ui-options-far-terrain = Vzdálený terén
-ui-options-far-terrain-distance = Vzdálenost zobrazení terénu
-ui-options-far-objects = Objekty na vzdáleném terénu
-ui-options-far-regions = Uložené regiony
-ui-options-chat-usernames = Zobrazovat uživatelská jména v chatu
-ui-options-bar-scale = Měřítko lišt
-ui-options-aurora-ground-sit = Přizpůsobit sezení terénu
-ui-options-aurora-ground-sit-height = Maximální korekce výšky
-
-### Release catalogue update
-
-render-types-load-objects = Načítat objekty
-toolbar-interface-lock = Uzamknout rozhraní
-login-news-all = Všechny novinky
-login-news-read = Přečíst článek
-import-local-gpu-refused = Pro tuto texturu není ve videopaměti dost místa. Zkuste to za chvíli znovu.
-import-quick-preview = Před nahráním přes „Import textur“ zobrazit náhled obrázků
-import-quick-preview-help = Při každém výběru se zobrazí obrázky, jejich názvy, popisy a velikost pro nahrání. I při bezplatném nahrávání pak zvolíte „Nahrát“ nebo „Zrušit“. Je-li volba vypnutá, obrázky zdarma se nahrají ihned a u placených se zobrazí jen dotaz na potvrzení ceny.
-import-quick-preview-position = Obrázek { $index } z { $count }
-import-quick-preview-upload = { $count ->
-    [one] Nahrát (L${ $cost })
-    [few] Nahrát { $count } obrázky (L${ $cost })
-   *[other] Nahrát { $count } obrázků (L${ $cost })
-    }
-ui-profile-pick-saving = Ukládání oblíbeného místa…
-ui-profile-pick-location-pending = Čeká se na polohu oblíbeného místa
-ui-profile-pick-unconfirmed = Polohu oblíbeného místa se nepodařilo potvrdit. Místo se možná neuložilo. Zvolte „Zkusit znovu“ pro nový dotaz. Změny bude možné uložit, jakmile bude poloha známá.
-cli-login-requires-two-values = Přepínač --login vyžaduje jméno a příjmení
-cli-login-password-ignored = Přepínač --login již nepřijímá heslo. Zadané heslo se ignoruje. Aurora použije heslo uložené pro tento účet.
-ui-options-metalfx = Apple MetalFX
-ui-options-metalfx-fallback = MetalFX nemůže vykreslovat, proto se používá FSR. Důvod: { $why }
-ui-options-metalfx-no-device = Grafická karta tohoto Macu nebo jeho verze macOS nepodporuje zvýšení rozlišení pomocí MetalFX.
-ui-options-metalfx-failed = Při této velikosti okna nebo v tomto režimu kvality se technologii MetalFX nepodařilo zvýšit rozlišení. Důvod najdete v protokolu.
-ui-options-dlss-fg-status-held-room = Generování snímků je dočasně pozastaveno kvůli nedostatku videopaměti. Jakmile se uvolní dost místa, spustí se automaticky. Pomůže snížit hodnotu „Paměť pro textury“, zmenšit okno nebo zavřít jiné programy využívající grafickou kartu.
-ui-options-metalfx-reactive = Reaktivní maska MetalFX
-ui-options-metalfx-reactive-help = MetalFX v každém snímku použije právě vykreslené sklo, částice a vodu, aby za sebou nezanechávaly stopy. Tato experimentální volba je ve výchozím nastavení vypnutá. Zpracování masky zabere několik procent času na snímek a viditelné zlepšení se zatím neprokázalo.
-ui-options-metalfx-reactive-needs = Reaktivní maska MetalFX vyžaduje macOS 14.4 nebo novější.
-ui-options-far-terrain-help = Za hranicí vykreslovací vzdálenosti zobrazí místo mlhy vzdálenou krajinu s pobřežím, kopci a horami. Zpočátku je celý terén plochý. Jakmile region s touto volbou navštívíte, získá svůj skutečný tvar a ten se na tomto počítači uloží pro příště. Dosud nenavštívené regiony se vykreslí jako plochy podle mapy světa. Avataři se tak daleko nezobrazují a objekty se zobrazí jen při zapnuté volbě „Objekty na vzdáleném terénu“. Na nic v této vzdálenosti nelze kliknout. Funkce se liší od Firestormu.
-ui-options-far-terrain-distance-help = Vzdálenost v kilometrech, do které se zobrazuje vzdálený terén. Hodnota 0,25 km doplní kolem vás přibližně jeden region. Při zapnutém zakřivení planety končí terén na obzoru.
-ui-options-far-objects-help = Zobrazí zjednodušené kopie budov a dalších velkých objektů z navštívených regionů až do vzdálenosti přibližně 2,5 km, nejvýše však do nastavené vzdálenosti zobrazení terénu. Ukládají se do tohoto počítače během návštěvy, takže mohou být zastaralé. Nelze na ně kliknout. Funkce se liší od Firestormu.
-ui-options-far-regions-help = Regiony aktuálního gridu, jejichž terén a objekty jsou na tomto počítači uložené pro zobrazení vzdáleného terénu. U každého uvidíte, kdy byl naposledy zobrazen a kolik místa zabírá. Volbou „Zapomenout“ uložená data odstraníte. Při příští návštěvě se region uloží znovu.
-ui-options-far-regions-open = Zobrazit
-far-regions-title = Uložené regiony
-far-regions-help = Regiony tohoto gridu uložené na tomto počítači pro zobrazení vzdáleného terénu, od naposledy zobrazených. Volbou „Zapomenout“ odstraníte uložená data regionu, například pokud se uložil dříve, než se stihl načíst. Při další návštěvě se uloží znovu.
-far-regions-offline = Přihlaste se, abyste mohli zobrazit regiony uložené pro daný grid.
-far-regions-reading = Načítání uložených regionů…
-far-regions-none = Pro grid { $grid } zatím nejsou uloženy žádné regiony. Ukládají se při návštěvě se zapnutým zobrazením vzdáleného terénu.
-far-regions-summary = { $count ->
-    [one] 1 region, { $size }
-    [few] { $count } regiony, { $size }
-   *[other] { $count } regionů, { $size }
-    }
-far-regions-search = Hledat podle názvu regionu
-far-regions-land = Terén
-far-regions-land-objects = Terén a objekty
-far-regions-forget = Zapomenout
-far-regions-forget-sure = Odstranit?
-app-gpu-stall-software-title = Aurora Viewer vykresluje velmi pomalu
-app-gpu-stall-software =
-    Už { $seconds } s se nezobrazil nový snímek. Prohlížeč vykresluje procesor (CPU), protože se na vykreslování nepodílí žádná grafická karta. U složité scény to může trvat tak dlouho. Aurora stále běží, svět, zvuk i chat fungují dál.
-
-    Co můžete udělat:
-    • Chvíli počkejte. Obraz se postupně obnoví.
-    • Při příštím spuštění Aurory zvolte nabízené bezpečné nastavení grafiky.
-    • Chcete-li znovu používat grafickou kartu, zjistěte, proč se nepoužívá. Důvod najdete na přihlašovací obrazovce a v nabídce Předvolby › Grafika › Grafická karta.
-
-    Chcete dál čekat? Volbou Ano budete dál čekat. Volbou Ne se Aurora ukončí a řádně vás odhlásí.
-app-gpu-stall-software-chosen =
-    Už { $seconds } s se nezobrazil nový snímek. Zvolili jste softwarové vykreslování, takže snímky vykresluje procesor (CPU). U složité scény to může trvat tak dlouho. Aurora stále běží, svět, zvuk i chat fungují dál.
-
-    Co můžete udělat:
-    • Chvíli počkejte. Obraz se postupně obnoví.
-    • Chcete-li při příštím spuštění opět používat grafickou kartu, v nabídce Předvolby › Grafika › Grafická karta vyberte „Automaticky“ a zrušte nastavení proměnné AURORA_GPU, pokud je nastavená.
-
-    Chcete dál čekat? Volbou Ano budete dál čekat. Volbou Ne se Aurora ukončí a řádně vás odhlásí.
-app-gpu-software-title = Prohlížeč vykresluje procesor místo grafické karty
-app-gpu-software-failed = Auroře se nepodařilo inicializovat grafickou kartu { $gpu }, takže každý snímek vykresluje procesor (CPU). Prohlížeč bude velmi pomalý a může přestat reagovat. Důvod je uveden níže. Pokud je karta s Aurorou kompatibilní, může pomoci novější grafický ovladač.
-app-gpu-software-cannot-present = Grafická karta { $gpu } nemůže vykreslovat do okna prohlížeče, takže každý snímek vykresluje procesor (CPU). Prohlížeč bude velmi pomalý a může přestat reagovat. Připojte monitor ke grafické kartě místo k základní desce.
-app-gpu-software-no-gpu = Vulkan nemůže najít grafickou kartu, takže každý snímek vykresluje procesor (CPU). Prohlížeč bude velmi pomalý a může přestat reagovat. Grafický ovladač může chybět nebo se nenačetl. Nainstalujte jej znovu a poté restartujte počítač.
-app-gpu-software-asked-gone = Grafická karta { $gpu } vybraná v Předvolbách nebo pomocí AURORA_GPU nebyla nalezena a Vulkan nevidí žádnou jinou grafickou kartu. Každý snímek proto vykresluje procesor (CPU). Prohlížeč bude velmi pomalý a může přestat reagovat. Ovladač karty může chybět nebo se nenačetl. Nainstalujte jej znovu a poté restartujte počítač.
-app-gpu-software-chosen = Zde nebo pomocí AURORA_GPU jste zvolili softwarové vykreslování. Každý snímek proto vykresluje procesor (CPU) a prohlížeč je velmi pomalý. Chcete-li od příštího spuštění používat grafickou kartu, vyberte zde „Automaticky“ a odstraňte proměnnou AURORA_GPU, pokud je nastavená.
-app-gpu-software-reason = Důvod: { $why }
-app-gpu-software-lacks-descriptor-indexing = grafický ovladač nepodporuje indexování deskriptorů (pole vazeb textur), které Aurora vyžaduje.
-app-gpu-software-lacks-first-instance = grafický ovladač neumožňuje zahájit nepřímé vykreslování od zvolené instance (indirect first instance), což Aurora vyžaduje.
-app-gpu-software-lacks-storage-buffers = grafický ovladač povoluje pro každou fázi shaderu tento počet úložných vyrovnávacích pamětí: { $found }. Aurora vyžaduje { $needed }.
-app-gpu-software-dismiss = Rozumím
-ui-options-chat-usernames-hint = U každé zprávy v chatu v okolí i ve všech konverzacích zobrazí vedle zobrazovaného jména také uživatelské jméno. Na jmenovkách a v horní liště konverzace zůstane uživatelské jméno viditelné. Je třeba vybrat možnost s uživatelským jménem v části Avataři › Jména.
-ui-options-recent-emojis-toggle = Způsob zobrazení a skrytí nedávných emoji
-ui-options-recent-emojis-toggle-hint = Určuje, jak na liště chatu a v okně Konverzace zobrazíte nebo skryjete řádek nedávných emoji. Při volbě „Pouze v Předvolbách“ se řádek řídí jen přepínačem výše.
-ui-options-recent-emojis-toggle-arrow = Šipkou před tlačítkem emoji
-ui-options-recent-emojis-toggle-right-click = Kliknutím pravým tlačítkem na tlačítko emoji
-ui-options-recent-emojis-toggle-off = Pouze v Předvolbách
-ui-options-chat-people-look = Vzhled zpráv od uživatelů
-ui-options-chat-people-look-hint = Vzhled zpráv od uživatelů určuje styl konverzací v části Předvolby › Aurora › Okna. Dvě volby kompaktního zobrazení na této stránce na něj nemají vliv. Styl „Kompaktní“ zobrazuje v chatu v okolí i ve všech konverzacích každou zprávu na jednom řádku bez obrázků.
-ui-options-unread-mark = Nepřečtené konverzace v seznamu
-ui-options-unread-mark-hint = Určuje, jak se v seznamu konverzací označí konverzace s nepřečtenými zprávami. Můžete zvolit značku u levého okraje, šedý pulz za položkou nebo šedou záři kolem obrázku. Pulz a záře se při přijetí zprávy rozpohybují a poté zůstanou slabě viditelné až do přečtení konverzace.
-ui-options-unread-mark-tick = Značka
-ui-options-unread-mark-pulse = Pulz
-ui-options-unread-mark-glow = Záře
-ui-options-chat-thumbnails-scroll = Posouvat miniatury šipkami
-ui-options-chat-thumbnails-scroll-hint = Pokud se miniatury všech otevřených konverzací nevejdou na lištu, můžete je posouvat dvěma šipkami. Tlačítka uprostřed dolní lišty zůstanou na místě. Při vypnutí se další konverzace zobrazí v seznamu pod tlačítkem „+N“ a miniatury odsunou tlačítka stranou.
-ui-contacts-enter-confirms-tip = Klávesou Enter potvrdíte volbu stejně jako tlačítkem níže.
-ui-options-object-chat-bubbles = Zobrazovat chat v bublinách nad objekty
-ui-options-object-chat-bubbles-hint = Zprávy objektů v okolí se na 24 sekund zobrazí přímo nad nimi barvou nastavenou pro objekty v části Vzhled › Zprávy. Pouze v Auroře.
-dev-toolbox-kind-action = Akce
-dev-toolbox-t2 = Znovu načíst shadery
-dev-toolbox-shader-reload-started = Opětovné načítání shaderů z pracovní kopie zdrojového kódu…
-dev-toolbox-shader-reload-done = Shadery byly znovu načteny za { $ms } ms. Změněné soubory: { $files }
-dev-toolbox-shader-reload-failed = Shadery se nepodařilo znovu načíst. Použijí se dosavadní shadery. Chyba: { $error }
-monitor-gpu-by-pass = Čas na této grafické kartě se měří pro každý průchod zvlášť. Terén a obloha se započítávají do kategorie „Objekty a avataři“, vodní hladina, záře a mokrá zem do kategorie „Průhledné objekty a částice“.
-ui-chat-recent-emojis-right-click-show = Pravé tlačítko myši: zobrazit nedávné emoji
-ui-chat-recent-emojis-right-click-hide = Pravé tlačítko myši: skrýt nedávné emoji
-ui-appearance-portrait-wait = Prodleva před automatickým pořízením snímku v dávce
-ui-appearance-portrait-wait-help = Po načtení každého outfitu vám před pořízením snímku v dávce zbude více času na úpravu průhlednosti nebo polohy chodidel. Chcete-li upravit polohu chodidel, zvolte „Aktuální póza“.
-ui-appearance-batch-adjusting = Upravte průhlednost nebo pózu…
-build-copy-no-permission = Objekt „{ $name }“ se nepodařilo zkopírovat, protože k tomu nemáte oprávnění.
-build-copy-no-permission-unnamed = Objekt se nepodařilo zkopírovat, protože k tomu nemáte oprávnění.
-world-inventory-actions-the-selection-contains-a-protected-item = Výběr obsahuje chráněnou položku.
-shader-notice-compiling = Kompilace shaderu
-shader-notice-loading = Načítání shaderu
-ui-options-low-power-limit = Omezit snímkovou frekvenci v úsporném režimu
-ui-options-low-power-limit-tip = Je-li v Nastavení systému zapnutý úsporný režim, Aurora vykresluje méně snímků za sekundu, aby šetřila energii. Kvalita obrazu se nemění. Ve výchozím nastavení zapnuto.
-ui-options-low-power-limit-value = Limit v úsporném režimu
-ui-options-heat-limit = Omezit snímkovou frekvenci při vysoké teplotě počítače
-ui-options-heat-limit-tip = Když macOS ohlásí vysokou teplotu počítače, Aurora sníží počet snímků za sekundu, aby se počítač mohl ochladit dřív, než ho macOS zpomalí. Je-li počítač stále zahřátý, platí tento limit ještě dvě minuty. Při kritické teplotě se vykreslí nejvýše { $critical } FPS. Kvalita obrazu se nemění. Experimentální volba, ve výchozím nastavení vypnutá.
-ui-options-heat-limit-value = Limit při vysoké teplotě
-ui-options-power-saving-low-power = Úsporný režim je zapnutý. Snímková frekvence je omezena na { $fps } FPS.
-ui-options-power-saving-heat = Počítač má vysokou teplotu. Snímková frekvence je omezena na { $fps } FPS.
-power-saving-title = Snímková frekvence je omezena
-power-saving-low-power = Úsporný režim je zapnutý. Aurora šetří energii tím, že vykresluje nejvýše { $fps } snímků za sekundu. Kvalita obrazu se nemění. Nastavení můžete změnit volbou „Omezit snímkovou frekvenci v úsporném režimu“ v části Předvolby › Grafika › Plynulost.
-power-saving-heat = Počítač má vysokou teplotu. Než se ochladí, Aurora vykresluje nejvýše { $fps } snímků za sekundu. Kvalita obrazu se nemění. Nastavení můžete změnit volbou „Omezit snímkovou frekvenci při vysoké teplotě počítače“ v části Předvolby › Grafika › Plynulost.
-ui-options-mute-when-minimized-or-hidden-help = Při minimalizaci prohlížeče se úplně vypne zvuk. Pouhé přepnutí do jiného okna nestačí. Na Waylandu se zvuk vypne i tehdy, když okno není vidět, například na jiné pracovní ploše nebo v některých prostředích při úplném zakrytí jiným oknem. Po tuto dobu je vypnutý i mikrofon.
-ui-options-mesh-optimization = Optimalizace sítí polygonů
-ui-options-lod-test-bar = Zobrazit lištu pro testování optimalizací
-ui-options-lod-test-bar-hint = Na liště u dolního okraje obrazovky můžete jedním kliknutím zapnout nebo vypnout jednotlivé optimalizace, krátce zvýraznit dotčené objekty a porovnat náročnost různých kombinací podle snímkové frekvence, času na grafické kartě a počtu trojúhelníků.
-ui-inventory-controls-clear-filters = Vymazat filtry
-ui-minimap-scale-m = { $d }{ " m" }
-ui-minimap-height-above = { $d }{ " m výše" }
-ui-minimap-height-below = { $d }{ " m níže" }
-ui-options-with-username-hint = Na jmenovkách pod jménem a v chatu vedle něj, pokud je zapnutá volba Chat › Zobrazovat uživatelská jména v chatu
-ui-options-fun-classic-pay = Terminál je součástí platebního okna Aurora. V klasickém okně zvoleném na stránce Aurora se platba provede ihned po kliknutí.
-ui-options-ground-sit = Sezení na zemi
-login-vr-start-off-title = Spuštěno bez VR
-login-vr-start-off = Při minulém spuštění se Aurora neočekávaně ukončila, když váš software pro VR (například SteamVR) inicializoval grafickou kartu. Tentokrát se proto spustila bez VR. Volba „Nastavit VR při spuštění“ v části Předvolby › Kamera › VR je nyní vypnutá. Tlačítko VR nabídne restart v režimu VR. Až budete chtít znovu vyzkoušet spuštění s VR, můžete volbu opět zapnout.
-login-vr-start-off-ok = OK
-hover-height-separate-crouching = Samostatná výška v podřepu
-hover-height-separate-crouching-tip = Výška se odešle do regionu při každém přechodu do podřepu i při narovnání, ať už stojíte na místě, nebo se v podřepu pohybujete. Při vypnutí platí výška ve stoje.
-hover-height-crouch-glide = Doba plynulého přechodu (v sekundách)
-hover-height-crouch-glide-tip = Doba, za kterou váš avatar v tomto prohlížeči přejde mezi výškou ve stoje a v podřepu. Hodnota 0 znamená okamžitou změnu. Ostatní obyvatelé vidí přechod tak, jak ho vykreslí jejich prohlížeč.
-hover-height-ground-automatic = Automatická výška při sezení na zemi
-hover-height-ground-automatic-tip = Pouze v Auroře. Kdykoli si sednete na zem, a to i na svahu nebo na podlaze z primů, upraví se výška odesílaná do regionu tak, aby tělo spočívalo na zemi a nevznášelo se nad ní ani se do ní nebořilo. Úpravu vidí všichni bez ohledu na prohlížeč. Omezuje ji „Maximální korekce výšky“ v části Předvolby › Avataři › Animace › Sezení na zemi (výchozí hodnota 0,25 m). Je-li funkce zapnutá, udržuje tělo na zemi a při příštím usednutí nebo animaci přepíše ruční změnu výšky nad zemí provedenou výše.
-hover-height-ground-automatic-now = Aktuální automatická korekce: { $value } m
-photo-quality-capped = Kvalita snímku byla omezena kvůli zachování rezervy ve videopaměti
-ui-worldmap-globe = Glóbus
-ui-worldmap-globe-hint = Zobrazovat mapu jako glóbus při každém přiblížení
-ui-worldmap-keep-place-on-teleport = Po teleportaci zachovat zobrazené místo
-ui-worldmap-keep-place-on-teleport-help = Po teleportaci zůstane na mapě zobrazené původní místo. Mapa se neposune na vaši novou polohu.
-login-timed-out = Přihlašovací server neodpověděl do { $seconds } s. Zkontrolujte připojení k síti, například zda se během přihlašování nezapnula nebo nevypnula VPN či proxy, a zkuste to znovu. Pokud se potíže opakují, zkontrolujte na stránce se stavem gridu, zda již nejde o známý problém.
-ui-options-window-scale = Měřítko oken
-ui-options-window-scale-help = Tažením změníte velikost oken, dialogů a oznámení přímo na obrazovce. Uprostřed je výchozí velikost (100 %). Můžete také zadat procenta a stisknout Enter.
-ui-options-bar-scale-help = Tažením změníte velikost horní lišty, panelů nástrojů, lišty chatu i nabídek, které se z nich otevírají. Změny uvidíte ihned. Uprostřed je výchozí velikost (100 %). Můžete také zadat procenta a stisknout Enter.
-cli-usage = { "Aurora Viewer\u000A\u000APoužití: aurora-viewer [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                       [--login <first> <last>] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>   Pojmenuje okno (\"Aurora Viewer <version> - <text>\") a jeho soubor protokolu\u000A                   (aurora-<text>.log, v režimu ukázky aurora-demo-<text>.log)\u000A  --fps-limit <fps>  Omezí tento proces na 1..500 FPS bez uložení předvoleb\u000A  --language <code>  Nastaví jazyk rozhraní tohoto procesu (" }{ $languages }{ ")\u000A  --grid <name>    Spustí prohlížeč na agni, aditi, uloženém gridu nebo s přihlašovacím URI (také --loginuri <uri>)\u000A  --login <first> <last>  Přihlásí vás ihned s heslem uloženým pro tento účet\u000A  <slurl>, --url <slurl>  Spustí prohlížeč na tomto místě. Další argumenty se ignorují.\u000A                   Pokud již prohlížeč běží, převezme adresu on\u000A  --vr             Po zobrazení světa přejde do VR (s připojenou soupravou)\u000A  -V, --version   Zobrazí verzi sestaveného prohlížeče bez jeho spuštění\u000A  --uninstall      Odstraní registrace Aurory mimo její složky (obsluhu odkazů, úložiště\u000A                   přihlašovacích údajů, doplněk pro Blender), vypíše odstraněné položky\u000A                   i zbývající složky a ukončí se\u000A  -h, --help       Zobrazí tuto nápovědu\u000A\u000APřepínače pro testování jsou proměnné prostředí (AURORA_DEMO=1, AURORA_CAPTURE=...):\u000Aviz README.md." }
-monitor-info-textures-given-back = { $place ->
-    [gaming] Herní režim: paměť grafické karty vyhrazená pro textury byla uvolněna pro jiné programy. Po ukončení herního režimu se textury znovu načtou.
-    [minimized] Okno je minimalizované. Paměť grafické karty vyhrazená pro textury byla uvolněna pro jiné programy. Až se vrátíte, textury se znovu načtou.
-   *[behind] Okno je na pozadí. Paměť grafické karty vyhrazená pro textury byla uvolněna pro jiné programy. Až se vrátíte, textury se znovu načtou.
-    }
-monitor-textures-given-back = uvolněno
-monitor-folder-terrain = Vzdálený terén
-update-installed-version = Máte verzi { $version }
-update-released-installed = Vydáno { $date } · máte verzi { $version }
-update-notes-breaking = Změny narušující kompatibilitu
-update-notes-features = Nové funkce
-update-notes-fixes = Opravy
-update-notes-performance = Výkon
-update-notes-docs = Dokumentace
-update-notes-other = Další změny
-script-recompile = Znovu zkompilovat
-script-recompile-hint = Znovu zkompilovat skript, i když se nezměnil
-script-error-in-include = (v souboru { $file } na řádku { $line })
-build-show-detailed-selection = Zobrazit podrobný výběr
-build-occlude-selection = Skrýt zakryté části výběru
-build-show-detailed-selection-tip = Zobrazí hrany sítě každého vybraného primu. Po vypnutí podrobného výběru se zobrazí pouze obrysy jednotlivých primů.
-build-occlude-selection-tip = Skryje čáry výběru za neprůhlednými objekty včetně dalších vybraných primů.
-build-selection-wireframe-unavailable = Toto grafické zařízení podporuje pouze zobrazení obrysů výběru.
-ui-title-buttons-collapse = Sbalit nebo přepnout na kompaktní zobrazení
-ui-title-buttons-expand = Rozbalit nebo přepnout na úplné zobrazení
-ui-title-buttons-help = Nápověda
-ui-title-buttons-menu = Tlačítka v záhlaví okna
-ui-title-buttons-sync = Synchronizovat ve všech oknech
-ui-title-buttons-preferences = Předvolby záhlaví oken…
-ui-title-buttons-sample-title = Okno
-ui-options-title-bars = Záhlaví oken
-ui-options-title-bars-note = Tlačítko pro zavření a tlačítka specifická pro dané okno zůstanou vždy viditelná. Akci skrytého tlačítka najdete v nabídce po kliknutí pravým tlačítkem na záhlaví okna. V této nabídce můžete pro každý typ okna zvolit vlastní sadu tlačítek.
-ui-options-title-bars-sample = Všechna okna
-ui-options-title-bars-sample-hint = Takto vypadá záhlaví všech oken, která nemají nastavenou vlastní sadu tlačítek.
-ui-options-title-bars-sync-hint = Po zapnutí se změny v záhlaví kteréhokoli okna promítnou do všech oken a všude se zobrazí stejná tlačítka. Zapnete-li synchronizaci ze záhlaví, použijí se ve všech oknech tlačítka daného okna. Vlastní nastavení jednotlivých typů oken se uchovají a po vypnutí synchronizace se obnoví.
-ui-options-title-bars-button-hint = Tlačítko se zobrazí v záhlaví všech oken, která ho mají k dispozici, pokud pro daný typ okna není nastaveno jinak.
-ui-options-title-bars-windows-like = { $title } a okna stejného typu
-ui-options-title-bars-window-hint = Vlastní nastavení tohoto typu okna má přednost před společným nastavením všech oken. Změníte je kliknutím pravým tlačítkem na záhlaví. Obnovením výchozího nastavení řádku se vrátíte ke společnému nastavení.
-ui-options-title-bars-hidden = Skrytá tlačítka: { $buttons }
-ui-options-title-bars-shown = Zobrazená tlačítka: { $buttons }
-ui-options-title-bars-none = Žádný typ okna nemá vlastní sadu tlačítek. Chcete-li ji zvolit, klikněte pravým tlačítkem na záhlaví okna daného typu.
-ui-options-title-bars-synced = Všechna okna jsou synchronizovaná. Tyto volby se uchovají a obnoví se po vypnutí volby „Synchronizovat ve všech oknech“.
-ui-options-title-bars-reset = Všechna tlačítka ve všech oknech
-ui-options-title-bars-reset-hint = Znovu zobrazí všechna tlačítka ve všech oknech a odstraní vlastní nastavení jednotlivých typů oken.
-ui-options-title-bars-reset-button = Zobrazit vše
-ui-options-windows-tear-off = Přetahovat okna mimo okno prohlížeče
-ui-options-windows-tear-off-help = Po zapnutí můžete okno přetáhnout za záhlaví přes okraj prohlížeče. Vznikne samostatné okno, které můžete přesunout na jinou obrazovku. Po vypnutí se okno odsune mimo obraz jako ve Firestormu. Tlačítko „Přesunout mimo okno prohlížeče“ v záhlaví funguje v obou případech.
-ui-options-aurora-ground-sit-help = Pouze v Auroře. Vlastní animace sezení na zemi jsou vytvořené pro jednu velikost těla a rovný povrch, takže se avataři mohou vznášet nebo bořit do země. V každé fázi animace se tělo sníží, dokud se země nedotkne hýžděmi, kolenem nebo chodidlem. Pokud je noha na svahu stále ve vzduchu nebo pod povrchem, přizpůsobí se svahu ohnutím. Při dřepu i podřepu zůstává zapnuté přizpůsobení chodidel aktivní. Úprava platí pro vašeho avatara i nejbližší ostatní avatary podle volby „Maximální počet ostatních avatarů“ v části „Chodidla“. Vidí ji jen uživatelé Aurory. Volba „Automatická výška při sezení na zemi“ v okně „Výška nad zemí“ odesílá výšku vašeho sedu do regionu, takže ji vidí všichni. Ve výchozím nastavení vypnuto.
-ui-options-aurora-ground-sit-experimental = Přizpůsobit ruce, kolena a záda (experimentální)
-ui-options-aurora-ground-sit-experimental-help = Experimentální funkce pouze v Auroře. Rozšiřuje volbu „Přizpůsobit sezení terénu“. Ruce opřené o zem dosáhnou na povrch, zvednuté koleno se narovná, aby chodidlo dosáhlo na zem, a záda se vleže přizpůsobí svahu. Některé pózy mohou stále vypadat nepřirozeně. Upravují se pouze vzpřímené pózy a leh na zádech. Ve výchozím nastavení vypnuto.
-ui-options-aurora-ground-sit-height-help = Největší povolené posunutí nahoru nebo dolů při sezení na zemi pro volby „Přizpůsobit sezení terénu“ a „Automatická výška při sezení na zemi“. Výchozí hodnota je 0,25 m, nejvýše 0,5 m.
-chat-service-teleport-request-sent = Žádost o teleportaci byla odeslána. Příjemce: { $name }
-chat-service-inventory-offer-sent = Nabídli jste položku z inventáře „{ $item }“. Příjemce: { $name }
-chat-service-friendship-offer-sent = Nabídli jste přátelství uživateli { $name }
-ui-land-overview-objects-free = { $n ->
-    [one] K dispozici: { $count }
-    [few] K dispozici: { $count }
-   *[other] K dispozici: { $count }
-    }
-ui-land-overview-in-search = Ve vyhledávání
-ui-land-state-on = Zapnuto
-ui-land-state-off = Vypnuto
-ui-land-head-rename-tip = Přejmenovat pozemek
-ui-land-head-region-tip = Otevřít okno Region / Panství
-ui-land-head-previewing-visitor = Náhled z pohledu návštěvníka. Změny nejsou možné.
-ui-land-head-previewing-officer = Náhled z pohledu správce skupiny { $group }. Změny nejsou možné.
-ui-land-manage-lock-preview-officer = Pozemek si prohlížíte jako správce skupiny { $group }. V tomto režimu nelze nic měnit. Chcete-li změnit nastavení, vraťte volbu „Zobrazit jako“ do původního stavu.
-ui-land-manage-officers-can-all = Správci mohou na této stránce měnit všechna nastavení.
-ui-land-manage-officers-cannot = Správci nemohou měnit: { $powers }.
-ui-land-who-can = Kdo smí
-ui-land-on-this-land = Na tomto pozemku
-ui-land-who-everyone = Všichni
-ui-land-who-group = Skupina
-ui-land-who-owner-only = Pouze vlastník
-ui-land-who-nobody = Nikdo
-ui-land-who-bring-objects = Přenášet objekty na pozemek
-ui-land-who-run-scripts = Spouštět skripty
-ui-land-who-edit-terrain = Upravovat terén
-ui-land-who-terrain-everyone-tip = Terén tohoto pozemku může upravovat kdokoli.
-ui-land-who-terrain-owner-tip = Terén může upravovat jen vlastník a členové skupiny s příslušným oprávněním.
-ui-land-who-terrain-region-tip = Region nepovoluje úpravy terénu nikomu.
-ui-land-who-comes-anyone = Všichni
-ui-land-who-comes-group-and-list = Členové skupiny a osoby na seznamu povolených
-ui-land-who-comes-list-only = Jen osoby na seznamu povolených
-ui-land-covenant-updated = Aktualizováno { $date }
-ui-land-covenant-read = Přečíst pravidla panství
-ui-land-covenant-resale-allowed = Další prodej povolen
-ui-land-covenant-resale-not-allowed = Další prodej zakázán
-ui-land-covenant-join-allowed = Slučování a dělení povoleno
-ui-land-covenant-join-not-allowed = Slučování a dělení zakázáno
-ui-land-facts-owner = Vlastník
-ui-land-facts-passes = Vstupenky: L$ { $price } na { $hours } h
-ui-land-facts-area = Plocha
-ui-land-facts-whole-region = Celý region
-ui-land-facts-region-fraction = 1/{ $parts } regionu
-ui-land-facts-region-percent = { $percent } % regionu
-ui-land-facts-land-impact = Zatížení pozemku
-ui-land-facts-of = z { $max }
-ui-land-facts-for-sale = Na prodej
-ui-land-facts-type = Typ
-ui-land-facts-claimed = Ve vlastnictví od
-ui-land-foot-show-on-map = Zobrazit na mapě
-ui-land-foot-home-here = Chcete-li zde nastavit domov, musíte stát na tomto pozemku.
-ui-land-foot-buy-pass = Koupit vstupenku
-ui-land-foot-buy-land = Koupit pozemek
-ui-land-overview-read-more = Více
-ui-land-covenant-view = Zobrazit
-ui-land-facts-traffic-daily = Aktualizuje se denně
-ui-land-details = Podrobnosti
-ui-land-details-access = Přístup
-ui-land-details-you = { $name } (vy)
-ui-land-foot-set-home = Nastavit jako domov
-ui-land-read-description = Popis
-ui-land-m-a-picture = Obrázek je nastaven
-ui-land-m-no-picture = Bez obrázku
-ui-land-m-access-all-sub = Vstoupit může kdokoli kromě obyvatel se zákazem vstupu.
-ui-land-m-access-group-sub = { $n ->
-    [one] A další { $n } osoba na seznamu povolených
-    [few] A další { $n } osoby na seznamu povolených
-   *[other] A dalších { $n } osob na seznamu povolených
-    }
-ui-land-m-people = { $n ->
-    [one] { $n } osoba
-    [few] { $n } osoby
-   *[other] { $n } osob
-    }
-ui-land-m-av-sounds-all = Gesta a připojené předměty všech obyvatel zde mohou přehrávat zvuky.
-ui-land-m-av-sounds-group = Zvuky zde mohou přehrávat jen gesta a připojené předměty členů skupiny.
-ui-land-m-av-sounds-none = Gesta ani připojené předměty zde nepřehrávají zvuky.
-ui-land-m-available = K dispozici: { $n }
-ui-land-m-build-all = Objekty zde může umisťovat kdokoli.
-ui-land-m-build-group = Objekty zde mohou umisťovat pouze členové skupiny.
-ui-land-m-build-you = Objekty zde můžete umisťovat pouze vy.
-ui-land-m-entry-all = Objekty z jiných pozemků sem mohou vstoupit.
-ui-land-m-entry-group = Z jiných pozemků sem mohou vstoupit pouze objekty členů skupiny.
-ui-land-m-entry-you = Objekty z jiných pozemků sem nemohou vstoupit.
-ui-land-m-scripts-all = Spouštějí se zde skripty všech uživatelů.
-ui-land-m-scripts-group = Spouštějí se zde pouze skripty členů skupiny.
-ui-land-m-scripts-here = Skripty na tomto pozemku
-ui-land-m-scripts-here-says = Zjistěte, které skripty zabírají nejvíce paměti a času procesoru.
-ui-land-m-scripts-you = Spouštějí se zde pouze vaše skripty.
-ui-land-m-buy-group-says = Koupit tento pozemek pro jednu z vašich skupin.
-ui-land-m-cap-allow = Kdo smí
-ui-land-m-cap-auto-return = Automatické vracení
-ui-land-m-cap-cannot-undo = Tuto akci nelze vrátit zpět
-ui-land-m-cap-damage = Bezpečnost
-ui-land-m-cap-day = Denní cyklus
-ui-land-m-cap-impact = Zatížení pozemku
-ui-land-m-cap-media = Média
-ui-land-m-cap-music = Hudba
-ui-land-m-cap-on-land = Na tomto pozemku
-ui-land-m-cap-owner = Vlastník · { $owner } · od { $date }
-ui-land-m-cap-owner-only = Vlastník · { $owner }
-ui-land-m-cap-owners = Vlastníci objektů
-ui-land-m-cap-search = Vyhledávání
-ui-land-m-cap-sell = Prodej
-ui-land-m-cap-xp-allowed = Povolené zážitky
-ui-land-m-cap-xp-blocked = Blokované zážitky
-ui-land-m-category-says = Kategorie, ve které se pozemek zobrazí ve vyhledávání.
-ui-land-m-count-of = Počet znaků: { $n } z { $max }
-ui-land-m-day-cycle = Denní cyklus
-ui-land-m-day-words = Délka dne: { $length } h, posun: { $offset } h
-ui-land-m-days = { $n ->
-    [one] { $n } den
-    [few] { $n } dny
-   *[other] { $n } dní
-    }
-ui-land-m-hours = { $n ->
-    [one] { $n } hodina
-    [few] { $n } hodiny
-   *[other] { $n } hodin
-    }
-ui-land-m-minutes = { $n ->
-    [one] { $n } minuta
-    [few] { $n } minuty
-   *[other] { $n } minut
-    }
-ui-land-m-deed-abandon = Převést na skupinu nebo se vzdát
-ui-land-m-deed-abandon-says = Pozemek můžete převést na jeho skupinu nebo vrátit regionu. Ani jednu z těchto akcí nelze vrátit zpět.
-ui-land-m-discard = Zahodit změny
-ui-land-m-discard-close = Zahodit změny a zavřít
-ui-land-m-edit-sale = Upravit podmínky prodeje
-ui-land-m-env-custom-sub = Vlastní denní cyklus upravený zde.
-ui-land-m-env-info = Změny prostředí se odešlou při uložení.
-ui-land-m-env-inventory-sub = Denní cyklus z vašeho inventáře.
-ui-land-m-env-region-sub = Obloha a voda podle nastavení regionu.
-ui-land-m-fix-auto-return = Vrátit po uplynutí této doby: { $time }
-ui-land-m-fix-terrain = Pouze vy
-ui-land-m-fly-on = Létat zde může kdokoli.
-ui-land-m-fly-off = Létat zde můžete pouze vy.
-ui-land-m-foot-changes = { $n ->
-    [one] { $n } neuložená změna
-    [few] { $n } neuložené změny
-   *[other] { $n } neuložených změn
-    }
-ui-land-m-foot-locked = Zde nelze nic měnit.
-ui-land-m-foot-quiet = Změny se projeví po uložení.
-ui-land-m-foot-saved = Uloženo
-ui-land-m-foot-waiting = Čeká se na odpověď regionu…
-ui-land-m-for-sale = Na prodej
-ui-land-m-forget-stream = Zapomenout
-ui-land-m-group-says = Pro členy této skupiny platí níže uvedené skupinové volby.
-ui-land-m-impact-n = Zatížení pozemku: { $n }
-ui-land-m-in-search = Zobrazit ve vyhledávání
-ui-land-m-keep-old = Vrátit změny
-ui-land-m-media-desc = Popis média
-ui-land-m-media-none = Není nastaveno žádné médium.
-ui-land-m-music-says = Hudbu uslyší všichni na pozemku.
-ui-land-m-music-url = Hudební stream
-ui-land-m-name = Název
-ui-land-m-no-group-choice = Toto nastavení nemá samostatnou volbu pro skupinu.
-ui-land-m-no-group-set = Pozemek nemá přiřazenou skupinu.
-ui-land-m-no-one = Nikdo
-ui-land-m-only-you = Pouze vy
-ui-land-m-out-of = z { $max }
-ui-land-m-owned-by-owner = Vlastník
-ui-land-m-set-to-group = Skupina
-ui-land-m-owned-by-others = Ostatní
-ui-land-m-parcel-only = Pouze tento pozemek
-ui-land-m-pass-to = Kupující
-ui-land-m-pass-words = L${ $price } na { $hours } h
-ui-land-m-passes-on = Návštěvníci mimo seznam si mohou zakoupit vstupenku.
-ui-land-m-passes-off = Návštěvníci mimo seznam si nemohou zakoupit vstupenku.
-ui-land-m-payment-says = Vstup je povolen jen obyvatelům s uloženými platebními údaji.
-ui-land-m-rating-says = Označí pozemek ve vyhledávání kategorií „Střední“.
-ui-land-m-rating-region = Určuje se podle hodnocení obsahu regionu.
-ui-land-m-reclaim-says = Získat pozemek zpět pro vlastníka regionu.
-ui-land-m-recommended = { $value } (doporučeno)
-ui-land-m-remove = Odebrat
-ui-land-m-return = Vrátit
-ui-land-m-return-after = Vrátit po uplynutí doby
-ui-land-m-return-on = Objekty ostatních obyvatel se po uplynutí této doby vrátí vlastníkům: { $time }.
-ui-land-m-return-off = Objekty ostatních obyvatel zůstanou na místě, dokud je nevrátíte.
-ui-land-m-risk-access = Nyní může vstoupit každý, kdo nemá zákaz vstupu.
-ui-land-m-risk-auto-return = Při nastavení kratším než 15 minut se mohou objekty návštěvníkům vrátit, i když je ještě používají.
-ui-land-m-risk-build = Nyní zde může umisťovat objekty kdokoli.
-ui-land-m-risk-damage = Avataři zde nyní mohou utrpět zranění.
-ui-land-m-risk-sale-anyone = Tento pozemek může koupit kdokoli za L${ $price }.
-ui-land-m-risk-sale-buyer = Uživatel { $who } může tento pozemek koupit za L${ $price }.
-ui-land-m-risk-sale-objects = Objekty na pozemku se prodávají spolu s ním.
-ui-land-m-risk-scripts = Nyní se zde mohou spouštět skripty všech uživatelů.
-ui-land-m-risk-search = Zařazení do vyhledávání stojí L${ $fee } týdně.
-ui-land-m-risk-terrain = Nyní zde může kdokoli měnit tvar terénu.
-ui-land-m-routing-point = Návštěvníci dorazí vždy na místo přistání.
-ui-land-m-routing-anywhere = Návštěvníci dorazí na místo, kam se teleportují.
-ui-land-m-routing-blocked = Návštěvníci se sem nemohou teleportovat.
-ui-land-m-safe-on = Nikdo zde nemůže utrpět zranění.
-ui-land-m-safe-off = Avataři zde mohou utrpět zranění.
-ui-land-m-sale-words = L${ $price } · kupující: { $who }
-ui-land-m-save-stream = Uložit stream
-ui-land-m-saved-streams = Uložené streamy:
-ui-land-m-holds-general = Název, popis a vyhledávání.
-ui-land-m-holds-access = Kdo smí vstoupit a kam návštěvníci dorazí.
-ui-land-m-holds-rules = Co zde návštěvníci smějí dělat.
-ui-land-m-holds-objects = Kapacita a automatické vracení.
-ui-land-m-holds-media = Hlasový chat, hudba a média.
-ui-land-m-holds-experiences = Skripty, které mohou ovlivňovat návštěvníky.
-ui-land-m-holds-environment = Obloha a voda.
-ui-land-m-holds-ownership = Prodej, převod na skupinu nebo vzdání se pozemku.
-ui-land-m-save-first = Nejdříve změny uložte nebo zahoďte.
-ui-land-m-day-elsewhere = Změny nebyly uloženy. Denní cyklus lze měnit jen na pozemcích v regionu, ve kterém se právě nacházíte.
-ui-land-m-undo-elsewhere = Příkaz Zpět nebyl odeslán. Denní cyklus lze měnit jen na pozemcích v regionu, ve kterém se právě nacházíte.
-ui-land-env-other-region = Prostředí pozemku mimo aktuální region nelze změnit. Nejprve se přesuňte do příslušného regionu.
-ui-land-m-review-save = { $n ->
-    [one] Uložit { $n } změnu?
-    [few] Uložit { $n } změny?
-   *[other] Uložit { $n } změn?
-    }
-ui-land-m-access-allowed-only = Jen osoby na seznamu povolených
-ui-land-m-cap-visitors = Návštěvníci
-ui-land-m-cap-arrival = Příchod
-ui-land-m-people-row = Lidé
-ui-land-m-people-counts = Povoleno: { $allowed } · zákaz vstupu: { $banned }
-ui-land-m-pass-hours = Doba platnosti (hodiny)
-ui-land-m-sec-general = Obecné
-ui-land-m-sec-access = Přístup
-ui-land-m-sec-objects = Objekty
-ui-land-m-sec-media = Zvuk a média
-ui-land-m-sec-environment = Prostředí
-ui-land-m-see-says = Avataři na jiných pozemcích mohou vidět zdejší avatary a chatovat s nimi.
-ui-land-m-set = Nastavit
-ui-land-m-sound-local-on = Zvuky gest a objektů je slyšet jen na tomto pozemku.
-ui-land-m-sound-local-off = Zvuky gest a objektů je slyšet i za hranicemi pozemku.
-ui-land-m-teleport = Přejít na místo
-ui-land-m-terrain-on = Terén může upravovat kdokoli.
-ui-land-m-terrain-off = Terén můžete upravovat pouze vy.
-ui-land-m-type-name = Pro potvrzení zadejte „{ $name }“.
-ui-land-m-undo = Zpět
-ui-land-m-unit-minutes = minuty
-ui-land-m-unit-hours = hodiny
-ui-land-m-voice = Hlasový chat
-ui-land-m-voice-on = Avataři zde mohou používat hlasový chat.
-ui-land-m-voice-parcel = Hlasový chat je slyšet jen na tomto pozemku.
-ui-land-m-voice-off = Hlasový chat je zde vypnutý.
-ui-land-m-was = Původně: { $value }
-ui-land-m-who-comes-in = Kdo smí vstoupit
-ui-land-m-worth-a-look = Stojí za kontrolu
-ui-land-m-worth-build = Stavět zde může kdokoli a objekty se nevracejí. Mohou se tu hromadit odložené předměty.
-ui-land-m-worth-terrain = Kdokoli může měnit tvar terénu.
-ui-land-m-xp-allow = Povolit
-ui-land-m-xp-block = Blokovat
-ui-land-m-xp-info = Změny zážitků se odešlou při uložení.
-ui-land-manage-impact-region = Region: { $used } z { $max }
-ui-land-p-of-max = z { $max }
-ui-land-p-for = Na dobu
-ui-land-p-nearby-tip = Zakázat jim vstup ihned na dobu zvolenou výše.
-ui-land-p-permanent = Trvale
-ui-land-p-sent = Zákazy vstupu i změny seznamů se odesílají okamžitě. Každou změnu lze vrátit zpět.
-ui-land-people-tab = Lidé
-ui-land-p-undo-full = Po vrácení změny by seznam překročil povolený počet obyvatel ({ $max }). Nic se proto nezměnilo.
-ui-land-p-did-ban = Uživatel { $name } má zákaz vstupu.
-ui-land-p-did-allow = Uživatel { $name } má vždy povolen vstup.
-ui-land-p-did-remove = { $count ->
-    [one] Ze seznamu byl odebrán { $count } obyvatel.
-    [few] Ze seznamu byli odebráni { $count } obyvatelé.
-   *[other] Ze seznamu bylo odebráno { $count } obyvatel.
-    }
-ui-land-p-ban-hint = Zadejte jméno pro zákaz vstupu a stiskněte Enter
-ui-land-p-allow-hint = Zadejte jméno pro povolení vstupu a stiskněte Enter
-ui-land-p-dur-hour = 1 hodina
-ui-land-p-dur-day = 1 den
-ui-land-p-dur-week = 1 týden
-ui-land-p-change-duration = Změnit dobu trvání
-ui-land-p-remove-tip = Odebrat ze seznamu
-ui-land-p-duration-tip = Změnit dobu trvání zákazu vstupu
-ui-land-p-searching = Vyhledávání…
-ui-land-p-type-more = Pro vyhledání podle jména zadejte alespoň 3 písmena.
-ui-land-p-nobody = Obyvatel s tímto jménem nebyl nalezen.
-ui-group-admin-bans-filter = Filtrovat obyvatele se zákazem vstupu do skupiny…
-ui-group-admin-bans-col-resident = Obyvatel
-ui-group-admin-bans-col-date = Datum zákazu
-ui-group-admin-bans-none-found = Nebyl nalezen žádný obyvatel se zákazem vstupu do skupiny.
-gesture-demo-voice-level = Úroveň hlasu { $level }
-water-effects-quality-detail-help = Určuje vzdálenost, na kterou lze s vodou interagovat, podrobnost simulace a počet kapek a bublin. Při nízké kvalitě se tvar vln zachovává jen do vzdálenosti 500 m, zblízka se zobrazuje jednodušší pěna bez nejjemnějších vlnek a na plážích zůstává stálý mokrý pruh místo jednotlivých vln vybíhajících na písek. Vlastní nastavení jednotlivých voleb se zachovají.
-water-effects-wet-avatars = Mokří avataři
-water-effects-wet-avatars-help = Části těla avatarů, které byly ve vodě, zůstanou mokré. Jsou tmavší a lesklé a přibližně za minutu uschnou.
-poser-scale-change = Na posuvnících zobrazit pouze mé změny (beze změny je hodnota 1)
-poser-saved-with-bvh = Póza byla uložena do { $path } a soubor .bvh do { $bvh }.
-poser-export-shown = Upravené klouby teď ukazují stav uložený v exportu, tedy vaše změny bez animace, která se přehrávala.
-poser-lock-needs-export = Je zapnutá i volba „Také .bvh“. Kloub lze zamknout, až všechny klouby, které se při jeho zamknutí ohnou, zobrazí stav odpovídající exportu. Nejprve pootočte tyto klouby: { $joints }.
-poser-tip-values-total-scale = Každý posuvník zobrazuje celkovou velikost kloubu včetně jeho počáteční velikosti.
-poser-tip-values-change-scale = Každý posuvník zobrazuje pouze změnu od začátku nastavování pózy. Beze změny je hodnota 1.
-wearable-texture-not-material = Do slotu pro texturu nelze vložit soubor materiálu. Vyberte texturu.
-about-window-scale = Měřítko oken
-about-bar-scale = Měřítko lišt
-vr-restart-crashed-title = Restartovat v režimu VR?
-vr-restart-crashed-body = Aurora se tentokrát spustila bez VR, protože minule se neočekávaně ukončila, když software pro VR inicializoval grafickou kartu. Restartem můžete VR vyzkoušet znovu. Volba „Nastavit VR při spuštění“ se opět zapne a po návratu do světa Aurora automaticky přejde do VR. Pokud se znovu neočekávaně ukončí, příště se opět spustí bez VR.
-ui-weather-northern-lights-colours-choice-tip = Zelená v celé ploše, zelená pod fialovou, zelená pod červenou jako při silné bouři nebo tyrkysová pod fialovou v barvách Aurory
-ui-weather-northern-lights-aurora = Aurora
-ui-sea = Moře
-ui-sea-source = Zdroj vln
-ui-sea-source-tip = Určuje, který vítr vytváří vlny při zapnutém vylepšeném vykreslování vody. Automaticky se používá vítr z nastavení počasí, dokud fouká, jinak vítr regionu. Můžete také trvale používat vítr regionu, vítr z nastavení počasí nebo zde nastavit vlastní stav moře.
-ui-sea-source-auto = Automaticky
-ui-sea-source-region = Vítr regionu
-ui-sea-source-weather = Vítr podle počasí
-ui-sea-state = Stav moře
-ui-sea-state-tip = Míra rozbouření moře od zrcadlově klidné hladiny po bouři, vyjádřená rychlostí větru, který by takové vlny vyvolal (při volbě „Nastavit zde“).
-ui-sea-state-value = { $speed } m/s · Beaufortova stupnice: { $force }
-ui-sea-from-tip = Směr, ze kterého vítr zvedající vlny vane, podle světových stran (při volbě „Nastavit zde“).
-ui-sea-preset-tip = Přednastavené nebo vámi uložené moře. Nastaví stav moře i všechny pokročilé volby.
-ui-sea-preset-calm = Klidné jezero
-ui-sea-preset-swell = Dlouhé vlny na otevřeném moři
-ui-sea-preset-storm = Bouře
-ui-sea-preset-stylized = Stylizované
-ui-sea-preset-custom = Vlastní
-ui-sea-forget-tip = Odstranit tuto uloženou předvolbu
-ui-sea-style = Styl
-ui-sea-style-tip = Způsob vykreslení vln zvedaných větrem. Můžete zvolit moře, na němž se vlny ještě zvětšují, plně rozvinuté vlnění otevřeného oceánu nebo několik zřetelných křížících se vln.
-ui-sea-style-natural = Přirozený
-ui-sea-style-ocean = Oceán
-ui-sea-style-stylized = Stylizovaný
-ui-sea-swell = Dlouhé vlny
-ui-sea-swell-tip = Výška dlouhých vln, které přicházejí z dálky a lámou se u břehu
-ui-sea-chop = Krátké vlny
-ui-sea-chop-tip = Výška krátkých vln zvedaných větrem
-ui-sea-fetch = Délka rozběhu vln
-ui-sea-fetch-tip = Vzdálenost, po kterou vítr vane nad otevřenou vodou. Při krátkém rozběhu zůstanou vlny malé a krátké, při dlouhém mohou narůst.
-ui-sea-sharpness = Hřebeny
-ui-sea-sharpness-tip = Ostrost hřebenů vln od zaoblených až po strmé a překlápějící se
-ui-sea-foam = Pěna
-ui-sea-foam-tip = Množství pěny na zpěněných hřebenech vln
-ui-sea-spray = Vodní tříšť
-ui-sea-spray-tip = Množství vody, které vlny vymrští do vzduchu. Vyšší hodnoty vytvářejí více tříště i na klidnějším moři. Hodnota 100 % odpovídá skutečnému moři.
-ui-sea-save = Uložit jako
-ui-sea-save-tip = Uložit aktuální stav moře jako předvolbu. Předvolba se stejným názvem se přepíše.
-ui-sea-save-hint = Název předvolby
-ui-sea-limit = Omezení výšky
-ui-sea-limit-tip = Největší povolená výška vln od údolí po hřeben bez ohledu na sílu větru a nastavení posuvníků. V krajní horní poloze se výška neomezuje.
-ui-sea-limit-none = Bez omezení
-ui-sea-extreme = Extrémní vlny
-ui-sea-extreme-tip = Umožní nastavit hodnoty daleko za hranicemi skutečného moře. Dlouhé i krátké vlny lze zvětšit až šestkrát, vítr může dosáhnout síly hurikánu a vlny výšky desítek metrů. Vlny nadnášejí i lodě a plavce.
-ui-sea-now = Aktuální stav moře
-ui-sea-now-tip = Boční pohled na moře při vylepšeném vykreslování vody. Dlouhé vlny i krátké vlny zvedané větrem jsou znázorněny ve stejném měřítku. Přerušovaná jantarová čára označuje výškový limit.
-ui-sea-now-summary = Beaufortova stupnice: { $force } · { $speed } m/s · dlouhé vlny: výška { $swell } m, délka { $length } m · krátké vlny: výška { $chop } m
-ui-sea-shape = Tvar
-ui-sea-foam-spray = Pěna a vodní tříšť
-ui-sea-water-on = Vlastní vykreslování vody v Auroře zobrazí moře podle nastavení na této stránce. Stejný přepínač najdete v části Předvolby › Grafika.
-ui-sea-water-off = Při vypnutí se používá voda ze Second Life. Zapnutím se uplatní nastavení moře na této stránce a avataři budou moci zmoknout.
-ui-sea-wet-darken-tip = Míra ztmavnutí mokré pokožky a oblečení. Hodnota 100 % odpovídá běžnému vykreslení, vlevo je povrch světlejší a vpravo tmavší.
-ui-sea-wet-shine = Lesk
-ui-sea-wet-shine-tip = Intenzita lesku a odlesků vodního filmu na mokré pokožce a nepropustných površích. Hodnota 100 % odpovídá polovině efektu mokrého povrchu v Radiance Vieweru, hodnota 200 % jeho plnému efektu včetně látky.
-ui-sea-wet-drying = Schnutí
-ui-sea-wet-drying-tip = Jak dlouho zůstanou avataři po opuštění vody mokří. Při rychlém schnutí uschnou oproti běžnému za poloviční dobu, při pomalém za dvojnásobnou.
-ui-sea-wet-drying-quick = Rychlé
-ui-sea-wet-drying-normal = Běžné
-ui-sea-wet-drying-slow = Pomalé
-ui-sea-wet-beads = Kapky
-ui-sea-wet-beads-tip = Kapky vody se tvoří a stékají po pokožce, kůži a dalších nepropustných površích.
-ui-sea-wet-drips = Odkapávání
-ui-sea-wet-drips-tip = Z mokrých avatarů odkapává voda a z promočených rukou proudí. Vyžaduje zapnutou volbu „Šplouchání a vodní tříšť“ v části Předvolby › Grafika.
-ui-sea-wet-line = Linie hladiny
-ui-sea-wet-line-tip = Tenká světlá čára v místech, kde se hladina dotýká avatarů a objektů stojících ve vodě. Pohybuje se spolu s vlnami.
-ui-sea-wet-others = Navlhnou i ostatní
-ui-sea-wet-others-tip = Při vypnutí navlhne jen váš avatar.
-ui-weather-tint = Barva
-ui-weather-rain-colour = Barva deště
-ui-weather-snow-colour = Barva sněhu
-ui-weather-fall-colour-tip = Barva srážek i jejich stop na zemi a na avatarech. Bílá odpovídá běžnému dešti nebo sněhu.
-ui-weather-presets = Předvolby
-ui-weather-presets-tip = Nastaví najednou barvu a způsob padání srážek, kaluže, mlhu, sílu větru i poletující částice. Volba „Výchozí“ obnoví původní nastavení všech těchto vlastností.
-ui-weather-preset-saved-tip = Vaše uložená předvolba nastaví celé počasí včetně směru větru a obrázků. Vzdálenost ani kvalita vykreslení se nezmění.
-ui-weather-preset-forget-tip = Odstranit tuto uloženou předvolbu
-ui-weather-preset-save = Uložit jako
-ui-weather-preset-save-tip = Uložit aktuální počasí jako předvolbu. Předvolba se stejným názvem se přepíše.
-ui-weather-preset-save-hint = Název předvolby
-ui-weather-fall-opacity-tip = Viditelnost srážek. Hodnota 100 % odpovídá dosavadnímu vzhledu, nižší hodnoty srážky zeslabí. Viditelnost lze zvýšit až na dvojnásobek.
-ui-weather-thickness-tip = Hustota kapaliny při dešti. Čirá voda je průhledná a odráží oblohu. Hustá kapalina, například krev nebo barva, je neprůhledná a její kaluže mají vlastní, tmavší a matnější barvu.
-ui-weather-thickness-clear = Čirá voda
-ui-weather-thickness-thick = Hustá kapalina
-ui-weather-fall-speed = Rychlost pádu
-ui-weather-fall-speed-tip = Jak rychle vločky padají. Popel se snáší pomaleji než sníh.
-ui-weather-flutter = Poletování
-ui-weather-flutter-tip = Jak daleko se vločky při pádu vychylují ze strany na stranu
-ui-weather-fall-melts = Tání
-ui-weather-fall-melts-tip = Po skončení srážek vrstva na zemi roztaje. Při vypnutí zůstane ležet jako popel, déšť ji však i tak spláchne.
-ui-weather-fog-follows-fall = Zbarvit mlhu podle srážek
-ui-weather-fog-follows-fall-tip = Během srážek se mlha zbarví podle deště nebo sněhu, pokud nejsou bílé.
-ui-weather-debris = Poletující částice
-ui-weather-debris-on-tip = Vítr nastavený na kartě „Vítr“ unáší listí, písek, papír nebo žhavé uhlíky. Písek a papír se pohybují pouze za větru. Tyto efekty vidíte pouze vy.
-ui-weather-debris-leaves = Listí
-ui-weather-debris-sand = Písek
-ui-weather-debris-paper = Papír
-ui-weather-debris-embers = Žhavé uhlíky
-ui-weather-debris-motes = Prach
-ui-weather-debris-pictures = Obrázky
-ui-weather-debris-pictures-tip = Vyberte až 8 vlastních obrázků. Pro každou částici se náhodně zvolí jeden z nich a její tvar určí průhlednost obrázku. U listů umístěte řapík k dolnímu okraji obrázku. Bez vlastních obrázků prohlížeč vykreslí listí a papír sám. Soubory zůstanou na tomto počítači.
-ui-weather-debris-pictures-add = Přidat…
-ui-weather-debris-pictures-type = Obrázky
-ui-weather-debris-pictures-remove = Odebrat tento obrázek
-ui-weather-debris-density = Množství
-ui-weather-debris-density-tip = Množství částic unášených větrem. Při silném větru a poryvech jich poletuje více.
-ui-weather-debris-few = Málo
-ui-weather-debris-many = Hodně
-ui-weather-debris-stream = Listí ve větru
-ui-weather-debris-stream-tip = Vítr přinese po směru proudění několik listů i tam, kde poblíž nejsou stromy. Při vypnutí padá listí jen z okolních stromů.
-ui-weather-tumbleweeds = Stepní běžci
-ui-weather-tumbleweeds-tip = Vítr žene po otevřeném terénu suché keře, které se zastaví u zdí.
-weather-preset-clear = Výchozí
-weather-preset-blood-rain = Krvavý déšť
-weather-preset-ash = Popel
-weather-preset-acid-rain = Kyselý déšť
-weather-preset-dust-storm = Prachová bouře
-weather-preset-autumn = Podzim
-toolbar-edit-lock-paused = Rozhraní je zamknuté. Dokud je toto okno otevřené, můžete rozhraní upravovat. Po zavření okna se opět zamkne.
-toolbar-shortcut-overrides-gesture = Tuto klávesu používá gesto { $names }. Klávesová zkratka nyní spustí akci z panelu nástrojů a gesto se již nepřehraje.
-ui-options-smooth-lod = Plynulé změny úrovně detailů
-ui-options-smooth-lod-hint = Když se změní úroveň detailů objektu, obě úrovně během čtvrt sekundy plynule splynou. U objektů na hranici vykreslovací vzdálenosti už nedochází k neustálému přepínání mezi úrovněmi.
-ui-options-object-fade = Plynulé zobrazování a skrývání objektů
-ui-options-object-fade-help = Objekty, které se dostanou do vykreslovací vzdálenosti nebo ji překročí, se postupně objeví nebo zmizí. Totéž platí pro objekty, které se načtou přímo před vámi. Efekt se nevztahuje na avatary ani na to, co mají na sobě. Nejpřirozeněji působí s TAA nebo FSR. Funkce se liší od Firestormu.
-ui-options-lod-repair = Opravovat nekvalitní úrovně detailů
-ui-options-lod-repair-hint = Pokud jsou vzdálenější verze sítě polygonů téměř prázdné (objekt se už po několika metrech zbortí či zmizí), mají jiný tvar než verze zblízka nebo jsou stejně náročné, Aurora je nahradí vlastními verzemi s odchylkou od originálu přibližně o jeden pixel. Při prvním zobrazení sítě je procesor vypočítá na pozadí a uloží do mezipaměti. Při příchodu na nové místo je proto procesor více vytížený.
-lod-repair-bar-show = { $count ->
-    [0] V záběru není žádný opravený objekt
-    [one] Ukázat opravený objekt
-    [few] Ukázat { $count } opravené objekty
-   *[other] Ukázat { $count } opravených objektů
-    }
-lod-repair-bar-show-hint = Krátce zvýrazní objekty vykreslené s opravenou úrovní detailů.
-lod-repair-bar-repaired = Po opravě, faktor LOD { $factor }: { $fps } FPS · počet trojúhelníků: { $triangles }
-lod-repair-bar-uploaded = Původní verze, faktor LOD { $factor }: { $fps } FPS · počet trojúhelníků: { $triangles }
-ui-options-lod-lighten = Zjednodušovat husté sítě polygonů z dálky
-ui-options-lod-lighten-hint = Sítě s mnoha trojúhelníky, které nevyplňují celou obrazovku, a předměty na avatarech vzdálených několik metrů se vykreslí ve zjednodušené verzi vytvořené Aurorou s odchylkou od originálu přibližně o jeden pixel. Zblízka se vykreslí tak, jak byly nahrány. Při prvním zobrazení sítě vypočítá zjednodušené verze procesor na pozadí a uloží je do mezipaměti. Při příchodu na nové místo je proto procesor více vytížený.
-lod-repair-bar-show-light = { $count ->
-    [0] V záběru není žádný zjednodušený objekt
-    [one] Ukázat zjednodušený objekt
-    [few] Ukázat { $count } zjednodušené objekty
-   *[other] Ukázat { $count } zjednodušených objektů
-    }
-lod-repair-bar-show-light-hint = Krátce zvýrazní objekty vykreslené se zjednodušenou verzí vysoké úrovně detailů.
-lod-repair-bar-both = Po opravě a zjednodušení, faktor LOD { $factor }: { $fps } FPS · počet trojúhelníků: { $triangles }
-lod-repair-bar-lightened = Po zjednodušení, faktor LOD { $factor }: { $fps } FPS · počet trojúhelníků: { $triangles }
-lod-repair-bar-gpu = GPU: { $ms } ms
-lod-repair-bar-jobs = Za posledních { $seconds } s: zpracování sítí zabralo procesoru { $ms } ms ({ $levels ->
-    [one] { $levels } úroveň
-    [few] { $levels } úrovně
-   *[other] { $levels } úrovní
-    }) · počet snímků nad { $slow } ms: { $count }, nejpomalejší snímek: { $worst } ms
-ui-options-lod-worn-original = Zblízka zobrazovat vybavení avatarů v původní podobě
-ui-options-lod-worn-original-hint = Při zapnuté volbě „Zjednodušovat husté sítě polygonů z dálky“ se u avatarů blíže než níže nastavená vzdálenost zobrazí sítě tak, jak byly nahrány. Při vypnutí se zjednodušená verze zobrazuje v jakékoli vzdálenosti.
-ui-options-lod-worn-distance = Vzdálenost pro zobrazení avatarů zblízka
-ui-options-lod-worn-distance-hint = Pod touto vzdáleností se předměty na avatarech zobrazí tak, jak byly nahrány. Výchozí vzdálenost je 2,5 m. Přiblížení pomocí zoomu se počítá jako menší vzdálenost.
-lod-repair-bar-worn-original = Původní podoba vybavení avatarů do vzdálenosti
-lod-repair-bar-worn-original-hint = Při vypnutí se předměty na avatarech vykreslují ve zjednodušené verzi v jakékoli vzdálenosti.
-toolbar-saved-missing = Toto rozložení rozhraní už v seznamu není.
-toolbar-saved-delete-confirm = Odstranit rozložení rozhraní „{ $name }“? Odstraní se pro všechny účty na tomto počítači. Poznámkové karty v inventáři zůstanou beze změny.
-toolbar-import-notecard = Importovat z poznámkové karty
-toolbar-import-notecard-short = Importovat
-toolbar-import-notecard-tip = Přidá rozhraní uložené na poznámkové kartě v inventáři mezi rozložení rozhraní.
-toolbar-import-notecard-confirm = Importovat
-toolbar-imported = Rozhraní „{ $name }“ bylo přidáno mezi rozložení rozhraní.
-toolbar-import-existing = Rozhraní „{ $name }“ už mezi rozloženími rozhraní je.
-toolbar-export-notecard = Exportovat na poznámkovou kartu
-toolbar-export-notecard-short = Exportovat
-toolbar-export-notecard-tip = Zapíše vybrané rozložení rozhraní na poznámkovou kartu ve složce { $folder }. Můžete je tak sdílet nebo přenést na jiný počítač.
-toolbar-export-notecard-select = Vyberte rozložení rozhraní, které chcete exportovat. Před exportem se uloží případná předvolba nebo dosud neuložené změny.
-toolbar-exported = Rozhraní „{ $name }“ bylo exportováno na poznámkovou kartu ve složce { $folder }.
-toolbar-export-failed = Rozhraní se nepodařilo exportovat na poznámkovou kartu.
-toolbar-export-unavailable = Rozhraní „{ $name }“ nelze exportovat. Složka { $folder } obsahuje poznámkovou kartu se stejným názvem, kterou nelze přepsat. Přejmenujte rozhraní nebo kartu.
 toolbar-item-source = Položka inventáře: { $name }
 toolbar-item-place = Položka se hledá podle názvu v inventáři tohoto účtu ve složce { $folder }
 toolbar-item-missing = Ve složce { $folder } tohoto účtu není položka „{ $name }“.
@@ -17928,6 +18367,7 @@ vehicle-heel = Náklon lodi
 vehicle-horizon = Horizont
 vehicle-altitude = Nadmořská výška
 vehicle-lap = Stopky na kolo
+vehicle-drift = Pohyb s větrem
 vehicle-navigation = Navigace
 vehicle-radar = Radar dopravních prostředků
 vehicle-unit-knots = uzly
@@ -17962,5 +18402,682 @@ vehicle-next-region = Další region
 vehicle-radar-restricted = Omezení RLVa
 vehicle-radar-risk = HROZÍ SRÁŽKA
 world-ban-wall-banned = Přístup odepřen
+world-ban-wall-group = Pouze členové skupiny
 world-ban-wall-list = Pouze osoby na seznamu povolených
 world-ban-wall-pass = Lze zakoupit vstupenku
+import-defaults-open = Výchozí nastavení nahrávání: práva dalšího vlastníka podle typu
+import-defaults-title = Výchozí nastavení nahrávání
+import-defaults-back = Zpět na seznam
+import-options = Možnosti
+import-settings-rights-title = Oprávnění dalšího vlastníka
+import-settings-rights-help = Co smí další vlastník dělat s jednotlivými typy, které nahrajete. Ukládá se ihned.
+import-settings-next-owner = Další vlastník
+import-settings-layout-title = Rozvržení okna
+import-settings-layout-help = Skrytím sloupce náhledu získáte kompaktnější okno
+import-settings-with-preview = S náhledem
+import-settings-compact = Kompaktní
+import-settings-layout-default = Výchozí
+import-settings-layout-narrower = Užší okno
+import-settings-layout-queue = Fronta
+import-settings-layout-settings = Nastavení
+import-settings-layout-preview = Náhled
+import-settings-images-title = Obrázky
+import-settings-images-help = Textury a obrázky materiálů a meshů
+import-settings-image-size-help = Větší obrázky se před nahráním zmenší
+import-settings-free-images-help = Volba 1024 nebo 2048 se nabídne, jen když nahrání stojí L$
+import-settings-quick-preview-help = Zkontrolovat každý obrázek před nahráním, i ty zdarma
+import-settings-payments-title = Platby
+import-settings-payments-help = Kolik vás nahrávání stojí
+import-settings-show-payment-help = Oznámení, kolik L$ stálo každé nahrání
+import-group-live = Živě z Blenderu
+import-group-kit-count = { $count ->
+    [one] sada · { $count } položka
+    [few] sada · { $count } položky
+   *[other] sada · { $count } položek
+    }
+import-group-single = Jednotlivé soubory
+import-add-files = Přidat soubory
+import-add-folder = Složka
+import-add-folder-help = Přidat složku: její podsložky se stanou složkami v inventáři
+import-category-all = Vše
+import-row-rigged = Riggovaný mesh
+import-row-static = Statický mesh
+import-row-mesh = { $kind } · { $triangles } troj.
+import-row-texture = { $width } × { $height }
+import-row-texture-resized = { $from_w } × { $from_h } → { $width } × { $height }
+import-row-material = { $count ->
+    [one] Materiál · { $count } mapa
+    [few] Materiál · { $count } mapy
+   *[other] Materiál · { $count } map
+    }
+import-row-sound = Zvuk · { $seconds } s
+import-row-animation = { $kind } · { $seconds } s
+import-free = Zdarma
+import-include-in-upload = Zahrnout do nahrání
+import-group-local = Pouze ve vašem vieweru
+import-local-add-to-upload = Přidat do nahrání
+import-try-on = Vyzkoušet
+import-try-create-preview = Náhled
+import-try-selection = Na můj výběr
+import-try-remove-preview = Odstranit náhled
+import-try-refresh = Obnovovat automaticky: znovu se zobrazí při každém uložení souboru
+import-try-look-full = Materiály
+import-try-look-full-tip = Kompletní materiály souboru: normála, kovovost a drsnost, záře. Nahrání meshe zachová jen barvy a textury: jeho materiály se nahrávají a nanášejí samostatně.
+import-try-look-upload = Po nahrání
+import-try-look-upload-tip = Co zachová nahrání meshe: barvy jeho stěn a při volbě Zahrnout textury i jejich textury.
+import-try-placing-short = Klikněte ve světě pro umístění
+import-try-live = Vytvořit náhled předmětu ve světě
+import-try-shown-count = { $count ->
+    [one] { $count } objekt
+    [few] { $count } objekty
+   *[other] { $count } objektů
+    }
+import-try-worn-needed = Pro vyzkoušení si nasaďte krabici (nebo jakýkoli prim) a vyberte ji.
+import-try-object-needed = Umístěte krychli, na které se to zobrazí, nebo vyberte objekt, na který to chcete dát.
+import-pay-unknown = Poplatek nelze spočítat: některá zaškrtnutá položka není připravena k nahrání.
+import-try-anchor-wait = Objekt, který jste vytvořili, zkopírovali nebo rezzli, je stále na cestě: za chvíli náhled umístěte znovu.
+import-try-anchor-preparing = Náhled se stále připravuje: za chvíli klikněte znovu.
+import-try-anchor-overlap = Od náhledu ve světě se upustilo: zatímco byla jeho krychle na cestě, byl rezznut jiný objekt. Tam, kam jste klikli, se ještě může objevit obyčejná krychle. Umístěte náhled znovu.
+import-try-anchor-unsure = Objekt, který jste před více než minutou vytvořili, zkopírovali nebo rezzli, nikdy nedorazil a ještě může přijít. Dalším kliknutím náhled přesto umístíte.
+import-try-anchor-failed = Náhled ve světě se zde nepodařilo vytvořit: na tomto pozemku nejspíš není povoleno stavět.
+import-try-faces-needed = Vyberte objekt nebo stěny, na které to chcete nanést.
+import-try-ready = Vidíte to jen vy a nic se neplatí.
+import-live-add = Přidat
+import-live-add-help = Přidá tento objekt do nahrání. Sleduje Blender, dokud nepotvrdíte cenu.
+import-live-note-live = Živě
+import-live-note-changed = Změněno
+import-live-note-unverified = Nepotvrzeno
+import-live-note-updating = Aktualizuje se
+import-live-note-snapshot = Snímek
+import-live-note-gone = Není v Blenderu
+import-live-note-paused = Pozastaveno
+import-live-note-failed = Neaktualizováno
+import-live-up-to-date = Aktuální s Blenderem. Co tam změníte, se zde zobrazí, jakmile uděláte pauzu.
+import-live-waiting = V Blenderu došlo ke změně: aktualizuje se, jakmile uděláte pauzu.
+import-live-updating = Získávání nové verze z Blenderu…
+import-live-held = Pro nahrání byl pořízen snímek: pozdější změny v Blenderu se do něj už nedostanou.
+import-live-gone = Blender už tento objekt neposílá: zůstává jeho poslední verze.
+import-live-unverified = Blender neuvedl, kterou verzi objektu poslal: nemusí být nejnovější. Aktualizuje se, až se objekt změní, nebo stiskněte Zkusit znovu.
+import-live-paused = Aktualizace z Blenderu jsou vypnuté: změny provedené tam se do tohoto nahrání nedostanou.
+import-live-failed = Blenderu se nepodařilo připravit novou verzi: { $error }
+import-live-follow = Přijímat aktualizace z Blenderu
+import-live-follow-help = Přebírat každou novou verzi objektu z Blenderu a ponechat zde zvolená nastavení. Cena se pak spočítá znovu.
+import-live-retry = Zkusit znovu
+import-live-level = Připraveno v Blenderu
+import-confirm-live-snapshot = Pořízen snímek LiveMesh: pozdější změny v Blenderu se do tohoto nahrání už nedostanou.
+import-pay-question = { $count ->
+    [one] Zaplatit L$ { $cost } za { $count } nahrání?
+    [few] Zaplatit L$ { $cost } za { $count } nahrání?
+   *[other] Zaplatit L$ { $cost } za { $count } nahrání?
+    }
+import-pay-and-upload = Zaplatit L$ { $cost } a nahrát
+import-not-now = Teď ne
+import-uploading-count = Nahrávání { $done } z { $all }
+import-done-line = Nahráno a ověřeno ve vašem inventáři · zaplaceno L$ { $cost }
+import-calculate-price = Spočítat cenu
+import-calculating = Počítá se…
+import-calculate-help = Zeptá se serveru na cenu meshů. Nic se neplatí ani nenahrává.
+import-upload-all = Nahrát vše
+import-not-calculated = Zatím nespočítáno
+import-not-calculated-help = cenu zobrazíte tlačítkem Spočítat
+import-advanced = Pokročilé
+import-lod-card-hint = táhněte za pruh, nebo klikněte na jeho číslo a zadejte ho
+import-lod-from-file = Načíst ze souboru
+import-lod-gen-auto = Generovat Auto
+import-lod-gen-precise = Generovat Precise
+import-lod-gen-sloppy = Generovat Sloppy
+import-lod-gen-reliable = Generovat Reliable
+import-lod-use-above = Použít vyšší LOD
+import-lod-short-file = Soubor
+import-lod-short-auto = Auto
+import-lod-short-precise = Precise
+import-lod-short-sloppy = Sloppy
+import-lod-short-reliable = Reliable
+import-lod-short-above = Vyšší
+import-lod-same-as = stejný mesh jako { $level }
+import-lod-file-floor = Soubor { $file } má trojúhelníků: { $has }, což je méně než { $needed }, které úroveň { $level } potřebuje k zachování všech materiálů. Pro { $level } použijte vyšší úroveň, nebo pro { $file } načtěte jiný soubor.
+import-model-card = Model
+import-tile-drag-help = Tažením do stran hodnotu změníte, dvojklikem se vrátíte k hodnotě ze souboru
+import-tile-textures-on = { $count ->
+    [one] odesílá se s ním { $count } textura
+    [few] odesílají se s ním { $count } textury
+   *[other] odesílá se s ním { $count } textur
+    }
+import-tile-textures-off = pouze prosté barvy
+import-tile-weights-off = nahraje se jako statický mesh
+import-tile-needs-weights = vyžaduje váhy skinu
+import-tile-needs-joints = vyžaduje polohy kloubů
+import-tile-joints-warning = některé klouby jsou neznámé nebo jich je příliš mnoho
+import-tile-pelvis-file = jako v souboru
+import-tile-pelvis-moved = zvedne nebo sníží tělo
+import-figure-fee = Poplatek za nahrání
+import-figure-triangles = Trojúhelníky
+import-figure-uploads-as = Nahraje se jako
+import-figure-alpha = Alfa
+import-figure-alpha-none = Žádná
+import-figure-alpha-opaque = Téměř neprůhledná
+import-figure-alpha-used = Použita
+import-figure-maps = Mapy
+import-figure-transparency = Průhlednost
+import-figure-length = Délka
+import-figure-mono = Mono
+import-figure-priority = Priorita
+import-name-help = Název ve vašem inventáři
+import-description-hint = Popis (volitelný)
+import-view-shaded = Stínované
+import-view-wireframe = Drátěný model
+import-view-physics = Fyzika
+import-view-weights = Váhy
+import-view-as-uploaded = Jako po nahrání
+import-view-tiled = Dlaždicově
+import-view-alpha = Alfa
+import-view-alpha-none = Tento obrázek nemá žádnou průhlednost k zobrazení
+import-view-shown-on = Zobrazit obrázek samotný, nebo nasazený na náhledovém těle
+import-view-weights-unrigged = Váhy k zobrazení má jen mesh nahraný s váhami skinu
+import-card-size = Velikost
+import-card-size-note = soubor má { $width } × { $height }
+import-card-transparency = Průhlednost
+import-alpha-note-empty = téměř neprůhledná
+import-alpha-remove = Odstranit
+import-alpha-keep = Ponechat
+import-card-maps = Mapy
+import-card-maps-note = vyberte soubor, nebo na mapu přetáhněte texturu z inventáře
+import-card-surface = Povrch
+import-card-pieces = Rozdělení na části
+import-pieces-off = vypnuto, přehraje se jako jeden zvuk
+import-pieces-on = { $count ->
+    [one] 1 část: { $first }
+    [few] { $count } části: { $first } až { $last }
+   *[other] { $count } částí: { $first } až { $last }
+}
+import-pieces-must = Je delší než { $limit } s, takže se nahraje po částech: Second Life přehraje nejvýše { $limit } s na jeden zvuk.
+import-pieces-equal = Stejné části
+import-pieces-set-length = Zadaná délka
+import-pieces-more = Více
+import-pieces-less = Méně
+import-pieces-count = { $count ->
+    [one] 1 část
+    [few] { $count } části
+   *[other] { $count } částí
+}
+import-pieces-type-help = Kliknutím zadáte počet částí, nebo délku v sekundách.
+import-pieces-fits = Celý zvuk se vejde do jedné části
+import-pieces-each = každá { $length }
+import-pieces-each-last = každá { $length }, poslední { $last }
+import-pieces-footer = { $count ->
+    [one] Do inventáře přibude 1 zvuk
+    [few] Do inventáře přibudou { $count } zvuky, jeden za každou část
+   *[other] Do inventáře přibude { $count } zvuků, jeden za každou část
+}
+import-sound-volume-label = Hlasitost
+import-sound-volume-help = Táhněte pruh, nebo klikněte na číslo a zadejte hlasitost v %.
+import-sound-volume-note = nikdy hlasitější než soubor
+import-piece-row-help = Kliknutím si tuto část poslechnete
+import-sound-view-wave = Vlna
+import-sound-view-spectrum = Spektrum
+import-sound-spectrum-high = 16 kHz
+import-sound-spectrum-low = 40 Hz
+import-figure-in-second-life = V Second Life
+import-sound-whole = Celý
+import-sound-stage-hint = Kliknutím na vlnu spustíte poslech od tohoto místa
+import-sound-stage-help = Kliknutím spustíte poslech od tohoto místa. Ořízněte tažením fialových úchytů. Šipky vlevo a vpravo posouvají přehrávací hlavu.
+import-sound-pause = Pozastavit
+import-sound-back = Zpět na začátek
+import-sound-loop = Přehrávat ve smyčce
+import-sound-handle-help = Tažením zvuk oříznete
+import-sound-trim-start = Začátek ořezu
+import-sound-trim-end = Konec ořezu
+import-card-playback = Přehrávání
+import-priority-help = Vyšší priorita má přednost před nižšími, například před animacemi vašeho AO
+import-loop-once = přehraje se jednou
+import-animation-info-fps = { $info } · { $rate } fps
+import-loop-repeats = Opakuje úsek od { $start } s do { $end } s, dokud ji nezastavíte
+import-priority-value = Priorita { $value }
+import-loop-point-frame = snímek { $frame } · { $percent } %
+import-loop-point-percent = { $percent } %
+import-playback-drag-hint = Smyčku, náběh a doběh upravte tažením v přehrávači náhledu, kde je sledujete.
+import-handle-at = { $name } { $at } s
+import-handle-at-frame = { $name } { $at } s · snímek { $frame }
+import-checks = Zkontrolováno za vás
+import-checks-all-good = vše v pořádku
+import-checks-open = { $count ->
+    [one] 1 věc k prověření
+    [few] { $count } věci k prověření
+   *[other] { $count } věcí k prověření
+    }
+import-checks-nothing = Není co opravovat. Může se nahrát tak, jak je.
+import-checks-nothing-unsure = V souboru není co opravovat, ale možná už ho máte v inventáři.
+import-checks-unsure = nejdřív zkontrolujte inventář
+import-check-leave = Ignorovat
+import-check-undo = Zpět
+import-check-left = Ignorováno: { $head }
+import-check-physics = Chybí fyzikální tvar
+import-check-physics-detail = Second Life pak kolem celého modelu vytvoří jednoduchý obal, takže do jeho dutin se nic nedostane.
+import-check-physics-fix = Použít úroveň Nejnižší
+import-check-physics-done = Fyzikálním tvarem je úroveň Nejnižší
+import-check-bad-collision = Vadné trojúhelníky v kolizním tvaru
+import-check-bad-collision-detail = { $count ->
+    [one] { $count } trojúhelník je pro kolize příliš malý, úzký nebo zhroucený, takže cenu nelze spočítat.
+    [few] { $count } trojúhelníky jsou pro kolize příliš malé, úzké nebo zhroucené, takže cenu nelze spočítat.
+   *[other] { $count } trojúhelníků je pro kolize příliš malých, úzkých nebo zhroucených, takže cenu nelze spočítat.
+    }
+import-check-bad-collision-fix = Použít přesné přizpůsobení
+import-check-bad-collision-done = Kolizní tvar používá přesné přizpůsobení
+import-check-bad-collision-done-detail = Zkontrolujte náhled fyziky a pak stiskněte Spočítat cenu.
+import-checks-checking = kontroluje se tvar…
+import-check-analyzing = Kontrola kolizního tvaru
+import-check-analyzing-detail = Cenu bude možné spočítat, až kontrola skončí.
+import-check-large = Větší než 1024 × 1024
+import-check-large-detail = Platí se za ni vyšší poplatek. V rozlišení 1024 stojí o L$ { $saved } méně a z několika metrů vypadá stále ostře.
+import-check-large-fix = Nahrát v rozlišení 1024
+import-check-large-done = Nahraje se v rozlišení nejvýše 1024
+import-check-blend = Prolnutí, ale nic neprosvítá
+import-check-blend-detail = Nic v ní není průhledné. Prolnutí ji přesto může vykreslit ve špatném pořadí vůči jiným průhledným věcem.
+import-check-blend-fix = Nastavit jako neprůhlednou
+import-check-blend-done = Neprůhledná, nemá žádnou průhlednost
+import-check-silence-start = Ticho na začátku
+import-check-silence-start-detail = Prvních { $seconds } s je ticho, takže by zvuk zazněl pozdě.
+import-check-silence-end = Ticho na konci
+import-check-silence-end-detail = Po { $seconds } s je ticho.
+import-check-silence-fix = Oříznout ticho
+import-check-silence-start-done = Ticho na začátku oříznuto
+import-check-silence-end-done = Ticho na konci oříznuto
+import-check-silence-done-detail = Soubor na disku se nemění.
+import-check-too-long = Příliš dlouhé na jeden zvuk
+import-check-too-long-detail = Second Life přehraje nejvýše { $limit } s na jeden zvuk. Po rozdělení na části se nahraje jako několik zvuků.
+import-check-too-long-fix = Rozdělit na části
+import-check-too-long-done = Rozděleno na části
+import-check-loop = Vypadá to jako smyčka
+import-check-loop-detail = Poslední póza je stejná jako první.
+import-check-loop-fix = Přehrávat ve smyčce
+import-check-loop-done = Smyčka v celé délce
+import-check-loop-done-detail = Náběh a doběh se na začátku a na konci stále uplatní.
+import-set-help = Nastaveno za vás. Změnit to můžete na kartách níže.
+import-set-from-blender = Z Blenderu
+import-set-rigged = Váhy skinu zapnuty, model je riggovaný
+import-set-level-files = { $count ->
+    [one] 1 úroveň z vlastního souboru
+    [few] { $count } úrovně z vlastních souborů
+   *[other] { $count } úrovní z vlastních souborů
+    }
+import-set-resized = Nahraje se jako { $width } × { $height }
+import-set-alpha-removed = Prázdná alfa odstraněna
+import-set-lossless = Bezeztrátově, je malá
+import-set-textures-first = { $count ->
+    [one] Nejdřív se nahraje jeho textura
+    [few] Nejdřív se nahrají jeho { $count } textury
+   *[other] Nejdřív se nahraje jeho { $count } textur
+    }
+import-set-mono = Smícháno do mona
+import-set-from-bvh = Převedeno z BVH
+import-set-maps-by-name = Mapy nalezeny podle názvů souborů
+import-advanced-note = normály, názvy úrovní, klouby, protokol
+import-dest-default = Vaše výchozí složka pro tento typ
+import-dest-new = { $count ->
+    [one] Složka označená NOVÁ se vytvoří při nahrání
+    [few] Složky označené NOVÁ se vytvoří při nahrání
+   *[other] Složky označené NOVÁ se vytvoří při nahrání
+    }
+import-dest-new-tag = NOVÁ
+import-description = Popis
+import-next-owner = Další vlastník může
+import-transfer-forced = Bez kopírování může další vlastník položku vždy převést
+import-rights-texture = pro každou texturu, kterou nahrajete
+import-rights-sound = pro každý zvuk, který nahrajete
+import-rights-animation = pro každou animaci, kterou nahrajete
+import-rights-mesh = pro každý mesh, který nahrajete
+import-rights-material = pro každý materiál, který nahrajete
+import-dest-back-default = Výchozí složka
+import-dest-in = V: { $folder }
+import-dest-inside = Uvnitř: { $folder }
+import-dest-into = Do složky
+import-dest-new-folder = Nová složka
+import-dest-new-folder-here = Nová složka zde
+import-dest-new-folder-name = Nová složka
+import-dest-new-folder-heading = Vytvoří se při nahrání
+import-dest-new-folder-drop = Nevytvářet
+import-description-add = Přidat popis
+import-right-modify-means = Upravit
+import-right-copy-means = Ponechat si kopie
+import-right-transfer-means = Darovat nebo prodat
+import-their-inventory = V jeho inventáři
+import-rights-sentence-all = Může s tím dělat cokoli, stejně jako vy.
+import-rights-sentence-copy-modify = Může to upravovat a ponechávat si kopie, ale ne darovat ani prodat.
+import-rights-sentence-copy = Může si ponechávat kopie, ale nemůže to upravit, darovat ani prodat.
+import-rights-sentence-copy-transfer = Může si ponechávat kopie a darovat to nebo prodat, ale nemůže to upravit.
+import-rights-sentence-modify-transfer = Může to upravit a darovat nebo prodat, ale nemůže si ponechat kopie.
+import-rights-sentence-transfer = Může to darovat nebo prodat, ale nemůže to upravit ani si ponechat kopie.
+import-queue-heading = Fronta
+import-add-type = Přidat soubory jednoho typu
+import-queue-clear-ask = Vymazat vše ({ $count })?
+import-in-inventory = Ve vašem inventáři
+import-dest-folder = Složka
+import-collision = Kolize
+import-collision-note = jak do něj narážejí avatary a objekty
+import-shape = Tvar
+import-shape-hull = Obal
+import-shape-tris = { $count } troj.
+import-shape-more = Jiné
+import-shape-file = Jeho soubor fyziky
+import-shape-preset = Moje předvolba
+import-shape-choose = Vybrat soubor
+import-physics-file-needed = Nejdřív vyberte soubor fyziky, nebo jiný kolizní tvar.
+import-preset-none = Jako Moje předvolba zatím není nic uloženo: vyberte soubor fyziky a pak Uložit jako předvolbu.
+import-retain-short = Zachované trojúhelníky
+import-retain-help = méně je lehčí, více lépe sleduje tvar
+import-exact = Přesné přizpůsobení
+import-exact-help = rozdělí ho na konvexní části, takže avatary mohou sedět nebo chodit uvnitř
+import-exact-needs-shape = nejdřív vyberte úroveň nebo tvar
+import-quality-fast = Rychlá
+import-quality-balanced = Vyvážená
+import-quality-precise = Přesná
+import-quality-custom = Vlastní
+import-quality-fast-note = málo částí, rychlé, lehčí
+import-quality-balanced-note = nastavení Legacy Vieweru
+import-quality-precise-note = více částí, blíže k tvaru
+import-quality-custom-note = všechna nastavení jako v Legacy Vieweru
+import-stat-triangles = trojúhelníky
+import-stat-vertices = vrcholy
+import-stat-hulls = obaly
+import-size-axes = šířka × hloubka × výška, jak se nahraje
+import-adv-shading = Stínování
+import-adv-loading = Při načtení souboru
+import-adv-names = Názvy souborů
+import-adv-not-looked-for = Nehledá se
+import-adv-no-joints = V tomto modelu nejsou žádné klouby avatara
+import-reset-settings-help = Vrátí nastavení tohoto meshe do stavu, v jakém byla po načtení
+import-alpha-says-empty = Její alfa kanál je téměř celý neprůhledný: nic neskrývá.
+import-alpha-remove-detail = lehčí, nikdy nebliká
+import-alpha-keep-detail = jako v souboru
+import-lossless-help = zachová přesně každý pixel, pro textury 128 × 128 nebo menší
+import-adv-shading-about = Jak na jeho povrchy dopadá světlo.
+import-adv-normals = Znovu vyhladit stínování
+import-adv-normals-help = Pro soubor, jehož povrchy vypadají hranatě
+import-adv-crease-help = Hrany ostřejší než tato hodnota zůstanou ostré
+import-adv-loading-about = Jak bude nastaven další model, který načtete.
+import-adv-auto-weights = Zapnout váhy skinu
+import-adv-auto-weights-help = Pro riggovaný model, aby se ohýbal spolu s avatarem
+import-adv-show-weights = Zobrazit váhy
+import-adv-show-weights-help = Obarví riggovaný model podle kostí, které jím pohybují
+import-adv-reliable = Vytvářet úrovně metodou Reliable
+import-adv-reliable-help = Pomalejší, nejlépe zachová tvar
+import-adv-pieces = Další části při dělení
+import-adv-pieces-help = Model s příliš mnoha částmi se rozdělí; nejvýše na tolik
+import-adv-timeout = Nahrávání čeká nejdéle
+import-adv-timeout-help = Počet sekund, po kterých se zastaví nahrávání, které neodpovídá
+import-adv-names-about = Úroveň nebo soubor fyziky se hledá vedle modelu podle konce názvu.
+import-adv-no-ending = bez koncovky
+import-adv-preset-help = Soubor, ze kterého se v sekci Kolize načítá Moje předvolba
+import-adv-avatar-about = Klouby rigu, kterými tento model pohybuje.
+import-adv-log-about = Co se dělo při načítání, krok za krokem.
+import-li-card = Dopad na půdu
+import-li-not-yet = Stiskněte Spočítat cenu: Second Life ho ohodnotí třemi způsoby a nejvyšší z nich je jeho dopad na půdu. Nic se neplatí.
+import-li-exactly = přesně { $value }
+import-lod-limit-by = Omezit podle
+import-lod-limit-triangles = Trojúhelníky
+import-lod-limit-error = Chyba
+import-lod-hot = { $percent } % stahovaných dat
+import-lod-type-help = Kliknutím zadáte jeho limit
+import-shape-hull-line = Second Life zabalí celý model do jednoho obalu: je lehký, ale dovnitř se nic nedostane.
+import-shape-bounds-line = kvádr kolem celého modelu
+import-shape-cube-line = krychle o velikosti modelu
+import-shape-hex-line = šestiboký hranol o velikosti modelu
+import-collision-builtin = Není co počítat: vytvoří ho Second Life.
+import-collision-ready = Připraveno
+import-collision-bad = { $count ->
+    [one] { $count } vadný trojúhelník
+    [few] { $count } vadné trojúhelníky
+   *[other] { $count } vadných trojúhelníků
+    }
+import-collision-repair = Opravit
+import-size-cm = { $x } × { $y } × { $z } cm
+import-size-m = { $x } × { $y } × { $z } m
+import-chip-textures = Textury
+import-chip-lock = Zamknout měřítko
+import-pelvis-value = { $value } m
+import-li-stale = Údaje z doby před vašimi změnami. Pro nové znovu stiskněte Spočítat cenu.
+import-li-failed = Nové údaje se nepodařilo spočítat: { $error }
+import-li-failed-fix = Nové údaje se nepodařilo spočítat: { $error }. Vraťte opravu zpět, nebo změňte nastavení.
+import-li-download = Stahování
+import-li-download-help = Kolik dat viewery streamují, aby objekt zobrazily, na všechny vzdálenosti
+import-li-physics = Fyzika
+import-li-physics-help = Jak náročná je simulace jeho kolizního tvaru
+import-li-server = Server
+import-li-server-help = Jak objekt zatěžuje server, u meshe nejméně 0,5
+import-li-range = { $from }–{ $to } m
+import-li-range-never = nikdy není vidět
+import-li-fix-level = Odlehčit úroveň { $level }
+import-li-fix-level-detail = Vygeneruje ji se čtvrtinou trojúhelníků: z takové dálky to pozná málokdo.
+import-li-fix-level-action = Použít 25 %
+import-li-fix-level-collision = Váš kolizní tvar je vytvořen z úrovně { $level }: zjednoduší se také.
+import-li-fix-physics = Kolize s jednodušším tvarem
+import-li-fix-physics-detail = Pro většinu objektů stačí úroveň Nejnižší.
+import-li-fix-physics-action = Použít Nejnižší
+import-li-fix-done = Hotovo. Údaj od Second Life zobrazíte dalším stisknutím Spočítat cenu.
+import-li-about = asi { $delta }
+import-collision-note-worn = nošené věci nikdy nekolidují: použije se jen po rezznutí
+import-li-worn-note = po rezznutí; při nošení se nepočítá
+import-li-figures = Dopad na půdu je nejvyšší z těchto tří hodnot, zaokrouhluje se na parcele. Zisky uvedené u opravy jsou odhad vieweru; po jejím stisknutí si viewer vyžádá údaje přímo od Second Life.
+import-rig-card = Rigging
+import-rig-card-note = jak sleduje avatara
+import-rig-pill = { $bones ->
+    [one] jedna kost
+    [few] { $bones } kosti
+   *[other] { $bones } kostí
+}
+import-rig-pill-fitted = { $bones ->
+    [one] jedna kost
+    [few] { $bones } kosti
+   *[other] { $bones } kostí
+} · { $fitted } Fitted Mesh
+import-rig-weights = Váhy skinu
+import-rig-weights-on = potřebné: je rigovaný
+import-rig-joints = Polohy kloubů
+import-rig-joints-moved = { $count ->
+    [one] soubor posouvá jednu kost
+    [few] soubor posouvá { $count } kosti
+   *[other] soubor posouvá { $count } kostí
+}
+import-rig-joints-none = soubor neposouvá žádnou kost
+import-rig-lock-state = zachová měřítko kloubů tak, jak se nahrálo
+import-rig-pelvis = Posun pánve
+import-rig-pelvis-drag = táhněte do stran
+import-check-joints = { $count ->
+    [one] Polohy kloubů posunou jednu kost
+    [few] Polohy kloubů posunou { $count } kosti
+   *[other] Polohy kloubů posunou { $count } kostí
+}
+import-check-joints-detail = Kdo si to nasadí, převezme pro tyto kosti kostru ze souboru: hlava a ramena se mohou posunout.
+import-check-joints-fix = Vypnout
+import-check-joints-done = Polohy kloubů vypnuty: sleduje vlastní kostru každého, kdo to nosí
+import-check-joints-left = Polohy kloubů posouvají kosti
+import-li-asking = Zjišťují se nové údaje od Second Life…
+import-li-asking-after-shape = O nové údaje se Second Life požádá, až bude tvar připraven.
+import-li-fix-less = o { $delta } méně než před opravou
+import-li-fix-more = o { $delta } více než před opravou
+import-li-fix-same = Stejné jako před opravou
+import-li-reason-pieces = Určuje server: počet dílů je { $count }, každý za 0,5. Po spojení do menšího počtu objektů ve vašem 3D programu by se počítalo méně.
+import-li-reason-server = Určuje server: lehčí už mesh být nemůže.
+import-li-reason-level = Určuje stahování: hlavně úroveň { $level }, viditelná ze vzdálenosti { $from } až { $to } m.
+import-li-reason-near = Určuje stahování: hlavně úroveň { $level }, viditelná do vzdálenosti { $to } m.
+import-li-reason-download = Určuje stahování: data, která viewery streamují, aby objekt zobrazily.
+import-li-reason-physics = Určuje fyzika: simulace jeho kolizního tvaru je náročná.
+import-li-levels-head = Odkud se bere váha stahování
+command-search-title = Rychlé hledání
+command-search-former-name = Vyhledávání příkazů
+command-search-enable = Povolit Rychlé hledání
+command-search-enable-hint = Rychlé hledání se otevírá svou klávesovou zkratkou. Tlačítko Rychlé hledání umístěné na panelu nástrojů ho otevře, i když je toto vypnuté.
+command-search-menus = Zobrazovat nabídky, dokud nic nepíšete
+ui-options-opacity-command-search-override = Vlastní neprůhlednost pro Rychlé hledání
+ui-options-opacity-command-search-override-hint = Když je vypnuto, Rychlé hledání se řídí posuvníkem Menu. Když je zapnuto, jeho neprůhlednost určuje jen posuvník níže.
+menu-keywords-world-property-lines = hranice parcel, hranice pozemků, čáry parcel, linie pozemků, hranice majetku, meze
+menu-keywords-world-land-owners = barvy vlastníků pozemků, překryv vlastněné půdy, kdo vlastní tento pozemek
+menu-keywords-ui-bars-ban-lines = zákazové čáry, banlines, přístupové čáry, zdi zákazu, červené čáry, vstup zakázán
+menu-keywords-beacons-title = zvýraznit skriptované objekty, zobrazit skripty, fyzické objekty, zdroje zvuku, zdroje částic, maják, beacon
+menu-keywords-common-show-transparency = zvýraznit průhledné, neviditelné primy, alfa, vidět neviditelné
+menu-keywords-world-hide-particles = vypnout částice, zakázat částice, bez částic
+menu-keywords-common-about-land = informace o parcele, nastavení parcely, nastavení pozemku, média parcely, hudba parcely, o pozemku
+menu-keywords-region-title = informace o regionu, nástroje majetku, informace o simu, simulátor, nastavení regionu
+menu-keywords-owned-land-title = pozemky, které vlastním, moje parcely, vlastněné parcely
+menu-keywords-world-set-home-here = domovské místo, nastavit domov
+menu-keywords-common-go-home = jít domů, tp domů, teleport domů
+menu-keywords-common-teleport-history = historie tp, nedávná místa, navštívená místa
+menu-keywords-landmark-create-here = orientační bod tohoto místa, uložit polohu, záložka
+menu-keywords-common-places = orientační body, landmarky, oblíbené
+menu-keywords-common-mini-map = minimapa, radar, malá mapa
+menu-keywords-common-world-map = velká mapa, mapa gridu
+menu-keywords-search-title = najít, hledat lidi, hledat místa, události, inzeráty, hledat skupiny
+menu-keywords-toolbar-command-area-search = najít objekty, skenovat objekty, objekty v okolí, hledání objektů, sken
+menu-keywords-ui-bars-appearance = outfit, oblečení, šaty, nosit, tvar postavy, skin, upravit vzhled
+menu-keywords-ui-bars-pose-stand = t-póza, figurína, póza pro úpravy
+menu-keywords-avatar-health-menu = zaseknutý avatar, pokroucený avatar, rozbitý avatar, opravit avatara, mrak, ruth, šedý avatar
+menu-keywords-ui-context-rebake = rebake, zapéct textury, rozmazaný avatar, šedý avatar, mrak
+menu-keywords-ui-context-reset-skeleton = zdeformovaný avatar, ohnuté končetiny, natažený avatar
+menu-keywords-ui-bars-sit-on-ground = sednout na zem, posadit se
+menu-keywords-movelock-title = zamknout polohu, zmrazit avatara, kotva, zůstat na místě
+menu-keywords-ao = náhrada animací, animation overrider, animace chůze, animace stání
+menu-keywords-avatar-render-title = jelly dolls, jellydoll, želé panáci, nevykreslovat avatary, impostory, složitost
+menu-keywords-toolbar-command-friends-only = jen přátelé, skrýt cizí, skrýt ostatní avatary
+menu-keywords-blacklist-title = derender, seznam nevykreslovaných, blokované assety
+menu-keywords-common-environment = windlight, eep, nastavení oblohy, denní doba, denní světlo
+menu-keywords-common-personal-lighting = editor windlightu, poloha slunce, místní osvětlení, upravit oblohu
+menu-keywords-ui-bars-environment-picker = předvolby windlightu, předvolby oblohy, předvolby prostředí
+menu-keywords-ui-bars-use-shared-environments = windlight regionu, prostředí parcely, obloha regionu
+menu-keywords-ui-bars-aurora-weather = déšť, sníh, bouřka, mraky, mlha, počasí
+menu-keywords-photo-title = snímek, screenshot, fotka, obrázek
+menu-keywords-snapshot_to_disk = uložit screenshot, snímek obrazovky do počítače, uložit obrázek
+menu-keywords-toolbar-command-phototools = fotografické nástroje, hloubka ostrosti, dof
+menu-keywords-controls-camera-title = přiblížení, obíhání, posun, poloha kamery, zoom
+menu-keywords-common-mouselook-m = pohled z první osoby, 1. osoba, fps pohled, mouselook
+menu-keywords-ui-bars-reset-camera-esc = zaseknutá kamera, vycentrovat kameru, kamera za avatarem
+menu-keywords-ui-bars-preferences = nastavení, předvolby, možnosti, konfigurace
+menu-keywords-perf = lag, fps, snímková frekvence, pomalé, zlepšit výkon, sekání, složitost
+menu-keywords-graphics = nastavení grafiky, kvalita, dohlednost, stíny, nastavení videa
+menu-keywords-ui-bars-show-huds = skrýt HUDy, viditelnost HUDu
+menu-keywords-ui-bars-immersive-hide-tags = jmenovky, štítky se jmény, skrýt jména
+menu-keywords-ui-options-hover-tips = popisky, text po najetí, hovertips, bublinová nápověda
+menu-keywords-ui-bars-stream-title = právě hraje, název skladby, hudba, rádio
+menu-keywords-common-conversations = soukromé zprávy, im, soukromý chat
+menu-keywords-defaultchatbar = místní chat, chat v okolí, pole chatu
+menu-keywords-ui-bars-conversation-log = historie chatu, přepisy, záznamy chatu, záznamy im
+menu-keywords-common-contacts = seznam přátel, lidé
+menu-keywords-ui-bars-online-status = zaneprázdněn, pryč, nerušit, dnd, jevit se offline, afk
+menu-keywords-voice = hlasový chat, mikrofon, mic, reproduktory
+menu-keywords-common-inventory = položky, předměty, moje věci
+menu-keywords-ui-bars-script-library = lsl, skriptování, příklady skriptů
+menu-keywords-report-abuse-title = griefer, griefování, nahlášení zneužití
+menu-keywords-bug-title = hlášení chyby, pád, problém
+menu-keywords-ui-bars-log-out = odhlásit se, odhlášení, logoff
+menu-keywords-ui-bars-quit-aurora-viewer = ukončit, zavřít viewer
+menu-keywords-toolbar-command-resync-animations = synchronizace tance, sladit tance, desync, nesynchronizované animace
+menu-keywords-ui-bars-release-keys = uvolnit ovládání, zaseknuté ovládání, převzetí ovládání, zaseknuté klávesy
+menu-keywords-render-types-menu = skrýt avatary, skrýt terén, typy vykreslování
+prefs-keywords-common-draw-distance = dohlednost, vzdálenost vykreslování, jak daleko vidím, vidět dál, rozsah viditelnosti
+prefs-keywords-ui-options-maximum-avatar-complexity = jelly dolls, jellydoll, arc, náročnost vykreslení avatara, limit složitosti, šedí avataři
+prefs-keywords-ui-options-fully-rendered-avatars = maximum avatarů, impostory avatarů, kolik avatarů
+prefs-keywords-ui-options-level-of-detail-lod = lod faktor, detaily objektů, detaily meshe, rozbité meshe, hroutící se meshe
+prefs-keywords-ui-options-preset-level = kvalita grafiky, předvolba kvality, ultra, posuvník kvality
+prefs-keywords-ui-options-shadow-quality = sluneční stíny, rozlišení stínů
+prefs-keywords-ui-options-texture-memory = vram, grafická paměť, rozmazané textury, textury se nenačítají
+prefs-keywords-ui-options-auto-texture-memory = vram, grafická paměť
+prefs-keywords-ui-options-maximum-texture-resolution = kvalita textur, 2k textury, ostré textury
+prefs-keywords-ui-options-anti-aliasing = zubaté hrany, schody na hranách, vyhlazení hran, fxaa, smaa, taa, msaa
+prefs-keywords-ui-options-vertical-synchronization = vsync, trhání obrazu, tearing
+prefs-keywords-ui-options-borderless-fullscreen = celá obrazovka, bez okrajů, v okně
+prefs-keywords-extra-limit-frame-rate = limit fps, omezovač snímků, max fps, omezení snímkové frekvence
+prefs-keywords-ui-options-frame-limit = limit fps, max fps
+prefs-keywords-ui-options-frame-limit-unfocused = fps na pozadí, snímky na pozadí, úspora energie
+prefs-keywords-ui-options-render-scale = měřítko rozlišení, rozlišení vykreslování, supersampling
+prefs-keywords-common-particles = počet částic, maximum částic
+prefs-keywords-ui-options-water-reflections = kvalita vody, zrcadlová voda
+prefs-keywords-ui-options-screen-space-reflections-ssr = lesklé podlahy, lesklé odrazy
+prefs-keywords-common-reflection-probes = mapy prostředí, lesklé povrchy
+prefs-keywords-ui-options-ao-method = ambientní okluze, ssao
+prefs-keywords-common-time-of-day = poloha slunce, pevný čas, stále poledne
+prefs-keywords-ui-options-camera-viewing-angle = zorné pole, fov, úroveň přiblížení
+prefs-keywords-ui-options-camera-walk-through-objects = kolize kamery, kamera skrz zdi, ořezávání kamery
+prefs-keywords-ui-options-camera-unrestricted-camera = omezení kamery, limit přiblížení, maximální vzdálenost přiblížení, neomezená kamera
+prefs-keywords-ui-options-camera-no-mouse-wheel-zoom = přiblížení kolečkem, kolečko myši
+prefs-keywords-ui-options-camera-enable-first-person-view = první osoba, 1. osoba
+prefs-keywords-ui-options-camera-return-when-moving = kamera skáče zpět, kamera se resetuje při chůzi
+prefs-keywords-ui-options-crosshair-show = zaměřovač, míření, kurzor mouselooku
+prefs-keywords-ui-options-camera-smoothing = zpoždění kamery, plynulá kamera
+prefs-keywords-ui-options-camera-preset = pohledy kamery, pohled zezadu, pohled zepředu, přes rameno
+prefs-keywords-ui-options-show-own-tag = moje jméno, skrýt moje jméno, vlastní jmenovka, štítek se jménem
+prefs-keywords-ui-options-show-other-tags = jména nad hlavami, jmenovky, skrýt jména
+prefs-keywords-ui-options-display-names = uživatelská jména, stará jména
+prefs-keywords-ui-options-play-typing-anim = ruce při psaní, gesto psaní
+prefs-keywords-ui-options-name-distance = dosah jmenovek, jak daleko jsou vidět jména
+prefs-keywords-ui-options-show-look-at-targets = lookat, zaměřovače pohledu, kam se lidé dívají
+prefs-keywords-voice-lip-sync = lipsync, pohyb úst, animace mluvení
+prefs-keywords-ui-options-aurora-ground-sit = výška sezení, vznášení při sezení
+prefs-keywords-ui-options-show-time = časové značky, čas zprávy
+prefs-keywords-ui-options-away-after = automaticky pryč, afk časovač, doba nečinnosti, časovač nepřítomnosti
+prefs-keywords-ui-options-reply-when-away = automatická odpověď, autoresponse, zpráva o nepřítomnosti
+prefs-keywords-ui-options-chat-bubbles = řečové bubliny, chat nad hlavami, bublinový chat
+prefs-keywords-ui-options-send-typing = indikátor psaní, stav psaní
+prefs-keywords-ui-options-chat-logs-im = záznamy chatu, záznamy im, přepisy, historie im
+prefs-keywords-ui-options-chat-logs-nearby = záznamy místního chatu, ukládat místní chat, přepisy
+prefs-keywords-ui-options-spelling-on = kontrola pravopisu, pravopis, překlepy, slovník
+prefs-keywords-ui-options-chat-usernames = stará jména, uživatelská jména v chatu
+prefs-keywords-ui-options-toast-friends-online = oznámení o přátelích online, oznámení o přihlášení, přihlašování přátel
+prefs-keywords-ui-options-mark-unnamed-objects = spoofing, falešná jména
+prefs-keywords-ui-options-script-errors-in-chat = okno chyb skriptů, ladicí kanál
+prefs-keywords-ui-options-auto-replace-on = autokorekce, automatické opravy, nahrazování textu
+prefs-keywords-ui-options-push-to-talk-key = ptt, klávesa hlasu, tlačítko mluvení
+prefs-keywords-ui-options-enable-voice = hlasový chat, vypnout hlas, zakázat hlas
+prefs-keywords-ui-options-microphone = mikrofon, mic, vstupní zařízení, sluchátka s mikrofonem
+prefs-keywords-ui-options-audio-output = reproduktory, sluchátka, výstupní zařízení
+prefs-keywords-voice-noise-suppression = hluk v pozadí, potlačení šumu, redukce hluku
+prefs-keywords-voice-echo-cancellation = ozvěna, zpětná vazba
+prefs-keywords-ui-options-auto-music = hudba parcely, přehrávat hudbu automaticky, automatické spuštění streamu
+prefs-keywords-ui-options-collision-sounds = zvuky nárazů, hluk kolizí
+prefs-keywords-ui-options-gesture-sounds = zvuky gest, hlasitá gesta
+prefs-keywords-ui-options-mute-when-minimized = ztlumit při skrytí, zvuk při minimalizaci
+prefs-keywords-ui-options-interface-sounds = zvuky rozhraní, zvuky kliknutí, zvuky tlačítek
+prefs-keywords-ui-options-enable-media = média na primu, moap, web na primech, youtube
+prefs-keywords-ui-options-auto-media = automatické přehrávání médií, přehrávat média automaticky
+prefs-keywords-ui-options-prim-media = média na primu, moap
+prefs-keywords-ui-options-media-filter = whitelist médií, blokovat adresy médií, ip médií
+prefs-keywords-ui-options-maximum-bandwidth = rychlost připojení, rychlost internetu, ztráta paketů, kbps
+prefs-keywords-ui-options-maximum-size = velikost mezipaměti
+prefs-keywords-ui-options-clear-cache = smazat mezipaměť, resetovat mezipaměť, textury se nenačítají, šedé textury
+prefs-keywords-ui-options-cache-folder = umístění mezipaměti, cesta k mezipaměti
+prefs-keywords-ui-options-browser-behavior = webový prohlížeč, externí prohlížeč, interní prohlížeč, otevírat odkazy
+prefs-keywords-ui-options-private-look-at = lookat, skrýt, kam se dívám, zaměřovače pohledu
+prefs-keywords-ui-options-calls-friends-only = blokovat hovory, im jen od přátel, im od cizích
+prefs-keywords-ui-options-private-edit-beam = paprsek výběru, paprsek úprav, skrýt paprsek
+prefs-keywords-photo-quiet-snapshots = zvuk závěrky, zvuk fotoaparátu, zvuk snímku, tiché fotky
+prefs-keywords-ui-options-crash-reports-send = záznamy o pádech, hlášení chyb
+prefs-keywords-anti-spam-enable = spam, antispam, zahlcení, griefer
+prefs-keywords-large-surface-enable = mega primy, obrovské objekty, obří primy
+prefs-keywords-rlva-enable = rlv, restrained love, restrained life
+prefs-keywords-ui-options-window-scale = velikost rozhraní, měřítko rozhraní, větší okna, menší okna, přiblížit rozhraní
+prefs-keywords-ui-options-bar-scale = velikost panelu nástrojů, velikost tlačítek
+prefs-keywords-ui-options-clock-format = 24hodinový formát, 12hodinový formát, am pm
+prefs-keywords-ui-options-show-balance = peníze, linden dolary, zůstatek l$
+prefs-keywords-ui-options-hover-tips-show = popisky, hovertips, text po najetí
+prefs-keywords-ui-options-snap-windows = přichytávání oken, magnetická okna
+prefs-keywords-ui-options-text-size = velikost písma, větší text, malý text, větší písmo, měřítko textu
+prefs-keywords-ui-options-bundled-fonts = řez písma, rodina písem
+prefs-keywords-ui-options-accent-color = motiv, barva rozhraní, barevný motiv
+prefs-keywords-ui-options-opacity-active = průhlednost oken, průhledná okna, neprůhlednost oken
+prefs-keywords-ui-options-high-contrast = slabozrakost, lepší čitelnost
+prefs-keywords-ui-options-color-vision = barvoslepost, barvoslepý, deuteranopie, protanopie, tritanopie
+prefs-keywords-ui-options-reduce-motion = nevolnost z pohybu, méně animací, omezit pohyb
+prefs-keywords-ui-options-pointer-size = velikost ukazatele myši, velký kurzor
+prefs-keywords-ui-options-letter-keys-move = wasd
+prefs-keywords-ui-options-double-click-ground = teleport dvojklikem, chůze dvojklikem, chůze kliknutím
+prefs-keywords-ui-options-mmo-mouse-buttons = mmo ovládání, řízení myší
+prefs-keywords-ui-options-automatic-fly = podržet skok pro létání, létání skákáním
+prefs-keywords-ui-options-quickjump = pre-jump, prejump, přípravný skok, zpoždění skoku
+prefs-keywords-ui-options-block-click-sit = zabránit sednutí, nechtěné sednutí
+prefs-keywords-ui-options-invert-vertical-axis = invertovat myš, převrácená osa y
+prefs-keywords-ui-options-sensitivity = citlivost myši, rychlost myši
+prefs-keywords-ui-options-crouch-toggle = přepínat dřep, podržet dřep
+prefs-keywords-joystick-enabled = gamepad, ovladač, space mouse, prostorová myš, 3d myš
+prefs-keywords-language-choice = jazyk rozhraní, překlad rozhraní, jazyk UI
+prefs-keywords-update-interval = automatická aktualizace, kontrola aktualizací
+prefs-keywords-ui-options-backup-save = export nastavení, uložit nastavení
+prefs-keywords-received-auto-accept = automatické přijímání, automaticky přijímat inventář
+prefs-keywords-ui-options-confirm-delete-items = potvrzení smazání, zeptat se před smazáním
