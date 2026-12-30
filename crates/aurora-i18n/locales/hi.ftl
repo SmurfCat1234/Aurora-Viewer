@@ -9,17 +9,17 @@ language-name = हिन्दी
 avatar-studio-title = अवतार स्टूडियो
 avatar-studio-pose = पोज़
 avatar-studio-pose-animated = AO / दुनिया में
-avatar-studio-pose-t = टी- पोज़
-avatar-studio-pose-a = ए- पोज़
+avatar-studio-pose-t = टी-पोज़
+avatar-studio-pose-a = ए-पोज़
 avatar-studio-lighting = प्रकाश
 avatar-studio-lighting-studio = स्टूडियो
-avatar-studio-lighting-environment = मौज़ूदा वातावरण
-avatar-studio-hover-height = होवर { $height } m
+avatar-studio-lighting-environment = मौजूदा वातावरण
+avatar-studio-hover-height = होवर: { $height } m
 avatar-studio-hover-height-hint = अवतार का ऐनिमेशन बदले बिना उसे स्टेज से ऊपर उठाएँ।
 avatar-studio-hover-height-suffix = { " m" }
 avatar-studio-hover-you = आप
-avatar-studio-rotate-tip = बायाँ माउस बटन दबाये रखें तथा अपने अवतार के चारों ओर घूमने के लिये खींचिये; ऊपर या नीचे से देखने के लिए खींचिए.
-avatar-studio-focus-tip = फोकस ऊंचाई समायोजित करने के लिए दायाँ माउस बटन दबाए रखें तथा ऊपर या नीचे खींच लाएँ.
+avatar-studio-rotate-tip = अपने अवतार के चारों ओर घूमने के लिए बायाँ माउस बटन दबाए रखें और खींचें; उसे नीचे या ऊपर से देखने के लिए ऊपर या नीचे खींचें।
+avatar-studio-focus-tip = फोकस की ऊँचाई समायोजित करने के लिए दायाँ माउस बटन दबाए रखें और ऊपर या नीचे खींचें।
 avatar-studio-pan-tip = दृश्य पैन करने के लिए मध्य माउस बटन दबाए रखें तथा खींचें.
 avatar-studio-zoom-tip = ज़ूम इन या आउट करने के लिए माउस व्हील स्क्रॉल करें.
 avatar-studio-action-focus = ऊँचाई
@@ -38,13 +38,13 @@ avatar-studio-animation-timeline-short = टाइमलाइन
 avatar-studio-animation-timeline-show = एनिमेशन टाइमलाइन दिखाएँ
 avatar-studio-lights-tip = अपने अवतार के चारों ओर अपनी लाइटें लगाएँ: बल्ब, स्पॉटलाइट और सॉफ़्टबॉक्स।
 avatar-studio-lights-empty = मंच के चारों ओर लगी आपकी अपनी लाइटें सिर्फ़ आपको दिखती हैं। लॉग आउट करने तक, हर बार अवतार स्टूडियो खोलने पर ये वहीं रहेंगी। “चालू रखें” चुनने पर ये बनी रहेंगी।
-avatar-studio-lights-only-hint = मंच की अपनी लाइटें और दिन की रोशनी बंद हो जाती हैं। मौजूदा परिवेश चुनने पर सूरज और आसमान बने रहते हैं।
+avatar-studio-lights-only-hint = मंच की अपनी लाइटें और दिन की रोशनी बंद हो जाती हैं। मौजूदा वातावरण चुनने पर सूरज और आसमान बने रहते हैं।
 avatar-studio-lights-bulb-tip = चारों ओर रोशनी देता है, बिना छाया बनाए।
 avatar-studio-lights-no-shadows = छाया नहीं दिखेगी। प्राथमिकताओं में छाया बंद है।
 anim-timeline-readout = { $frame } / { $end } · { $seconds } s
 anim-timeline-readout-hint = { $end } में से फ़्रेम { $frame }, { $fps } FPS पर। बायाँ या दायाँ तीर दबाकर एक फ़्रेम पीछे या आगे जाएँ।
-anim-timeline-prev-key = पिछला कुंजी फ्रेम
-anim-timeline-next-key = अगला कुंजी फ्रेम
+anim-timeline-prev-key = पिछला कीफ़्रेम
+anim-timeline-next-key = अगला कीफ़्रेम
 anim-timeline-tool-hint = चुने गए जोड़ के हैंडल इस्तेमाल करें (R से खिसकाने और घुमाने के बीच बदलें)। घुमाने के रिंग के लिए Ctrl दबाएँ या किसी बिंदु को कहीं भी खींचने के लिए Shift दबाएँ। हैंडल खींचते समय Shift दबाने पर नियंत्रण 10× बारीक हो जाता है।
 anim-timeline-ik = IK
 anim-timeline-fk = FK
@@ -54,24 +54,24 @@ anim-timeline-limb-handles = हाथ, पैर, कोहनी और घु
 anim-timeline-key = कीफ़्रेम जोड़ें
 anim-timeline-key-hint = इस फ़्रेम पर चुने हुए जोड़ के लिए कीफ़्रेम जोड़ें (K)।
 anim-timeline-channels-hint = इस जोड़ के घुमाव और स्थिति के कीफ़्रेम अलग-अलग पंक्तियों में दिखाएँ।
-anim-timeline-channel-rotation = परिक्रमण
-anim-timeline-channel-location = स्थान
+anim-timeline-channel-rotation = घुमाव
+anim-timeline-channel-location = स्थिति
 anim-timeline-keying-hint = चुनें कि कीफ़्रेम में क्या दर्ज हो। “स्थिति” चुनी हो तो खिसकाने का असर सिर्फ़ उस जोड़ पर होता है, उसकी IK शृंखला पर नहीं। Second Life ऐनिमेशन में आकार बदलने के कीफ़्रेम नहीं होते।
 anim-timeline-keying-auto = अपने आप: श्रोणि और खिसकाए गए जोड़ों की स्थिति और घुमाव
 anim-timeline-keying-auto-short = स्वचालित
-anim-timeline-keying-loc-rot = स्थिति तथा परिक्रमण
+anim-timeline-keying-loc-rot = स्थिति और घुमाव
 anim-timeline-keying-loc-rot-short = स्थिति + घुमाव
 anim-timeline-keying-rot-short = घुमाव
-anim-timeline-keying-loc-short = स्थान
-anim-timeline-zoom-out = ज़ूम आउट (Ctrl+wheel)
-anim-timeline-zoom-in = ज़ूम इन (Ctrl+wheel)
+anim-timeline-keying-loc-short = स्थिति
+anim-timeline-zoom-out = ज़ूम आउट (Ctrl+व्हील)
+anim-timeline-zoom-in = ज़ूम इन (Ctrl+व्हील)
 anim-timeline-fit = पूरा ऐनिमेशन दिखाएँ (Shift+व्हील से पैन करें)
 anim-timeline-file = फ़ाइल
 anim-timeline-delete-frame-keys = इस फ़्रेम के सभी कीफ़्रेम मिटाएँ
-anim-timeline-track-enabled = एनीमेशन में इस बोन को शामिल करें
+anim-timeline-track-enabled = इस जोड़ को ऐनिमेशन में शामिल करें
 anim-timeline-empty = अभी किसी जोड़ के लिए कीफ़्रेम नहीं है। जोड़ चुनें, उसकी मुद्रा बनाएँ और “कीफ़्रेम जोड़ें” (K) दबाएँ।
 anim-couple-person-a = व्यक्ति A · आप
-anim-couple-person-b = व्यक्ति बी
+anim-couple-person-b = व्यक्ति B
 anim-couple-switch = इस व्यक्ति को संपादित करने के लिए क्लिक करें
 anim-couple-partner-left = युगल मोड बंद हो गया। व्यक्ति B अब उपलब्ध नहीं हैं। उनका ऐनिमेशन ड्राफ़्ट में सहेजा गया है।
 anim-couple-title = युगल ऐनिमेशन
@@ -82,8 +82,8 @@ anim-couple-use = B के रूप में इस्तेमाल कर�
 anim-couple-mirror = खुद को मिरर करें
 anim-couple-mirror-tip = अकेले युगल ऐनिमेशन बनाने के लिए अपने अवतार की कॉपी को व्यक्ति B बनाएँ। यह सिर्फ़ आपको दिखती है और युगल मोड बंद होते ही हट जाती है।
 anim-couple-mirror-name = आपका मिरर
-anim-couple-edit-a = व्यक्ति ए संपादित करें
-anim-couple-edit-b = व्यक्ति बी संपादित करें
+anim-couple-edit-a = व्यक्ति A को संपादित करें
+anim-couple-edit-b = व्यक्ति B को संपादित करें
 anim-couple-end = युगल मोड बंद करें
 anim-couple-end-tip = फिर एक ही व्यक्ति पर काम करें। व्यक्ति B का ऐनिमेशन ड्राफ़्ट में बना रहेगा।
 anim-couple-wait = ऐनिमेशन का अपडेट पूरा होने तक युगल मोड इंतज़ार कर रहा है। थोड़ी देर बाद दोबारा कोशिश करें।
@@ -139,10 +139,10 @@ joystick-map-controls = कंट्रोल असाइन करें
 joystick-gamepad-settings = सेटिंग्स
 joystick-avatar-zoom-in = ज़ूम इन
 joystick-avatar-zoom-out = ज़ूम आउट
-joystick-avatar-pan-left = पैन बायाँ
-joystick-avatar-pan-right = दायाँ पैन करें
-joystick-avatar-pan-up = पैन अप
-joystick-avatar-pan-down = पैन नीचे
+joystick-avatar-pan-left = बाईं ओर पैन करें
+joystick-avatar-pan-right = दाईं ओर पैन करें
+joystick-avatar-pan-up = ऊपर पैन करें
+joystick-avatar-pan-down = नीचे पैन करें
 joystick-avatar-next = अगला निकटतम अवतार
 joystick-avatar-previous = पिछला निकटतम अवतार
 joystick-avatar-mode = अवतार मोड
@@ -152,7 +152,7 @@ joystick-flycam-section = फ्लाइकैम
 joystick-flycam-travel-speed = यात्रा गति
 joystick-flycam-travel-speed-hint = फ्लाइकैम के चलने की डिफ़ॉल्ट गति सेट करें। ट्रिगर को दबाए रखने पर फ्लाइकैम कुछ समय के लिए धीमा या तेज़ चलता है।
 joystick-gamepad-flycam-slowdown-speed = धीमा करने की न्यूनतम गति
-joystick-gamepad-flycam-speedup-speed = अधिकतम गति
+joystick-gamepad-flycam-speedup-speed = तेज़ करने की अधिकतम गति
 joystick-gamepad-flycam-speed-hint = ट्रिगर पर दबाव बढ़ाने से गति धीरे-धीरे डिफ़ॉल्ट गति से इस सीमा तक बदलती है।
 joystick-controller-style = नियंत्रक शैली
 joystick-controller-xbox = Xbox
@@ -170,7 +170,7 @@ joystick-control-flycam-move = फ्लाइकैम खिसकाएँ
 joystick-control-flycam-camera = फ्लाइकैम कैमरा खिसकाएँ
 joystick-control-flycam-up = फ्लाइकैम ऊपर
 joystick-control-flycam-down = फ्लाइकैम नीचे
-joystick-control-travel-slowdown = यात्रा धीमा
+joystick-control-travel-slowdown = यात्रा धीमी करें
 joystick-control-travel-speedup = चलने की गति बढ़ाएँ
 joystick-control-mapping-hint = इस क्रिया के लिए कनेक्टेड नियंत्रक इनपुट चुनें.
 joystick-left-stick = बाईं स्टिक
@@ -201,25 +201,25 @@ joystick-button-left-stick = L3
 joystick-button-right-stick = R3
 joystick-button-dpad-up = डी-पैड ऊपर
 joystick-button-dpad-down = डी-पैड नीचे
-joystick-button-dpad-left = D- Pad बायाँ
-joystick-button-dpad-right = D- Pad दायाँ
+joystick-button-dpad-left = डी-पैड बायाँ
+joystick-button-dpad-right = डी-पैड दायाँ
 joystick-button-left-trigger = बायाँ ट्रिगर
 joystick-button-right-trigger = दायाँ ट्रिगर
 joystick-gamepad-invert-horizontal = कैमरे की आड़ी गति उलटें
 joystick-gamepad-invert-horizontal-hint = बाएँ और दाएँ घुमाने और दिशा बदलने वाले कंट्रोल उलटें।
 joystick-gamepad-invert-vertical = कैमरे की ऊर्ध्वाधर गति उलटें
-joystick-gamepad-invert-vertical-hint = दाएँ स्टिक को ऊपर या नीचे खिसकाते समय कैमरा ऊँचाई उलट दें.
+joystick-gamepad-invert-vertical-hint = दाईं स्टिक को ऊपर या नीचे खिसकाते समय कैमरे की ऊँचाई की दिशा उलट दें।
 joystick-spacemouse = SpaceMouse
 joystick-avatar-enabled = अवतार को नियंत्रित करें
 joystick-flycam-enabled = फ्लाइकैम की अनुमति दें
 joystick-flycam = जॉयस्टिक फ्लाइकैम
-joystick-flycam-hint = अवतार से स्वतंत्र उड़ान भरें. Alt+Shift+F इसे टॉगल करता है; Escape अवतार में लौटता है. बंद करने पर दृश्य तब तक बना रहता है जब तक अवतार नहीं खिसक जाता.
+joystick-flycam-hint = अवतार से स्वतंत्र उड़ान भरें। Alt+Shift+F इसे टॉगल करता है; Esc से आप अवतार पर लौट आते हैं। बंद करने पर दृश्य तब तक बना रहता है जब तक अवतार नहीं खिसकता।
 joystick-flycam-start = फ्लाइकैम प्रारंभ करें
 joystick-flycam-stop = फ्लाइकैम बन्द करें
 joystick-flycam-button = फ्लाइकैम टॉगल बटन
 joystick-jump-button = कूदने / उतरने का बटन
-joystick-rise-button = ऊपर बटन
-joystick-fall-button = नीचे/ झुकने का बटन
+joystick-rise-button = ऊपर जाने का बटन
+joystick-fall-button = नीचे जाने / झुकने का बटन
 joystick-button-hint = असाइन करने के लिए क्लिक करें, फिर अपने कंट्रोलर पर बटन दबाएँ। कमांड बंद करने के लिए “कोई नहीं” चुनें। रद्द करने के लिए Esc दबाएँ। उड़ान शुरू करने के लिए कूदने वाला बटन दबाए रखें।
 joystick-button-assign = आबंटित करें...
 joystick-button-press = बटन दबाएँ...
@@ -245,7 +245,7 @@ joystick-yaw = यॉ
 joystick-zoom = ज़ूम (एनालग अक्ष)
 joystick-zoom-controls = फ्लाइकैम ज़ूम
 joystick-zoom-mode = ज़ूम नियंत्रण
-joystick-zoom-mode-hint = फ्लाइकैम के दृश्य क्षेत्र को बदलता है. सीधे अक्ष नियंत्रण, दो बटन या एक अक्ष चुनें जब बटन दबाया जा रहा हो.
+joystick-zoom-mode-hint = फ्लाइकैम का दृश्य-क्षेत्र बदलें। सीधा अक्ष नियंत्रण, दो बटन या बटन दबाए रखते हुए अक्ष चुनें।
 joystick-zoom-mode-axis = प्रत्यक्ष अक्ष
 joystick-zoom-mode-buttons = दो बटन
 joystick-zoom-mode-hold-axis = बटन दबाए रखें + अक्ष
@@ -257,11 +257,11 @@ joystick-zoom-press = एक नियंत्रण दबाएँ...
 joystick-axis-button-value = अक्ष { $axis } ({ $direction })
 joystick-zoom-hold-hint = बटन या ट्रिगर असाइन करें और ज़ूम अक्ष खिसकाते समय उसे दबाए रखें। उस अक्ष पर कैमरे की बाकी क्रियाएँ रुक जाती हैं। छोड़ने के बाद अक्ष को बीच में लाएँ ताकि वे फिर चालू हों। सापेक्ष मोड में छोड़ने पर ज़ूम बना रहता है। संदर्भ दृश्य-क्षेत्र पर लौटने के लिए जल्दी से दो बार दबाएँ।
 joystick-zoom-speed = बटन ज़ूम गति
-joystick-zoom-speed-hint = जब ज़ूम बटन दबाया जाता है तो ज़ूम गति. अधिक मूल्य दृश्य क्षेत्र को तेज बदलते हैं.
+joystick-zoom-speed-hint = ज़ूम बटन दबाए रखने पर इस्तेमाल होने वाली ज़ूम गति सेट करें। बड़े मान पर दृश्य-क्षेत्र तेज़ी से बदलता है।
 joystick-zoom-strength = निरपेक्ष ज़ूम सीमा
-joystick-zoom-strength-hint = दृश्य के संदर्भ क्षेत्र से अधिकतम ऑफसेट जब एक ज़ूम नियंत्रण रखा जाता है. ट्रिगर दबाव ऑफसेट्स को निरंतर समायोजित करता है; छोड़ने पर संदर्भ दृश्य बहाल हो जाता है
+joystick-zoom-strength-hint = ज़ूम नियंत्रण दबाए रखने के दौरान संदर्भ दृश्य-क्षेत्र से अधिकतम ऑफ़सेट सेट करें। ट्रिगर का दबाव ऑफ़सेट को लगातार बदलता है; छोड़ने पर संदर्भ दृश्य लौट आता है।
 joystick-zoom-hint = सिर्फ़ फ्लाइकैम का दृश्य-क्षेत्र बदलें। ज़ूम के लिए अक्ष असाइन करने पर कैमरे का गेन 0 से 1 हो जाता है, अगर पहले 0 था। ज़ूम बंद करने के लिए गेन 0 रखें।
-joystick-axis-hint = असाइन करने के लिए क्लिक करें, फिर कोई अक्ष खिसकाएँ। सबसे ज़्यादा खिसका अक्ष चुना जाता है। अगर कंट्रोल तिरछा रह जाए, तो उसे छोड़कर दोबारा कोशिश करें। बंद करने के लिए “कोई नहीं” चुनें और रद्द करने के लिए Esc दबाएँ। “उलटें” से अवतार और कैमरे, दोनों की दिशा उलटती है। दोनों का अलग गेन (0 पर बंद) और केंद्र के आस-पास अलग डेड ज़ोन (0 से 1) रहता है।
+joystick-axis-hint = असाइन करने के लिए क्लिक करें, फिर कोई अक्ष खिसकाएँ। सबसे ज़्यादा खिसका अक्ष चुना जाता है। अगर कंट्रोल तिरछा रह जाए, तो उसे छोड़कर दोबारा कोशिश करें। बंद करने के लिए “कोई नहीं” चुनें और रद्द करने के लिए Esc दबाएँ। “उलटा” से अवतार और कैमरे, दोनों की दिशा उलटती है। दोनों का अलग गेन (0 पर बंद) और केंद्र के आस-पास अलग डेड ज़ोन (0 से 1) रहता है।
 joystick-axis-move = अक्ष खिसकाएँ...
 joystick-axis-value = अक्ष { $axis }
 joystick-axis-invert = उलटा
@@ -280,7 +280,7 @@ beacons-physical = भौतिक वस्तुएँ
 beacons-sound = ध्वनि स्रोत
 beacons-particles = कण स्रोत
 beacons-media = मीडिया स्रोत
-beacons-light-boxes = दृश्य में रोशनी के लिए बाउंडिंग बक्सा
+beacons-light-boxes = दृश्य की लाइटों के बाउंडिंग बक्से
 beacons-region-corners = रीजन के कोने
 beacons-chat-spheres = चैट की पहुँच दिखाने वाले गोले
 world-show-more = अधिक दिखाएँ
@@ -301,12 +301,12 @@ render-types-grass = घास
 render-types-particles = कण
 render-types-load-objects = ऑब्जेक्ट लोड करें
 render-types-show-all = सभी दिखाएँ
-keybinds-render-trees = रेंडरिंग क़िस्म: ट्रीज़
+keybinds-render-trees = रेंडरिंग क़िस्म: वृक्ष
 keybinds-render-avatars = रेंडरिंग क़िस्म: अवतार
 keybinds-render-terrain = रेंडरिंग क़िस्म: भूभाग
 keybinds-render-sky = रेंडरिंग क़िस्म: आकाश
 keybinds-render-water = रेंडरिंग क़िस्म: पानी
-keybinds-render-objects = रेंडरिंग क़िस्म: ऑब्जेक्ट्स
+keybinds-render-objects = रेंडरिंग क़िस्म: वस्तुएँ
 keybinds-render-grass = रेंडरिंग क़िस्म: घास
 keybinds-render-clouds = रेंडरिंग क़िस्म: बादल
 render-features-menu = रेंडरिंग विशेषताएँ
@@ -385,8 +385,6 @@ toolbar-command-quickprefs = त्वरित वरीयताएँ
 toolbar-command-web-browser = वेब ब्राउज़र
 toolbar-command-chat-bar = चैट बार
 toolbar-command-area-search = क्षेत्र खोज
-
-# Area Search (issue #930).
 area-search-refresh = ताज़ा करें
 area-search-scope-heading = कहाँ
 area-search-scope-parcel = भूखंड
@@ -412,7 +410,6 @@ area-search-empty = इन फ़िल्टरों से कोई वस�
 area-search-sit = बैठें
 area-search-filter-mine = मेरे ऑब्जेक्ट फ़िल्टर करें
 area-search-clear-selection = चयन साफ करें
-
 toolbar-command-debug-settings = डिबग विन्यास
 toolbar-command-statistics = आंकड़े
 toolbar-command-sound-explorer = ध्वनि एक्सप्लोरर
@@ -477,7 +474,6 @@ pose-stand-arms-upward-legs-together = हाथ ऊपर, पैर एक स
 toolbar-command-snapshot-to-disk = फ़ोटो डिस्क पर सहेजें
 toolbar-command-photo-roll = फोटो रोल
 toolbar-command-director = डायरेक्टर
-# Director — capture and animations
 director-capture = हाथ से तय किया गया पथ
 director-capture-start = मेरा पथ रिकॉर्ड करें
 director-capture-start-tip = जिस पथ को फ़िल्माना है उस पर कैमरा चलाएँ (Alt-कैमरा, फ़्री कैमरा या फ्लाइकैम)। दृश्य हर सेकंड 20 बार रिकॉर्ड होता है। “रोकें” से उसी गति पर कीफ़्रेम बनते हैं जिस गति से आपने कैमरा चलाया था।
@@ -642,6 +638,28 @@ director-thirds = तिहाई का नियम
 director-delete-tip = चुने गए कीफ़्रेम मिटाएँ (Delete)।
 director-undo = पूर्ववत करें (Ctrl+Z)
 director-redo = फिर से लागू करें (Ctrl+Y)
+director-light-change = लाइट बदलाव
+director-light-number = लाइट बदलाव { $number }
+director-light-start = शुरुआत
+director-light-start-line = शुरुआत: फ़िल्म शुरू होते समय की लाइटें
+director-light-change-tip = प्लेहेड से आगे स्टूडियो लाइटें बदलें। पहली बार, ट्रैक आपके आसपास की लाइटें कॉपी करता है।
+director-light-full = अधिकतम { $most } लाइट बदलाव।
+director-light-at = { $name }, { $time } पर
+director-light-at-fade = { $name }, { $time } पर, { $fade } s में
+director-light-sets = { $light }: { $values }
+director-light-values = { $strength }, { $color }
+director-light-hint = समय में आगे-पीछे करने के लिए खींचें, या फ़ेड तय करने के लिए उसकी पट्टी का सिरा खींचें। Shift+खींचने पर बाद के बदलाव भी साथ खिसकते हैं।
+director-light-past = ट्रैक के अंत के बाद: यह नहीं चलता।
+director-light-cut = यह फ़ेड पूरा होने से पहले ही ट्रैक खत्म हो जाता है।
+director-light-none = कोई लाइट बदलाव नहीं चुना गया। टाइमलाइन पर कोई एक चुनें, या प्लेहेड पर नया जोड़ें।
+director-light-nothing = अभी कुछ नहीं बदलता। स्टूडियो लाइटें विंडो में किसी लाइट को समायोजित करें।
+director-light-fade = फ़ेड
+director-light-fade-tip = लाइटों को बदलने में कितना समय लगे। 0 s पर वे तुरंत बदल जाती हैं।
+director-light-delete-tip = चुना हुआ लाइट बदलाव मिटाएँ (Delete)।
+director-light-start-last = शुरुआत सबसे आखिर में हटती है: पहले दूसरे लाइट बदलाव मिटाएँ।
+director-light-remove-all = ट्रैक की लाइटें हटाएँ
+director-light-remove-all-tip = सभी लाइट बदलाव हट जाते हैं। आपकी अपनी लाइटें वैसी ही रहती हैं। पूर्ववत करने पर बदलाव वापस आ जाते हैं।
+director-clear-lights = इसकी लाइटें भी हट जाती हैं।
 director-isolate-empty = खाली पृष्ठभूमि
 director-isolate-empty-tip = फ़िल्म में विषय को अलग दिखाने के लिए सादा बैकग्राउंड रखें। विषय के आस-पास आसमान, ज़मीन, पानी या बादल नहीं दिखेंगे।
 director-key-color = पृष्ठभूमि रंग
@@ -698,7 +716,6 @@ director-track-saved = सहेजा गया: { $name }
 director-track-loaded = लोड: { $name }
 director-track-failed = ट्रैक की फ़ाइल का प्रयोग नहीं किया जा सका: { $why }
 director-track-bad-name = ट्रैक को पहले नाम दें.
-# Director — shots
 director-shots = शॉट्स
 director-shot = शॉट
 director-shot-orbit = चारों ओर घुमाएँ
@@ -768,7 +785,6 @@ director-key-dolly-zoom-tip = इस कीफ़्रेम की ओर ज�
 director-key-travel = अपने लक्ष्य के साथ यात्रा करें
 director-key-travel-tip = लक्ष्य के खिसकने पर यह कीफ़्रेम विश्व के अक्षों पर लक्ष्य से अपनी सापेक्ष स्थिति बनाए रखता है। मौजूदा दृश्य से स्थिति फिर दर्ज करने के लिए “अपडेट करें” इस्तेमाल करें।
 director-key-travel-none = यह कीफ़्रेम किसी लक्ष्य की ओर नहीं देखता। पहले इसे लॉक का लक्ष्य दें।
-# Director — montage and tracks
 director-zoom-in-tip = टाइमलाइन पर ज़ूम इन करें (Ctrl + माउस व्हील)
 director-zoom-out-tip = ज़ूम आउट करें (कण्ट्रोल + माउस व्हील). अनुपलब्ध: पूरा ट्रैक पहले से ही दिखाया जा चुका है.
 director-zoom-fit-tip = पूरा ट्रैक दिखाएँ. अनुपलब्ध: यह पहले से ही दिखाया जा चुका है.
@@ -856,7 +872,6 @@ director-ffmpeg-pack-download = डाउनलोड
 director-ffmpeg-pack-progress = { $done } / { $total } MB
 director-ffmpeg-pack-preparing = जाँच और संस्थापित कर रहा है...
 director-ffmpeg-pack-failed = डाउनलोड असफल या फ़ाइल वांछित नहीं था: कुछ भी संस्थापित नहीं है.
-# Director — render, fades and titles
 director-output-live = लाइव
 director-output-render = रेंडर
 director-output-more = अधिक विकल्प
@@ -1086,7 +1101,6 @@ login-accounts-password-needed = अपना कूटशब्द दाखि
 login-accounts-forget-password = सेव किया हुआ पासवर्ड हटाएँ
 login-accounts-remove = खाता हटाएँ
 login-accounts-confirm = इसका असर केवल { $name } पर होगा। पुष्टि करें?
-
 import-title = एसेट इंपोर्ट करें
 import-open-inventory = इन्वेंटरी में दिखाएँ
 import-lod-high = उच्च
@@ -1409,7 +1423,6 @@ import-preview-male-upper = पुरुष ऊपरी शरीर
 import-preview-male-lower = पुरुष निचला शरीर
 import-preview-skirt = स्कर्ट
 import-preview-sculpt = स्कल्प्टेड प्रिम
-
 inventory-move-to = दूसरी जगह ले जाएँ…
 inventory-move-filter = नाम से फ़ोल्डर फ़िल्टर करें...
 inventory-move-selection-name = “{ $name }” को ले जाएँ
@@ -2153,9 +2166,6 @@ language-item-count = { $count ->
     [one] { $count } आइटम
    *[other] { $count } आइटम
     }
-
-# Viewer interface and notifications
-
 ui-inventory-failed = { "  (विफल)" }
 cmdline-dice-exploded = { "  ^-- विस्फोट" }
 cmdline-dice-penetrated = { "  ^-- प्रवेश किया" }
@@ -2610,13 +2620,14 @@ ui-options-far-terrain-distance-help = दूर का भूभाग कि�
 ui-options-far-objects = दूर के भूभाग पर मौजूद वस्तुएँ
 ui-options-far-objects-help = आप जिन क्षेत्रों में जा चुके हैं, वहाँ की इमारतों और बड़े ऑब्जेक्ट की सरल प्रतिकृतियाँ दिखाता है। ये लगभग 2.5 किमी तक और दूर के भूभाग की तय सीमा के भीतर ही दिखती हैं। आपके वहाँ रहने के दौरान ये इस कंप्यूटर पर सहेजी जाती हैं, इसलिए कुछ प्रतिकृतियाँ पुरानी हो सकती हैं। इन पर क्लिक नहीं किया जा सकता। इसका व्यवहार Firestorm से अलग है।
 ui-options-far-regions = सहेजे गए क्षेत्र
-ui-options-far-regions-help = मौजूदा ग्रिड के वे क्षेत्र देखें जिनकी ज़मीन और ऑब्जेक्ट इस कंप्यूटर पर दूर के भूभाग के लिए सहेजे गए हैं। सूची बताती है कि हर क्षेत्र आख़िरी बार कब देखा गया और उसने कितनी जगह ली है। किसी क्षेत्र को हटाने पर वह अगली बार वहाँ जाने पर फिर सहेज लिया जाएगा।
+ui-options-far-regions-maps-help = वे रीजन जिन्हें यह PC, आपके मौजूदा ग्रिड पर, दूर के भूभाग और विस्तृत नक्शे के लिए रखता है: हर एक कब देखा गया और कितनी जगह लेता है। किसी को मिटाने के लिए उसे हटाएँ; इन दोनों में से कोई भी चालू हो, तो आपके वहाँ रहते हुए या अगली बार जाने पर वह फिर से सहेजा जाता है
 ui-options-far-regions-open = दिखाएँ
 far-regions-title = सहेजे गए क्षेत्र
-far-regions-help = इस ग्रिड में दूर के भूभाग के लिए इस कंप्यूटर पर सहेजे गए क्षेत्र। सबसे हाल में देखे गए क्षेत्र ऊपर हैं। “हटाएँ” से किसी क्षेत्र का सहेजा गया डेटा मिटता है, जैसे तब का डेटा जब क्षेत्र अभी लोड हो रहा था। अगली बार वहाँ जाने पर यह फिर सहेजा जाएगा।
+far-regions-maps-help = इस ग्रिड पर दूर के भूभाग और विस्तृत नक्शे के लिए इस PC पर रखे गए रीजन, सबसे हाल में देखा गया पहले। “हटाएँ” किसी रीजन का रखा हुआ डेटा मिटा देता है, जैसे वह जो लोड होते समय ही सहेज लिया गया था; इन दोनों में से कोई भी चालू हो, तो आपके वहाँ रहते हुए या अगली बार जाने पर वह फिर से सहेजा जाता है।
 far-regions-offline = किसी ग्रिड के सहेजे गए क्षेत्र देखने के लिए उसमें लॉग इन करें।
+far-regions-unsure = आप जिस रीजन में हैं उसने नहीं बताया कि वह किस ग्रिड का है, इसलिए कोई सहेजा गया रीजन सूचीबद्ध नहीं है।
 far-regions-reading = सहेजे गए क्षेत्र पढ़े जा रहे हैं…
-far-regions-none = { $grid } के लिए अभी कुछ सहेजा नहीं गया है। दूर का भूभाग चालू रखने पर आपके दौरे के दौरान क्षेत्र सहेजे जाते हैं।
+far-regions-maps-none = { $grid } के लिए अभी कुछ सहेजा नहीं गया है। दूर का भूभाग या विस्तृत नक्शा चालू रखकर रीजनों में जाने पर वे सहेजे जाते हैं।
 far-regions-summary = { $count ->
     [one] { $count } रीजन, { $size }
    *[other] { $count } रीजन, { $size }
@@ -3093,7 +3104,6 @@ ui-login-grid-link-text = Aurora के बाहर से खुला लि�
 ui-login-grid-link-switch = ग्रिड स्विच करें
 ui-login-grid-link-add = ग्रिड प्रबंधक में जोड़ें...
 ui-login-grid-link-add-hint = सिर्फ़ HTTP पर जवाब देने वाले ग्रिड तक लिंक से सीधे नहीं पहुँच सकते। पहले उसे ग्रिड मैनेजर में जोड़ें, फिर लिंक दोबारा खोलें।
-
 grids-manage = ग्रिड प्रबंधित करें
 grids-remove-question = मिटाएँ { $name } ग्रिड सूची से?
 grids-list = ग्रिड
@@ -3127,7 +3137,6 @@ grids-error-network = ग्रिड जानकारी प्राप्�
 grids-error-size = ग्रिड जानकारी जवाब बहुत बड़ा है.
 grids-error-protected = Second Life और Aditi पहले से शामिल ग्रिड हैं। इन्हें बदला नहीं जा सकता।
 grids-error-cross-grid = यह गंतव्य दूसरे ग्रिड पर है। Hypergrid यात्रा के लिए OpenSim सत्र चाहिए।
-
 common-others = अन्य
 common-other-commands = अन्य कमांड
 ui-options-to-blocked-people = ब्लॉक किए हुए लोगों को:
@@ -3798,6 +3807,8 @@ ui-options-show-you = अपने नाम के बजाए "(आप)" द�
 ui-options-show-you-hint = बातचीत में अपने संदेशों पर नाम की जगह “(आप)” दिखाएँ और अपने इमोट की शुरुआत भी इससे करें। चैट इतिहास में आपका नाम बना रहता है और दूसरों को हमेशा आपका नाम दिखता है।
 ui-options-system-brackets = सिस्टम के संदेश कोष्ठक में दिखाएँ
 ui-options-system-brackets-hint = बातचीत में व्यूअर और सर्वर के संदेश चौकोर कोष्ठक में दिखाएँ। जैसे: [इन्हें टेलीपोर्ट निमंत्रण भेजा गया: …]।
+ui-options-plain-text-chat = सादे टेक्स्ट संदेश
+ui-options-plain-text-chat-hint = आस-पास की चैट और हर बातचीत में, भेजने वाले की तस्वीर वाले शीर्षक के नीचे लिखने के बजाय, हर संदेश को टेक्स्ट की एक पंक्ति में लिखें, “[12:34] नाम: संदेश”। लाइन्स (Legacy) शैली।
 common-copy = कॉपी करें
 build-ui-features-copy-attributes = गुण नक़ल करें
 build-ui-object-copy-object-settings-to-clipboard = क्लिपबोर्ड में वस्तु विन्यास की नक़ल बनाएँ
@@ -3870,7 +3881,7 @@ build-ui-tools-create-ctrl-4 = प्रिम बनाएँ (Ctrl+4)
 ui-places-create-folder = फ़ोल्डर बनाएँ
 ui-inventory-context-create-folder-from-selection = चयन से फ़ोल्डर बनाएँ
 common-create-favorite = पसंदीदा बनाएँ
-ui-profile-create-place = स्थान बनाएँ
+ui-profile-create-pick = पसंदीदा जगह बनाएँ
 ui-contacts-create-a-new-contact-set-named = नामित नया संपर्क सेट बनाएँ:
 ui-places-create-landmark = लैंडमार्क बनाएँ
 landmark-create-here = लैंडमार्क बनाएँ…
@@ -4069,7 +4080,6 @@ ui-options-show-own-tag = मेरा नाम टैग दिखाएँ
 ui-options-show-own-tag-help = नीचे के दोनों स्विच बंद होने पर आपका नाम टैग भी दूसरे नाम टैग के साथ छिपता है। Legacy Viewer में अवतार के नाम टैग बंद करने पर भी ऐसा होता है।
 ui-options-show-friend-tags = दोस्तों के नाम टैग दिखाएँ
 ui-options-show-other-tags = अन्य निवासियों के नाम टैग दिखाएँ
-# Quick preferences: the name tags row (AvatarNameTagMode)
 quickprefs-name-tags-off = बन्द
 quickprefs-name-tags-on = चालू
 quickprefs-name-tags-brief = संक्षिप्त
@@ -4728,7 +4738,7 @@ inventory-operations-save-rejected-http = { "सेव नहीं हो स�
 common-save = सहेजें
 ui-appearance-save-what-i-am-wearing-as-a-new-outfit = मेरे अभी पहने हुए आइटम नए आउटफ़िट में सेव करें:
 ui-appearance-gallery-save-to-this-outfit = इस आउटफिट में सहेजें
-ui-profile-save-location = स्थान सहेजें
+ui-profile-save-pick = पसंदीदा जगह सहेजें
 ui-inventory-dialogs-save-changes = परिवर्तन सहेजें?
 common-save-as = इस रूप में सहेजें
 ui-appearance-save-as = ऐसे सहेजें...
@@ -4845,7 +4855,6 @@ voice-controls-sort-recent = हाल में बोलने के क्�
 build-ui-tools-rotate-ctrl-shift = घुमाएँ (Ctrl+Shift)
 build-ui-tools-orbit-camera-ctrl = कैमरा चारों ओर घुमाएँ (Ctrl)
 build-ui-tools-pan-camera-ctrl-shift = कैमरा पैन (Ctrl+Shift)
-ui-profile-let-other-residents-know-your-favorite-places-in-second = दूसरे निवासियों को Second Life में अपने पसंदीदा स्थानों के बारे में बताएँ।
 build-ui-tools-drag-to-move-ctrl-to-lift-ctrl-shift-to = ले जाने के लिए खींचें, ऊपर उठाने के लिए Ctrl दबाए रखें और घुमाने के लिए Ctrl+Shift दबाए रखें।
 ui-places-drag-a-landmark-here-to-add-it-to-your = किसी लैंडमार्क को Favorites में जोड़ने के लिए यहाँ खींचकर लाएँ।
 demo-family = परिवार
@@ -5160,7 +5169,6 @@ app-outfit-hd-sending = HD तस्वीर (L${ $cost }) अपलोड ह�
 app-outfit-hd-saved = HD तस्वीर आउटफ़िट में सेव हो गई (L${ $cost })।
 app-outfit-hd-failed = HD तस्वीर अपलोड नहीं हो सकी: { $error }
 app-outfit-hd-outfit-gone = आउटफ़िट अब मौजूद नहीं है, इसलिए HD तस्वीर अपलोड नहीं हो सकती।
-app-outfit-hd-price-changed = अपलोड का शुल्क L${ $cost } हो गया है। पुष्टि करने के लिए फिर से HD तस्वीर इस्तेमाल करने का विकल्प चुनें।
 app-outfit-hd-unknown = पता नहीं चला कि HD तस्वीर का अपलोड सफल हुआ या नहीं। फिर कोशिश करने से पहले आउटफ़िट का फ़ोल्डर जाँचें।
 app-outfit-hd-refused = सर्वर ने एचडी छवि को अस्वीकार कर दिया.
 ui-appearance-batch-title = आउटफिट पोर्ट्रेट्स
@@ -5773,7 +5781,7 @@ ui-inventory-dialogs-the-selection-can-no-longer-be-purged = चुने हु
 outfits-the-outfit-was-sent-but-could-not-be-read = आउटफिट भेजा गया था, लेकिन वापस पढ़ा नहीं जा सका. फिर कोशिश करने से पहले ताज़ा करें.
 world-appearance-the-current-outfit-cannot-be-deleted = मौज़ूदा आउटफिट मिटाया नहीं जा सकता.
 world-appearance-an-outfit-holding-worn-or-locked-items-cannot-be-deleted = इस आउटफ़िट में पहने हुए या लॉक किए गए आइटम हैं। इसे मिटाया नहीं जा सकता।
-world-appearance-the-outfit-exceeds-the-38-attachment-limit = आउटफ़िट में 38 अटैचमेंट की सीमा से ज़्यादा अटैचमेंट हैं।
+world-appearance-outfit-exceeds-attachment-limit = आउटफिट { $limit } अटैचमेंट की सीमा से अधिक है।
 world-appearance-the-outfit-exceeds-the-limit-of-60-layers-per = आउटफ़िट में किसी तरह के कपड़े की 60 लेयर की सीमा पार हो गई है।
 world-appearance-clothing-layers-full = सभी 60 वस्त्र परत उपयोग में हैं. इस वस्तु को पहनने से पहले एक परत हटाएँ.
 common-boreal-lagoon = बोरेल लेगोन
@@ -6039,12 +6047,26 @@ ui-options-gpu-recovery = ग्राफिक कार्ड रीसेट 
 ui-options-gpu-recovery-tip = ग्राफ़िक्स ड्राइवर रीसेट होने पर Aurora बंद होने की जगह उसी कार्ड पर विंडो फिर खोलता है और आप लॉगिन रहते हैं। ऐसा अक्सर तब होता है जब कोई दूसरा प्रोग्राम कार्ड को व्यस्त रखता है। कुछ मिनट में दूसरा रीसेट होने पर यह सुरक्षित ग्राफ़िक्स में फिर खुलता है। तीसरे रीसेट पर बंद हो जाता है। विकल्प बंद हो तो Aurora “ग्राफ़िक्स कार्ड उपलब्ध नहीं रहा” त्रुटि के साथ बंद हो जाता है। डिफ़ॉल्ट रूप से चालू है।
 busy-pause-window-title = { $title } - ठहरा
 video-memory-full-notice = वीडियो मेमोरी भर गई है, इसलिए दुनिया रेंडर नहीं हो सकती। ग्राफ़िक्स कार्ड इस्तेमाल करने वाले प्रोग्राम बंद करें। दृश्य अपने आप लौट आएगा।
+ray-tracing-aside-title = रे ट्रेसिंग रुकी हुई है
+ray-tracing-aside-hint = वीडियो मेमोरी भरी है, इसलिए अभी दुनिया रे ट्रेसिंग के बिना बनाई जा रही है। जगह होते ही यह अपने-आप लौट आएगी। { $hint } आपकी सेटिंग्स जस की तस रहती हैं।
+ray-tracing-aside-close = जगह बनाने के लिए, ग्राफ़िक्स कार्ड इस्तेमाल करने वाले दूसरे प्रोग्राम बंद करें।
+ray-tracing-aside-lower = जगह बनाने के लिए, ग्राफ़िक्स कार्ड इस्तेमाल करने वाले दूसरे प्रोग्राम बंद करें, या { $setting } कम करें।
+ray-tracing-aside-lower-either = जगह बनाने के लिए, ग्राफ़िक्स कार्ड इस्तेमाल करने वाले दूसरे प्रोग्राम बंद करें, या { $setting } या { $other } कम करें।
+ray-tracing-aside-mode = जगह बनाने के लिए, ग्राफ़िक्स कार्ड इस्तेमाल करने वाले दूसरे प्रोग्राम बंद करें, या कोई निचला { $mode } चुनें।
+ray-tracing-aside-mode-or = जगह बनाने के लिए, ग्राफ़िक्स कार्ड इस्तेमाल करने वाले दूसरे प्रोग्राम बंद करें, या कोई निचला { $mode } चुनें या { $other } कम करें।
+ray-tracing-aside-open = ग्राफ़िक्स प्राथमिकताएँ खोलें
+ray-tracing-aside-photo = रे ट्रेसिंग के बिना ली गई: वीडियो मेमोरी भरी है। आपकी सेटिंग्स जस की तस रहती हैं।
+ray-tracing-aside-film = यह फ़िल्म रे ट्रेसिंग के बिना बनाई जा रही है: वीडियो मेमोरी भरी है। आपकी सेटिंग्स जस की तस रहती हैं।
+ray-tracing-back-title = रे ट्रेसिंग लौट आई है
+ray-tracing-back = वीडियो मेमोरी में फिर से जगह है।
 shader-notice-compiling = शेडर संकलित हो रहा है
 shader-notice-loading = शेडर लोड हो रहा है
 video-memory-full-window-title = { $title } — वीडियो मेमोरी पूरी
 picture-order-title = वीडियो मेमोरी भर गई है
 picture-order-photo = वीडियो मेमोरी भर गई है, इसलिए फ़ोटो में पारदर्शी सतहों के लिए मानक क्रम का इस्तेमाल हुआ। आपकी सेटिंग्स वैसी ही हैं।
 picture-order-film = वीडियो मेमोरी भर गई है, इसलिए इस फ़िल्म में पारदर्शी सतहों के लिए मानक क्रम का इस्तेमाल हुआ। आपकी सेटिंग्स वैसी ही हैं।
+picture-order-without-ray-tracing-photo = रे ट्रेसिंग के बिना और पारदर्शी सतहों के मानक क्रम के साथ ली गई: वीडियो मेमोरी भरी है। आपकी सेटिंग्स जस की तस रहती हैं।
+picture-order-without-ray-tracing-film = यह फ़िल्म रे ट्रेसिंग के बिना और पारदर्शी सतहों के मानक क्रम के साथ बनाई जा रही है: वीडियो मेमोरी भरी है। आपकी सेटिंग्स जस की तस रहती हैं।
 busy-pause-forced-notice = डेव औज़ार- बक्सा (R13) से रेंडरिंग ठहरा. जारी रखने के लिए R13 को फिर दबाएँ.
 toolbar-command-gaming-mode = खेल मोड
 gaming-mode-notice = गेमिंग मोड: जब आप खेल रहे हैं तो ऑरोरा आराम कर रहा है. जारी रखने के लिए विंडो में वापस आएँ.
@@ -6538,6 +6560,11 @@ ui-options-objects-and-culling = वस्तुएँ तथा कलिंग
 ui-land-general-objects-included-in-sale = बिक्री में शामिल वस्तुएँ
 ui-land-general-objects-not-included-in-sale = बिक्री में शामिल नहीं वस्तुएँ
 ui-minimap-physical-objects = भौतिक वस्तुएँ
+ui-minimap-own-pictures = विस्तृत नक्शा (मेष सहित)
+ui-minimap-own-pictures-tip = आपने अपने आसपास जो देखा है उससे, मेष और ऑब्जेक्ट सहित, नक्शा बनाता है, जहाँ ग्रिड का नक्शा मेष छोड़ देता है। सिर्फ़ इसी कंप्यूटर पर रखा जाता है।
+ui-map-detail-pictured = विस्तृत नक्शा: { $percent } % चित्रित
+ui-minimap-marks-see-through-tiles = ग्रिड के नक्शे के ऊपर ऑब्जेक्ट के निशान कितने पारदर्शी हों
+ui-minimap-marks-see-through-pictures = विस्तृत नक्शे के ऊपर ऑब्जेक्ट के निशान कितने पारदर्शी हों
 ui-inventory-controls-coalesced-objects-only = सिर्फ़ साथ सहेजे गए ऑब्जेक्ट के समूह
 ui-minimap-scripted-objects = स्क्रिप्ट ऑब्जेक्ट्स
 ui-minimap-temporary-objects = अस्थायी वस्तुएँ
@@ -6577,6 +6604,7 @@ ui-options-ray-traced-reflections = रे- ट्रेस्ड प्रत�
 ui-options-ray-traced-reflections-help = स्क्रीन पर न दिखने वाली चीज़ों का रिफ़्लेक्शन भी दिखाएँ। यह स्क्रीन-स्पेस रिफ़्लेक्शन की जगह इस्तेमाल होता है, जिसे पहले चालू करना ज़रूरी है।
 ui-options-ray-tracing-unsupported = इस ग्राफिक्स कार्ड या इसके ड्राइवर में कोई रे ट्रेसिंग नहीं है
 ui-options-ray-tracing-vr = वीआर के लिए प्रारंभ सत्र में उपलब्ध नहीं
+ui-options-ray-tracing-aside = वीडियो मेमोरी भरी होने तक रुकी हुई है। जगह होते ही यह अपने-आप लौट आएगी।
 ui-options-tab-ray-tracing = रे ट्रेसिंग
 ui-options-mesh-optimization = मेश ऑप्टिमाइज़ेशन
 ui-options-lod-test-bar = ऑप्टिमाइज़ेशन जाँच बार दिखाएँ
@@ -6772,6 +6800,7 @@ ui-chat-copy-message = संदेश की नक़ल लें
 ui-chat-quote-message = उद्धरण
 ui-chat-drop-to-give = { $name } को देने के लिए यहाँ छोड़ें
 ui-chat-give-from-inventory = इन्वेंटरी से कोई आइटम दें…
+ui-chat-share-drag-here = वस्तुएँ देने के लिए, उन्हें अपनी इन्वेंटरी से यहाँ खींचें।
 ui-chat-channel = चैनल
 ui-chat-channel-tip = चैट चैनल (/n पाठ के पहले)
 ui-chat-channel-reset = चैनल 0 पर लौटें
@@ -6935,7 +6964,7 @@ common-worn = पहना हुआ
 ui-appearance-items-worn-on = { "पहना गया " }{ $value0 }{ $name }
 build-ui-features-range = सीमा
 ui-minimap-chat-range = चैट सीमा
-ui-appearance-worn-38-attachments = पहने हुए ({ $count }/38 अटैचमेंट)
+ui-appearance-worn-attachments = पहने हुए ({ $count }/{ $limit } अटैचमेंट)
 ui-worldmap-position = स्थिति
 build-ui-object-position-meters = स्थिति (मीटर)
 ui-options-camera-camera-position = कैमरा स्थिति
@@ -8008,7 +8037,6 @@ build-mod-deletion-requested-object-s-owned-by-others-likely-to = मिटा�
 ui-options-deleting = मिटाया जा रहा है...
 ui-contacts-remove-this-resident-s-display-name = इस निवासी का दिखने वाला नाम हटाएँ
 common-delete = हटाएँ
-ui-profile-delete-this-favorite = पसंदीदा मिटाएँ?
 ui-contacts-remove-this-resident-from-the-selected-contact-set = इस निवासी को चुने गए संपर्क सेट से हटाएँ
 common-remove-this-friend = दोस्त हटाएँ
 ui-profile-delete-this-classified = यह वर्गीकृत विज्ञापन मिटाएँ?
@@ -9026,8 +9054,23 @@ photo-placed-spot = स्पॉटलाइट
 photo-placed-spot-tip = गोल रोशनी जो छाया बनाती है। कमरे के अंदर के लिए बेहतर विकल्प।
 photo-placed-softbox = सॉफ़्टबॉक्स
 photo-placed-softbox-tip = बड़े आकार वाली लाइट, जिससे हल्की छाया बनती है। पोर्ट्रेट के लिए उपयुक्त है।
+photo-placed-bokeh = बोके
+photo-placed-bokeh-tip = विषय के पीछे छोटी लाइटों का एक बादल, जिसे डेप्थ ऑफ़ फ़ील्ड गोल चकत्तों में बदल देता है। यह आपके अवतार को रोशन नहीं करता।
+photo-placed-cloud-plain = चमकीले गोल चकत्तों के लिए, सभी सेटिंग › डेप्थ ऑफ़ फ़ील्ड में चमकीले हिस्से बढ़ाएँ।
+photo-placed-cloud-off = बिंदु सिर्फ़ छोटी बिंदियाँ हैं: डेप्थ ऑफ़ फ़ील्ड बंद है। इसे सभी सेटिंग › डेप्थ ऑफ़ फ़ील्ड में चालू करें।
+photo-placed-cloud-away = यहाँ बिंदु सिर्फ़ छोटी बिंदियाँ हैं। फ़ोटो मोड का डेप्थ ऑफ़ फ़ील्ड इन्हें गोल चकत्तों में बदलता है।
+photo-placed-cloud-cut-out = इस फ़ोटो में नहीं: इसकी पृष्ठभूमि पारदर्शी है।
+photo-placed-cloud-mix = रंगों का मिश्रण
+photo-placed-cloud-mix-tip = बिंदुओं के रंग लाइट के अपने रंग से कितने अलग हो सकते हैं। 0% पर सब उसी रंग के होते हैं, 100% पर हर रंग के।
+photo-placed-cloud-count = बिंदु
+photo-placed-cloud-spread = फैलाव
+photo-placed-cloud-point = बिंदु का आकार
+photo-placed-behind = विषय के पीछे ले जाएँ
+photo-placed-behind-tip = बादल को कैमरे की नज़र से फ़ोकस में मौजूद विषय के पीछे लाएँ, या कोई विषय न होने पर अपने अवतार के पीछे। यह उतनी ही दूर रहता है जितना अभी है।
 photo-placed-no-shadows = छाया नहीं दिखेगी। फ़ोटो की छाया सेटिंग बंद है।
 photo-placed-brightness = चमक
+photo-placed-brightness-tip = 0% से नीचे, लाइट जिस पर पड़ती है उसे गहरा कर देती है।
+photo-placed-shade-color-tip = 0% से नीचे, लाइट हर रंग को बराबर घटाती है।
 photo-placed-color = रंग
 studio-lights-warmth-tip = गर्म से ठंडे रंग तक। इसे बदलने पर आपका चुना हुआ रंग बदल जाता है।
 photo-placed-color-tip = कोई भी रंग चुनें
@@ -9064,7 +9107,7 @@ studio-lights-elsewhere-ask = { $count ->
     }
 studio-lights-elsewhere-text = “चालू रखें” वाली लाइटें भी हट जाएँगी। इसे वापस नहीं लिया जा सकता। आपके आसपास की लाइटें बनी रहेंगी।
 studio-lights-keep = चालू रखें
-studio-lights-keep-films-hint = लाइट हर समय जलती है, आपकी फ़िल्मों में भी। फिर से लॉगिन करने पर यह वापस आ जाती है।
+studio-lights-keep-anytime-hint = हर समय जलती है, सिवाय तब जब डायरेक्टर अपनी लाइटों वाला ट्रैक दिखा रहा हो, और दोबारा लॉगिन करने पर भी वापस आती है।
 studio-lights-keep-hint-studio = दोबारा लॉगिन करने पर भी यह यहीं रहती है।
 studio-lights-keep-most = ज़्यादा से ज़्यादा { $most } लाइटें चालू रखी जा सकती हैं।
 studio-lights-stays = इसके साथ रहे
@@ -9075,6 +9118,15 @@ studio-lights-stays-avatar-tip = लाइट दुनिया और अव�
 studio-lights-stays-studio-tip = हर बार अवतार स्टूडियो खोलने पर लाइट मंच के आसपास रहती है।
 studio-lights-softbox-plain = रेंडरिंग तेज़ रखने के लिए यहाँ इसकी छाया साधारण रहती है। फ़ोटो मोड, अवतार स्टूडियो या रे ट्रेसिंग वाली लाइटों के साथ इसकी छाया नरम दिखती है।
 studio-lights-no-projector-shadows = छाया नहीं दिखेगी। प्राथमिकताओं में प्रोजेक्टर की छायाएँ बंद हैं।
+studio-lights-track-view = प्लेहेड पर ट्रैक की लाइटें। उन्हें समायोजित करने के लिए लाइट बदलाव जोड़ें।
+studio-lights-track-whole = बाकी पूरे ट्रैक के लिए है।
+studio-lights-track-unset = पहले जैसा रहने दें
+studio-lights-track-add-tip = ट्रैक में एक और लाइट, जो इस बदलाव तक बंद रहती है।
+studio-lights-track-remove = पूरे ट्रैक से निकालें
+studio-lights-track-empty = इस ट्रैक में कोई लाइट नहीं है।
+studio-lights-track-lacking = आसपास की आपकी अपनी लाइटें जो ट्रैक में नहीं हैं: { $count }
+studio-lights-track-take = मेरी लें
+studio-lights-track-take-tip = उन्हें ट्रैक में कॉपी करें। आपकी लाइटें वैसी ही रहती हैं।
 photo-dof-enable = डेप्थ ऑफ़ फ़ील्ड
 photo-dof-enable-hint = सिर्फ़ इस विंडो के खुले रहने तक लागू। प्राथमिकताएँ › ग्राफ़िक्स की सेटिंग अलग रहती है।
 photo-dof-enable-short = सिर्फ़ फ़ोटो मोड में
@@ -9132,7 +9184,6 @@ photo-cannot-afford = तस्वीर इन्वेंटरी में �
 photo-encoding = टेक्सचर तैयार हो रहा है…
 photo-uploading = इन्वेंटरी में अपलोड हो रही है…
 photo-uploaded = Photo Album में सेव हो गई।
-photo-upload-price-changed = अपलोड की कीमत L${ $cost } हो गई है। इसकी पुष्टि करने के लिए फिर कोशिश करें।
 photo-upload-unknown = पता नहीं चला कि अपलोड सफल हुआ या नहीं। फिर कोशिश करने से पहले अपना Photo Album जाँचें।
 photo-upload-refused = सर्वर ने फोटो को अस्वीकार कर दिया.
 photo-upload-failed = तस्वीर अपलोड नहीं हुई: { $error }
@@ -9945,6 +9996,7 @@ login-next-server-refused = लॉगिन सर्वर ने बिना 
 login-server-error = लॉगिन सर्वर लॉगिन पूरा नहीं कर सका (HTTP { $status })। आम तौर पर समस्या ग्रिड की ओर होती है। कुछ मिनट बाद फिर से कोशिश करें और ग्रिड के स्टेटस पेज पर देखें कि कोई समस्या दर्ज है या नहीं। समस्या बनी रहे तो अपने नेटवर्क और फ़ायरवॉल की सेटिंग जाँचें।
 login-not-a-login-server = इस पते ने लॉगिन सर्वर की तरह जवाब नहीं दिया। लॉगिन के जवाब की जगह कोई वेब पेज या दूसरी सामग्री भेजी गई। ग्रिड की लॉगिन URI जाँचें। यह अक्सर ग्रिड की वेबसाइट के पते से अलग होती है। फिर से कोशिश करें।
 login-timed-out = लॉगिन सर्वर ने { $seconds } सेकंड में जवाब नहीं दिया। अपना नेटवर्क कनेक्शन जाँचें, जैसे लॉगिन के दौरान किसी VPN या प्रॉक्सी के चालू या बंद होने की स्थिति, और फिर कोशिश करें। समस्या बनी रहे तो ग्रिड के स्थिति पेज पर ज्ञात समस्याएँ देखें।
+login-not-https = यह सर्वर उस पोर्ट पर https इस्तेमाल नहीं करता, इसलिए कुछ नहीं भेजा गया। लॉगिन URI ठीक वैसा ही इस्तेमाल करें जैसा ग्रिड देता है: पोर्ट (अक्सर :8002) के साथ उसका http:// पता, या उसका https:// पता, जिसमें आमतौर पर कोई पोर्ट नहीं होता।
 build-ui-floaters-transfer = ट्रांसफर
 fetch-transport-error = ट्रांसपोर्ट त्रुटि
 ui-debug-overlay-too-small = बहुत छोटा
@@ -10047,7 +10099,6 @@ world-region-message-title = { $name } का रीजन संदेश
 world-region-message-line = { $name } का रीजन संदेश: { $message }
 app-was-unblocked-because-you-sent-them-an-im = { $name }{ " को अनब्लॉक किया गया, क्योंकि आपने उन्हें IM भेजा।" }
 ui-contacts-is-already-your-friend = { $name }{ " पहले से ही आपका दोस्त है." }
-# { $ending } is the agreement of the French participle: nothing in English
 ui-appearance-not-worn =
     { $name } पहना नहीं गया{ $ending ->
        *[other] { "" }
@@ -10198,7 +10249,7 @@ ui-profile-aurora-picks-count = { $limit } में से { $count } (खा�
 ui-profile-aurora-picks-empty = अभी कोई पसंदीदा जगह नहीं
 ui-profile-aurora-picks-empty-text = { $name } ने कोई पसंदीदा जगह शेयर नहीं की है।
 ui-profile-aurora-picks-empty-own = जो आपके लिए महत्वपूर्ण है उसे साझा करें
-ui-profile-aurora-picks-empty-own-text = पसंदीदा जगहों वाले हिस्से में अपनी अहम जगहें, लोग और चीज़ें दिखाएँ।
+ui-profile-aurora-picks-empty-own-text = अपनी अहम जगहें, लोग और चीज़ें दिखाने के लिए पसंदीदा जगहों का इस्तेमाल करें।
 ui-profile-aurora-delete-pick = “{ $name }” को पसंदीदा जगहों से मिटाएँ?
 ui-profile-aurora-classifieds-empty = कोई वर्गीकृत विज्ञापन नहीं
 ui-profile-aurora-classifieds-empty-text = { $name } ने कोई वर्गीकृत विज्ञापन प्रकाशित नहीं किया है।
@@ -10242,6 +10293,9 @@ ui-options-balance-change-above-which-received-spent-l-sounds-are = बैले
 keybinds-esc = Esc
 ui-options-camera-esc-keeps-the-camera-direction-and-turns-the-avatar = Esc कैमरा की दिशा बनाए रखता है और अवतार को इसके तरफ घुमाता है
 ui-options-camera-esc-turns-avatar = Esc अवतार को घुमाता है
+build-material-loading = इस फ़ेस का Blinn-Phong मटीरियल लोड हो रहा है…
+build-material-loading-wait = कुछ नहीं बदला गया: चुने हुए किसी फ़ेस का Blinn-Phong मटीरियल अभी लोड हो रहा है। थोड़ी देर में फिर से कोशिश करें।
+build-material-loading-left = किसी फ़ेस का Blinn-Phong मटीरियल अभी लोड हो रहा है: उसे जैसा था वैसा छोड़ दिया गया।
 build-materials-send-failed = { "बदलाव नहीं भेज सके: " }{ $e }
 world-mod-teleport-failed = { "टेलिपोर्ट असफल: " }{ $reason }
 world-mod-teleport-completed-from = { $slurl } से टेलीपोर्ट पूरा हुआ
@@ -10524,8 +10578,6 @@ cli-usage-text = { "Aurora Viewer\u000A\u000Aइस्तेमाल: aurora-vi
 demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>Aurora media</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='Clicked!'\" style='font-size:48px;padding:10px 40px'>Click</button><br><input placeholder='Type here' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
 demo-nearby-media-page-cinema = { "data:text/html;charset=utf-8,<html><head><title>Plaza cinema</title></head><body style='margin:0;height:100vh;background:%23402060;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Cinema</h1></body></html>" }
 demo-nearby-media-page-next-door = { "data:text/html;charset=utf-8,<html><head><title>Parcel next door</title></head><body style='margin:0;height:100vh;background:%23205040;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Next door</h1></body></html>" }
-
-# Secondary labels and status messages
 status-none-touch-touch = NONE / TOUCH: टच करें
 status-close = × बंद करें
 status-back = « पिछला
@@ -10583,8 +10635,6 @@ status-other = (अन्य)
 status-none-2 = (कोई नहीं)
 status-cmd-x-y-z-name = cmd <x, y, z> | name
 status-jeans-substance-textures-and-accessories-in = JEANS_SUBSTANCE — टेक्सचर और ऐक्सेसरी अपने मूल फ़ोल्डर में
-
-# Counts use Fluent plural rules
 contents-count = { $count ->
     [0] सामग्री (कोई आइटम नहीं)
     [one] सामग्री ({ $count } आइटम)
@@ -11089,8 +11139,6 @@ monitor-media-face = मीडिया वाली सतह · { $what }
 monitor-media-search = खोज पृष्ठ
 monitor-media-marketplace = Marketplace
 monitor-media-profile = प्रोफ़ाइल वेब पेज
-
-# Independent crash recovery window
 crash-title = Aurora Viewer — क्रैश रिपोर्ट
 crash-heading = Aurora Viewer अचानक बंद हो गया
 crash-explanation = आपका सत्र समाप्त हो गया है. निम्न विवरण समस्या को पहचानने में मदद कर सकते हैं.
@@ -11139,7 +11187,6 @@ crash-report-actual = Aurora Viewer अचानक बंद हो गया�
 crash-report-reason = क्रैश क़िस्म
 crash-report-exit-code = प्रोसेस का एग्ज़िट कोड
 bug-log-native = नेटिव एक्सेप्शन
-## Viewer update
 update-demo-badge = प्रीव्यू · डेमो संस्करण
 update-title = एक अद्यतन उपलब्ध है
 update-downloading-title = अद्यतन डाउनलोड कर रहा है
@@ -11283,7 +11330,6 @@ inventory-permissions-allowed = स्वीकार्य
 inventory-permissions-denied = अस्वीकृत
 inventory-permissions-detail = { $right }: { $state }
 inventory-permissions-unavailable = मूल आइटम की अनुमतियाँ उपलब्ध नहीं हैं (लिंक टूटा है या लोड नहीं हुआ है)।
-
 script-menu-file = फ़ाइल
 script-menu-edit = संपादित करें
 script-menu-help = मदद
@@ -11388,7 +11434,6 @@ script-color-compound = कम्पाउंड स्थिरांक
 script-color-control = नियंत्रण प्रवाह
 script-color-preprocessor = प्री- प्रोसेसर
 script-color-variable = वेरिएबल
-
 script-preproc-processing = स्क्रिप्ट प्रीप्रोसेसिंग...
 script-error-in-include = ({ $file } में, पंक्ति { $line })
 script-preproc-failed = प्री- प्रोसेसिंग असफल. आपका स्रोत संरक्षित है.
@@ -11403,11 +11448,9 @@ script-preproc-include-no-transfer = #include स्क्रिप्ट को
 script-preproc-include-timeout = शामिल स्क्रिप्ट लोड करने में टाइमआउट.
 script-preproc-cancelled = प्री- प्रोसेसिंग रद्द.
 script-preproc-lsl-extension = switch स्टेटमेंट या लेज़ी लिस्ट में अमान्य सिंटैक्स।
-
 script-debug-title = स्क्रिप्ट डिबग
 script-debug-all = सभी वस्तुएँ
 script-debug-clear = साफ करें
-
 script-help-forward = अगला
 replace-button = यह प्रिम बदलें
 replace-button-short = बदलें
@@ -11483,8 +11526,6 @@ replace-timeout = सर्वर ने 30 सेकंड के भीतर 
 replace-restored-after-error = { $reason } मूल कॉन्फ़िगरेशन और स्क्रिप्ट की स्थितियाँ बहाल हो गईं। अस्थायी कॉपियाँ इन्वेंटरी में रखी गई हैं।
 replace-stopped-before-unlink = { $reason } कोई हिस्सा अनलिंक नहीं हुआ। स्क्रिप्ट की मूल स्थितियाँ बहाल हो गईं और अस्थायी कॉपियाँ इन्वेंटरी में रखी गई हैं।
 replace-recovery-incomplete = बहाली पूरी नहीं हुई: { $reason } दृश्य में हिस्सों को और अब भी रुकी हुई स्क्रिप्ट को जाँचें।
-
-# Compact build workspace
 build-compact-title = बिल्ड
 build-workspace-title = बिल्ड
 build-workspace-object = ऑब्जेक्ट
@@ -11567,6 +11608,8 @@ build-selection-wireframe-unavailable = यह ग्राफ़िक्स �
 build-options-menu = विकल्प
 build-options-locked-only = सिर्फ तालाबंद वस्तुओं को चुनें
 build-options-copyable-only = सिर्फ नक़ल करने योग्य वस्तुओं को चुनें
+build-options-invisible = अदृश्य ऑब्जेक्ट चुनें
+build-options-invisible-tip = बिल्ड विंडो खुली रहने पर, क्लिक, निर्माण, आईड्रॉपर और कैमरा फ़ोकस अदृश्य फ़ेस और टेक्सचर के पारदर्शी हिस्सों को भी पकड़ते हैं।
 build-options-group-owned = समूह- स्वामित्व वाली वस्तुएँ शामिल करें
 build-options-hidden-selection = छुपा चयन दिखाएँ
 build-options-light-radius = चयन के लिए प्रकाश त्रिज्या दिखाएँ
@@ -11671,17 +11714,13 @@ build-compact-copy-hint = कॉपी करने के लिए Shift द�
 build-compact-create-hint = क्लिक: बनाएँ
 build-compact-land-hint = भूभाग बदलने के लिए दबाए रखें
 build-compact-drag-hint = दुनिया में खींचें
-
-# Compact build inspector, C3
 build-c3-remaining = { $remaining } उपलब्ध
 build-c3-emission-options = उत्सर्जन तथा विकल्प
 build-c3-maps-tints = मैप और रंगत
 build-c3-texture-transform = टेक्सचर ट्रांसफॉर्मेशन
 build-c3-material-assigned = PBR मटेरियल लागू है
 build-c3-choose = चुनें...
-
 workspace-inventory-selected = { $count } चयनित
-
 workspace-land-identity = पहचान तथा स्वामित्व
 workspace-land-sale = बिक्री और जानकारी
 workspace-land-actions = भूखंड की कार्रवाइयाँ
@@ -11691,7 +11730,6 @@ workspace-outfit-items =
         [one] { $count } वस्तु
        *[other] { $count } वस्तुएँ
     }
-
 ui-inventory-received-purchases = प्राप्त वस्तुएँ
 ui-inventory-no-received-purchases = अभी तक कोई प्राप्त वस्तु नहीं.
 import-local-settings = मेश लोडिंग विन्यास
@@ -11701,7 +11739,6 @@ ui-context-save-collada = Collada
 ui-context-save-obj = OBJ
 ui-context-save-gltf = glTF
 ui-context-remove-from-display-exceptions = दिखावट के अपवादों से हटाएँ
-
 script-color-hint = संभावित रंग: रंग चयनक खोलने के लिए क्लिक करें.
 script-edit-line-comment = पंक्ति टिप्पणी टॉगल करें (Ctrl+K या Ctrl+/)
 script-edit-block-comment = ब्लॉक टिप्पणी टॉगल करें (Ctrl+Shift+K)
@@ -12070,7 +12107,7 @@ ui-options-aurora-people-help = हर पंक्ति में इमेज
 ui-options-aurora-people-rows = तस्वीर और बैज वाली पंक्तियाँ
 ui-options-aurora-people-table = तालिका (लिगेसी)
 ui-options-aurora-profiles = प्रोफ़ाइल
-ui-options-aurora-profiles-help = सबसे ऊपर इमेज, बैज और कार्रवाइयाँ होती हैं और नीचे कार्ड में जानकारी। Legacy Viewer शैली में Second Life, Feed और Favorites जैसे टैब वाली विंडो होती है। दोनों शैलियाँ अवतारों और समूहों पर लागू होती हैं।
+ui-options-aurora-profiles-styles-help = तस्वीर, बैज और क्रियाओं वाला शीर्षक और कार्डों में सामग्री, या Firestorm की तरह Second Life, Feed और पसंदीदा जगहें जैसे टैब वाली विंडो। दोनों शैलियाँ अवतार और समूहों पर लागू होती हैं।
 ui-options-aurora-profiles-aurora = Aurora
 ui-options-aurora-profiles-classic = क्लासिक विंडो (Legacy)
 ui-options-aurora-profiles-rights = मित्रों की अनुमतियाँ
@@ -12380,6 +12417,7 @@ search-page = पृष्ठ { $page }
 search-next-page = अगला
 search-previous-page = पीछे
 search-no-results = कोई परिणाम नहीं
+search-results-list = खोज के नतीजे
 search-searching = ढूंढ रहे...
 search-not-found = '{ $text }' नहीं मिला
 search-too-short = आपके खोज शब्द बहुत छोटे थे इसलिए कोई खोज नहीं की गई.
@@ -14043,8 +14081,6 @@ group-ability-experience-admin = अनुभव प्रशासक
 group-ability-experience-admin-help = इस क्षमता के साथ एक भूमिका में सदस्य अनुभव के लिए मेटा-डाटा को संपादित कर सकते हैं।
 group-ability-experience-contributor = अनुभव योगदानकर्ता
 group-ability-experience-contributor-help = इस क्षमता के साथ एक भूमिका में सदस्य अनुभव के लिए स्क्रिप्ट योगदान कर सकते हैं।
-
-## Buying L$
 currency-title = L$ खरीदें
 currency-region-helper = यह रीजन { $host } पर अपनी मुद्रा सेवा इस्तेमाल करता है। यहाँ खरीद आपके और उस सेवा के बीच है। सेवा को आपके सत्र की जानकारी भी मिलती है और अगर वह पासवर्ड माँगे तो वह भी। इस सेवा पर भरोसा हो, तभी खरीदें।
 currency-service = मुद्रा सेवाः { $host }
@@ -14127,8 +14163,6 @@ currency-confirm-password = कृपया अपना पासवर्ड �
 currency-bought = { "भुगतान के लिए धन्यवाद!\u000A\u000Aप्रक्रिया पूरी होने पर आपकी L$ शेष राशि अपडेट होगी। अगर प्रक्रिया में 20 मिनट से अधिक लगते हैं, तो लेनदेन रद्द हो सकता है। ऐसे में खरीद की रकम आपकी US$ शेष राशि में जमा होगी।\u000A\u000Aभुगतान की स्थिति अपने खाते के लेनदेन इतिहास पेज पर देख सकते हैं।" }
 demo-currency-refused = L$ खरीद सेवा की अस्वीकृति का सिमुलेशन (डेमो)।
 demo-pay-message = कॉन्सर्ट के लिए धन्यवाद।
-
-## Buying land
 buy-land-title = भूमि खरीदें
 buy-land-help = चुनी गई ज़मीन खरीदें। पहले देखें कि खरीद का क्या असर होगा और एस्टेट का अनुबंध पढ़ें, फिर खरीद पूरी करें।
 buy-land-purchase = खरीदें
@@ -14200,7 +14234,6 @@ demo-buy-land-plan-annual = Premium, US$ 99.00 प्रति वर्ष, ब
 demo-buy-land-land-use-up = अपना मासिक भूमि उपयोग शुल्क बढ़ाकर US$ 15.00 प्रति माह करें।
 demo-buy-land-land-use-same = आपकी भूमि उपयोग शुल्क नहीं बदलता है।
 demo-buy-land-bought = ज़मीन खरीद का सिमुलेशन: भूखंड अब आपका है (डेमो)।
-
 import-permissions-sharing = साझेदारी
 import-preview-enlarge = पूर्वावलोकन बड़ा करें
 import-preview-enlarged = बड़ा पूर्वावलोकन — { $name }
@@ -14212,8 +14245,6 @@ import-alpha-cutoff-short = कटऑफ
 import-mesh-account-denied = यह खाता मेश अपलोड करने के लिए अधिकृत नहीं है.
 import-fix-errors-before-upload = अपलोड करने से पहले फ़ाइल त्रुटियों को ठीक करें.
 import-price-pending = इस तरह के एसेट का अपलोड शुल्क उपलब्ध नहीं है।
-
-# Gesture manager and editor
 gesture-title = गेस्चर
 gesture-trigger = ट्रिगर
 gesture-key = कुंजी
@@ -14350,8 +14381,6 @@ gesture-builtin-wink-hollywood = आँख मारना (Hollywood)
 gesture-builtin-express-worry = चिंता
 gesture-builtin-yes-happy = हाँ (खुश)
 gesture-builtin-yes-head = हाँ
-
-# Shape editor
 shape-title = शरीर का आकार बदलें
 shape-less = कम
 shape-more = अधिक
@@ -14642,8 +14671,6 @@ shape-param-880-max = कोना ऊपर
 shape-param-11001-label = होवर
 shape-param-11001-min = नीचा
 shape-param-11001-max = ऊँचा
-
-# Physics wearable editor (LLPanelEditWearable, panel_edit_physics.xml)
 physics-title = फ़िज़िक्स बदलें
 physics-help = तय करें कि चलते समय स्तन, पेट और नितंब कितना उछलें या झूलें। अपने अवतार पर असर देखें, फिर फ़िज़िक्स लेयर इन्वेंटरी में सहेजें।
 physics-group-breasts-bounce = स्तनों का उछाल
@@ -14686,8 +14713,6 @@ physics-other-editor = पहले खुले संपादक के प�
 physics-new-name = नई फ़िज़िक्स लेयर
 physics-creating = फ़िज़िक्स लेयर बन रही है…
 physics-demo-name = ऑरोरा भौतिकी
-
-# Compact texture and material library
 texture-library-title = लाइब्रेरी
 resource-preview-fit = विंडो में फ़िट करें
 resource-preview-custom-ratio = कस्टम अनुपात
@@ -14713,6 +14738,19 @@ resource-preview-map-rights = टेक्सचर बदलने के ल�
 resource-preview-map-protected = सुरक्षित टेक्सचर
 resource-preview-local-maps = इस मटेरियल में स्थानीय टेक्सचर हैं। सेव करने के बाद भी वे स्थानीय रहते हैं और इसी व्यूअर में ऑब्जेक्ट पर दिखते हैं।
 resource-preview-upload-map = स्थानीय टेक्सचर अपलोड करें। इंपोर्ट विंडो में उसका शुल्क देखें। अपलोड पूरा होने पर यह मैप बदल जाएगा।
+material-variants-title = वेरिएंट
+material-variants-count = { $count ->
+    [one] { $count } वेरिएंट
+   *[other] { $count } वेरिएंट
+    }
+material-variants-original = { $name } (मूल)
+material-variants-add = नया वेरिएंट: मूल की एक कॉपी, यहीं खुली हुई
+material-variants-new = वेरिएंट
+material-variants-duplicate = इस वेरिएंट की, बिना सहेजे बदलावों समेत, डुप्लिकेट बनाएँ
+material-variants-delete = इस वेरिएंट को Trash में ले जाएँ
+material-variants-locked = वेरिएंट बदलने के लिए अपने बदलाव सहेजें या रद्द करें।
+material-variants-elsewhere = वेरिएंट मूल के बगल में सहेजे जाते हैं: पहले इस मटीरियल को अपनी इन्वेंटरी में कॉपी करें।
+material-variants-failed = { $name }: { $reason }
 texture-library-side = किनारे पर दिखाएँ
 texture-library-bottom = नीचे दिखाएँ
 texture-library-empty = एसेट #Aurora/Aurora Library में या उसके किसी सबफ़ोल्डर में रखें।
@@ -14749,21 +14787,16 @@ texture-library-demo-oak = प्राकृतिक ओक
 texture-library-demo-marble = Calacatta संगमरमर
 texture-library-demo-brass = ब्रश्ड पीतल
 texture-library-demo-linen = प्राकृतिक लिनन
-
 texture-library-demo-sources = डेमो मटेरियल
 texture-library-folder-error = कुछ फ़ोल्डर लोड नहीं किए जा सके.
 texture-library-manage = इन्वेंटरी में व्यवस्थित करें
 texture-library-content-hint = फ़ोल्डर के नाम सिर्फ़ व्यवस्था के लिए हैं। किसी भी समर्थित प्रकार का एसेट Aurora Library में कहीं भी रख सकते हैं।
 texture-library-demo-polished = पॉलिश
-
 texture-library-click-hint = संपादन मोड में चुनी हुई सतहों पर लगाने के लिए क्लिक करें।
 texture-library-no-copy-multiple = कॉपी की अनुमति के बिना टेक्सचर या मटेरियल एक बार में सिर्फ़ एक ऑब्जेक्ट पर लगाया जा सकता है।
 texture-library-wait-selection = ऑब्जेक्ट की सामग्री लोड हो रही है। लोड पूरा हो जाए तो एसेट पर फिर क्लिक करें।
-
 texture-library-material-drag = खींचें
 texture-library-material-drag-hint = मटेरियल लगाने के लिए इस हैंडल को सतह पर खींचें। प्रीव्यू घुमाने के लिए उसे सीधे खींचें।
-
-# Object editor presentation
 build-compact-general = सामान्य
 build-compact-select-face = कोई सतह चुनें
 build-compact-grab = खिसकाएँ
@@ -14804,7 +14837,6 @@ voice-show-self = अपनी वॉइस का दृश्य संके�
 voice-show-dot = अवतारों के ऊपर आवाज़ बिंदु दिखाएँ
 voice-show-in-calls = कॉल में दुनिया के वॉइस संकेतक और लिप सिंक दिखाएँ
 voice-show-conversation = संवाद टैब में आवाज स्थिति दिखाएँ
-
 movelock-title = Movelock
 movement-title = चलने-फिरने में सुधार (प्रयोगात्मक)
 movement-running = दौड़ने में सुधार
@@ -14929,13 +14961,8 @@ bridge-request-http = सिम्युलेटर ने ब्रिज क�
 bridge-request-gone = रीजन बदलने पर ब्रिज का पता बदल गया। फिर कनेक्ट हो रहा है।
 bridge-request-response = ब्रिज ने ऐसी स्थिति भेजी जो अधूरी है या पढ़ी नहीं जा सकती। फिर कोशिश हो रही है।
 bridge-request-sequence = ब्रिज जवाब भेजे गए कमांड से मेल नहीं खाता. फिर कोशिश कर रहा है.
-
-
-# Integrated AO movement tab.
 ao-movement-help = चलने-फिरने की सहायता AO के बाकी एनिमेशन से अलग सेट की जाती है।
 movement-pass-enable = बाधा पार करना
-
-# Authenticated read-only Aurora bridge queries.
 radar-opt-bridge = Aurora ब्रिज से अज्ञात ऊँचाइयों की जानकारी लें
 bridge-script-info-loading = ऑरोरा ब्रिज के द्वारा स्क्रिप्ट जानकारी प्राप्त किया जा रहा है...
 bridge-script-info-region = स्क्रिप्ट की जानकारी केवल मौजूदा रीजन के ऑब्जेक्ट के लिए उपलब्ध है।
@@ -14986,15 +15013,11 @@ ao-duplicate-native =
        *[other] एक और फ़ोल्डर मिला: #Aurora/{ $folder }। सेट की संख्या: { $count }। क्या उसे सक्रिय AO फ़ोल्डर में मिलाएँ?
     }
 ao-native-already-exists = Aurora का अपना AO फ़ोल्डर पहले से मौजूद है। दोबारा माइग्रेट करने की बजाय उसे AO विंडो में चुनें।
-
-# Guided AO editor
 ao-combine-title = एनिमेशन जोड़ें
 ao-combine-existing = { $state } से एनिमेशन यहाँ लाएँ
 ao-combine-existing-help = चेक किए गए एनीमेशन मुख्य सूची से हटा दिए जाएँगे.
 ao-combine-empty = एनीमेशन यहाँ जोड़ें.
 ao-combine-group-choice = कई एनिमेशन एक साथ चलाएँ
-
-# Construction inspector and resource picker
 numeric-increase = बढ़ाएँ
 numeric-decrease = घटाएँ
 build-status-no-mod = परिवर्तित नहीं किया जा सकता
@@ -15030,11 +15053,8 @@ gobo-star = तारा
 gobo-beauty-dish = ब्यूटी डिश
 gobo-strip-light = स्ट्रिप लाइट
 picker-empty-library = Aurora Library में अभी कोई आइटम नहीं है।
-
 build-link-pending = लिंक अनुरोध भेजा गया - सिमुलेटर के लिए प्रतीक्षारत.
 build-link-unconfirmed = सर्वर ने लिंक होने की पुष्टि नहीं की।
-
-# Local visual water
 water-effects-title = पानी
 water-effects-enabled = उन्नत जल प्रभाव
 water-effects-help = ये प्रभाव रीजन के पानी का रूप बदलते हैं। ऑब्जेक्ट और अवतार की फ़िज़िक्स अब भी रीजन का सर्वर चलाता है।
@@ -15050,15 +15070,10 @@ water-effects-splashes = स्प्लैश तथा स्प्रे
 water-effects-bubbles = पानी के नीचे बुलबुले
 water-effects-wet-avatars = गीले अवतार
 water-effects-wet-avatars-help = अवतार का जो हिस्सा पानी में था, वह गीला, गहरा और चमकदार दिखता है। लगभग एक मिनट में सूख जाता है।
-
 water-effects-medium = मध्यम
-
 water-effects-absorption = गहराई का रंग और पानी के नीचे की धुंध
 water-effects-fresnel = दृश्य कोण के साथ प्रतिबिम्ब
-
 water-effects-wet-ground = तट की गीली ज़मीन
-
-# Unified inventory library type filter
 texture-library-animations = एनीमेशन
 texture-library-sounds = ध्वनि
 texture-library-notecards = नोटकार्ड
@@ -15068,8 +15083,6 @@ texture-library-types-all = सभी क़िस्म
 texture-library-types-none = प्रकार का चयन हटाएँ
 texture-library-types-count = { $count } प्रकार
 texture-library-open-hint = खोलने के लिए डबल-क्लिक करें। किसी ऑब्जेक्ट की सामग्री में खींचें या Ctrl दबाकर ऑब्जेक्ट पर छोड़ें।
-
-# Import inspector layout and actual model diagnostics.
 import-preview-settings = पूर्वावलोकन विकल्प
 import-section-avatar = अवतार
 import-section-journal = दैनिकी
@@ -15094,13 +15107,8 @@ import-log-loaded =
 import-log-calculating = मॉडल डाटा की गणना कर रहा है.
 import-log-lod-ready = LOD{ $level }: { $triangles } त्रिकोण तैयार.
 import-log-model-detail = मॉडल { $model }, LOD{ $level }: { $vertices } शीर्ष, { $faces } सतहें।
-
 import-collision-analyzing = विश्लेषण कर रहा है...
-
 import-fill-mode = भरने की विधि
-
-# Local skeletal authoring
-# Local photo poser
 poser-title = पोज़र
 poser-new-name = नया पोज़
 poser-local-hint = अपने अवतार की मुद्रा सिर्फ़ अपने व्यूअर में बदलें। लूप वाली .anim सेव करें या उसका इंपोर्ट प्रीव्यू तैयार करें।
@@ -15424,7 +15432,6 @@ poser-more-people =
         [one] { $count } अधिक व्यक्ति
        *[other] { $count } अधिक लोग
     }
-
 ik-edit-title = आईके संपादन
 ik-edit-gizmo-hint = ले जाने के लिए तीर या तल खींचें। घुमाव के छल्लों के लिए Ctrl दबाएँ या बिंदु को किसी भी दिशा में खींचने के लिए Shift दबाएँ। Alt से कैमरा नियंत्रित करें।
 ik-edit-move = खिसकाएँ
@@ -15462,14 +15469,10 @@ ik-edit-reset-bone = इस बोन को रीसेट करें
 ik-edit-reset-all = पोज़ रीसेट करें
 ik-edit-error = लक्ष्य दूरीः { $distance } मिमी. श्रृंखला समायोजित करें या प्रत्यक्ष गति प्रयोग करें.
 ik-edit-root = IK शृंखला का मूल जोड़
-
 ik-edit-enable-limbs = प्रत्येक लिम्ब सक्षम करें
 ik-edit-enabled = इस प्रतिबंध को लागू करें
 ik-edit-weight = लक्ष्य शक्ति
-
-
 ik-edit-copy-config = पूरी IK स्क्रिप्ट कॉपी करें
-
 ik-edit-set-body = धड़ / सिर
 ik-edit-set-spine = विस्तारित स्पाइन
 ik-edit-set-face = चेहरे
@@ -15485,7 +15488,6 @@ ik-edit-visibility-hint = केवल नियंत्रण छुपाए�
 ik-edit-show-all = सभी
 ik-edit-show-none = कोई नहीं
 ik-edit-body-preset = मानव
-
 ik-edit-tab-pose = पोज़
 ik-edit-tab-animations = एनीमेशन
 ik-edit-tab-visible = प्रदर्शन
@@ -15504,8 +15506,6 @@ ik-edit-animation-inventory-hint = Animations फ़ोल्डर यहाँ
 ik-edit-animation-frame = फ्रेम (30 FPS)
 ik-edit-animation-demo-first = सिर घुमाएँ
 ik-edit-animation-demo-second = हेड टिल्ट
-
-
 anim-edit-title = एनिमेशन संपादक
 anim-edit-new-name = नया एनिमेशन
 anim-edit-imported-name = आयातित एनिमेशन
@@ -15578,15 +15578,10 @@ anim-picker-hands = हाथ
 anim-picker-face = चेहरे
 anim-picker-right = R
 anim-picker-left = L
-
-
 ik-edit-selected = चयनित बोन: { $bone }
 ik-edit-options = विकल्प (O)
-
-
 ao-underwater-swimming = पानी के नीचे तैरना
 ao-underwater-swimming-fallback = यहाँ ऐनिमेशन असाइन होने तक सतह पर तैरने वाली ऐनिमेशन सूची इस्तेमाल होती है।
-
 ao-quick-manager = विन्यास (S)
 ao-mini-title = छोटी AO विंडो
 ao-quick-pin = मिनी AO विंडो खोलें
@@ -15599,8 +15594,6 @@ ao-category-ground = जमीन
 ao-category-jumping = कूदना
 ao-category-flight = उड़ना
 ao-category-water = तैराकी
-
-# Experimental received inventory filing.
 received-filing-title = प्राप्त वस्तुएँ
 received-filing-enabled = नए मिले आइटम भेजने वाले के अनुसार रखें
 received-filing-help = नए आइटम और फ़ोल्डर उनकी तरह के हिसाब से तय सामान्य जगह की बजाय #Aurora/Received items/<legacy name> में रखें। स्क्रिप्ट से भेजे गए आइटम ऑब्जेक्ट के मालिक के नाम पर रखे जाते हैं। ऑफ़लाइन मिले आइटम लॉगिन के बाद रखे जाते हैं। भेजने वालों के खाली फ़ोल्डर Trash में जाते हैं। पहले से मौजूद आइटम अपनी जगह रहते हैं।
@@ -15669,11 +15662,8 @@ anti-spam-blocked-burst =
         [one] { $count } इस सत्र के लिए एंटी- स्पैम द्वारा अवरुद्ध स्रोत ({ $kinds }). प्राथमिकताएँ > सुरक्षा > एंटी- स्पैम में ब्लॉक प्रबंधित करें.
        *[other] { $count } इस सत्र के लिए एंटी- स्पैम द्वारा अवरुद्ध स्रोत ({ $kinds }). प्राथमिकताएँ > सुरक्षा > एंटी- स्पैम में ब्लॉक प्रबंधित करें.
     }
-
-# IK Edit animation layers
 ik-profile-drag-animation = पुनर्संरचना के लिए खींचें
 ik-project-replace-animation = गुम एनीमेशन को बदलें (इसका फ्रेम तथा अनुक्रम बनाए रखें)
-
 rlva-title = RLVa — स्क्रिप्ट से लगी पाबंदियाँ
 rlva-hidden-region = (छिपा हुआ रीजन)
 rlva-hidden-parcel = (छिपा हुआ भूखंड)
@@ -15797,7 +15787,6 @@ rlva-read-at-login = परिवर्तन अगले लॉगइन प�
 rlva-debug-commands-chat = हर कमांड की एक पंक्ति ऑब्जेक्ट के नाम से आस-पास की चैट में भी दिखती है। उसमें बताया जाता है कि क्या चला, क्या विफल हुआ और क्यों, और क्या चलने के लिए लॉगिन का इंतज़ार कर रहा है।
 rlva-blocked-start-im = RLV प्रतिबंधों के कारण { $recipient } से निजी बातचीत शुरू नहीं की जा सकी
 rlva-blocked-start-conference = RLV प्रतिबंधों के कारण [RECIPIENT] के साथ कॉन्फ़्रेंस शुरू नहीं की जा सकी
-# RLVa privacy parity: names
 rlva-anonym-waiting = (लोड हो रहा है...)
 rlva-anonym-unknown = (अज्ञात)
 rlva-blocked-teleport = RLV प्रतिबंधों के कारण टेलीपोर्ट प्रारंभ करने में अक्षम
@@ -15808,8 +15797,6 @@ rlva-blocked-view-script = RLVa प्रतिबंधों के कार�
 rlva-blocked-view-texture = RLVa प्रतिबंधों के कारण टेक्सचर खोलने में अक्षम.
 rlva-debug-explicit-point = इन्वेंटरी आइटम और फ़ोल्डर के नाम में दिए अटैचमेंट पॉइंट नज़रअंदाज़ करें
 rlva-debug-explicit-point-hint = कोई अटैचमेंट पॉइंट लॉक होने पर पहनें और जोड़ें, ऑब्जेक्ट को उसके या उसके फ़ोल्डर के नाम में दिए पॉइंट की जगह डिफ़ॉल्ट पॉइंट पर भेजते हैं (अधूरा)।
-
-# Contact-set visual overrides (#408)
 contact-visual-priority = { $total } में से प्राथमिकता { $rank }
 contact-visual-higher = प्राथमिकता बढ़ाएँ
 contact-visual-lower = प्राथमिकता कम करें
@@ -15951,8 +15938,6 @@ quick-sort-skip = छोड़ें
 quick-sort-done-title = सभी दोस्तों को देख लिया गया
 quick-sort-done = { $total } में से { $placed } दोस्त किसी सेट में जोड़े गए। बाकी “किसी सेट में नहीं” में रहते हैं।
 quick-sort-again = फिर से प्रारंभ करें
-
-# Personal construction layout
 build-layout-settings = निर्माण सेटिंग्स
 build-layout-ruler = रूलर सेटिंग्स
 build-layout-distances = दूरी सीमाएँ
@@ -15995,8 +15980,6 @@ build-layout-button-both = प्रतीक तथा लेबल
 build-detach-shown = अलग विंडो में है। छिपाने के लिए क्लिक करें। वापस जोड़ने के लिए उस विंडो का शीर्षक पकड़कर उसे निर्माण विंडो पर खींचें।
 build-detach-hidden = अलग विंडो में छिपा है। दिखाने के लिए क्लिक करें।
 build-layout-export = निर्यात
-
-# Compact material layout
 build-material-diffuse-tint = डिफ्यूज़ टोन
 build-material-specular-tint = स्पेक्युलर रंग
 build-material-base-tint = आधार रंग
@@ -16009,7 +15992,6 @@ build-material-new-material = नया मटीरियल
 build-material-save-not-allowed = सहेजने के लिए हर चुने हुए फ़ेस पर PBR मटीरियल, ऑब्जेक्ट पर कॉपी और संशोधन की अनुमति, और आपकी इन्वेंटरी में कॉपी और संशोधन की अनुमति वाली मटीरियल की एक कॉपी चाहिए।
 build-material-saved = मटीरियल “{ $name }” आपकी इन्वेंटरी में सहेजा गया।
 build-material-save-failed = मटीरियल आपकी इन्वेंटरी में नहीं सहेजा जा सका।
-
 blender-live-title = LiveMesh
 blender-live-invalid-source = लाइव ऑब्जेक्ट का पहचानकर्ता अमान्य है या पहले से इस्तेमाल में है।
 blender-live-connection = कनेक्शन
@@ -16114,7 +16096,6 @@ blender-object-rez = रेज़
 blender-object-drop = ज़मीन पर छोड़ें
 blender-object-derez = डिरेज़ करें
 blender-live-local-only = यह पूर्वावलोकन सिर्फ़ आपको दिखता है। कोई एसेट अपलोड नहीं होता। विंडो बंद करने पर भी पूर्वावलोकन चालू रहता है। हटाने के लिए रोकें चुनें।
-
 inventory-menu-new = नया...
 inventory-menu-demo-group = मेरी क्रियाएँ
 inventory-menu-favorites = पसंदीदा
@@ -16147,7 +16128,6 @@ inventory-menu-remove-separator = सेपरेटर मिटाएँ
 inventory-menu-add-separator = सेपरेटर जोड़ें
 inventory-menu-separator-above = ऊपर सेपरेटर जोड़ें
 inventory-menu-separator-below = नीचे सेपरेटर जोड़ें
-
 inventory-menu-export-notecard = नोटकार्ड में सहेजें
 inventory-menu-load-notecard = नोटकार्ड से फिर लोड करें
 inventory-menu-notecard-name = इन्वेंटरी संदर्भ मेन्यू
@@ -16164,12 +16144,10 @@ inventory-menu-editor-open = खोलें / टेलीपोर्ट क�
 inventory-menu-editor-gesture = गेस्चर सक्रिय करें / निष्क्रिय करें
 inventory-menu-editor-protect = फ़ोल्डर लॉक करें / अनलॉक करें
 inventory-menu-editor-detach = उतारें / अलग करें
-
 blender-live-invalid-link = लाइव ऑब्जेक्ट का पैरेंट संबंध अमान्य है।
 blender-object-root = { $name } (रूट)
 blender-object-child = { $name } — { $root } से लिंक है
 blender-object-child-frame = रूट { $root } के सापेक्ष स्थिति और घुमाव
-
 blender-object-linkset = { $name } — रूट #1 · { $prims } प्रिम
 blender-object-linked-prim = #{ $number } · { $name }
 blender-live-tab-avatar = अवतार
@@ -16314,7 +16292,6 @@ fit-lab-standing = { $count ->
         [one] आपके सामने { $count } पुतला खड़ा है
        *[other] आपके सामने { $count } पुतले खड़े हैं
     }
-
 inventory-bulk-permissions = एक साथ कई अनुमतियाँ बदलें
 inventory-bulk-adjust = आइटम की अनुमतियाँ बदलें
 inventory-bulk-reading = चुने गए फ़ोल्डर और सबफ़ोल्डर पढ़े जा रहे हैं…
@@ -16369,8 +16346,6 @@ portal-destination-hidden = छुपा गंतव्य
 portal-step-away = प्रवेश करने के लिए थोड़ा दूर जाएँ और फिर लौटें
 portal-walk-through = टेलीपोर्ट करने के लिए पोर्टल से होकर जाएँ
 ui-appearance-selected-outfits = { $count } पोशाकें चुनी गईं
-
-# Spell checker and auto-replace (#675)
 spelling-add-to-dictionary = शब्दकोश में जोड़ें
 spelling-glossary = Second Life शब्दावली
 spelling-ignore = नज़रअंदाज़ करने की सूची में जोड़ें
@@ -16426,18 +16401,14 @@ ui-options-auto-replace-keyword-hint = कीवर्ड
 ui-options-auto-replace-replacement-hint = उसकी जगह आने वाला टेक्स्ट
 ui-options-auto-replace-add-keyword = जोड़ें
 ui-options-auto-replace-save-keyword = सहेजें
-
 avatar-render-title = अवतार रेंडरिंग सेटिंग्स
 avatar-render-filter = नाम या UUID के द्वारा निवासियों को फ़िल्टर करें
 avatar-render-detail = पूरा दृश्य विवरण
 avatar-render-empty = दिखावट का कोई मेल खाता अपवाद नहीं है
 avatar-render-always = हमेशा
 avatar-render-never = कभी नहीं
-
 scene-menu-huds = HUD
-
 scene-menu-baked-textures = बेक्ड अवतार टेक्सचर
-
 inventory-copy-name = नाम कॉपी करें
 inventory-copy-folder-uuid = फ़ोल्डर की UUID कॉपी करें
 inventory-new-outfit = नया आउटफिट
@@ -16496,7 +16467,6 @@ wearable-group-hair-color = बालों का रंग
 wearable-group-hair-style = हेयरस्टाइल
 wearable-group-hair-eyebrows = भौहें
 wearable-group-hair-facial = चेहरे के बाल
-
 wearable-param-16 = भौहों के नुकीले बिंदु
 wearable-param-31 = भौहों का घुमाव
 wearable-param-93 = दस्ताने की लंबाई
@@ -16602,7 +16572,6 @@ wearable-param-860 = स्लिट: पीछे
 wearable-param-861 = स्लिट: बायाँ
 wearable-param-862 = स्लिट: दायाँ
 wearable-param-863 = स्कर्ट फिट
-
 ui-context-freeze-question = { $name } की गतिविधि रोकें?
 ui-context-freeze-detail = वे अस्थायी रूप से चलने, बात करने या दुनिया के साथ बातचीत करने में सक्षम नहीं होंगे।
 ui-context-unfreeze = गतिविधि फिर से चालू करें
@@ -16621,7 +16590,6 @@ ui-context-estate-ban-all-managed = आपके प्रबंधन के �
 ui-context-estate-kick-detail = उन्हें एस्टेट से बाहर भेजा जाता है। प्रवेश पर प्रतिबंध न हो तो वे लौट सकते हैं।
 ui-context-estate-teleport-home-detail = उन्हें उनके होम पर टेलीपोर्ट किया जाता है और वे तुरंत लौट सकते हैं।
 ui-context-estate-ban-detail = अब उन्हें प्रवेश की अनुमति नहीं होगी। प्रतिबंध सूची रीजन / एस्टेट › प्रवेश में है।
-
 scene-object-hidden-person = छिपाया गया निवासी
 scene-object-last-owner = पिछला मालिक:
 scene-object-created = बनाया गया:
@@ -16657,8 +16625,6 @@ scene-nav-flags = बदलाव की अनुमति: { $modify } · स�
 scene-nav-character-detail = CPU: { $cpu } µs · लंबाई: { $length } m · त्रिज्या: { $radius } m
 scene-nav-horizontal = क्षैतिज कैरेक्टर
 scene-nav-vertical = लंबवत कैरेक्टर
-
-# About Aurora Viewer (#1126)
 about-tab-info = जानकारी
 about-tab-licences = लाइसेंस
 about-tab-libraries = लाइब्रेरीज़
@@ -16742,8 +16708,6 @@ world-outfit-folders-already-there = यह पहले से ही इस �
 world-outfit-paste-cannot-be-used-in-outfits = एक या अधिक वस्तुओं को आउटफिट के अंदर इस्तेमाल नहीं किया जा सकता है।
 world-outfit-paste-already-in-outfit = पहले से ही इस पोशाक में.
 world-outfit-paste-already-worn = पहले से ही पहना.
-
-## Build › Edit particles (particle editor)
 object-export-title = इस रूप में सहेजें
 object-export-format = फ़ॉर्मेट
 object-export-collada = Collada (.dae)
@@ -16855,7 +16819,6 @@ particle-editor-folder-failed = नई स्क्रिप्ट के लि
 particle-editor-upload-failed = कण स्क्रिप्ट सहेज नहीं सका: { $reason }
 particle-editor-object-gone = ऑब्जेक्ट अब मौजूद नहीं है। स्क्रिप्ट आपकी इन्वेंटरी में रहेगी।
 particle-editor-inject-timeout = ग्रिड ने जवाब नहीं दिया, इसलिए स्क्रिप्ट ऑब्जेक्ट में नहीं डाली गई।
-
 keybinds-lens-zoom-in = दृश्य क्षेत्र संकरा करें
 keybinds-lens-zoom-out = दृश्य क्षेत्र चौड़ा करें
 keybinds-lens-zoom-default = दृश्य क्षेत्र रीसेट करें
@@ -16866,10 +16829,9 @@ inventory-hover-pictures-help = कुछ देर पॉइंटर रखन
 inventory-favorites-show-parent-folders = पसंदीदा में पैरेंट फ़ोल्डर दिखाएँ
 inventory-favorites-show-parent-folders-help = पसंदीदा आइटम उनके मूल फ़ोल्डर क्रम में दिखाएँ। डिफ़ॉल्ट रूप से बंद है: पसंदीदा सीधे सूची में दिखते हैं, और पसंदीदा फ़ोल्डर में उसकी सामग्री बनी रहती है।
 inventory-folder-colors = फ़ोल्डर रंग
-inventory-folder-colors-help = फ़ोल्डर के मेन्यू में “फ़ोल्डर का रंग…” जोड़ें, ताकि उसके आइकन को मनचाहा रंग दे सकें। रंग सिर्फ़ इसी व्यूअर में सेव होते हैं। दूसरे लोग उन्हें नहीं देखते।
+inventory-folder-colors-help = फ़ोल्डर के मेन्यू में “फ़ोल्डर का रंग” जोड़ें, ताकि उसके आइकन को मनचाहा रंग दे सकें। रंग सिर्फ़ इसी व्यूअर में रखे जाते हैं: दूसरे लोग उन्हें नहीं देखते।
 inventory-folder-colors-inherit = नए फ़ोल्डर ऊपर वाले फ़ोल्डर का रंग लें
 inventory-folder-colors-inherit-help = किसी रंगीन फ़ोल्डर के अंदर नया फ़ोल्डर बनाएँ, तो उसे वही रंग मिलता है।
-inventory-folder-color = फ़ोल्डर रंग...
 inventory-folder-color-title = फ़ोल्डर रंग
 inventory-folder-color-custom = कस्टम रंग
 inventory-folder-color-restore = डिफ़ॉल्ट बहाल करें
@@ -16877,14 +16839,11 @@ inventory-folder-color-private = केवल आप इन रंगों क�
 inventory-folder-color-many = { $count } फ़ोल्डर
 inventory-folder-color-none = रंग के लिए फ़ोल्डर चुनें.
 inventory-folder-color-subfolders = अंदर के फ़ोल्डरों को भी रंग दें ({ $count })
-
 area-search-group = समूह
 area-search-last-owner = पिछला मालिक
 area-search-land-impact = भूमि प्रभाव
 area-search-prim-count = प्रिम की संख्या
-
 area-search-regex-error = रेगुलर एक्सप्रेशन: { $error }
-
 area-search-media = साझा मीडिया
 area-search-copy-perm = कॉपी
 area-search-modify-perm = बदलाव
@@ -16899,12 +16858,8 @@ area-search-click-media = मीडिया खोलें
 area-search-save-defaults = डिफ़ॉल्ट के रूप में सहेजें
 area-search-copy-link = लिंक के रूप में नक़ल करें
 area-search-reset-columns = स्तम्भ रीसेट करें
-
 area-search-regex-limit = मिलान सीमा पार हो गई. एक्सप्रेशन सरल करें.
-
 area-search-reset-columns-tip = डिफ़ॉल्ट स्तम्भ बहाल करें.
-
-
 area-search-metres = { $n } m
 area-search-band-reach = पहुँच के भीतर
 area-search-band-close = पास में
@@ -16987,8 +16942,6 @@ area-search-more-on = { $count ->
     [one] { $count } और फ़िल्टर चालू है
    *[other] { $count } और फ़िल्टर चालू हैं
 }
-
-# Applied local textures and materials (#1375).
 local-appearance-warning =
     { $count ->
         [one] स्थानीय टेक्सचर/ सामग्री: { $count } वस्तु
@@ -17003,7 +16956,6 @@ local-appearance-library = स्थानीय पूर्वावलोक�
 local-appearance-remove = सभी स्थानीय टेक्सचर / मटेरियल हटाएँ…
 local-appearance-confirm-title = स्थानीय टेक्सचर और मटेरियल हटाएँ?
 local-appearance-confirm-body = इस खाते और ग्रिड में याद रखे गए सभी ऑब्जेक्ट (कुल: { $count }) फिर सर्वर के मुताबिक दिखेंगे, भले ही वे अभी मौजूद न हों। दोबारा कनेक्ट करने पर उन पर ये स्थानीय प्रीव्यू नहीं लगेंगे। आपकी स्थानीय फ़ाइलें, प्रीव्यू लाइब्रेरी और मेष प्रीव्यू बने रहेंगे।
-
 import-choose-folder = फ़ोल्डर जोड़ें...
 import-folders-arrange = स्ट्रक्चर
 import-folders-mirror = स्रोत फ़ोल्डरों की बनावट रखें
@@ -17020,19 +16972,15 @@ import-folders-animations = एनीमेशन
 import-folders-materials = मटेरियल
 import-folders-meshes = मेष
 import-folders-other = अन्य
-
-# Unified import window
 import-window-title = इंपोर्ट
 import-queue-empty = क़तार में कोई दृश्यमय फ़ाइल नहीं है.
 import-queue-clear = क़तार साफ करें
 import-folders-auto-create = अपलोड की पुष्टि के बाद जो गंतव्य फ़ोल्डर मौजूद नहीं हैं वे बनाए जाएँगे।
-
 import-include-source-folder = स्रोत फ़ोल्डर शामिल करें
 import-create-folder = फ़ोल्डर बनाएँ
 import-create-folder-help = सीधे जोड़ी गई फ़ाइलें चुने हुए गंतव्य के भीतर नए फ़ोल्डर में रखें। इंपोर्ट की पुष्टि के बाद फ़ोल्डर बनता है।
 import-folder-name = फ़ोल्डर नाम
 import-source-folder-name-help = { $source } के लिए इन्वेंटरी फ़ोल्डर का नाम। कंप्यूटर वाला फ़ोल्डर नहीं बदलेगा।
-
 vr-view = वीआर दृश्य
 vr-unavailable = VR उपलब्ध नहीं है। जाँचें कि OpenXR रनटाइम और हेडसेट जुड़े हैं।
 vr-restart-title = हेडसेट कनेक्टेड
@@ -17044,7 +16992,6 @@ vr-restart-confirm = वीआर में फिर से प्रारं�
 ui-options-camera-vr = VR
 ui-options-camera-vr-at-start = प्रारंभ में वीआर सेटअप करें
 ui-options-camera-vr-at-start-help = चालू होने पर VR बटन तुरंत VR में ले जाता है। बंद हो तो Aurora शुरू होते समय VR सॉफ़्टवेयर नहीं लोड करता और VR बटन दोबारा शुरू करने का विकल्प देता है। बदलाव अगली बार शुरू करने पर लागू होता है।
-
 app-vr-leave = डेस्कटॉप मोड पर लौटने के लिए { $key } दबाएँ
 god-mode-entering = गॉड मोड चालू हो रहा है, स्तर { $level }
 god-mode-leaving = गॉड मोड बंद हो रहा है, स्तर { $level }
@@ -17077,7 +17024,6 @@ admin-unfreeze-question = { $name } की गतिविधि फिर च�
 admin-kick-message = एक प्रशासक ने आपको लॉगआउट कर दिया है.
 admin-freeze-message = आपकी गतिविधि रोक दी गई है। आप चल या चैट नहीं कर सकते। कोई एडमिन आपसे IM के ज़रिए संपर्क करेगा।
 admin-unfreeze-message = आपकी गतिविधि पर लगी रोक हटा दी गई है।
-
 ui-weather-aurora = Aurora मौसम
 ui-bars-aurora-weather = Aurora मौसम…
 ui-weather-precipitation = बारिश या बर्फ़बारी
@@ -17356,7 +17302,6 @@ ui-weather-now-off = मौसम बन्द
 ui-weather-precipitation-on-tip = नीचे की सेटिंग्स के अनुसार बारिश या बर्फ़ गिरती है। बंद होने पर कुछ नहीं गिरता और बादल नहीं गरजते।
 ui-weather-wind-on-tip = मौसम की हवा बारिश और बर्फ़ को उड़ाती है और बाहर सुनाई देती है। बंद होने पर हवा नहीं चलती।
 ui-weather-wind-follow-region = रीजन की हवा
-
 ui-options-legacy-lists = लेगेसी व्यूअर से सूचियाँ आयात करें
 ui-options-legacy-lists-help = इस खाते का टेलीपोर्ट इतिहास, असेट ब्लैकलिस्ट, मीडिया फ़िल्टर सूची और संपर्क सेट जोड़ता है। लेगेसी व्यूअर की फ़ाइलें सिर्फ़ पढ़ी जाती हैं।
 ui-options-legacy-lists-button = लेगेसी व्यूअर से आयात करें…
@@ -17375,16 +17320,10 @@ ui-options-legacy-lists-nothing = कुछ नया नहीं। इस ख
 ui-options-legacy-lists-failed = इन्हें पढ़ा नहीं जा सका: { $files }।
 ui-options-legacy-lists-unsaved = इन्हें सहेजा नहीं जा सका और ये जस की तस छोड़ी गईं: { $files }।
 ui-options-legacy-lists-other-grid = इस ग्रिड पर एक ही नाम का फ़ोल्डर अन्य ग्रिड से संबंधित हो सकता है: जाँचें कि यह सही है.
-
 picker-pipette-hint = किसी ऑब्जेक्ट की सतह पर क्लिक करके उसकी टेक्सचर या मटेरियल अपनी इन्वेंटरी से चुनें।
-
 picker-pipette-no-texture = आपकी इन्वेंटरी में कॉपी की जा सकने वाली कोई टेक्सचर नहीं मिली।
-
 picker-pipette-no-material = आपकी इन्वेंटरी में कॉपी किया जा सकने वाला कोई मटेरियल नहीं मिला।
-
 local-texture-preview-hint = स्थानीय टेक्सचर — इसी कंप्यूटर की फ़ाइल से पूर्वावलोकन।
-
-# Main menu and toolbar customization
 toolbar-button-icons = सिर्फ प्रतीक
 toolbar-button-text = सिर्फ लेबल
 toolbar-button-icons-text = प्रतीक तथा लेबल
@@ -17525,12 +17464,8 @@ toolbar-category-custom = कस्टम कमांड
 toolbar-bar-settings = औज़ार पट्टी विन्यास
 toolbar-menu-group = मेन्यू: { $name }
 toolbar-location-bar = SLurl पता बार
-
-
-# Menu commands can be added to or removed from a toolbar.
 toolbar-add-from-menu = औज़ार पट्टी में जोड़ें
 toolbar-remove-from-menu = औज़ार पट्टी से मिटाएँ
-# Build › Edit objects, Create prims and Edit land as toolbar buttons (the menu shows their Ctrl+3/4/5 keys apart)
 toolbar-command-build-focus = कैमरा फोकस करें
 toolbar-command-build-grab = ऑब्जेक्ट खिसकाएँ
 toolbar-command-build-edit = ऑब्जेक्ट संपादित करें
@@ -17541,8 +17476,6 @@ toolbar-command-build-tool-grab = बिल्ड - खिसकाएँ
 toolbar-command-build-tool-edit = बिल्ड - संपादन
 toolbar-command-build-tool-create = बिल्ड - बनाएँ
 toolbar-command-build-tool-land = निर्माण - भूमि
-
-# 360° snapshots: a format of the photo window (LLFloater360Capture, app/capture_360.rs)
 capture-360-quality-preview = पूर्वावलोकन (फास्ट)
 capture-360-quality-medium = मध्यम
 capture-360-quality-high = उच्च
@@ -17555,7 +17488,6 @@ capture-360-saved = { $name } सहेजी गई
 capture-360-failed = 360° फ़ोटो नहीं बन सकी।
 capture-360-save-failed = 360° फ़ोटो सहेजी नहीं जा सकी: { $error }
 capture-360-save-dialog = 360° छवि सहेजें
-
 wearable-favorites-all = सभी पसंदीदा
 wearable-favorites-empty = सूची में जोड़ने के लिए पहनने योग्य वस्तुओं को यहाँ खींच लाएँ.
 wearable-favorites-no-match = कोई मेल खाती वस्तु नहीं मिली.
@@ -17587,7 +17519,6 @@ wearable-favorites-delete-unloaded =
 wearable-favorites-invalid-name =
     पसंदीदा पहनने योग्य आइटम का फ़ोल्डर “{ $name }” नहीं बनाया जा सका।
     फ़ोल्डर के नाम में / या \ नहीं हो सकते।
-# Conversation log (ui/conversation_log.rs)
 conversation-log-filter = लोगों को फ़िल्टर करें
 conversation-log-actions = चयनित व्यक्ति या समूह पर क्रियाएँ
 conversation-log-im = IM...
@@ -17614,8 +17545,6 @@ ui-options-chat-logs-clear = बातचीत लॉग साफ़ करे
 ui-options-chat-logs-clear-title = बातचीत लॉग साफ़ करें?
 ui-options-chat-logs-clear-text = बातचीत लॉग और उसके बैकअप मिट जाएँगे। चैट इतिहास बना रहेगा। इसे वापस नहीं लिया जा सकता।
 ui-options-chat-logs-clear-confirm = साफ करें
-
-# Parcel radio state and stream failures
 music-state-error = चलाया नहीं जा सका: { $reason }
 music-error-web-page = इस वेब पेज पर कोई संगीत स्ट्रीम नहीं है
 music-error-playlist = यह प्लेलिस्ट चलाई नहीं जा सकी
@@ -17635,7 +17564,6 @@ music-certificate-wrong-name = इस संगीत स्ट्रीम क�
 music-certificate-revoked = इस संगीत स्ट्रीम का सुरक्षा प्रमाणपत्र रद्द कर दिया गया है
 music-certificate-other = इस संगीत स्ट्रीम का सुरक्षा प्रमाणपत्र अमान्य है
 music-certificate-warning = { $reason }। संगीत स्ट्रीम चलती रहेगी, लेकिन उसका कनेक्शन सुरक्षित नहीं है।
-# Object linking: LLSelectMgr::linkObjects
 build-link-error-title = ऑब्जेक्ट लिंक नहीं किए जा सकते
 build-link-downloading = ऑब्जेक्ट की जानकारी अभी डाउनलोड हो रही है। रुकें और फिर लिंक करने की कोशिश करें।
 build-link-too-many = { $count } प्रिम लिंक नहीं किए जा सकते। अधिकतम संख्या { $max } है।
@@ -17645,8 +17573,6 @@ build-link-owners = लिंक करने के लिए सभी ऑब�
 build-link-regions = लिंक करने के लिए सभी ऑब्जेक्ट एक ही रीजन में होने चाहिए।
 build-link-animesh = चुने गए ऑब्जेक्ट Animesh की त्रिभुज सीमा से ऊपर हैं।
 build-link-restricted = एक प्रतिबंध इस चयन को लिंक करने से रोकता है.
-
-# Debug Settings window (LLFloaterSettingsDebug)
 debug-settings-search = सेटिंग्स खोजें
 debug-settings-changed-only = सिर्फ़ बदली हुई सेटिंग्स दिखाएँ
 debug-settings-none-selected = सूची से कोई सेटिंग चुनें।
@@ -17666,16 +17592,12 @@ debug-settings-warning-title = चेतावनी
 debug-settings-warning-text = डीबग सेटिंग्स विंडो का उपयोग समर्थित नहीं है। डीबग सेटिंग्स बदलने से आपके अनुभव पर गंभीर असर पड़ सकता है और डेटा, सुविधाएँ या सेवा तक पहुँच खो सकती है। जब तक आपको किसी मान को बदलने का ठीक-ठीक असर पता न हो, उसे न बदलें।
 debug-settings-warning-ignore = यह चेतावनी फिर से न दिखाएँ
 debug-settings-type-color = रंग
-
-# Preferences › Graphics: the trees' detail (RenderTreeLODFactor)
 ui-options-trees = वृक्ष
 ui-options-trees-hint = दूर के Linden पेड़ों का विवरण (डिफ़ॉल्ट 0.5)। 0 पर पेड़ और घास नहीं दिखाए जाते।
 ui-options-smooth-lod = विवरण स्तर धीरे-धीरे बदलें
 ui-options-smooth-lod-hint = किसी ऑब्जेक्ट के विवरण का स्तर बदलने पर दोनों स्तर एक चौथाई सेकंड में धीरे-धीरे एक-दूसरे में मिलते हैं। दूरी की सीमा पर मौजूद ऑब्जेक्ट बार-बार स्तर नहीं बदलता।
 ui-options-object-fade = ऑब्जेक्ट धीरे-धीरे दिखें और ओझल हों
 ui-options-object-fade-help = जब ऑब्जेक्ट दृश्य दूरी के अंदर आते हैं, उससे परे जाते हैं या आपके सामने लोड होते हैं, तो वे थोड़ी देर में धीरे-धीरे दिखते या ओझल होते हैं। अवतारों और उनके पहने आइटम पर यह लागू नहीं होता। TAA या FSR के साथ असर सबसे सहज है। व्यवहार Firestorm से अलग है।
-
-# Preferences › Build (the Legacy Viewer's Build preferences)
 ui-options-build-new-objects = नई वस्तुएँ
 ui-options-build-new-objects-note = «बनाएँ» टूल से बनाया गया प्रिम दिखाई देते समय ये सेटिंग्स अपनाता है।
 ui-options-build-size-hint = चौड़ाई, गहराई और ऊँचाई मीटर में (0.01 से 10)।
@@ -17715,21 +17637,13 @@ ui-options-build-show-beams = चयन बीम दिखाएँ
 ui-options-build-show-beams-hint = संपादन, पकड़ने या देने के दौरान आपकी और दूसरे अवतारों की चयन बीम दिखाएँ। इससे केवल बीम का दिखना बदलता है। अपनी संपादन बीम यहाँ और नेटवर्क पर बंद करने के लिए «गोपनीयता › संपादन बीम छिपाएँ» इस्तेमाल करें।
 ui-options-build-beam-color = बीम रंग
 ui-options-build-beam-color-hint = अपने बीम के रंग, जैसे कि अन्य उन्हें भी देखते हैं.
-
-
-
-# Preferences › Protections: large surface protection (RenderVolumeSAProtection)
 large-surface-title = बड़ी सतहें
 large-surface-enable = विशाल सतह वाले वस्तुओं को छुपाएँ
 large-surface-enable-hint = ग्राफ़िक्स कार्ड पर बहुत ज़्यादा भार डालने के लिए बनाए गए ऑब्जेक्ट से उसे बचाता है। नीचे दी गई कुल सीमा के बाद सबसे बड़ी सतह वाले प्रिम और स्कल्प्ट नहीं दिखते। कुछ सामान्य ऑब्जेक्ट भी छिप सकते हैं।
 large-surface-frame-max = रेंडर की गई कुल सतह
 large-surface-frame-max-hint = सबसे बड़े ऑब्जेक्ट से पहले रेंडर किए गए बड़े ऑब्जेक्ट की सतहें छिपाई जाती हैं (डिफ़ॉल्ट 5,000)।
-
-# Preferences › Graphics: RenderAttachedParticles
 ui-options-attached-particles = पहनी वस्तुओं से कण
 ui-options-attached-particles-hint = अवतारों के पहने हुए ऑब्जेक्ट के पार्टिकल दिखाएँ: चमक, धुआँ और आग।
-
-# Preferences › Graphics: progressive draw distance (FSRenderFarClipStepping)
 ui-options-draw-distance-stepping = रेंडरिंग दूरी धीरे-धीरे बढ़ाएँ
 ui-options-draw-distance-stepping-hint = लॉगिन या दूसरे रीजन में टेलीपोर्ट के बाद रेंडरिंग दूरी 32 m से शुरू होती है और दोगुनी होती जाती है, जब तक आपकी चुनी हुई दूरी तक न पहुँच जाए। इस तरह पास की चीज़ें पहले लोड होती हैं।
 ui-options-lod-repair = कमज़ोर विवरण स्तरों (LOD) को सुधारें
@@ -17763,17 +17677,11 @@ ui-options-lod-worn-distance = अवतार को नज़दीक से 
 ui-options-lod-worn-distance-hint = इससे कम दूरी पर अवतार ने जो मेश पहने हैं, वे अपलोड किए गए मूल रूप में रेंडर होते हैं। डिफ़ॉल्ट दूरी 2.5 मीटर है। ज़ूम इन करना करीब आने के बराबर माना जाता है।
 lod-repair-bar-worn-original = इस दूरी से पास के अवतारों के पहने मेश मूल रूप में
 lod-repair-bar-worn-original-hint = बंद होने पर अवतारों के पहने मेश हर दूरी पर हल्के रूप में दिखते हैं।
-
-# Panorama viewer (ui/panorama.rs)
 panorama-reset = दृश्य रीसेट करें
 panorama-enlarge = ज़ूम इन
 panorama-leave-full = बड़ा दृश्य छोड़ें
 panorama-help = चारों ओर देखने के लिए खींचें, ज़ूम के लिए माउस व्हील घुमाएँ और रीसेट करने के लिए डबल-क्लिक करें। दृश्य पर क्लिक करके तीर कुंजियों से चारों ओर देखें और + / - से ज़ूम करें।
-
-# Texture preview: look into a 2:1 texture as a panorama
 resource-preview-360 = 360°
-
-# Photo window: the 360° format
 photo-format-360 = 360°
 photo-not-in-360 = 360° फ़ोटो में उपलब्ध नहीं है।
 photo-360-inventory-size = 360° फ़ोटो: { $width } × { $height } (सबसे बड़ा टेक्सचर)
@@ -17781,14 +17689,10 @@ photo-360-output = 360° फ़ोटो: { $width } × { $height }
 photo-360-format = JPEG · 360°
 photo-360-placeholder = शटर दबाएँ। 360° फ़ोटो यहाँ दिखेगी।
 photo-looks-not-in-360 = यह 360° फ़ोटो में नहीं दिखता। सिर्फ़ रंग फ़िल्टर दिखते हैं।
-# macOS Window menu (mac_window_menu.rs)
 app-mac-window-menu = विंडो
 app-mac-minimize = छोटा करें
 app-mac-enter-full-screen = पूर्ण स्क्रीन में जाएँ
-
 ui-options-camera-vr-view-first-person = प्रथम व्यक्ति
-
-
 vr-preferences-title = VR
 vr-preferences-about = हेडसेट की गति, आराम और रेंडरिंग।
 vr-mode-flycam = फ्लाइकैम
@@ -17803,19 +17707,12 @@ vr-resolution = VR रेज़ोल्यूशन प्रति आँख
 vr-resolution-help = स्वचालित विकल्प हेडसेट के सुझाए गए आयाम दिखाता है। हर ओर अधिकतम 1600 और रनटाइम या डिवाइस की सीमाएँ लागू होती हैं। बदलाव लागू करने के लिए व्यूअर फिर से शुरू करें।
 vr-resolution-unavailable = हेडसेट उपलब्ध नहीं है
 vr-custom = कस्टम
-
 joystick-linux-layout = लिनक्स बटन खाका
-
 joystick-linux-layout-help = अगर X और Y के काम आपस में बदले हुए हैं, तो इनपुट ड्राइवर का लेआउट चुनें। लेबल कंट्रोलर की शैली से तय होते हैं।
-
 joystick-layout-positional = स्थान के अनुसार
-
 joystick-layout-auto = स्वचालित
 joystick-layout-xinput = XInput
-
 bug-copy-version = व्यूअर का संस्करण कॉपी करें
-
-
 toolbar-notecard-save = नोटकार्ड में सहेजें...
 toolbar-notecard-load = नोटकार्ड से लोड करें...
 toolbar-notecard-name = Aurora इंटरफेस
@@ -17825,14 +17722,11 @@ toolbar-notecard-invalid = इस नोटकार्ड में कोई �
 toolbar-notecard-unavailable = यह नोटकार्ड अब उपलब्ध नहीं है या इसकी कॉपी नहीं बनाई जा सकती।
 toolbar-notecard-demo-valid = फोटोग्राफर इंटरफेस
 toolbar-notecard-demo-invalid = अन्य नोटकार्ड
-
 toolbar-notecard-too-large = यह इंटरफेस कॉन्फ़िगरेशन नोटकार्ड के लिए बहुत बड़ा है.
-
 toolbar-saved-interfaces = इंटरफ़ेस लेआउट
 toolbar-saved-interfaces-empty = अभी कोई इंटरफ़ेस लेआउट नहीं है।
 toolbar-notecard-destination = फ़ोल्डर: { $path }
 toolbar-notecard-folder-error = इंटरफेस फ़ोल्डर लोड या बनाया नहीं जा सका. कृपया फिर से कोशिश करें.
-
 toolbar-current-preset = चयनित इंटरफेस: { $name }
 toolbar-preset-custom = मनपसंद इंटरफेस
 toolbar-preset-unsaved = बिन सहेजे गए परिवर्तन
@@ -17849,7 +17743,6 @@ toolbar-preset-save-name = इंटरफेस नाम
 toolbar-preset-save-new = नया निजी इंटरफ़ेस
 toolbar-preset-save-replace = इस व्यक्तिगत इंटरफेस को बदलें
 toolbar-preset-save-unavailable = यह इंटरफेस यहाँ सहेजा नहीं जा सकता. अन्य नाम या उपलब्ध, संपादन योग्य व्यक्तिगत इंटरफेस चुनें.
-
 toolbar-saved-missing = यह इंटरफ़ेस लेआउट अब सूची में नहीं है।
 toolbar-saved-not-written = आपके इंटरफ़ेस लेआउट इस कंप्यूटर पर सेव नहीं हो पाए। Aurora बंद होने तक फिर से कोशिश करता रहेगा।
 toolbar-saved-delete-confirm = इंटरफ़ेस लेआउट “{ $name }” मिटाएँ? यह इस कंप्यूटर के हर खाते से हट जाएगा। आपकी इन्वेंटरी के नोटकार्ड नहीं बदलेंगे।
@@ -17866,7 +17759,6 @@ toolbar-export-notecard-select = निर्यात करने के ल�
 toolbar-exported = इंटरफ़ेस “{ $name }” को { $folder } में एक नोटकार्ड में निर्यात किया गया।
 toolbar-export-failed = इंटरफ़ेस को नोटकार्ड में निर्यात नहीं किया जा सका।
 toolbar-export-unavailable = “{ $name }” निर्यात नहीं किया जा सकता। { $folder } में इसी नाम का नोटकार्ड है जिसे बदला नहीं जा सकता। इंटरफ़ेस या नोटकार्ड का नाम बदलें।
-## Teleport failures (world/teleport_failure.rs; teleport_strings.xml "errors")
 teleport-failed-title = टेलीपोर्ट विफल रहा।
 teleport-error-invalid-tport = टेलीपोर्ट की सीमा हर मिनट 6 कोशिशें है। समस्या होने पर एक मिनट रुकें और टेलीपोर्ट फिर आज़माएँ। समस्या बनी रहे तो लॉग आउट करके फिर लॉग इन करें।
 teleport-error-invalid-region-handoff = आप दूसरे रीजन में नहीं जा सके। रीजन की सीमा पार करने से पहले शायद आपको दोबारा लॉगिन करना पड़े। अगर यह संदेश बार-बार दिखे, तो सहायता टीम से संपर्क करें।
@@ -17889,8 +17781,6 @@ teleport-hint-hypergrid-home-refused = आपके होम ग्रिड �
 teleport-hint-hypergrid-unreachable = दूसरे ग्रिड से कनेक्ट नहीं हो सके। वह ऑफ़लाइन हो सकता है या लिंक में उसका पुराना पता हो सकता है।
 teleport-hint-hypergrid-visitors-refused = उस ग्रिड में सिर्फ़ कुछ ग्रिड के निवासियों को प्रवेश मिलता है।
 teleport-hint-hypergrid-destination-gone = गंतव्य रीजन अब मौजूद नहीं है या दूसरी जगह चला गया है। दूसरे ग्रिड के लैंडमार्क और लिंक पुराने हो सकते हैं।
-
-# Preferences › Network › Proxy, and its login messages (aurora-proxy)
 proxy-socks-invalid-host = SOCKS 5 प्रॉक्सी का पता या पोर्ट अमान्य है। प्राथमिकताएँ › नेटवर्क और कैश › प्रॉक्सी जाँचें।
 proxy-socks-host-connect-failed = SOCKS 5 प्रॉक्सी सर्वर से कनेक्ट नहीं हो सका।
 proxy-socks-connect-error = SOCKS 5 प्रॉक्सी के ज़रिए TCP चैनल नहीं खुल सका।
@@ -17943,24 +17833,21 @@ ui-options-proxy-direct-voice-confirm-text = वॉइस चैट प्रॉ
 ui-options-proxy-direct-voice-confirm = वॉइस चैट सीधे इस्तेमाल करें
 media-off-proxy = मीडिया बंद है क्योंकि उसका कनेक्शन प्रॉक्सी से होकर नहीं जाएगा। इसे प्राथमिकताएँ › नेटवर्क और कैश › प्रॉक्सी › प्रॉक्सी के बिना मीडिया में चालू करें।
 media-off-proxy-invalid = मीडिया बंद है क्योंकि प्रॉक्सी सेटिंग्स इस्तेमाल नहीं हो सकतीं। प्राथमिकताएँ › नेटवर्क और कैश › प्रॉक्सी में जाँचें।
-media-page-no-protection = वेब पेज बंद हैं, क्योंकि यह सिस्टम बिल्ट-इन ब्राउज़र को आपकी फ़ाइलों को उनसे सुरक्षित रखने की सुविधा नहीं देता।
+media-video-no-protection = वेब पेज और वीडियो बंद हैं, क्योंकि यह सिस्टम अंतर्निहित ब्राउज़र को आपकी फ़ाइलों को उनसे बचाने नहीं देता।
 media-video-administrator = Aurora के एडमिनिस्ट्रेटर के रूप में चलने पर वेब पेज और वीडियो बंद रहते हैं। इस स्थिति में कोई हानिकारक पेज पूरे कंप्यूटर पर नियंत्रण पा सकता है।
 media-video-other-plugins = वेब पेज और वीडियो बंद हैं, क्योंकि प्राथमिकताओं में चुने गए प्लगइन फ़ोल्डर में ऐसा ब्राउज़र नहीं है जो आपकी फ़ाइलों को उनसे सुरक्षित रख सके।
-media-page-not-started = वेब पेज बंद हैं, क्योंकि बिल्ट-इन ब्राउज़र शुरू नहीं हुआ।
+media-video-not-started = यह वेब पेज या वीडियो नहीं दिख रहा, क्योंकि अंतर्निहित ब्राउज़र शुरू नहीं हुआ।
 media-page-memory = इस पेज ने बहुत ज़्यादा मेमोरी इस्तेमाल की, इसलिए इसे रोक दिया गया।
 media-page-memory-in-world = इस पेज ने बहुत ज़्यादा मेमोरी इस्तेमाल की, इसलिए इसे रोक दिया गया: { $page }
 media-page-guide = वेब पेज कैसे चालू करें
 media-page-open-outside = अपने ब्राउज़र में खोलें
-media-page-old-plugins = वेब पेज बंद हैं, क्योंकि इंस्टॉल किया गया मीडिया प्लगइन पैक इतना पुराना है कि वह आपकी फ़ाइलों को उनसे सुरक्षित नहीं रख सकता।
+media-video-old-plugins = वेब पेज और वीडियो बंद हैं, क्योंकि इंस्टॉल किया गया मीडिया प्लगइन पैक इतना पुराना है कि आपकी फ़ाइलों को उनसे बचा नहीं सकता।
 ui-options-proxy-direct-media = प्रॉक्सी के बिना मीडिया
-ui-options-proxy-direct-media-help = ऑब्जेक्ट और प्रोफ़ाइल के वेब पेज SOCKS 5 प्रॉक्सी से नहीं जा सकते। वीडियो कभी किसी प्रॉक्सी से नहीं जाता। इसलिए प्रॉक्सी चालू होने पर ये बंद रहते हैं। इन्हें सीधे चलाने के लिए यह विकल्प चालू करें। वेब पेजों के लिए HTTP प्रॉक्सी इस्तेमाल करने पर वेब पेज उसी से चलते रहते हैं।
 ui-options-proxy-direct-browser-media-help = ऑब्जेक्ट और प्रोफ़ाइल के वेब पेज, वीडियो और ऑडियो SOCKS 5 प्रॉक्सी से नहीं जा सकते, इसलिए प्रॉक्सी चालू रहने पर ये बंद रहते हैं। सीधे चलाने के लिए यह विकल्प चालू करें। वेब पेजों के लिए HTTP प्रॉक्सी इस्तेमाल करने पर ये उसी से चलते रहते हैं।
 ui-options-proxy-direct-media-warning = मीडिया प्रॉक्सी से गुज़रे बिना सीधे कनेक्ट होता है। ज़मीन के भूखंड या ऑब्जेक्ट का मालिक आपका असली IP पता देख सकता है।
 ui-options-proxy-direct-media-confirm-title = प्रॉक्सी के बिना मीडिया चलाएँ?
-ui-options-proxy-direct-media-confirm-text = वीडियो और HTTP प्रॉक्सी के ज़रिए न खुलने वाले वेब पेज सीधे इस कंप्यूटर से कनेक्ट होते हैं। किसी भूखंड या ऑब्जेक्ट के लिए मीडिया चुनने वाला व्यक्ति आपका असली IP पता देख सकता है। बाकी ट्रैफ़िक प्रॉक्सी से जाता रहेगा। प्रॉक्सी के बिना मीडिया चलाने के लिए व्यूअर फिर से शुरू करें।
 ui-options-proxy-direct-browser-media-confirm-text = HTTP प्रॉक्सी से बाहर के वेब पेज, वीडियो और ऑडियो इस कंप्यूटर से सीधे कनेक्ट होते हैं। भूखंड या ऑब्जेक्ट के लिए मीडिया चुनने वाला व्यक्ति आपका असली IP पता देख सकता है। बाकी सब प्रॉक्सी से जाता रहता है। बिना प्रॉक्सी के मीडिया चलाने के लिए व्यूअर दोबारा शुरू करें।
 ui-options-proxy-direct-media-confirm = मीडिया सीधे चलाएँ
-
 game-control-title = गेमपैड नियंत्रण
 game-control-about = हर मोड में गेमपैड के इनपुट को कार्रवाइयों से जोड़ें और उन्हें रीजन की स्क्रिप्ट में भेजें।
 game-control-tab-actions = कार्रवाई असाइनमेंट
@@ -18106,16 +17993,13 @@ game-control-action-truck-right = कैमरा दाएँ खिसका�
 game-control-action-boom-up = कैमरा ऊपर उठाएँ ↑
 game-control-action-boom-down = कैमरा नीचे करें ↓
 game-control-action-escape = Esc
-
 picker-local-newest = सबसे नया पहले
 picker-local-name = नाम A–Z
-
 phototools-environment-settings = परिवेश की सेटिंग
 phototools-quick-environments = परिवेश का त्वरित चयन
 phototools-environment-presets = परिवेश के प्रीसेट
 phototools-general-render = रेंडरिंग की सामान्य सेटिंग
 phototools-render-options = रेंडरिंग विकल्प
-
 ui-bars-clouds-paused = बादलों की गति रुकी है
 ui-bars-clouds-paused-tip = इस सत्र में बादल स्थिर हैं। उन्हें फिर चलने देने के लिए क्लिक करें।
 phototools-tab-dof-glow = डेप्थ ऑफ़ फ़ील्ड और चमक
@@ -18132,8 +18016,6 @@ phototools-director-lens = Director की विंडो खुली हो�
 phototools-view-angle-viewfinder = व्यूफ़ाइंडर देखने का कोण तय करता है। उसके बंद होते ही आपका पिछला कोण वापस आ जाएगा।
 ui-options-dof-show-focus-point = फोकस बिन्दु दिखाएँ
 ui-options-dof-show-focus-point-help = लेंस जिस बिंदु पर फ़ोकस करता है वहाँ छोटा क्रॉसहेयर दिखता है। फ़ोकस लॉक होने पर यह लाल और अनलॉक होने पर पीला होता है।
-
-# AO window, one page per group (2026-11-27)
 ao-status-off = AO बंद
 ao-turn-on = AO चालू करें
 ao-turn-off = AO बंद कर दें
@@ -18304,8 +18186,6 @@ toolbar-item-source = इन्वेंटरी आइटम: { $name }
 toolbar-item-place = इस खाते की इन्वेंटरी के इस फ़ोल्डर में नाम से खोजा जाता है: { $folder }
 toolbar-item-missing = इस खाते के { $folder } फ़ोल्डर में “{ $name }” नहीं है।
 toolbar-item-loading = इन्वेंटरी में इसका फ़ोल्डर अभी लोड नहीं हुआ है।
-
-# Vehicle instruments (wolf menu › Vehicles)
 vehicle-menu = वाहन
 vehicle-mode-boating = नौकायन
 vehicle-mode-flying = उड़ान
@@ -18838,9 +18718,181 @@ import-li-reason-near = डाउनलोड के हिसाब से त�
 import-li-reason-download = डाउनलोड के हिसाब से तय: इसे दिखाने के लिए व्यूअर जो डेटा स्ट्रीम करते हैं, उसकी मात्रा।
 import-li-reason-physics = फ़िज़िक्स के हिसाब से तय: इसके टकराव के आकार का सिम्युलेशन करने में ज़्यादा संसाधन लगते हैं।
 import-li-levels-head = डाउनलोड भार कैसे बनता है
-command-search-title = कमांड खोज
-command-search-enable = कमांड खोज चालू करें
-command-search-enable-hint = शॉर्टकट से कमांड खोज खुलती है। यह सेटिंग बंद हो, तब भी टूलबार में जोड़ा गया कमांड खोज बटन इसे खोलता है।
+command-search-title = त्वरित खोज
+command-search-former-name = कमांड खोज
+command-search-enable = त्वरित खोज चालू करें
+command-search-enable-hint = इसका शॉर्टकट त्वरित खोज खोलता है। यह सेटिंग बंद हो, तब भी टूलबार पर रखा त्वरित खोज बटन इसे खोलता है।
 command-search-menus = कुछ भी टाइप न होने पर मेन्यू दिखाएँ
-ui-options-opacity-command-search-override = कमांड खोज की अपारदर्शिता अलग से सेट करें
-ui-options-opacity-command-search-override-hint = बंद होने पर कमांड खोज की अपारदर्शिता मेन्यू स्लाइडर से तय होती है। चालू होने पर नीचे वाला स्लाइडर सिर्फ़ कमांड खोज की अपारदर्शिता तय करता है।
+ui-options-opacity-command-search-override = त्वरित खोज की अपारदर्शिता अलग से सेट करें
+ui-options-opacity-command-search-override-hint = बंद होने पर त्वरित खोज मेन्यू स्लाइडर के अनुसार चलती है। चालू होने पर नीचे वाला स्लाइडर सिर्फ़ इसकी अपारदर्शिता तय करता है।
+menu-keywords-world-property-lines = भूखंड सीमाएँ, भूखंड रेखाएँ, ज़मीन की रेखाएँ, प्रॉपर्टी सीमाएँ, parcel borders, property lines
+menu-keywords-world-land-owners = ज़मीन मालिकों के रंग, स्वामित्व वाली ज़मीन ओवरले, यह ज़मीन किसकी है, land owners
+menu-keywords-ui-bars-ban-lines = प्रतिबंध रेखाएँ, पहुँच रेखाएँ, बैन दीवारें, लाल रेखाएँ, प्रवेश निषेध, banlines
+menu-keywords-beacons-title = स्क्रिप्ट वाले ऑब्जेक्ट हाइलाइट करें, स्क्रिप्ट दिखाएँ, भौतिक ऑब्जेक्ट, ध्वनि स्रोत, पार्टिकल स्रोत, बीकन
+menu-keywords-common-show-transparency = पारदर्शी हाइलाइट करें, अदृश्य प्रिम, अल्फ़ा, अदृश्य देखें, alpha
+menu-keywords-world-hide-particles = पार्टिकल बंद, पार्टिकल अक्षम करें, कोई पार्टिकल नहीं, particles
+menu-keywords-common-about-land = भूखंड जानकारी, भूखंड सेटिंग, ज़मीन सेटिंग, भूखंड मीडिया, भूखंड संगीत, ज़मीन जानकारी
+menu-keywords-region-title = रीजन जानकारी, एस्टेट टूल, सिम जानकारी, सिम्युलेटर, रीजन सेटिंग
+menu-keywords-owned-land-title = मेरी ज़मीन, मेरे भूखंड, स्वामित्व वाले भूखंड
+menu-keywords-world-set-home-here = होम स्थान, होम सेट करें
+menu-keywords-common-go-home = घर जाएँ, होम जाएँ, होम टेलीपोर्ट, tp home
+menu-keywords-common-teleport-history = टेलीपोर्ट इतिहास, हाल की जगहें, देखी गई जगहें, tp history
+menu-keywords-landmark-create-here = इस जगह का लैंडमार्क बनाएँ, स्थान सहेजें, बुकमार्क
+menu-keywords-common-places = लैंडमार्क, पसंदीदा, favorites
+menu-keywords-common-mini-map = मिनीमैप, रडार नक्शा, छोटा नक्शा, minimap
+menu-keywords-common-world-map = बड़ा नक्शा, ग्रिड नक्शा
+menu-keywords-search-title = ढूँढें, लोग खोज, जगह खोज, इवेंट, क्लासिफ़ाइड, समूह खोज
+menu-keywords-toolbar-command-area-search = ऑब्जेक्ट ढूँढें, ऑब्जेक्ट स्कैन, आस-पास के ऑब्जेक्ट, ऑब्जेक्ट खोज, स्कैन
+menu-keywords-ui-bars-appearance = आउटफिट, कपड़े, पोशाक, पहनें, शेप, त्वचा, रूप-रंग संपादित करें
+menu-keywords-ui-bars-pose-stand = टी-पोज़, पुतला, संपादन के लिए पोज़, t-pose
+menu-keywords-avatar-health-menu = अटका अवतार, मुड़ा अवतार, बिगड़ा अवतार, अवतार ठीक करें, बादल, ruth, धूसर अवतार
+menu-keywords-ui-context-rebake = रीबेक, टेक्सचर बेक करें, धुंधला अवतार, धूसर अवतार, बादल, rebake
+menu-keywords-ui-context-reset-skeleton = विकृत अवतार, मुड़े हुए अंग, खिंचा हुआ अवतार
+menu-keywords-ui-bars-sit-on-ground = ज़मीन पर बैठें, नीचे बैठें
+menu-keywords-movelock-title = स्थिति लॉक करें, अवतार स्थिर करें, एंकर, जगह पर रहें
+menu-keywords-ao = एनिमेशन ओवरराइडर, चलने के एनिमेशन, खड़े होने के एनिमेशन, AO
+menu-keywords-avatar-render-title = जेली डॉल, jellydoll, अवतार डीरेंडर करें, इम्पोस्टर, imposters, जटिलता
+menu-keywords-toolbar-command-friends-only = सिर्फ़ दोस्त, अजनबी छिपाएँ, दूसरे अवतार छिपाएँ
+menu-keywords-blacklist-title = डीरेंडर, डीरेंडर सूची, ब्लॉक किए गए एसेट, derender
+menu-keywords-common-environment = windlight, eep, आकाश सेटिंग, दिन का समय, दिन की रोशनी
+menu-keywords-common-personal-lighting = windlight संपादक, सूरज की स्थिति, स्थानीय रोशनी, आकाश संपादित करें
+menu-keywords-ui-bars-environment-picker = windlight प्रीसेट, आकाश प्रीसेट, वातावरण प्रीसेट
+menu-keywords-ui-bars-use-shared-environments = रीजन windlight, भूखंड वातावरण, रीजन आकाश
+menu-keywords-ui-bars-aurora-weather = बारिश, बर्फ़, तूफ़ान, बादल, कोहरा
+menu-keywords-photo-title = स्नैपशॉट, स्क्रीनशॉट, तस्वीर
+menu-keywords-snapshot_to_disk = स्क्रीनशॉट सहेजें, कंप्यूटर पर स्क्रीनशॉट, तस्वीर सहेजें
+menu-keywords-toolbar-command-phototools = फ़ोटोग्राफ़ी टूल, डेप्थ ऑफ़ फ़ील्ड, dof
+menu-keywords-controls-camera-title = ज़ूम, ऑर्बिट, पैन, कैमरा स्थिति
+menu-keywords-common-mouselook-m = प्रथम-पुरुष दृश्य, first person, fps दृश्य, माउसलुक
+menu-keywords-ui-bars-reset-camera-esc = कैमरा अटका, कैमरा बीच में लाएँ, अवतार के पीछे कैमरा
+menu-keywords-ui-bars-preferences = सेटिंग, विकल्प, कॉन्फ़िग, कॉन्फ़िगरेशन, प्राथमिकताएँ
+menu-keywords-perf = लैग, fps, फ़्रेम दर, धीमा, प्रदर्शन सुधारें, जटिलता, lag
+menu-keywords-graphics = ग्राफ़िक्स सेटिंग, गुणवत्ता, ड्रॉ दूरी, छायाएँ, वीडियो सेटिंग
+menu-keywords-ui-bars-show-huds = HUD छिपाएँ, HUD दृश्यता
+menu-keywords-ui-bars-immersive-hide-tags = नाम टैग, nametags, नाम छिपाएँ
+menu-keywords-ui-options-hover-tips = टूलटिप, होवर टेक्स्ट, होवर टिप
+menu-keywords-ui-bars-stream-title = अभी बज रहा है, गाने का नाम, संगीत, रेडियो
+menu-keywords-common-conversations = त्वरित संदेश, IM, निजी चैट
+menu-keywords-defaultchatbar = लोकल चैट, आस-पास की चैट, चैट बॉक्स
+menu-keywords-ui-bars-conversation-log = चैट इतिहास, ट्रांसक्रिप्ट, चैट लॉग, IM लॉग
+menu-keywords-common-contacts = दोस्तों की सूची, लोग
+menu-keywords-ui-bars-online-status = व्यस्त, दूर, परेशान न करें, dnd, ऑफ़लाइन दिखें, afk
+menu-keywords-voice = वॉइस चैट, माइक्रोफ़ोन, माइक, स्पीकर
+menu-keywords-common-inventory = वस्तुएँ, मेरा सामान, इन्वेंटरी
+menu-keywords-ui-bars-script-library = lsl, स्क्रिप्टिंग, स्क्रिप्ट के उदाहरण
+menu-keywords-report-abuse-title = griefer, परेशान करने वाला, उत्पीड़न, दुर्व्यवहार रिपोर्ट
+menu-keywords-bug-title = बग रिपोर्ट, क्रैश, समस्या
+menu-keywords-ui-bars-log-out = साइन आउट, लॉग ऑफ़, लॉगआउट
+menu-keywords-ui-bars-quit-aurora-viewer = बाहर निकलें, व्यूअर बंद करें
+menu-keywords-toolbar-command-resync-animations = डांस सिंक, डांस सिंक करें, desync, बेमेल एनिमेशन
+menu-keywords-ui-bars-release-keys = नियंत्रण छोड़ें, अटके नियंत्रण, नियंत्रण लें, अटकी कुंजियाँ
+menu-keywords-render-types-menu = अवतार छिपाएँ, भूभाग छिपाएँ, रेंडर प्रकार
+prefs-keywords-common-draw-distance = देखने की दूरी, रेंडर दूरी, कितनी दूर दिखता है, और दूर देखें, दृश्यता सीमा
+prefs-keywords-ui-options-maximum-avatar-complexity = जेली डॉल, jellydoll, arc, अवतार रेंडर लागत, जटिलता सीमा, धूसर अवतार
+prefs-keywords-ui-options-fully-rendered-avatars = अधिकतम अवतार, अवतार इम्पोस्टर, imposters, कितने अवतार
+prefs-keywords-ui-options-level-of-detail-lod = lod फ़ैक्टर, ऑब्जेक्ट विवरण, मेष विवरण, टूटे मेष, ढहते मेष
+prefs-keywords-ui-options-preset-level = ग्राफ़िक्स गुणवत्ता, गुणवत्ता प्रीसेट, ultra, गुणवत्ता स्लाइडर
+prefs-keywords-ui-options-shadow-quality = सूरज की छायाएँ, छाया रेज़ोल्यूशन
+prefs-keywords-ui-options-texture-memory = vram, वीडियो मेमोरी, धुंधले टेक्सचर, टेक्सचर लोड नहीं हो रहे
+prefs-keywords-ui-options-auto-texture-memory = vram, वीडियो मेमोरी
+prefs-keywords-ui-options-maximum-texture-resolution = टेक्सचर गुणवत्ता, 2k टेक्सचर, तीखे टेक्सचर
+prefs-keywords-ui-options-anti-aliasing = दाँतेदार किनारे, jaggies, मुलायम किनारे, fxaa, smaa, taa, msaa
+prefs-keywords-ui-options-vertical-synchronization = vsync, स्क्रीन फटना, tearing
+prefs-keywords-ui-options-borderless-fullscreen = पूर्ण स्क्रीन, बिना बॉर्डर, विंडो मोड
+prefs-keywords-extra-limit-frame-rate = fps सीमा, फ़्रेम लिमिटर, अधिकतम fps, फ़्रेम दर सीमा
+prefs-keywords-ui-options-frame-limit = fps सीमा, अधिकतम fps
+prefs-keywords-ui-options-frame-limit-unfocused = पृष्ठभूमि fps, पृष्ठभूमि में fps, बिजली बचत
+prefs-keywords-ui-options-render-scale = रेज़ोल्यूशन स्केल, रेंडर रेज़ोल्यूशन, सुपरसैंपलिंग
+prefs-keywords-common-particles = पार्टिकल संख्या, अधिकतम पार्टिकल
+prefs-keywords-ui-options-water-reflections = पानी की गुणवत्ता, दर्पण जैसा पानी
+prefs-keywords-ui-options-screen-space-reflections-ssr = चमकदार फ़र्श, चमकीले प्रतिबिंब
+prefs-keywords-common-reflection-probes = एनवायरनमेंट मैप, चमकदार सतहें
+prefs-keywords-ui-options-ao-method = एम्बिएंट ऑक्लूज़न, ssao
+prefs-keywords-common-time-of-day = सूरज की स्थिति, स्थिर समय, हमेशा दोपहर
+prefs-keywords-ui-options-camera-viewing-angle = दृश्य क्षेत्र, fov, ज़ूम स्तर
+prefs-keywords-ui-options-camera-walk-through-objects = कैमरा टकराव, दीवारों के पार कैमरा, कैमरा क्लिपिंग
+prefs-keywords-ui-options-camera-unrestricted-camera = कैमरा सीमाएँ, ज़ूम सीमा, अधिकतम ज़ूम दूरी, असीमित कैमरा
+prefs-keywords-ui-options-camera-no-mouse-wheel-zoom = स्क्रॉल व्हील ज़ूम, माउस व्हील
+prefs-keywords-ui-options-camera-enable-first-person-view = प्रथम-पुरुष दृश्य, first person
+prefs-keywords-ui-options-camera-return-when-moving = कैमरा वापस लौटता है, चलने पर कैमरा रीसेट होता है
+prefs-keywords-ui-options-crosshair-show = रेटिकल, निशाना, माउसलुक कर्सर
+prefs-keywords-ui-options-camera-smoothing = कैमरा लैग, सहज कैमरा
+prefs-keywords-ui-options-camera-preset = कैमरा दृश्य, पीछे से दृश्य, सामने से दृश्य, कंधे के ऊपर से
+prefs-keywords-ui-options-show-own-tag = मेरा नाम, मेरा नाम छिपाएँ, अपना नाम टैग, nametag
+prefs-keywords-ui-options-show-other-tags = सिर के ऊपर नाम, nametags, नाम छिपाएँ
+prefs-keywords-ui-options-display-names = उपयोगकर्ता नाम, पुराने नाम, usernames
+prefs-keywords-ui-options-play-typing-anim = टाइपिंग वाले हाथ, टाइपिंग गेस्चर
+prefs-keywords-ui-options-name-distance = नाम टैग की दूरी, नाम कितनी दूर से दिखें
+prefs-keywords-ui-options-show-look-at-targets = lookat, देखने के क्रॉसहेयर, लोग कहाँ देख रहे हैं
+prefs-keywords-voice-lip-sync = लिप सिंक, मुँह की हरकत, बोलने का एनिमेशन
+prefs-keywords-ui-options-aurora-ground-sit = बैठने की ऊँचाई, बैठने पर हवा में तैरना
+prefs-keywords-ui-options-show-time = टाइमस्टैम्प, समय की मुहर, संदेश का समय
+prefs-keywords-ui-options-away-after = अपने-आप दूर, afk टाइमर, निष्क्रिय समय, दूर टाइमर
+prefs-keywords-ui-options-reply-when-away = अपने-आप जवाब, ऑटो रिस्पॉन्स, दूर होने का संदेश
+prefs-keywords-ui-options-chat-bubbles = स्पीच बबल, सिर के ऊपर चैट, बबल चैट
+prefs-keywords-ui-options-send-typing = टाइपिंग संकेतक, टाइपिंग स्थिति
+prefs-keywords-ui-options-chat-logs-im = चैट लॉग, IM लॉग, ट्रांसक्रिप्ट, IM इतिहास
+prefs-keywords-ui-options-chat-logs-nearby = लोकल चैट लॉग, लोकल चैट सहेजें, ट्रांसक्रिप्ट
+prefs-keywords-ui-options-spelling-on = वर्तनी जाँच, स्पेल चेक, वर्तनी की गलतियाँ, शब्दकोश
+prefs-keywords-ui-options-chat-usernames = पुराने नाम, चैट में उपयोगकर्ता नाम
+prefs-keywords-ui-options-toast-friends-online = दोस्त के ऑनलाइन होने की सूचना, लॉगिन सूचना, दोस्तों का लॉगिन
+prefs-keywords-ui-options-mark-unnamed-objects = स्पूफ़िंग, नकली नाम
+prefs-keywords-ui-options-script-errors-in-chat = स्क्रिप्ट त्रुटि विंडो, डीबग चैनल
+prefs-keywords-ui-options-auto-replace-on = ऑटोकरेक्ट, स्वतः सुधार, टेक्स्ट बदलना
+prefs-keywords-ui-options-push-to-talk-key = ptt, वॉइस कुंजी, बोलने का बटन
+prefs-keywords-ui-options-enable-voice = वॉइस चैट, आवाज़ चैट, वॉइस बंद करें, वॉइस अक्षम करें
+prefs-keywords-ui-options-microphone = माइक, माइक्रोफ़ोन, इनपुट डिवाइस, हेडसेट
+prefs-keywords-ui-options-audio-output = स्पीकर, हेडफ़ोन, आउटपुट डिवाइस
+prefs-keywords-voice-noise-suppression = पीछे का शोर, शोर हटाना, नॉइज़ कैंसलेशन
+prefs-keywords-voice-echo-cancellation = प्रतिध्वनि, गूँज, इको, फ़ीडबैक
+prefs-keywords-ui-options-auto-music = भूखंड संगीत, संगीत अपने-आप चलाएँ, स्ट्रीम ऑटोप्ले
+prefs-keywords-ui-options-collision-sounds = टकराने की आवाज़ें, टक्कर का शोर
+prefs-keywords-ui-options-gesture-sounds = गेस्चर का शोर, तेज़ गेस्चर
+prefs-keywords-ui-options-mute-when-minimized = छिपी होने पर म्यूट करें, छोटा करने पर आवाज़
+prefs-keywords-ui-options-interface-sounds = इंटरफ़ेस की आवाज़ें, क्लिक की आवाज़ें, बटन की आवाज़ें
+prefs-keywords-ui-options-enable-media = प्रिम पर मीडिया, moap, प्रिम पर वेब, youtube
+prefs-keywords-ui-options-auto-media = मीडिया ऑटोप्ले, मीडिया अपने-आप चलाएँ
+prefs-keywords-ui-options-prim-media = प्रिम पर मीडिया, moap
+prefs-keywords-ui-options-media-filter = मीडिया अनुमति सूची, मीडिया URL ब्लॉक करें, मीडिया ip
+prefs-keywords-ui-options-maximum-bandwidth = कनेक्शन गति, इंटरनेट स्पीड, पैकेट हानि, kbps
+prefs-keywords-ui-options-maximum-size = कैश आकार
+prefs-keywords-ui-options-clear-cache = कैश मिटाएँ, कैश रीसेट करें, टेक्सचर लोड नहीं हो रहे, धूसर टेक्सचर, ग्रे टेक्सचर
+prefs-keywords-ui-options-cache-folder = कैश का स्थान, कैश पाथ
+prefs-keywords-ui-options-browser-behavior = वेब ब्राउज़र, बाहरी ब्राउज़र, आंतरिक ब्राउज़र, लिंक खोलें
+prefs-keywords-ui-options-private-look-at = lookat, मैं कहाँ देख रहा हूँ यह छिपाएँ, देखने के क्रॉसहेयर
+prefs-keywords-ui-options-calls-friends-only = कॉल ब्लॉक करें, सिर्फ दोस्त IM कर सकें, अजनबियों के IM
+prefs-keywords-ui-options-private-edit-beam = चयन किरण, संपादन किरण, किरण छिपाएँ
+prefs-keywords-photo-quiet-snapshots = शटर की आवाज़, कैमरा की आवाज़, स्नैपशॉट की आवाज़, बिना आवाज़ तस्वीरें
+prefs-keywords-ui-options-crash-reports-send = क्रैश लॉग, बग रिपोर्ट
+prefs-keywords-anti-spam-enable = स्पैम, एंटीस्पैम, संदेशों की बाढ़, उपद्रवी
+prefs-keywords-large-surface-enable = मेगा प्रिम, विशाल वस्तुएँ, विशाल प्रिम
+prefs-keywords-rlva-enable = rlv, restrained love, restrained life
+prefs-keywords-ui-options-window-scale = इंटरफ़ेस आकार, UI स्केल, बड़ी विंडो, छोटी विंडो, इंटरफ़ेस ज़ूम
+prefs-keywords-ui-options-bar-scale = टूलबार आकार, बटन आकार
+prefs-keywords-ui-options-clock-format = 24 घंटे की घड़ी, 12 घंटे की घड़ी, am pm
+prefs-keywords-ui-options-show-balance = पैसे, लिंडेन डॉलर, l$ बैलेंस
+prefs-keywords-ui-options-hover-tips-show = टूलटिप, होवर टिप, होवर टेक्स्ट
+prefs-keywords-ui-options-snap-windows = विंडो स्नैपिंग, चुंबकीय विंडो
+prefs-keywords-ui-options-text-size = फ़ॉन्ट आकार, बड़ा टेक्स्ट, छोटा टेक्स्ट, बड़ा फ़ॉन्ट, टेक्स्ट स्केल
+prefs-keywords-ui-options-bundled-fonts = टाइपफ़ेस, फ़ॉन्ट परिवार
+prefs-keywords-ui-options-accent-color = थीम, इंटरफ़ेस का रंग, रंग थीम
+prefs-keywords-ui-options-opacity-active = विंडो पारदर्शिता, आर-पार दिखने वाली विंडो, विंडो अपारदर्शिता
+prefs-keywords-ui-options-high-contrast = कमज़ोर नज़र, पढ़ने में आसान
+prefs-keywords-ui-options-color-vision = रंग अंधता, वर्णांधता, ड्यूटेरानोपिया, प्रोटानोपिया, ट्राइटानोपिया
+prefs-keywords-ui-options-reduce-motion = मोशन सिकनेस, कम ऐनिमेशन, गति कम करें
+prefs-keywords-ui-options-pointer-size = माउस पॉइंटर का आकार, बड़ा कर्सर
+prefs-keywords-ui-options-letter-keys-move = wasd
+prefs-keywords-ui-options-double-click-ground = डबल क्लिक टेलीपोर्ट, डबल क्लिक से चलना, चलने के लिए क्लिक करें
+prefs-keywords-ui-options-mmo-mouse-buttons = mmo नियंत्रण, माउस से दिशा मोड़ें
+prefs-keywords-ui-options-automatic-fly = उड़ने के लिए कूद दबाए रखें, कूदकर उड़ें
+prefs-keywords-ui-options-quickjump = कूद से पहले की मुद्रा, प्रीजंप, कूद में देरी
+prefs-keywords-ui-options-block-click-sit = बैठने से रोकें, गलती से बैठना
+prefs-keywords-ui-options-invert-vertical-axis = माउस उलटें, उलटा y अक्ष
+prefs-keywords-ui-options-sensitivity = माउस संवेदनशीलता, माउस की गति
+prefs-keywords-ui-options-crouch-toggle = झुकना टॉगल करें, झुकने के लिए दबाए रखें
+prefs-keywords-joystick-enabled = गेमपैड, कंट्रोलर, स्पेस माउस, 3d माउस
+prefs-keywords-language-choice = इंटरफ़ेस भाषा, इंटरफ़ेस का अनुवाद, UI भाषा
+prefs-keywords-update-interval = स्वचालित अद्यतन, अपडेट की जाँच करें
+prefs-keywords-ui-options-backup-save = सेटिंग निर्यात करें, सेटिंग सहेजें
+prefs-keywords-received-auto-accept = स्वतः स्वीकार, इन्वेंटरी अपने-आप स्वीकार करें
+prefs-keywords-ui-options-confirm-delete-items = मिटाने की पुष्टि, मिटाने से पहले पूछें
