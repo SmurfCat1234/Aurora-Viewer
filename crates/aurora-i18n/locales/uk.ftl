@@ -1,3 +1,11 @@
+### Messages that follow the Second Life viewer's and Firestorm's interface are
+### translated here from their English text, taken from those viewers'
+### indra/newview/skins/default/xui/en/ files (neither viewer has a translation
+### in this language) (Copyright (C) Linden
+### Research, Inc. and The Phoenix Firestorm Project, Inc.; no notice in those
+### files: originally the sources' LICENSE, LGPL 2.1), distributed here under
+### GPL-3.0-or-later. See NOTICE.md.
+
 ## Ukrainian localization, translated from English.
 
 language-name = Українська
@@ -31,22 +39,27 @@ avatar-studio-animation-editor-close-short = Закрити редактор
 avatar-studio-animation-timeline = Шкала часу анімації
 avatar-studio-animation-timeline-short = Шкала часу
 avatar-studio-animation-timeline-show = Показати шкалу часу анімації
+avatar-studio-lights-tip = Розставте власні джерела світла навколо аватара: лампочки, прожектори та софтбокси.
+avatar-studio-lights-empty = Власні джерела світла навколо сцени. Бачите їх лише ви. Вони з'являються щоразу, коли ви відкриваєте Студію аватара, доки ви не вийдете, або назавжди за допомогою «Не вимикати».
+avatar-studio-lights-only-hint = Вимикає власні лампи сцени та денне світло. З «Поточним середовищем» сонце й небо залишаються.
+avatar-studio-lights-bulb-tip = Світить у всі боки, без тіні.
+avatar-studio-lights-no-shadows = Без тіні: тіні вимкнено в Налаштуваннях.
 anim-timeline-readout = { $frame } / { $end } · { $seconds } с
 anim-timeline-readout-hint = Кадр { $frame } з { $end } при { $fps } кадр/с. Стрілки вліво та вправо переходять на один кадр.
 anim-timeline-prev-key = Попередній ключовий кадр
 anim-timeline-next-key = Наступний ключовий кадр
-anim-timeline-tool-hint = Маніпулятор вибраної кістки (R перемикає переміщення й обертання). Утримуйте Ctrl для кілець обертання або Shift, щоб вільно перетягувати точку; Shift, утримуваний під час перетягування маркера, робить рух у 10 разів точнішим.
+anim-timeline-tool-hint = Використовуйте маркери вибраного суглоба (R перемикає переміщення й обертання). Утримуйте Ctrl для кілець обертання або Shift, щоб вільно перетягувати точку; Shift, утримуваний під час перетягування маркера, робить рух у 10 разів точнішим.
 anim-timeline-ik = IK
 anim-timeline-fk = FK
-anim-timeline-ik-hint = IK переміщує вибрану кістку разом із ланцюжком її батьківських кісток; FK переміщує або обертає лише цю кістку.
+anim-timeline-ik-hint = IK переміщує вибраний суглоб разом із ланцюжком його батьківських суглобів; FK переміщує або обертає лише цей суглоб.
 anim-timeline-mirror = Дзеркало: редагувати й ставити ключі також для протилежного боку
 anim-timeline-limb-handles = Показати маркери кистей, стоп, ліктів і колін
 anim-timeline-key = Ключ
-anim-timeline-key-hint = Поставити ключ для вибраної кістки на цьому кадрі (K)
-anim-timeline-channels-hint = Показати ключі обертання та положення цієї кістки в окремих рядках
+anim-timeline-key-hint = Поставити ключ для вибраного суглоба на цьому кадрі (K)
+anim-timeline-channels-hint = Показати ключі обертання та положення цього суглоба в окремих рядках
 anim-timeline-channel-rotation = Обертання
 anim-timeline-channel-location = Положення
-anim-timeline-keying-hint = Що записує ключ. З Положенням переміщення бере один суглоб, поза його ланцюгом IK. В анімаціях Second Life немає ключів масштабу.
+anim-timeline-keying-hint = Виберіть, що записує ключ. Коли вибрано «Положення», переміщення зачіпає лише цей суглоб, без його ланцюга IK. В анімаціях Second Life немає ключів масштабу.
 anim-timeline-keying-auto = Авто: обертання і положення таза та зсунутих суглобів
 anim-timeline-keying-auto-short = Авто
 anim-timeline-keying-loc-rot = Положення та обертання
@@ -58,8 +71,8 @@ anim-timeline-zoom-in = Наблизити (Ctrl+коліщатко)
 anim-timeline-fit = Показати всю анімацію (Shift+коліщатко панорамує)
 anim-timeline-file = Файл
 anim-timeline-delete-frame-keys = Видалити всі ключові кадри в цьому кадрі
-anim-timeline-track-enabled = Включити цю кістку в анімацію
-anim-timeline-empty = Ще немає кісток із ключами: виберіть кістку, задайте їй позу, потім натисніть «Ключ» (K).
+anim-timeline-track-enabled = Включити цей суглоб в анімацію
+anim-timeline-empty = Ще немає суглобів із ключами: виберіть суглоб, задайте йому позу, потім натисніть «Ключ» (K).
 anim-couple-person-a = Особа A · Ви
 anim-couple-person-b = Особа B
 anim-couple-switch = Клацніть, щоб редагувати цю особу
@@ -91,6 +104,7 @@ anim-timeline-keys-selected = { $count ->
     [many] { $count } ключів вибрано: перетягніть один, щоб перемістити всі, Ctrl+C копіює їх, Delete видаляє їх, клацання правою кнопкою або Esc знімає вибір
    *[other] { $count } ключа вибрано: перетягніть один, щоб перемістити всі, Ctrl+C копіює їх, Delete видаляє їх, клацання правою кнопкою або Esc знімає вибір
     }
+anim-edit-shortcut-play = Відтворити або призупинити
 anim-edit-shortcut-rewind = Перемотати на початок (Home)
 anim-edit-shortcut-undo = Скасувати (Ctrl+Z)
 anim-edit-shortcut-redo = Повторити (Ctrl+Y або Ctrl+Shift+Z)
@@ -277,7 +291,7 @@ beacons-chat-spheres = Сфери дальності чату
 world-show-more = Показати більше
 world-property-lines = Межі ділянок
 common-show-boundaries = Показувати межі
-world-land-owners = Власники землі
+world-land-owners = Власники ділянок
 world-hide-particles = Приховати частинки
 render-types-menu = Типи відображення
 render-types-terrain = Рельєф
@@ -290,6 +304,7 @@ render-types-animesh = Animesh
 render-types-trees = Дерева
 render-types-grass = Трава
 render-types-particles = Частинки
+render-types-load-objects = Завантажувати об'єкти
 render-types-show-all = Показати все
 keybinds-render-trees = Тип відображення: дерева
 keybinds-render-avatars = Тип відображення: аватари
@@ -299,6 +314,8 @@ keybinds-render-water = Тип відображення: вода
 keybinds-render-objects = Тип відображення: об'єкти
 keybinds-render-grass = Тип відображення: трава
 keybinds-render-clouds = Тип відображення: хмари
+render-features-menu = Функції відображення
+render-features-ui = Інтерфейс
 owned-land-title = Моя земля
 linden-home-menu = Мій Linden Home…
 owned-land-refresh = Оновити
@@ -307,8 +324,14 @@ owned-land-area = { $actual } м² · { $billable } м² до оплати
 owned-land-total = Усього: { $actual } м² · { $billable } м² до оплати
 owned-land-contributions = Внески землі групам
 owned-land-contribution = { $area } м²
+toolbar-edit = Налаштування кнопок і меню...
+toolbar-title = Кнопки і меню
 toolbar-remove = Вилучити цю кнопку
+toolbar-interface-lock = Заблокувати інтерфейс
 toolbar-locked-bars = Закріпити панелі
+toolbar-help = Перетягніть кнопки або пункти меню на верхню, нижню або бічну панелі. Перемістіть кнопку сюди, щоб вилучити її. Клацніть правою кнопкою миші на будь- якій з кнопок, щоб змінити її вигляд.
+toolbar-help-classic = Перетягніть кнопки або пункти меню на верхню, нижню або бічну панелі. Перемістіть кнопку сюди, щоб вилучити її. Клацніть правою кнопкою миші на будь- якій з кнопок, щоб змінити її вигляд.
+toolbar-help-modes = Виберіть піктограми, мітки, обидва варіанти або типову панель для кожної кнопки. Перетягніть пункти меню Aurora, щоб змінити порядок їх розташування.
 toolbar-search = Знайти команду ({ $count })
 toolbar-in-dock = У доку
 toolbar-in-bottom = На нижній панелі
@@ -343,7 +366,12 @@ toolbar-size-fixed = Кнопки фіксованого розміру
 toolbar-size-fill = Кнопки на всю панель
 toolbar-restore = Відновити за замовчуванням
 toolbar-clear = Очистити все
+toolbar-undo = Скасувати (Ctrl+Z)
+toolbar-redo = Повторити (Ctrl+Y)
+toolbar-confirm-restore-undoable = Відновити типові кнопки і панелі інструментів? Скасування поверне інтерфейс, який ви маєте зараз.
+toolbar-confirm-clear-undoable = Повернути всі кнопки до цього вікна і залишити ваші панелі інструментів порожніми? Скасування поверне інтерфейс, який ви маєте зараз.
 toolbar-command-profile = Профіль
+toolbar-command-ao-mini = Міні-вікно AO
 toolbar-command-landmark-here = Створити закладку
 toolbar-command-environments = Середовища
 toolbar-command-radar = Радар
@@ -363,6 +391,11 @@ toolbar-command-web-browser = Веббраузер
 toolbar-command-chat-bar = Рядок чату
 toolbar-command-area-search = Пошук об'єктів поблизу
 area-search-refresh = Оновити
+area-search-scope-heading = Де
+area-search-scope-parcel = Ділянка
+area-search-scope-region = Регіон
+area-search-scope-neighbours = Сусіди
+area-search-objects-heading = Які об'єкти
 area-search-mine = Мої об'єкти
 area-search-filters = Фільтри
 area-search-sale = На продаж
@@ -620,6 +653,28 @@ director-thirds = Правило третин
 director-delete-tip = Видалити вибрані ключові кадри (Delete)
 director-undo = Скасувати (Ctrl+Z)
 director-redo = Повторити (Ctrl+Y)
+director-light-change = Зміна світла
+director-light-number = Зміна світла { $number }
+director-light-start = Початок
+director-light-start-line = Початок: освітлення на старті фільму
+director-light-change-tip = Змінити студійне освітлення від позиції відтворення й далі. Першого разу доріжка копіює джерела світла навколо вас.
+director-light-full = Щонайбільше змін світла: { $most }.
+director-light-at = { $name }, на { $time }
+director-light-at-fade = { $name }, на { $time }, протягом { $fade } с
+director-light-sets = { $light }: { $values }
+director-light-values = { $strength }, { $color }
+director-light-hint = Перетягніть, щоб перемістити в часі, або перетягніть кінець смужки, щоб задати перехід. Shift+перетягування переміщує й пізніші зміни.
+director-light-past = Після кінця доріжки: не відтворюється.
+director-light-cut = Доріжка закінчується раніше, ніж цей перехід.
+director-light-none = Зміну світла не вибрано. Виберіть її на шкалі часу або додайте в позиції відтворення.
+director-light-nothing = Поки що нічого не змінюється. Налаштуйте джерело світла у вікні «Студійне освітлення».
+director-light-fade = Перехід
+director-light-fade-tip = Скільки часу триває зміна освітлення. За 0 с воно змінюється миттєво.
+director-light-delete-tip = Видалити вибрану зміну світла (Delete).
+director-light-start-last = Початок видаляється останнім: спершу видаліть інші зміни світла.
+director-light-remove-all = Прибрати джерела світла доріжки
+director-light-remove-all-tip = Усі зміни світла зникнуть. Ваші власні джерела світла залишаться без змін. Скасування поверне зміни.
+director-clear-lights = Її джерела світла також зникнуть.
 director-isolate-empty = Порожнє тло
 director-isolate-empty-tip = Жодного неба, землі, води чи хмар навколо показаного: однорідне тло, щоб вирізати об'єкт зйомки з фільму.
 director-key-color = Колір тла
@@ -652,6 +707,7 @@ director-record-unavailable = Для запису потрібен ffmpeg: ди�
 director-record-recording = Запис { $time }
 director-record-finishing = Завершення файлу…
 director-record-saved = Фільм збережено: { $name }
+director-record-memory-full = Запис зупинено, бо відеопам'ять надто довго була заповнена.
 director-record-failed = Не вдалося записати фільм: { $why }
 director-record-reveal = Показати в папці
 director-record-no-encoder = Цей ffmpeg не може записувати в такому форматі: виберіть інший формат.
@@ -662,6 +718,10 @@ director-dof-tip = Власний об'єктив режисера: різкий
 director-dof-aperture = Діафрагма
 director-dof-focus = Фокусна відстань
 director-dof-on-target = Сфокусовано на цілі фіксації.
+director-motion-blur = Розмивання руху
+director-motion-blur-hint = Фотоапарат Director має власний затвор. Рухливі об'єкти і обертання камери створюють розмивання руху, коли відкрито це вікно, включаючи зйомки у реальному часі. Відтворення вибірково відтворює декілька миттєвостей на кадр для імітації справжнього затвора, отже, процес відтворення займає пропорційно більше часу.
+director-shutter = Замикач фотоапарата
+director-shutter-tip = Кут затвора з частотою кадрів фільму. 180° — стандартний кут для кіно. Менший кут робить рухомі об'єкти більш чіткими. При куті більше 360°, сліди руху триватимуть довше за один кадр.
 director-tracks = Збережені доріжки
 director-track-name = Назва цієї доріжки
 director-track-save = Зберегти
@@ -846,7 +906,7 @@ director-sound-voice = Голосовий чат (інші люди)
 director-sound-voice-tip = Записує голоси людей навколо вас. Спершу запитайте їхньої згоди.
 director-sound-voice-on = Голосовий чат записується: голоси інших людей потраплять у фільм.
 director-render-start = Рендерити
-director-render-tip = Знімає доріжку не в реальному часі: кожен кадр малюється повністю у вибраному розмірі, без повторів і пропусків. Власні анімації переглядача йдуть за годинником фільму; те, що рухає сервер, зберігає реальний час.
+director-render-unlimited-tip = Відрендерити доріжку офлайн. Усі кадри малюються у вибраному розмірі, без повторів і пропусків. Анімації переглядача йдуть за годинником фільму, а рухи, керовані сервером, тривають у реальному часі. Обмеження частоти кадрів не стримує рендер, тож відеокарта може грітися та шуміти сильніше, доки фільм не буде готовий.
 director-render-needs-track = Для рендеру потрібна доріжка щонайменше з двох ключових кадрів і камера, яку не утримує RLVa.
 director-render-png = Зображення PNG (без ffmpeg)
 director-render-png-quality = Зображення PNG без втрат: якість вибирати не потрібно.
@@ -862,6 +922,12 @@ director-render-cancelled = Рендер зупинено: записані до
 director-render-interrupted = Рендер зупинився (вікно закрилося, телепорт або RLVa): записані досі кадри збережено.
 director-render-draw-failed = Не вдалося намалювати кадр (відеопам'ять?): спробуйте менший розмір.
 director-render-write-failed = Не вдалося записати кадри (кодувальник або диск).
+director-render-no-room = Недостатньо відеопам'яті для цього розміру: рендеру потрібно приблизно { $need } МБ вільної пам'яті, а вільно { $free } МБ. Закрийте інші програми, що використовують відеокарту.
+director-render-no-room-smaller = Недостатньо відеопам'яті для цього розміру: рендеру потрібно приблизно { $need } МБ вільної пам'яті, а вільно { $free } МБ. { $size } зараз поміститься. Також можна закрити інші програми, що використовують відеокарту.
+director-render-use-size = Використати { $size }
+director-render-waits = Рендер чекає на відеопам'ять. Закрийте інші програми, що використовують відеокарту, щоб він міг продовжитися.
+director-render-waits-front = Рендер чекає, доки 3D-вигляд призупинено: відеопам'яті бракує, коли переглядач перекрито іншим вікном або ввімкнено ігровий режим. Виведіть переглядач на передній план або вимкніть ігровий режим.
+director-render-ran-short = Рендер зупинено через нестачу відеопам'яті: уже записані кадри збережено. Закрийте інші програми, що використовують відеокарту, або виберіть менший розмір.
 director-fades = Переходи
 director-fade-in = Поява
 director-fade-in-tip = Скільки секунд триває вихід із чорного на початку доріжки (0: без переходу).
@@ -1022,6 +1088,8 @@ login-accounts-title = Виберіть обліковий запис
 login-accounts-first-title = Додайте свій перший обліковий запис
 login-accounts-last-place = Останнє відвідане місце
 login-accounts-place-after-visit = Доступно після першого відвідування
+login-news-all = Усі новини
+login-news-read = Прочитати статтю
 login-accounts-count = { $count ->
     [0] Немає збережених облікових записів
     [one] { $count } збережений обліковий запис
@@ -1054,63 +1122,30 @@ login-accounts-forget-password = Забути пароль
 login-accounts-remove = Вилучити обліковий запис
 login-accounts-confirm = Це стосується лише { $name }. Підтвердити?
 import-title = Імпорт ресурсів
-import-type-title = Імпорт — { $type }
 import-open-inventory = Показати в інвентарі
 import-lod-high = Високий
 import-lod-medium = Середній
 import-lod-low = Низький
 import-lod-lowest = Найнижчий
-import-source-file = Файл
-import-lod-auto = Автоматична генерація
-import-lod-reliable = Надійна генерація
-import-lod-above = LOD вище
-import-mesh-info = { $models } { $models ->
-    [one] модель
-    [few] моделі
-    [many] моделей
-   *[other] моделі
-    } · { $instances } { $instances ->
-    [one] екземпляр
-    [few] екземпляри
-    [many] екземплярів
-   *[other] екземпляра
-    } · { $triangles } { $triangles ->
-    [one] трикутник
-    [few] трикутники
-    [many] трикутників
-   *[other] трикутника
-    }
 import-lods = Рівні деталізації (LOD)
 import-browse = Огляд…
-import-error-threshold = Поріг похибки
 import-lod-result-help = Цей LOD зберігає { $remaining } % з { $original } трикутників початкової моделі.
-import-error-threshold-help = Обмежує геометричне відхилення у відсотках від розміру моделі. Менші значення зберігають більше деталей; більші дозволяють сильніше спрощення. Шви й межі граней можуть заважати подальшому зменшенню.
-import-triangles = Трикутники:
-import-generate-normals = Генерувати нормалі
 import-crease-angle = Кут згину
-import-convex-only = Лише опукла оболонка
 import-bounding-box = Обмежувальна рамка
-import-decompose = Аналізувати опуклі оболонки
-import-retain = Трикутники зіткнень, які зберегти
 import-fill-surface = Лише поверхня
 import-fill-flood = Заливка
 import-fill-raycast = Заповнення променями
 import-physics-cube = Куб
 import-physics-hex = Шестикутник
 import-user-physics = Власний набір фізики
-import-generated-model-limit = Додаткові моделі, створені під час розділення
-import-mesh-upload-timeout = Час очікування передавання меша (секунди)
 import-load-preset = Завантажити набір
 import-save-preset = Зберегти як набір
-import-analysis-progress = Аналіз: { $percent } %
-import-animation-settings = Налаштування анімації
 import-gltf-resource-limit = Зовнішній ресурс glTF завеликий: { $bytes } байтів; максимум — { $limit } байтів на ресурс.
 import-mesh-fee-required = Обчисліть плату перед вивантаженням.
 import-hands-spread-right = Права кисть розкрита
 import-local-mesh-selection = Виберіть прим або меш у світі, перш ніж застосувати цей локальний попередній перегляд.
 import-local-mesh-scale = Використовувати імпортовані розміри в попередньому перегляді
 import-local-meters = Вважати, що одиниці — метри
-import-local-mesh-rez-hint = Клацніть у світі, щоб створити прим, який показуватиме цей локальний попередній перегляд.
 import-voxel-resolution = Роздільна здатність
 import-physics-resolution-low = Низька
 import-physics-resolution-normal = Звичайна
@@ -1123,80 +1158,65 @@ import-physics-resolution-help = Точність 3D-сітки для анал�
 import-max-hulls = Максимум оболонок
 import-hull-vertices = Вершин на оболонку
 import-error-tolerance = Допуск похибки
-import-modifiers = Модифікатори
 import-scale = Масштаб імпорту
 import-include-textures = Включити текстури
-import-rigging = Прив'язка до скелета
 import-include-weights = Включити ваги шкіри
 import-include-joints = Включити позиції суглобів
 import-lock-scale = Фіксувати масштаб для переміщених суглобів
 import-pelvis-offset = Зсув Z (підняти/опустити аватар)
-import-calculate-fee = Обчислити плату
 import-land-impact = Навантаження на ділянку
-import-streaming-cost = Завантаження
-import-server-cost = Сервер
-import-physics-cost = Фізика
 import-physics = Фізика
 import-textures = Текстури
 import-edges = Ребра
 import-uv-guide = UV-сітка
 import-pause = Пауза / продовжити
-import-preview-own-avatar = Відтворювати також на моєму аватарі
 import-local = Локальні попередні перегляди
-import-load-settings = Завантажити налаштування
-import-auto-weights = Автоматично вмикати ваги
-import-auto-preview-weights = Автоматично показувати ваги
-import-default-reliable = Використовувати надійну генерацію за замовчуванням
 import-suffix-sl = Стандарт SL
 import-suffix-games = Стандарт ігрових рушіїв
 import-suffix-words = Описові суфікси
 import-show-payment = Показувати плату за вивантаження
 import-preview-weights = Ваги шкіри
-import-preview-joints = Суглоби
+import-preview-rig = Перегляд ригу
 import-preview-overrides = Імпортовані позиції суглобів
 import-explode-hulls = Розсунути оболонки
 import-local-free = Безплатний локальний попередній перегляд
-import-local-apply = Застосувати до вибраного
 import-local-images-only = Виберіть текстуру або матеріал для локального попереднього перегляду.
+import-local-gpu-refused = У відеопам'яті бракує місця для цієї текстури. Спробуйте ще раз трохи згодом.
+import-base-ao = AO
 import-base-standing = Стоячи
 import-base-walking = Хода
 import-base-sitting = Сидячи
 import-base-flying = Політ
 import-animation-model = Модель попереднього перегляду
 import-animation-model-default = Стандартна
+import-animation-model-own = Мій аватар
+import-animation-model-own-away = Вашого аватара ще немає у світі: замість нього використовується стандартний.
+import-preview-in-world = Попередній перегляд у світі
+import-preview-in-world-short = У світі
+import-preview-in-world-tip = Ваш аватар у світі теж відтворює це, лише у вашому переглядачі
+import-preview-in-world-locked = Увімкнено, доки колонку перегляду приховано: попереднім переглядом є ваш аватар у світі.
+import-preview-card = Попередній перегляд
+import-preview-card-help = Колонку перегляду приховано
+import-animation-time = { $at } с / { $length } с
 import-animation-model-choose = Додати модель…
 import-animation-model-remove = Вилучити { $name } зі списку
 import-animation-model-kept = Попередній перегляд залишається без змін.
 import-animation-model-help = Один раз додайте локальні моделі DAE, glTF або GLB, прив'язані до скелета, а потім вибирайте їх із цього збереженого списку. Вибір застосовується до всіх анімацій у черзі й запам'ятовується для майбутніх імпортів. Моделі мають використовувати кістки Second Life, зокрема Bento. Вилучення запису зберігає його файл. Моделі використовуються лише для попереднього перегляду й не вивантажуються.
 import-animation-model-rigged = Виберіть модель із вагами для скелета Second Life.
-import-animation-base = Базова анімація попереднього перегляду
+import-animation-base = Базова поза
 import-animation-base-help = Анімація, яка відтворюється на манекені попереднього перегляду разом із вибраним файлом. Цей вибір не змінює імпортований файл.
-import-mesh-choose-high = Завантажити моделі HIGH…
-import-mesh-section-lods = LOD
-import-mesh-section-physics = Зіткнення
-import-mesh-section-upload = Параметри
-import-lods-help = LOD зменшують деталізацію з відстанню: «Високий» для близьких планів, «Найнижчий» для далеких. Використайте свої файли або згенеруйте рівні.
 import-lod-preview-help = Показати цей рівень у попередньому перегляді.
-import-lod-count = Трикутників: { $count }
-import-lod-level = LOD { $level }
-import-source = Джерело
-import-triangle-target = Цільова кількість трикутників
-import-physics-source = Форма зіткнень
-import-physics-help = Визначає тверді поверхні моделі. Використайте спрощений файл, LOD або готову форму.
-import-choose-physics = Вибрати файл зіткнень…
 import-no-source-file = Файл не вибрано
-import-upload-options-help = Задайте розміри й текстури перед вивантаженням.
 import-physics-preview = Зіткнення
-import-physics-preview-help = Показати форму зіткнень у попередньому перегляді.
 import-preview-camera-help = Перетягування: обертання · Shift + перетягування або середня кнопка: панорама · Коліщатко: масштаб · Подвійне клацання: скидання
 import-preview-reset-view = Скинути вигляд
-import-preview-model = Модель попереднього перегляду
 import-preview-sphere = Сфера
 import-preview-cube = Куб
-import-preview-aurora = Aurora 3D
 import-no-map = Немає
+import-map-from-inventory = З вашого інвентаря
 keybinds-import-files = Відкрити вікно імпорту
 keybinds-hide-interface = Приховати / показати інтерфейс
+keybinds-ui-feature = Показати / сховати весь інтерфейс (Функції відтворення › Інтерфейс користувача)
 keybinds-teleport-home = Телепорт додому
 keybinds-show-huds = Показати / приховати HUD
 keybinds-reset-camera-angles = Скинути кути камери
@@ -1206,11 +1226,8 @@ keybinds-look-at-last-chatter = Подивитися на останнього �
 keybinds-mute-all-sound = Вимкнути / увімкнути весь звук
 keybinds-double-click-teleport = Увімкнути / вимкнути телепорт подвійним клацанням
 keybinds-selection-outlines = Показати / приховати контури вибраного
-import-preview-tools = Інструменти попереднього перегляду
 import-local-mesh-instance = Модель для застосування
 import-local-mesh-scene = Усі частини (за розміром прима)
-import-suffix-help = Ці налаштування застосовуються до наступного завантаження. Після змін перезавантажте модель.
-import-file-associations = Зіставлення файлів
 import-emote-none = Без виразу
 import-emote-open-mouth = Відкритий рот
 import-emote-afraid = Страх
@@ -1245,24 +1262,21 @@ import-hands-salute = Віддає честь правою
 import-hands-typing = Друкування
 import-hands-peace = Знак миру правою
 import-menu = Імпорт
-import-settings-title = Налаштування імпорту
+import-menu-textures = Текстури
+import-menu-animations = Анімації
+import-menu-sounds = Звуки
+import-menu-materials = Матеріали
+import-menu-meshes = Меші
+import-menu-options = Параметри імпорту
 import-texture = Текстура
 import-sound = Звук
-import-sound-volume = Гучність імпорту
-import-sound-split = Розділити на частини
-import-sound-piece-max = Макс.
-import-sound-pieces = Частин: { $count } · { $first } … { $last }
+import-animation-seek = Перемістити позицію відтворення анімації
+import-sound-seek = Пересунути головку перегляду відтворення
 import-sound-too-long = Межа: { $limit } с на один імпорт. Обріжте або розділіть виділений фрагмент.
-import-sound-clipping = Помаранчеві піки перевищують стелю й будуть обрізані.
-import-sound-start = Початок
-import-sound-end = Кінець
-import-sound-selection = Виділено: { $duration } с
-import-sound-crop-help = Перетягніть маркери початку й кінця, щоб обрізати звук.
+import-wav-file-size-limit = Файл WAV занадто великий. Максимальний розмір файла — { $limit } МБ.
 import-sound-edit-invalid = Виберіть правильний непорожній проміжок звуку.
 import-animation-hands = Поза кистей
 import-animation-expression = Вираз обличчя
-import-animation-seconds = Секунди
-import-animation-frame = Кадр
 import-animation = Анімація
 import-material = Матеріал PBR
 import-mesh = Меш
@@ -1270,9 +1284,9 @@ import-bulk = Кілька
 import-choose-files = Додати файли…
 import-loading = Читання файлів…
 import-files = Файли
-import-destination = Призначення
-import-no-folder = Немає доступної папки
 import-empty = Виберіть файли, щоб побачити їхній попередній перегляд і налаштування.
+import-empty-title = Поки що нічого вивантажувати
+import-empty-add = Додайте файли або папку: тут з'являться їхні параметри.
 import-ready = Готово
 import-restore-draft = Продовжити цю чернетку
 import-preparing = Перетворення…
@@ -1281,6 +1295,7 @@ import-done = Імпортовано
 import-cancelled = Скасовано
 import-permissions = Дозволи вивантаження
 inventory-default-permissions = Дозволи за замовчуванням
+build-default-object-permissions-failed = Не вдалося зберегти типові дозволи об'єкта: { $reason }. Спробуйте встановити типові дозволи пізніше.
 inventory-default-permissions-help = «Змінювати», «Копіювати» й «Передавати» стосуються наступного власника. Ці значення за замовчуванням впливають лише на нові предмети й зберігаються автоматично.
 inventory-default-permissions-creations = Створені в Second Life
 inventory-default-permissions-type = Тип предмета
@@ -1292,14 +1307,68 @@ import-everyone-copy = Усі можуть копіювати
 import-total = Загальна вартість: L${ $cost }
 import-upload = Імпортувати
 import-cancel-remaining = Скасувати решту
-import-confirm-title = Підтвердьте імпорт
-import-confirm-price = Завантаження цих файлів коштуватиме L${ $cost }.
+import-confirm-sound-pieces = { $count ->
+    [one] На сервер буде завантажено { $count } аудіокліп.
+    [few] На сервер буде завантажено { $count } аудіокліпи.
+    [many] На сервер буде завантажено { $count } аудіокліпів.
+   *[other] На сервер буде завантажено { $count } аудіокліпу.
+    }
 import-confirm-shared-textures = Спільні текстури буде вивантажено лише один раз.
+import-confirm-hidden = { $count ->
+    [one] Приховано фільтром категорій, але також буде вивантажено: { $names }
+    [few] Приховано фільтром категорій, але також буде вивантажено ({ $count }): { $names }
+    [many] Приховано фільтром категорій, але також буде вивантажено ({ $count }): { $names }
+   *[other] Приховано фільтром категорій, але також буде вивантажено ({ $count }): { $names }
+}
+import-confirm-hidden-more = ще { $count }
 import-price-unavailable = Вартість завантаження недоступна. Спершу ввійдіть в обліковий запис.
 import-insufficient-balance = Вашого балансу недостатньо для цього імпорту.
+import-upload-payment-title = Вивантажити
+import-upload-payment = Ти заплатив { $cost } L$ за завантаження.
+import-quick-textures = { $count ->
+    [one] Імпортувати { $count } текстуру за L${ $cost }?
+    [few] Імпортувати { $count } текстури за L${ $cost }?
+    [many] Імпортувати { $count } текстур за L${ $cost }?
+   *[other] Імпортувати { $count } текстури за L${ $cost }?
+    }
+import-quick-materials = { $count ->
+    [one] Імпортувати { $count } матеріал за L${ $cost }?
+    [few] Імпортувати { $count } матеріали за L${ $cost }?
+    [many] Імпортувати { $count } матеріалів за L${ $cost }?
+   *[other] Імпортувати { $count } матеріалу за L${ $cost }?
+    }
+import-quick-sounds = { $count ->
+    [one] Імпортувати { $count } звук за L${ $cost }?
+    [few] Імпортувати { $count } звуки за L${ $cost }?
+    [many] Імпортувати { $count } звуків за L${ $cost }?
+   *[other] Імпортувати { $count } звуку за L${ $cost }?
+    }
+import-quick-textures-size = { $count ->
+    [one] Вибрано { $count } текстуру. Для сумісних текстур доступне завантаження в розмірі 2048 × 2048. Виберіть розмір:
+    [few] Вибрано { $count } текстури. Для сумісних текстур доступне завантаження в розмірі 2048 × 2048. Виберіть розмір:
+    [many] Вибрано { $count } текстур. Для сумісних текстур доступне завантаження в розмірі 2048 × 2048. Виберіть розмір:
+   *[other] Вибрано { $count } текстури. Для сумісних текстур доступне завантаження в розмірі 2048 × 2048. Виберіть розмір:
+    }
+import-quick-materials-size = { $count ->
+    [one] Вибрано { $count } матеріал із зображеннями, які можна завантажити в розмірі 2048 × 2048. Виберіть розмір:
+    [few] Вибрано { $count } матеріали із зображеннями, які можна завантажити в розмірі 2048 × 2048. Виберіть розмір:
+    [many] Вибрано { $count } матеріалів із зображеннями, які можна завантажити в розмірі 2048 × 2048. Виберіть розмір:
+   *[other] Вибрано { $count } матеріалу із зображеннями, які можна завантажити в розмірі 2048 × 2048. Виберіть розмір:
+    }
+import-quick-size-choice = { $size } px · L${ $cost }
+import-quick-free-full-size = Завантажувати безкоштовні зображення розміром 2048 × 2048 без запиту
+import-quick-preview = Показувати зображення перед завантаженням через «Імпорт текстур»
+import-quick-preview-position = Зображення { $index } із { $count }
+import-quick-preview-upload = { $count ->
+    [one] Імпортувати { $count } зображення (L${ $cost })
+    [few] Імпортувати { $count } зображення (L${ $cost })
+    [many] Імпортувати { $count } зображень (L${ $cost })
+   *[other] Імпортувати { $count } зображення (L${ $cost })
+    }
 import-invalid-request = Перевірте назву файлу, папку й налаштування.
 import-service-unavailable = Цей регіон не надає потрібної служби вивантаження.
 import-rejected = Сервер відхилив імпорт. Вашу чернетку збережено.
+import-price-failed = Не вдалося отримати ціну для «{ $name }». Нічого не вивантажено, вашу чернетку збережено.
 import-error-http = Відповідь HTTP { $status }
 import-error-code = Код: { $code }
 import-error-no-details = Сервер не вказав іншої причини.
@@ -1314,13 +1383,24 @@ import-unverified = Вивантаження завершено, але пред
 import-price-changed = Вартість завантаження змінилася. Перевірте нову суму перед повторним підтвердженням.
 import-new-price = Тепер завантаження коштує L${ $cost }. Повторно завантажте файл і підтвердьте нову суму.
 import-resume = Продовжити з рештою файлів
-import-paid = Плата за вивантаження: L${ $cost }.
 import-local-live = Оновлювати автоматично
-import-log = Журнал і попередження
 import-preview = Попередній перегляд
 import-preview-colors = Кольори попереднього перегляду
+import-preview-expand = Розгорнути перегляд
+import-preview-collapse = Показати параметри (Esc)
+import-mesh-model-skeleton = Лише скелет
+import-mesh-model-help = На чому показано сітку у вигляді ваг. Це видно лише в попередньому перегляді: нічого з цього не вивантажується.
+import-mesh-pose = Поза
+import-mesh-pose-t = T-поза
+import-mesh-pose-a = A-поза
+import-mesh-pose-ao = З вашого Aurora AO
+import-mesh-pose-from-ao = { $pose } · Aurora AO
+import-mesh-pose-ao-none = Додайте ходьбу, сидіння та інше у своєму Aurora AO.
+import-mesh-pose-ao-missing = Немає у вашому Aurora AO: { $poses }
+import-mesh-pose-ao-more = Інші пози
+import-mesh-pose-ao-open = Налаштувати Aurora AO
+import-mesh-pose-help = Що робить тіло у вигляді ваг: нерухома T-поза чи A-поза або рух, для якого у вашому Aurora AO є анімація.
 import-reset-settings = Скинути параметри
-import-dimensions = Розміри: { $x } × { $y } × { $z } м
 import-preview-background = Тло
 import-preview-physics-fill = Заливка фізики
 import-preview-physics-edges = Ребра фізики
@@ -1332,12 +1412,18 @@ import-degenerate-physics = { $count ->
     [many] Фізику потрібно виправити: { $count } трикутників замалі, завузькі або сплющені для зіткнень.
    *[other] Фізику потрібно виправити: { $count } трикутника замалі, завузькі або сплющені для зіткнень.
     }
-import-physics-convex-repair = Створити опуклі оболонки зіткнень
 import-physics-convex-help = Опуклі оболонки наближено відтворюють форму зіткнень і можуть заповнювати отвори. Візуальні LOD не змінюються. Перевірте попередній перегляд фізики, перш ніж запитувати ціну.
+import-image-size-limit = Максимальний розмір зображення
+import-image-size-single = Максимальний розмір зображення
+import-image-size-inherit = Загальне налаштування ({ $size } пкс)
+import-image-size-pixels = { $size } пкс
+import-image-size-options-help = Глобальне налаштування відповідає максимальному розміру зображення в параметрах вікна імпорту. Його поточне значення вказано в дужках. Більші зображення автоматично зменшуються до вибраного обмеження.
+import-image-size-global-help = Максимальний розмір зображення для імпортування. Пріоритет має вибір окремих зображень і матеріалів. Зображення більшого розміру автоматично зменшуються.
 import-texture-size = Розмір вивантаження: { $width } × { $height } пікс.
 import-lossless = Стиснення без втрат
 import-strip-alpha = Вилучити майже непрозорий альфа-канал
 import-sound-info = { $duration } с · каналів: { $channels } · { $bits } біт
+import-sound-mp3-info = MP3 · { $duration } s · { $channels } канал( и)
 import-sound-conversion = Вивантажити як моно Vorbis із частотою 44 100 Гц.
 import-animation-info = { $duration } с · { $joints } { $joints ->
     [one] суглоб
@@ -1345,7 +1431,6 @@ import-animation-info = { $duration } с · { $joints } { $joints ->
     [many] суглобів
    *[other] суглоба
     }
-import-animation-frames = Кадрів: { $frames } · { $rate } кадр/с
 import-priority = Пріоритет
 import-loop = Повтор
 import-loop-in = Початок повтору
@@ -1353,6 +1438,8 @@ import-loop-out = Кінець повтору
 import-ease-in = Плавний початок
 import-ease-out = Плавне завершення
 import-reload = Перезавантажити файл
+import-file-changed = Змінено або відсутній після імпорту: { $file }. Поверніть відсутнє на місце, а потім перезавантажте перед вивантаженням.
+import-file-held = Зараз неможливо прочитати: { $file }. Якщо причина в іншій програмі, закрийте її, а потім перезавантажте.
 import-reload-material-count = Кількість матеріалів змінилася. Відкрийте файл ще раз.
 import-base-color = Базовий колір
 import-normal = Нормалі
@@ -1366,7 +1453,6 @@ import-alpha-blend = Змішування
 import-alpha-mask = Маска
 import-alpha-cutoff = Поріг альфа
 import-double-sided = Двосторонній
-import-no-local-image = Немає локального зображення
 import-preview-image = Зображення
 import-preview-hair = Волосся
 import-preview-female-head = Жіноча голова
@@ -1381,6 +1467,21 @@ inventory-move-to = Перемістити до…
 inventory-move-filter = Фільтрувати папки за назвою…
 inventory-move-selection-name = Перемістити «{ $name }»
 inventory-move-selection-count = Перемістити предмети ({ $count })
+inventory-copy-selection-count = { $count ->
+    [one] Копіювати { $count } предмет
+    [few] Копіювати { $count } предмети
+    [many] Копіювати { $count } предметів
+   *[other] Копіювати { $count } предмета
+    }
+inventory-link-selection-count = { $count ->
+    [one] Створити посилання на { $count } предмет
+    [few] Створити посилання на { $count } предмети
+    [many] Створити посилання на { $count } предметів
+   *[other] Створити посилання на { $count } предмета
+    }
+inventory-drop-move-here = Пересунути сюди
+inventory-drop-copy-here = Скопіювати сюди
+inventory-drop-link-here = Створити посилання тут
 inventory-move-no-folders = Для цього фільтра немає доступних папок.
 inventory-widen = Розширити вікно
 inventory-additional-window = Додаткове вікно інвентаря
@@ -1415,6 +1516,8 @@ inventory-search-in = Шукати в
 inventory-sort-menu = Сортування
 inventory-sort-date = Дата
 inventory-sort-name = Назва
+inventory-sort-description = Опис
+inventory-sort-reversed = { $order } (зворотне)
 inventory-sort-folders-first = Спершу папки · { $order }
 inventory-new = Створити
 inventory-new-menu = Новий предмет або папка
@@ -1436,20 +1539,121 @@ inventory-column-both-rights = Ви → наступний власник
 inventory-columns = Стовпці
 inventory-column-permissions = Дозволи
 inventory-columns-reset = Скинути макет інвентаря
+inventory-column-creator = Автор
+inventory-column-count = Елементи
+inventory-columns-fit = Змінити розмір всіх стовпчиків, щоб вмістити
+inventory-columns-reset-widths = Скинути ширину стовпчиків
+inventory-back = Назад
+inventory-forward = Уперед
+inventory-up = Вгору на один рівень
+keybinds-inventory-root = Перейти до початку
+keybinds-inventory-search = Шукати в інвентарі
+keybinds-inventory-filter = Фільтрувати папку
+keybinds-inventory-preview = Показати панель попереднього перегляду
+keybinds-inventory-view-large = Великі мініатюри
+keybinds-inventory-view-medium = Середні мініатюри
+keybinds-inventory-view-small = Малі мініатюри
+keybinds-inventory-view-compact = Компактний вигляд
+keybinds-inventory-view-details = Перегляд подробиць
+keybinds-inventory-view-tiles = Перегляд плитками
+keybinds-inventory-toggle = Вибрати або скасувати вибір рядка у фокусі
+keybinds-inventory-menu = Відкрити меню вибраних предметів
+keybinds-inventory-purge = Остаточно видалити з Кошика
+keybinds-inventory-refused = Сполучення { $keys } зарезервовано для списку інвентарю. Виберіть інше.
+inventory-path-edit = Введіть шлях
+inventory-path-subfolders = Підтеки
+inventory-copy-path = Копіювати контур
+inventory-show-in-folder = Показати в папці
+inventory-pin = Прикріпити до швидкого доступу
+inventory-unpin = Відштовхнути від швидкого доступу
+inventory-quick-access = Швидкий доступ
+inventory-quick-access-drop = Перетягніть сюди папку, щоб закріпити її
+inventory-invert-selection = Інвертувати вибране
+inventory-undo = Скасувати
+inventory-redo = Повторити
+inventory-undo-step = Скасувати { $what }
+inventory-redo-step = Повторити { $what }
+inventory-history-move = { $count ->
+    [one] переміщення { $count } предмета
+    [few] переміщення { $count } предметів
+    [many] переміщення { $count } предметів
+   *[other] переміщення { $count } предмета
+    }
+inventory-history-delete = { $count ->
+    [one] видалення { $count } предмета
+    [few] видалення { $count } предметів
+    [many] видалення { $count } предметів
+   *[other] видалення { $count } предмета
+    }
+inventory-history-rename = перейменування
+inventory-history-new-folder = створення папки
+inventory-history-copy = { $count ->
+    [one] копіювання { $count } предмета
+    [few] копіювання { $count } предметів
+    [many] копіювання { $count } предметів
+   *[other] копіювання { $count } предмета
+    }
+inventory-history-link = { $count ->
+    [one] посилання на { $count } предмет
+    [few] посилання на { $count } предмети
+    [many] посилання на { $count } предметів
+   *[other] посилання на { $count } предмета
+    }
+inventory-undo-nothing = Немає дій для скасування. Відповідні предмети переміщено або вони зникли.
+inventory-redo-nothing = Немає дій для повторення. Відповідні предмети переміщено або вони зникли.
+inventory-undo-empty = Немає дій для скасування.
+inventory-redo-empty = Немає дій для повторення.
+inventory-undo-dropped = Останній крок пропущено, бо відповідні предмети переміщено або вони зникли. Знову виберіть «Скасувати», щоб скасувати попередній крок.
+inventory-redo-dropped = Наступний крок пропущено, бо відповідні предмети переміщено або вони зникли. Знову виберіть «Повторити», щоб повторити подальший крок.
+inventory-undo-folder-not-empty = До цієї нової папки вже додано предмети. Спершу перемістіть їх до іншої папки або видаліть папку самостійно.
+inventory-undo-kept-out = Ці предмети тепер у поточному комплекті або в оголошеннях Marketplace. Змінюйте їх там.
+inventory-restore-to = Відновити до «{ $folder }»
+inventory-restore-to-origins = Відновити до їх тек
+inventory-purge-no-undo = Ці предмети неможливо відновити скасуванням дії.
+inventory-new-tab = Нова вкладка
+inventory-close-tab = Закрити вкладку
+inventory-next-tab = Наступна вкладка
+inventory-previous-tab = Попередня вкладка
+inventory-open-in-new-tab = Відкрити у новій вкладці
+inventory-tabs-limit = Найбільше { $count } таблеток.
+inventory-copy-to-other-pane = Копіювати на іншу панель
+inventory-move-to-other-pane = Перемістити на іншу панель
+inventory-resize-columns = Перетягніть, щоб змінити розмір стовпчиків. Двічі клацніть лівою кнопкою миші, щоб встановити стовпчик ліворуч відповідно до його вмісту.
+inventory-resize-columns-first = Перетягніть, щоб змінити розмір стовпчиків. Двічі клацніть лівою кнопкою миші, щоб надати першому стовпчику звичну ширину.
+inventory-sort-by-column = Упорядкувати за цим стовпцем. Клацніть ще раз, щоб змінити порядок на протилежний. Перетягніть стовпець, щоб перемістити його.
+inventory-filter-hint = Фільтрувати цю папку…
+inventory-filter-close = Закрити фільтр (Esc)
+inventory-filter-nothing = Тут немає збігів за цим фільтром
 inventory-resize-sidebar = Перетягніть, щоб змінити ширину бічної панелі папок. Двічі клацніть, щоб скинути її ширину.
 inventory-resize-gallery = Перетягніть, щоб розподілити місце між плитками й списком. Двічі клацніть, щоб скинути.
 inventory-view-menu = Вигляд
 inventory-view-list = Список
 inventory-view-gallery = Галерея
 inventory-view-combination = Комбінований вигляд
+inventory-view-compact = Компактний вигляд
+inventory-view-tiles = Перегляд плитками
+inventory-view-per-folder = Запам'ятовувати вигляд кожної папки
+inventory-group-by = Групувати за
+inventory-group-none = Немає
+inventory-group-folders = Папки
+inventory-group-unknown-creator = Творець ще невідомий
+inventory-group-today = Сьогодні
+inventory-group-yesterday = Учора
+inventory-group-this-week = За останні 7 днів
+inventory-group-this-month = За останні 30 днів
+inventory-group-this-year = Раніше цього року
+inventory-group-earlier = Давненько.
+inventory-group-no-date = Без дати
 inventory-tile-size = Розмір плиток
 inventory-tile-small = Малі
 inventory-tile-medium = Середні
 inventory-tile-large = Великі
 inventory-folder-empty = Папка порожня.
-inventory-column-modified = Змінено
 inventory-pill-link = Посилання
 inventory-pill-protected = Заблоковано
+inventory-search-no-copy = без копіювання
+inventory-search-no-modify = неможливо змінити
+inventory-search-no-transfer = без передавання
 inventory-take-off = Зняти
 inventory-more-actions = Інші дії
 inventory-profile = Переглянути профіль
@@ -1555,6 +1759,7 @@ inventory-details-in = { $kind } · у папці { $folder }
 inventory-details-creator = Автор
 inventory-details-owner = Власник
 inventory-details-acquired = Отримано
+inventory-details-newest-item = Найновіший предмет
 inventory-details-your-rights = Ваші права
 inventory-details-next-owner = Наступний власник
 inventory-move-folder-count = { $count ->
@@ -1587,6 +1792,7 @@ ao-migrate-name-exists = В Aurora вже є набір із такою назв
 ao-duplicate = Дублювати
 ao-loading = Завантаження папок анімацій…
 ao-saving = Оновлення інвентаря…
+ao-saved = Набір збережено.
 ao-empty = Щоб почати, створіть набір або імпортуйте нотатку.
 ao-sits = Замінювати сидіння
 ao-smart = Розумне сидіння
@@ -1665,6 +1871,7 @@ ao-swimming-down = Занурення
 ao-always = Завжди
 rez-under-land-group = Розміщувати з групою землі
 ui-sound-object-rezzed = Об'єкт розміщено з інвентаря
+rez-marketplace-listed-stock = У папці Marketplace Listings зберігаються товари для продажу. Щоб розмістити предмет у світі або додати його до вмісту об'єкта, скористайтеся предметом зі звичайного інвентарю.
 rez-incomplete = Предмет або аватар ще не завантажився.
 rez-object-only = У світ можна перетягувати лише об'єкти з інвентаря.
 rez-worn = Перш ніж перетягнути цей об'єкт у світ, від'єднайте його.
@@ -1777,6 +1984,9 @@ script-saved-not-compiled = Скрипт збережено. Цей грід к�
 script-compile-failed = Джерело збережено, але компіляція не вдалася. Виправте помилки нижче.
 script-save-hint = Зберегти й скомпілювати скрипт (Ctrl+S).
 script-running = Виконується
+script-running-requested = Надіслано запит на запуск
+script-stopped-requested = Надіслано запит на зупинку
+script-run-after-compile = Запустити після успішної компіляції
 script-target-mono = LSL на Mono
 script-target-lsl2 = Класичний LSL
 script-target-lsl-luau = LSL на Lua
@@ -2056,6 +2266,9 @@ world-land-region-environment = (середовище регіону)
 demo-history-from-a-blocked-resident = (історія від заблокованого мешканця)
 demo-message-from-a-blocked-resident = (повідомлення від заблокованого мешканця)
 ui-profile-updated-after-saving = (оновлюється після збереження)
+ui-profile-pick-saving = Збереження запису в добірці…
+ui-profile-pick-location-pending = Очікування даних про місце в добірці
+ui-profile-pick-unconfirmed = Місце в добірці не підтверджено. Можливо, його не збережено. Натисніть «Повторити», щоб надіслати запит ще раз. Щойно місце буде визначено, ви зможете зберегти зміни.
 ui-land-general-group-owned = (належить групі)
 world-status-auto-response = { "(автовідповідь) " }{ $value0 }
 common-unnamed = (без назви)
@@ -2066,6 +2279,8 @@ keybinds-numpad-2 = + (цифровий блок)
 keybinds-numpad-3 = - (цифровий блок)
 ui-land-dialogs-select = - Виберіть -
 cli-fps-limit-requires-a-value-between-1-and-500 = --fps-limit потребує значення від 1 до 500
+cli-login-requires-two-values = Для --login потрібно вказати ім'я та прізвище
+cli-login-password-ignored = Параметр --login більше не приймає пароль. Вказаний пароль ігнорується. Aurora використовує пароль, збережений для цього облікового запису.
 cli-unknown-grid = Невідомий грід для --grid: { $grid } (agni, aditi, назва збереженого гріда або URI входу)
 keybinds-numpad-4 = . (цифровий блок)
 keybinds-numpad-5 = / (цифровий блок)
@@ -2084,6 +2299,7 @@ ui-land-dialogs-warning-clicking-sell-to-anyone-makes-your-land-available = { "�
 build-land-lower = Опустити
 build-ui-floaters-abandon = Відмовитися
 build-ui-floaters-abandon-this-parcel-it-will-return-to-the-region = Відмовитися від цієї ділянки? Вона повернеться до власника регіону.
+build-ui-tools-abandon-whole-parcel = Відмовитися можна лише від усієї своєї ділянки: виділіть її повністю або станьте на ній, не виділяючи землю. Щоб відмовитися від частини, спершу розділіть ділянку.
 common-abandon-land = Відмовитися від землі
 ui-inventory-dialogs-discard-changes = Відкинути зміни
 common-away = Немає на місці
@@ -2191,7 +2407,9 @@ ui-options-chat-text-size-hint = Розмір повідомлень у чаті
 ui-options-chat-beyond-range = Яскравість за межами дальності чату
 ui-options-chat-beyond-range-hint = Рядки від мешканців і об'єктів, далі за дальність чату (20 м), почуті, наприклад, через вигук, показуються з цією яскравістю: 1 залишає їх такими ж яскравими, як інші, менші значення приглушують їх сильніше. За замовчуванням 0,8, як у класичному переглядачі.
 ui-options-chat-keep-focus = Лишати рядок чату активним після надсилання
+ui-options-chat-keep-focus-hint = Enter надсилає повідомлення, і рядок чату залишається активним для наступного повідомлення, навіть якщо він порожній. Натисніть Esc або клацніть у світі, щоб повернутися до керування рухом.
 ui-options-chat-enter-toggles = Enter перемикає введення в розмовах
+ui-options-chat-enter-toggles-hint = У вікні «Розмови» Enter у порожньому полі повертає керування рухом у чаті поблизу, приватних повідомленнях і групових чатах. Натисніть Enter у світі, щоб знову писати.
 ui-options-chat-enter-last-field = Enter повертає до останнього використаного поля чату
 ui-options-chat-enter-last-field-hint = Зі світу Enter повертає до поля чату, яким ви користувалися останнім (клацали в ньому або писали): поблизу, група чи особисте повідомлення, коли його вікно відкрите, а не завжди до рядка чату. Якщо вимкнено або це вікно закрите, Enter використовує рядок чату.
 ui-options-gesture-autocomplete = Доповнювати жести в чаті поблизу
@@ -2285,6 +2503,7 @@ world-mod-voice-moderation-failed = Не вдалося змінити вимк�
 world-mod-voice-moderation-all-failed = Не вдалося змінити голос поблизу для всіх мешканців.
 world-mod-voice-muted-by-moderator = Модератор вимкнув ваш голосовий чат. Люди в цьому місці не почують вас, якщо ви говоритимете.
 world-mod-voice-unmuted-by-moderator = Тепер люди в цьому місці чують ваш голосовий чат.
+build-ui-texture-align-current-layer = Вирівняти поточний шар текстури по вибраних поверхнях
 ui-options-synchronizes-frames-with-the-monitor-refresh-rate-no-tearing = Синхронізує кадри з частотою оновлення монітора (без розривів, трохи більша затримка). За замовчуванням вимкнено
 common-align = Вирівняти
 build-ui-texture-align-planar-faces = Вирівняти пласкі грані
@@ -2341,6 +2560,120 @@ ui-options-fsr-performance = Продуктивність (50%)
 ui-options-fsr-ultra-performance = Максимальна продуктивність (33%)
 ui-options-fsr-sharpness = Різкість FSR
 ui-options-fsr-sharpness-help = Підвищує різкість зображення, яке малює FSR. 0 вимикає її.
+ui-options-dlss-note = Для підвищення частоти кадрів NVIDIA DLSS відтворює світ зі зменшеною роздільною здатністю, а потім відновлює чітке зображення до розміру вікна. Працює лише на відеокартах NVIDIA зі встановленими файлами DLSS.
+ui-options-dlss-quality = Режим DLSS
+ui-options-dlss-quality-help = Виберіть, наскільки меншою за розмір вікна має бути роздільна здатність відтворення світу. DLAA зберігає роздільну здатність вікна й лише згладжує краї.
+ui-options-dlss-dlaa = DLAA (100%)
+ui-options-dlss-fallback = DLSS не може бути запущено, тому FSR намальовує: { $why }
+ui-options-dlss-no-device = Файли DLSS встановлено, але ця відеокарта або її драйвер не відкрили DXS. У журналі вказано причину цього.
+ui-options-dlss-failed = Під час роботи переглядача не вдалося запустити DLSS на цій відеокарті. Бібліотека NVIDIA відхилила запит. Причину наведено в журналі.
+ui-options-dlss-off = На час цього запуску DLSS вимкнено (AURORA_DLSS=0).
+ui-options-metalfx = Apple MetalFX
+ui-options-metalfx-fallback = Не вдалося відтворити зображення за допомогою MetalFX. Використовується FSR. Причина — { $why }
+ui-options-metalfx-no-device = Графічна система цього Mac або встановлена версія macOS не підтримує масштабування MetalFX.
+ui-options-metalfx-failed = MetalFX не вдалося масштабувати зображення за такого розміру вікна або в цьому режимі якості. Причину наведено в журналі.
+ui-options-dlss-model = Модель DLSS
+ui-options-dlss-model-help = Виберіть нейромережу для відтворення зображення за допомогою DLSS. У режимі «Автоматично» NVIDIA вибирає мережу для кожного режиму. Після оновлення драйвера вибір може змінитися. Модель K найменш вимоглива. Моделі L і M забезпечують чіткіше й стабільніше зображення, але потребують більше ресурсів. Найкраще вони працюють на відеокартах серії RTX 40 і новіших.
+ui-options-dlss-model-auto = Автоматично (вибір NVIDIA)
+ui-options-dlss-model-k = K (світліше)
+ui-options-dlss-model-l = L (найрізкіший)
+ui-options-dlss-model-m = M (різкий, світліший за L)
+ui-options-dlss = NVIDIA DLSS
+ui-options-dlss-vr = Файли DLSS встановлено, але пристрій гарнітури VR запущено без потрібних для DLSS функцій. Поки гарнітура використовується, зображення відтворює FSR. Причину наведено в журналі.
+ui-options-dlss-busy = Під час роботи бібліотеки NVIDIA відбулося скидання відеокарти. DLSS вимкнено до перезапуску переглядача. Причину наведено в журналі.
+ui-options-dlss-retry = Спробувати DLSS знову
+ui-options-dlss-retry-help = Запитує у бібліотеки NVIDIA про повторне запуску DLSS, наприклад, після оновлення драйвера або після звільнення відеопам'яті. FSR продовжує малювати, якщо він знову відмовляється.
+ui-options-dlss-retry-button = Спробувати ще раз
+ui-options-dlss-rr = Ray Reconstruction
+ui-options-dlss-rr-help = Увімкніть Ray Reconstruction, щоб під час трасування променів DLSS додатково до фільтрів Aurora усувала шум у тінях, прямому й непрямому освітленні та відбиттях. Освітлення стане стабільнішим, а деталі — чіткішими, проте зросте навантаження. Якщо трасування променів або тіні вимкнено, DLSS працює у звичайному режимі. Експериментальну функцію типово вимкнено.
+ui-options-dlss-rr-unavailable = Ця відеокарта або її драйвер не підтримує DLSS Ray Reconstruction.
+ui-options-dlss-rr-refused = Під час роботи переглядача бібліотека NVIDIA відхилила запит на використання Ray Reconstruction. DLSS працює без цієї функції.
+ui-options-dlss-rr-idle = Наразі не використовується. Ray Reconstruction усуває шум у результатах трасування променів, тому працює лише тоді, коли ввімкнено трасування променів і тіні. Тим часом DLSS діє у звичайному режимі.
+ui-options-dlss-rr-snapshot-refused = Не вдалося застосувати Ray Reconstruction до фото або відео. До наступної спроби для фото й відео використовуватиметься DLSS без цієї функції. Для зображення у вікні переглядача вона залишається активною.
+ui-options-dlss-rr-snapshot-waits = Не вдалося використати реконструкцію променів для фото чи фільму: фото й фільми використовують DLSS без неї, доки ви не зробите фото чи фільм, коли вільної відеопам'яті достатньо: тоді переглядач сам спробує її знову. У вигляді вона залишається.
+ui-options-dlss-rr-model = Модель Ray Reconstruction
+ui-options-dlss-rr-model-help = Виберіть нейромережу, яку Ray Reconstruction використовує для усунення шуму й масштабування. У режимі «Автоматично» вибір робить NVIDIA, і він може змінитися після оновлення драйвера. Модель F — це Ray Reconstruction 2, яку зараз вибирає NVIDIA. D і E — перші моделі на основі трансформерів.
+ui-options-dlss-rr-model-d = D (перший трансформер)
+ui-options-dlss-rr-model-e = E (трансформер)
+ui-options-dlss-rr-model-f = F (Ray Reconstruction 2)
+ui-options-dlss-fg = Генерування кадрів
+ui-options-dlss-fg-help = DLSS створює й показує додатковий кадр між кожними двома кадрами переглядача. Рух стає плавнішим без додаткових витрат на промальовування сцени. Темп задає екран. Переглядач промальовує кадри з половинною частотою оновлення екрана, а показує їх під час кожного оновлення. Вертикальна синхронізація ввімкнена, а обмеження частоти кадрів тимчасово не діє. Затримка введення трохи збільшується. Експериментальну функцію типово вимкнено.
+ui-options-dlss-fg-help-windows = DLSS створює й показує додатковий кадр між кожними двома кадрами переглядача. Рух стає плавнішим без додаткових витрат на промальовування сцени. Бібліотека NVIDIA сама виводить кадри й використовує Reflex для зменшення затримки введення. Вертикальна синхронізація в цей час не діє. Функція вмикається після перезапуску, а вимикається одразу. Бібліотека NVIDIA припиняє керувати вікном під час наступного перезапуску. Потрібна Windows 10 (20H1) або новіша версія з увімкненим плануванням роботи GPU з апаратним прискоренням. Експериментальну функцію типово вимкнено.
+ui-options-dlss-fg-restart = Перезапустіть переглядач, щоб застосувати цю зміну.
+ui-options-dlss-fg-unavailable = Генерування кадрів DLSS недоступне. Потрібні відеокарта NVIDIA й бібліотека DLSS із підтримкою генерування кадрів.
+ui-options-dlss-fg-unavailable-gpu-scheduling = Для генерування кадрів DLSS потрібне планування роботи GPU з апаратним прискоренням, яке у Windows зараз вимкнено. Увімкніть його в розділі «Параметри › Система › Дисплей › Графіка» й перезавантажте комп'ютер.
+ui-options-dlss-fg-unavailable-windows = Для генерації кадрів DLSS потрібна Windows 10 (20H1) або пізніше.
+ui-options-dlss-fg-unavailable-driver = Для створення кадрів DLSS потрібен новіший драйвер NVIDIA.
+ui-options-dlss-fg-unavailable-files = Генерування кадрів DLSS недоступне. У папці DLSS немає бібліотеки генерування кадрів або її не вдалося завантажити. Повторно запустіть установлення DLSS.
+ui-options-dlss-fg-unavailable-other = Генерування кадрів DLSS недоступне. Відповідь бібліотеки NVIDIA: { $reason }.
+ui-options-dlss-fg-status-not-running = Генерування кадрів призупинено. Воно працює, коли вікно переглядача на передньому плані й DLSS відтворює світ.
+ui-options-dlss-fg-status-presenter = Генерування кадрів DLSS працює. Модуль виведення sl-ngx показує кадри через власний ланцюжок обміну.
+ui-options-dlss-fg-status-streamline = Генерування кадрів DLSS працює. Кадри виводить NVIDIA Streamline.
+ui-options-dlss-fg-status-streamline-off = Не працює. Streamline вимкнув генерування кадрів за поточного розміру вікна ({ $status }). Воно відновиться, коли ви зміните розмір вікна.
+ui-options-dlss-fg-status-fallback = Резервний режим. Переглядач сам показує обидва кадри, тому промальовує їх із половинною частотою оновлення екрана. Reflex вимкнено. Причина: { $why }
+ui-options-dlss-fg-why-old-sl-ngx = установлена версія sl-ngx застаріла й ще не містить модуля виведення.
+ui-options-dlss-fg-why-no-queue = відеокарта не надала другої черги для модуля виведення.
+ui-options-dlss-fg-why-second-camera = вікно зараз використовує друга камера. Модуль виведення запуститься, щойно ви її закриєте.
+ui-options-dlss-fg-why-stalled = модуль виведення перестав приймати кадри. Вимкніть і знову ввімкніть генерування кадрів, щоб повторити спробу.
+ui-options-dlss-fg-why-failed = не вдалося запустити модуль виведення ({ $detail }).
+ui-options-dlss-fg-why-none = у цій збірці немає модуля виведення.
+ui-options-dlss-fg-status-reflex-off = Reflex вимкнено, бо графічний драйвер не підтримує VK_NV_low_latency2. Затримка введення трохи більша.
+ui-options-dlss-fg-status-held-small = Генерування кадрів призупинено. Одна зі сторін вікна менша за потрібний мінімум у { $min } пікселів. Збільште вікно, щоб відновити генерування кадрів.
+ui-options-dlss-fg-status-held-memory = Генерування кадрів призупинено. У відеопам'яті забракло місця для копій даних про глибину й рух.
+ui-options-dlss-fg-status-held-no-copy = Генерування кадрів призупинено. Не вдалося скопіювати потрібні для нього дані про глибину або рух, які зчитує DLSS.
+ui-options-dlss-fg-status-held-room = Генерування кадрів тимчасово призупинено через брак відеопам'яті. Воно відновиться автоматично, щойно звільниться достатньо місця. Зменште значення «Пам'ять текстур» або розмір вікна чи закрийте інші програми, що використовують відеокарту.
+ui-options-dlss-fg-status-gave-up = Не працює: генерація кадрів багато разів поспіль зазнала невдачі (причину вказано в журналі), тож переглядач її вимкнув. Переглядач ще раз спробує її сам, а потім за іншого розміру вікна або коли ви вимкнете й увімкнете її тут.
+ui-options-dlss-fg-status-gave-up-again = Не працює: генерація кадрів знову багато разів поспіль зазнала невдачі (причину вказано в журналі), тож переглядач її вимкнув. Переглядач спробує її знову за іншого розміру вікна або коли ви вимкнете й увімкнете її тут.
+ui-options-dlss-fg-status-present-mode = Резервний режим. Змінна AURORA_PRESENT_MODE задає режим виведення, відмінний від Fifo. Переглядач сам показує обидва кадри в цьому режимі, а Reflex вимкнено.
+ui-options-dlss-fg-status-reflex-failed = Reflex вимкнено через помилку одного з викликів. Подробиці наведено в журналі. Затримка введення трохи більша.
+ui-options-dlss-reflex = Reflex
+ui-options-dlss-reflex-help = Увімкніть NVIDIA Reflex, щоб скоротити час між вашою дією та її відображенням на екрані. Reflex не дає відеокарті накопичувати кадри в черзі. Режим «Увімкнено + Boost» також підтримує високі тактові частоти відеокарти, коли її стримує процесор, але споживає більше енергії. Під час генерування кадрів Reflex завжди принаймні ввімкнено, як того вимагає NVIDIA. У Windows після ввімкнення Reflex перезапустіть переглядач, якщо під час запуску генерування кадрів було вимкнено. У Linux модуль виведення sl-ngx запускає Reflex у власному ланцюжку обміну, копіює кожен кадр і застосовує вертикальну синхронізацію незалежно від її налаштування. Експериментальну функцію типово вимкнено.
+ui-options-dlss-reflex-off = Вимк.
+ui-options-dlss-reflex-on = Увімк.
+ui-options-dlss-reflex-boost = Увімкнено + Boost
+ui-options-dlss-reflex-kept-on = Під час генерування кадрів Reflex залишається ввімкненою на вимогу NVIDIA.
+ui-options-dlss-reflex-present-mode = Reflex вимкнено. Змінна AURORA_PRESENT_MODE задає режим виведення, відмінний від Fifo, який використовує модуль виведення sl-ngx для роботи Reflex у Linux.
+ui-options-dlss-reflex-refused = Reflex вимкнено. Не вдалося запустити модуль виведення sl-ngx, який забезпечує роботу Reflex у Linux. Причина: { $why }
+ui-options-dlss-reflex-unavailable = Reflex недоступна. Потрібна відеокарта NVIDIA з відповідним драйвером, що підтримує Reflex, а також бібліотеки NVIDIA sl.reflex.dll, sl.pcl.dll та NvLowLatencyVk.dll у папці DLSS. Повторно запустіть скрипт установлення DLSS, щоб додати їх.
+ui-options-dlss-reflex-unavailable-linux = Reflex недоступна. У Linux вона працює через модуль виведення sl-ngx. Потрібні збірка sl-ngx із цим модулем, друга черга на відеокарті та графічний драйвер із підтримкою VK_NV_low_latency2.
+ui-options-dlss-update-running = Фонове збирання sl-ngx для цієї версії переглядача… Оновлення діятиме з наступного запуску.
+ui-options-dlss-update-done = sl-ngx оновлено для цієї версії переглядача. Перезапустіть переглядач, щоб застосувати оновлення.
+ui-options-dlss-update-licence = sl-ngx не було оновлено: ліцензія NVIDIA DLSS змінилася з моменту встановлення. Запустіть { $script }, щоб прочитати її і оновити.
+ui-options-dlss-update-failed = Не вдалося оновити sl-ngx для цієї версії переглядача ({ $why }). Виконайте команду { $script } --update.
+ui-options-dlss-not-installed = Файли NVIDIA DLSS ще не встановлено. Кнопка «Встановити NVIDIA DLSS» нижче дає змогу завантажити їх із сайту NVIDIA після прийняття ліцензії NVIDIA. Для запуску DLSS перезапустіть переглядач. Файли буде збережено в папці { $folder }.
+ui-options-dlss-install = Встановити NVIDIA DLSS
+ui-options-dlss-install-help = Завантажити DLSS із сайту NVIDIA та налаштувати після прийняття ліцензії NVIDIA.
+ui-options-dlss-install-button = Встановити…
+ui-options-dlss-install-fetching = Отримання ліцензії NVIDIA…
+ui-options-dlss-install-intro-windows = DLSS розроблено компанією NVIDIA. Ця технологія не входить до складу Aurora. Переглядач завантажить DLSS із сайту NVIDIA (близько 58 МБ) і налаштує її. Спершу прочитайте та прийміть умови ліцензії NVIDIA:
+ui-options-dlss-install-intro-linux = DLSS розроблено компанією NVIDIA. Ця технологія не входить до складу Aurora. Переглядач завантажить DLSS із сайту NVIDIA (близько 118 МБ) і збере бібліотеку за допомогою g++. Спершу прочитайте та прийміть умови ліцензії NVIDIA:
+ui-options-dlss-install-accept = Прийняти і встановити
+ui-options-dlss-install-starting = Запуск…
+ui-options-dlss-install-downloading = Завантаження DLSS…
+ui-options-dlss-install-building = Збирання бібліотеки DLSS…
+ui-options-dlss-install-installing = Встановлення…
+ui-options-dlss-install-done = NVIDIA DLSS встановлено. Перезапустіть переглядач, щоб увімкнути його.
+ui-options-dlss-install-restart = Перезапустити зараз
+ui-options-dlss-install-later = Пізніше
+ui-options-dlss-install-failed = Не вдалося встановити DLSS: { $why }
+ui-options-dlss-install-needs-gxx = Для збирання бібліотеки DLSS потрібен g++, який не встановлено. Встановіть його і спробуйте ще раз (Debian, Ubuntu: sudo apt install g++; Fedora: sudo dnf install gcc- c++; Arch: sudo pacman - S gcc).
+dlss-update-title = Оновлено NVIDIA DLSS
+dlss-update-failed-title = NVIDIA DLSS не оновлюється
+dlss-update-logout = Перезапуск спочатку виведе вас з світу.
+dlss-update-restart = Перезапустити зараз
+dlss-update-later = Пізніше
+ui-options-fsr-fg = Створення кадрів FSR
+ui-options-fsr-fg-help = Інтерполяція кадрів AMD FidelityFX дає змогу показувати на екрані до вдвічі більшої кількості кадрів. З увімкненою вертикальною синхронізацією переглядач промальовує кадри з половинною частотою оновлення екрана. Затримка збільшується приблизно на пів кадру, а швидкий рух і нові частинки можуть залишати артефакти. Не застосовується у VR і для фотографій.
+ui-options-fsr-fg-needs = FSR Frame Generation потребує TAA або FSR 3. 1 у Anti- Aliasing.
+ui-options-metalfx-reactive = Реактивна маска MetalFX
+ui-options-metalfx-reactive-help = MetalFX використовує скло, частинки й воду в тому вигляді, у якому їх відтворено в кожному кадрі, щоб за ними не залишався слід. Експериментальну функцію типово вимкнено. Вона забирає кілька відсотків часу відтворення кадру, а помітного поліпшення поки не виявлено.
+ui-options-metalfx-reactive-needs = Для реактивної маски MetalFX потрібна macOS 14.4 або новіша версія.
+ui-options-frame-generation = Генерація кадрів
+ui-options-metalfx-fg = Інтерполяція кадрів MetalFX
+ui-options-metalfx-fg-help = Використовувати інтерполяцію кадрів Apple MetalFX, щоб показувати на екрані до двох разів більше кадрів: вона створює один кадр між кожними двома, намальованими переглядачем. Це додає приблизно пів кадру затримки, а швидкий рух або нові частинки можуть залишати артефакти. Не використовується у VR та для фото.
+ui-options-metalfx-fg-no-device = Графіка цього Mac або його версія macOS не підтримує інтерполяцію кадрів MetalFX: потрібна macOS 26 або новіша.
+ui-options-metalfx-fg-failed = MetalFX не зміг інтерполювати кадри за такого розміру вікна. Причину вказано в журналі.
+ui-options-metalfx-fg-power-saving = Призупинено, доки режим низького енергоспоживання або нагрівання комп'ютера обмежує частоту кадрів. Відновиться само, коли обмеження зникне.
 ui-options-specular-aa = Згладжування відблисків
 ui-options-specular-aa-help = Заспокоює мерехтіння дрібних яскравих відблисків (дрібний рельєф, метал, глянцеве волосся) під час руху камери, розширюючи відблиск там, де поверхня повертається швидше, ніж може показати піксель. Майже безкоштовно
 ui-options-transparency = Прозорість
@@ -2355,6 +2688,40 @@ ui-options-blend-order-full = Повний
 ui-options-blend-order-stochastic = Стохастичний
 ui-options-colored-sky-ambient = Кольорове розсіяне світло неба
 ui-options-colored-sky-ambient-help = Освітлює розсіяним кольором неба на повну силу, як перші переглядачі PBR, замість пом'якшеного розсіяного світла, яке лінійні й HDR-небеса роблять сірим: теплі або тоновані небеса знову забарвлюють інтер'єри. Класичні небеса зберігають свій колір у будь-якому разі й лише стають трохи яскравішими. Відрізняється від класичного переглядача
+ui-options-sun-rays = Промені сонця і місяця
+ui-options-sun-rays-help = Коли ви дивитеся на сонце, а вночі — на місяць, зображення пронизують смуги світла. Дерева, будівлі та хмари на шляху світла переривають їх. Видимого серпанку немає. Ефект відрізняється від класичного переглядача.
+ui-options-sun-rays-strength = Сила
+ui-options-sun-rays-strength-help = Налаштуйте яскравість променів.
+ui-options-planet-curvature = Криві планет
+ui-options-planet-curvature-help = Малює світ на круглій планеті: відкрита вода опускається до справжнього горизонту замість того, щоб витікати на рівні очей, з небом під нею. Змінюється лише вигляд: регіони, фізика і те, що бачать інші залишаються плоскими. На Землі падіння у межах відстані малювання становить декілька сантиметрів; це показано на далекому морі. Відрізняється від старого переглядача
+ui-options-planet-radius = Радіус планети
+ui-options-planet-radius-help = Радіус намальованої планети у кілометрах. Радиус Землі дорівнює 6371 км: з висоти 10 м море закінчується приблизно на відстані 11 км. Менша планета наближає горизонт
+ui-options-far-terrain = Віддалений рельєф
+ui-options-far-terrain-help = Показує за межами дальності промальовування узбережжя, пагорби й гори замість туману. Спочатку вся поверхня пласка. Коли ви відвідаєте регіон з увімкненою функцією, він набуде справжніх обрисів, і цей комп'ютер збереже їх на майбутнє. Невідвідані регіони відображаються як пласкі ділянки карти світу. На такій відстані аватари не відображаються, а об'єкти видно лише з увімкненою функцією «Об'єкти на віддаленому рельєфі». Клацати там нічого не можна. Працює інакше, ніж у Firestorm.
+ui-options-far-terrain-distance = Дальність показу віддаленого рельєфу
+ui-options-far-terrain-distance-help = Відстань у кілометрах, на якій видно віддалений рельєф. Значення 0,25 км охоплює приблизно один регіон навколо вас. Якщо враховується кривина планети, рельєф видно до горизонту.
+ui-options-far-objects = Об'єкти на віддаленому рельєфі
+ui-options-far-objects-help = Показує спрощені копії будівель та інших великих об'єктів у відвіданих регіонах на відстані до 2,5 км, але в межах дальності показу віддаленого рельєфу. Копії зберігаються на цьому комп'ютері під час відвідування, тому можуть застаріти. Клацати їх не можна. Працює інакше, ніж у Firestorm.
+ui-options-far-regions = Збережені регіони
+ui-options-far-regions-maps-help = Регіони, які цей ПК зберігає для далекого рельєфу та докладної карти в поточному гріді: коли кожен бачили востаннє і скільки місця він займає. Натисніть «Забути», щоб видалити регіон; якщо ввімкнено одну з цих функцій, він збережеться знову, поки ви там, або під час наступного відвідування
+ui-options-far-regions-open = Показати
+far-regions-title = Збережені регіони
+far-regions-maps-help = Регіони, які цей ПК зберігає для далекого рельєфу та докладної карти в цьому гріді, спершу нещодавно бачені. «Забути» видаляє збережене про регіон, наприклад записане, поки він ще завантажувався; якщо ввімкнено одну з цих функцій, регіон збережеться знову, поки ви там, або під час наступного відвідування.
+far-regions-offline = Увійдіть, щоб переглянути збережені регіони цього гріду.
+far-regions-unsure = Регіон, у якому ви перебуваєте, не повідомив, до якого гріду він належить, тому список збережених регіонів не показано.
+far-regions-reading = Читання збережених регіонів…
+far-regions-maps-none = Для { $grid } ще нічого не збережено. Регіони зберігаються, коли ви відвідуєте їх з увімкненим далеким рельєфом або докладною картою.
+far-regions-summary = { $count ->
+    [one] { $count } регіон, { $size }
+    [few] { $count } регіони, { $size }
+    [many] { $count } регіонів, { $size }
+   *[other] { $count } регіону, { $size }
+    }
+far-regions-search = Пошук за назвою регіону
+far-regions-land = Земля
+far-regions-land-objects = Земля й об'єкти
+far-regions-forget = Забути
+far-regions-forget-sure = Видалити?
 ui-profile-preview-with-links = Попередній перегляд із посиланнями
 build-land-flatten = Вирівняти
 common-appearance = Зовнішність
@@ -2379,6 +2746,8 @@ ui-context-multi-add-friends = Додати в друзі
 ui-context-multi-remove-friends = Вилучити з друзів
 ui-context-multi-im = Групова розмова
 ui-context-multi-render-settings = Налаштування промальовування
+ui-context-online-status-visible-to-selected-friends = Мережевий статус видимий вибраним друзям
+ui-context-invisible-to-all-friends = Невидимий для всіх друзів
 ui-call-in-progress = Триває виклик
 ui-call-ringing = Вхідний виклик: дайте відповідь у смузі під головою
 ui-call-volume-of = Гучність: { $name }
@@ -2518,6 +2887,7 @@ app-inventory-wait-for-the-outfit-update-before-replacing-its-links = Перш �
 ui-inventory-wait-for-the-current-change-to-finish = Дочекайтеся завершення поточної зміни.
 ui-perf-waiting = Очікування
 ui-context-think-before-clicking = Подумайте, перш ніж клацати
+ui-context-link-to-a-script = Цю сторінку пише скрипт мешканця, а не Linden Lab.
 ui-context-land = Земля
 build-ui-mod-attributes = Атрибути
 build-ui-features-falloff = Згасання
@@ -2577,6 +2947,7 @@ demo-aurora-viewer-rust-metal = { "Aurora Viewer\u000ARust · Metal" }
 ui-login-aurora-viewer-v = Aurora Viewer v{ $value0 }
 cli-aurora-viewer = { "Aurora Viewer " }{ $version }
 cli-aurora-viewer-2 = { "Aurora Viewer " }{ $version }{ " - " }{ $t }
+window-title-account-separator = { " - " }
 common-aurora-viewer = { "Aurora Viewer " }{ $value0 }
 app-aurora-viewer-unable-to-initialize-vulkan = { "Aurora Viewer: не вдалося ініціалізувати Vulkan: " }{ $e }
 splash-starting = Запуск…
@@ -2590,16 +2961,14 @@ splash-update-installing = Встановлення оновлення…
 splash-update-cache = Очищення кешу…
 splash-update-launching = Запуск нової версії…
 app-aurora-viewer-unable-to-initialize-metal = { "Aurora Viewer: не вдалося ініціалізувати Metal: " }{ $e }
-app-graphics-start-memory-full =
+app-graphics-start-memory-full-advice =
     У відеокарти не лишилося відеопам'яті для Aurora Viewer: її займає інша програма.
 
     Що спробувати:
     • закрийте програми, які використовують відеокарту (інший переглядач, гру, відео- або 3D-редактор), і знову запустіть Aurora Viewer;
     • на ноутбуці з двома відеокартами перевірте, на якій із них працює Aurora Viewer.
-
-    Журнал цього запуску: { $log }
 app-graphics-start-failed-title = Aurora Viewer не може запуститися
-app-graphics-start-failed =
+app-graphics-start-failed-advice =
     Aurora Viewer не вдалося відкрити відеокарту, щоб малювати своє вікно.
 
     Що спробувати:
@@ -2609,8 +2978,60 @@ app-graphics-start-failed =
     • перезавантажте ПК.
 
     Подробиці: { $e }
+app-graphics-start-unlisted =
+    { $count ->
+        [one] Windows показує відеокарту ({ $gpu }), але Vulkan, за допомогою якого малює Aurora Viewer, не бачить жодної. Імовірно, драйвер Vulkan цієї карти відсутній або пошкоджений.
+        [few] Windows показує відеокарти ({ $gpu }), але Vulkan, за допомогою якого малює Aurora Viewer, не бачить жодної. Імовірно, їхні драйвери Vulkan відсутні або пошкоджені.
+        [many] Windows показує відеокарти ({ $gpu }), але Vulkan, за допомогою якого малює Aurora Viewer, не бачить жодної. Імовірно, їхні драйвери Vulkan відсутні або пошкоджені.
+       *[other] Windows показує відеокарти ({ $gpu }), але Vulkan, за допомогою якого малює Aurora Viewer, не бачить жодної. Імовірно, їхні драйвери Vulkan відсутні або пошкоджені.
+    }
 
-    Журнал цього запуску: { $log }
+    Що спробувати:
+    { $count ->
+        [one] • установіть найновіший драйвер із сайту виробника карти ({ $site }), вибравши «чисте встановлення», якщо така опція є: драйвер від виробника комп'ютера або з Windows Update може постачатися без Vulkan;
+        [few] • установіть найновіший драйвер кожної карти із сайту її виробника ({ $site }), вибравши «чисте встановлення», якщо така опція є: драйвери від виробника комп'ютера або з Windows Update можуть постачатися без Vulkan;
+        [many] • установіть найновіший драйвер кожної карти із сайту її виробника ({ $site }), вибравши «чисте встановлення», якщо така опція є: драйвери від виробника комп'ютера або з Windows Update можуть постачатися без Vulkan;
+       *[other] • установіть найновіший драйвер кожної карти із сайту її виробника ({ $site }), вибравши «чисте встановлення», якщо така опція є: драйвери від виробника комп'ютера або з Windows Update можуть постачатися без Vulkan;
+    }
+    • перезавантажте ПК;
+    • якщо це не допоможе, вимкніть програми, які додають віртуальний екран або малюють поверх ігор, і знову запустіть Aurora Viewer.
+
+    Подробиці: { $e }
+app-graphics-start-log = Журнал цього запуску: { $log }
+app-graphics-start-log-session = Aurora Viewer не зміг записати свій журнал. Рядки цього запуску містяться в копії, яку може бути видалено після закриття цього повідомлення: { $log }
+app-graphics-start-no-log = Aurora Viewer не зміг записати журнал цього запуску: можливо, папка журналів доступна лише для читання або диск заповнений.
+app-graphics-start-lacks =
+    Aurora Viewer знайшов { $gpu }, але не може її використати: { $why }
+
+    Що спробувати:
+    • установіть найновіший драйвер для цієї карти із сайту її виробника (intel.com, amd.com або nvidia.com): драйвер від виробника комп'ютера або з Windows Update може бути старішим або не мати того, що потрібно Aurora Viewer;
+    • перезавантажте ПК.
+
+    Якщо й у найновішому драйвері цього бракує, ця карта застара для Aurora Viewer.
+app-graphics-start-lacks-other =
+    Aurora Viewer знайшов { $gpu }, але не може її використати: { $why }
+
+    Що спробувати:
+    • оновіть графічний драйвер: у Linux це свіжа Mesa для карт Intel та AMD або власний драйвер NVIDIA для карти NVIDIA;
+    • перезавантажте комп'ютер.
+
+    Якщо й у найновішому драйвері цього бракує, ця карта застара для Aurora Viewer.
+app-graphics-start-lacks-dozen =
+    Aurora Viewer не може використати { $gpu }: { $why }
+
+    Під час цього запуску Vulkan дістався карти лише через шар сумісності Windows (Dozen із «OpenCL, OpenGL, and Vulkan Compatibility Pack» від Microsoft), а не через драйвер виробника карти, і цьому шару бракує того, що потрібно Aurora Viewer.
+
+    Що спробувати:
+    • установіть графічний драйвер із сайту виробника карти (intel.com, amd.com або nvidia.com): драйвер від виробника комп'ютера або з Windows Update може постачатися без Vulkan;
+    • перезавантажте ПК.
+app-graphics-start-lacks-dozen-beside =
+    Aurora Viewer не може використати { $gpu } через шар сумісності Windows для Vulkan (Dozen із «OpenCL, OpenGL, and Vulkan Compatibility Pack» від Microsoft): { $why }
+
+    Vulkan також бачить на цьому ПК інший графічний драйвер, але Aurora Viewer не зміг запуститися і з ним.
+
+    Що спробувати:
+    • установіть найновіший драйвер для цієї карти із сайту її виробника (intel.com, amd.com або nvidia.com);
+    • перезавантажте ПК.
 app-gpu-stall-title = Aurora Viewer: відеокарта не відповідає
 app-gpu-stall =
     Відеокарта вже { $seconds } с не може завершити зображення. Aurora працює далі (світ, звук і чат тривають), але нічого не можна намалювати, доки карта знову не відповість.
@@ -2622,9 +3043,37 @@ app-gpu-stall =
     • під час наступного запуску виберіть безпечну графіку, яку запропонує Aurora.
 
     Чекати далі? «Так» — чекати далі; «Ні» — закрити Aurora (вихід із сеансу виконується коректно).
+app-gpu-stall-software-title = Aurora Viewer дуже повільно відтворює зображення
+app-gpu-stall-software = Зображення не оновлювалося вже { $seconds } с. Відеокарта не використовується, тож зображення відтворює центральний процесор (CPU). Для складної сцени це може тривати так довго. Aurora працює далі, події у світі, звук і чат тривають.
+
+    Що можна зробити:
+    • Трохи зачекайте. Зображення знову почне оновлюватися, хоча й повільно.
+    • Під час наступного запуску Aurora виберіть запропоновані безпечні налаштування графіки.
+    • Щоб повернутися до роботи з відеокартою, з'ясуйте, чому вона не використовується. Пояснення є на екрані входу та в розділі «Налаштування › Графіка › Відеокарта».
+
+    Чекати далі? Виберіть «Так», щоб зачекати, або «Ні», щоб коректно завершити сеанс і закрити Aurora.
+app-gpu-stall-software-chosen = Зображення не оновлювалося вже { $seconds } с. Ви вибрали програмне відтворення, тож зображення відтворює центральний процесор (CPU). Для складної сцени це може тривати так довго. Aurora працює далі, події у світі, звук і чат тривають.
+
+    Що можна зробити:
+    • Трохи зачекайте. Зображення знову почне оновлюватися, хоча й повільно.
+    • Щоб із наступного запуску використовувати відеокарту, виберіть «Автоматично» в розділі «Налаштування › Графіка › Відеокарта» та вилучіть змінну AURORA_GPU, якщо її задано.
+
+    Чекати далі? Виберіть «Так», щоб зачекати, або «Ні», щоб коректно завершити сеанс і закрити Aurora.
+app-gpu-software-title = Зображення в переглядачі відтворює процесор замість відеокарти
+app-gpu-software-failed = Aurora не вдалося задіяти { $gpu }, тому кожен кадр відтворює центральний процесор (CPU). Переглядач працюватиме дуже повільно й може перестати відповідати. Причину наведено нижче. Якщо відеокарта сумісна з Aurora, може допомогти оновлення графічного драйвера.
+app-gpu-software-cannot-present = Відеокарта { $gpu } не може вивести зображення у вікно переглядача, тому кожен кадр відтворює центральний процесор (CPU). Переглядач працюватиме дуже повільно й може перестати відповідати. Під'єднайте монітор до відеокарти, а не до материнської плати.
+app-gpu-software-no-gpu = Vulkan не виявив відеокарти, тому кожен кадр відтворює центральний процесор (CPU). Переглядач працюватиме дуже повільно й може перестати відповідати. Можливо, графічний драйвер відсутній або не завантажився. Перевстановіть його й перезавантажте комп'ютер.
+app-gpu-software-asked-gone = Відеокарту { $gpu }, вибрану в налаштуваннях або за допомогою AURORA_GPU, не знайдено. Vulkan не виявив інших відеокарт, тому кожен кадр відтворює центральний процесор (CPU). Переглядач працюватиме дуже повільно й може перестати відповідати. Можливо, драйвер відсутній або не завантажився. Перевстановіть його й перезавантажте комп'ютер.
+app-gpu-software-chosen = Ви вибрали програмне відтворення тут або за допомогою AURORA_GPU, тому кожен кадр відтворює центральний процесор (CPU) і переглядач працює дуже повільно. Щоб із наступного запуску використовувати відеокарту, виберіть тут «Автоматично» та вилучіть змінну AURORA_GPU, якщо її задано.
+app-gpu-software-reason = Причина: { $why }
+app-gpu-software-lacks-descriptor-indexing = графічний драйвер не підтримує потрібне Aurora індексування дескрипторів (масиви прив'язок текстур).
+app-gpu-software-lacks-first-instance = графічний драйвер не може почати непряме малювання із заданого екземпляра (indirect first instance), а Aurora потребує цієї функції.
+app-gpu-software-lacks-storage-buffers = графічний драйвер дозволяє використовувати стільки буферів зберігання на етап шейдера: { $found }. Для Aurora потрібно { $needed }.
+app-gpu-software-dismiss = Зрозуміло
 app-gpu-recovered-title = Відеокарту скинуто
 app-gpu-recovered = Драйвер відеокарти було скинуто (зображення малювалося задовго, відеопам'ять заповнилася або карту зайняла інша програма). Aurora знову відкрила своє вікно на карті: ви лишаєтеся в мережі, а світ перезавантажиться за мить.
 app-gpu-recovered-safe = Драйвер відеокарти знову скинуто протягом кількох хвилин. Aurora знову відкрила своє вікно з безпечною графікою (рівень «Картопля»), щоб це не повторилося: ви лишаєтеся в мережі. Ваші налаштування графіки збережено: екран входу запропонує їх знову.
+app-gpu-recovered-photo-quality-off = Відеокарту двічі скидали, тому «Якість фото» вимкнено. Ви можете ввімкнути її знову.
 app-vr-runtime-closed-title = Програму VR закрито
 app-vr-runtime-closed = Вашу програму VR (наприклад, SteamVR) закрито. Aurora знову відкрила своє вікно без неї: ви лишаєтеся в мережі, а світ перезавантажиться за мить. VR повернеться під час наступного запуску Aurora.
 app-vr-runtime-closed-at-start = Вашу програму VR (наприклад, SteamVR) закрито. Aurora знову відкрила своє вікно без неї: ви лишаєтеся в мережі, а світ перезавантажиться за мить. VR повернеться під час наступного запуску Aurora. Aurora завантажує вашу програму VR під час кожного запуску: щоб припинити це, вимкніть «Налаштування › Камера › VR › Налаштовувати VR під час запуску».
@@ -2638,12 +3087,14 @@ app-gpu-lost =
     • закрийте інші програми, які сильно навантажують відеокарту;
     • під час наступного запуску виберіть безпечну графіку, яку запропонує Aurora.
 cmdline-mod-aurora-does-not-have-an-animation-overrider-ao-yet = В Aurora ще немає заміни анімацій (AO).
+cmdline-mod-zoffset-usage = Встановити висоту вашого аватара під час наведення вказівника миші (використання: / zoffset value або +delta).
 ui-context-aurora-recommends-against-opening-this-link-if-it-asks = Aurora не радить відкривати це посилання. Якщо воно просить вас увійти або заплатити, це майже напевно шахрайство: ніколи не вказуйте там свій пароль чи платіжні дані.
 demo-auto-blend = Авто: змішування
 demo-auto-mask = Авто: маска
 ui-inventory-properties-permissions = Дозволи
 world-mod-requested-permissions = Запитані дозволи
 world-notifications-caution-title = Увага: доступ до вашого облікового запису
+world-notifications-object-owner = Власник: { $name }
 world-notifications-caution-debit = Об'єкт «{ $object_name }», що належить { $owner_name }, хоче отримати повний доступ до вашого рахунку L$. Якщо ви дозволите доступ, він зможе будь-коли знімати кошти з вашого рахунку або повністю спустошити його — постійно й без додаткових попереджень.
 world-notifications-caution-land = Об'єкт «{ $object_name }», що належить { $owner_name }, хоче отримати привілейований доступ до вашої землі. Якщо ви дозволите доступ, він зможе продати вашу землю без додаткових попереджень.
 world-notifications-caution-advice = Не дозволяйте доступ, якщо не розумієте повністю, навіщо йому доступ до вашого облікового запису.
@@ -2802,6 +3253,11 @@ demo-hud-front = Спереду
 ui-appearance-items-right-forearm = Праве передпліччя
 ui-appearance-items-left-forearm = Ліве передпліччя
 ui-options-avatars = Аватари
+ui-options-avatar-loading-mode = Інші аватари під час завантаження
+ui-options-avatar-loading-display-hint = Поступове відображення враховує ваші налаштування хмари та смуги поступу. Також можна показувати замість кожного аватара логотип Aurora або приховувати аватар, доки він не буде готовий. На ваш власний аватар це не впливає.
+ui-options-avatar-loading-progressive = Поступове відображення
+ui-options-avatar-loading-logo = Логотип Aurora
+ui-options-avatar-loading-hide = Приховувати до готовності
 ui-options-loading-avatars = Завантаження аватарів
 ui-options-avatar-cache = Аватари з кешу
 ui-options-avatar-cache-help = Поки надходять вигляд аватара й об'єкти, які він носить, показуються його фігура, шкіра й об'єкти такими, якими вони були, коли його бачили востаннє (з анімаціями, які ваші власні об'єкти відтворюють на вас), а потім ті, що надсилає регіон (лише в Aurora; класичний переглядач показує хмару, доки регіон їх не надішле)
@@ -2973,6 +3429,8 @@ ui-minimap-camera-up = Камера вгору
 app-chat-commands-camera-restored-to = { "Камеру відновлено: " }{ $text }.
 ui-options-camera-unrestricted-camera = Камера без обмежень
 voice-voice-channel-full = Голосовий канал заповнений
+voice-data-channel-closed = Канал голосових даних закрито
+voice-join-failed = Не вдалося приєднатися до голосового каналу
 voice-voice-channel-locked = Голосовий канал заблоковано
 build-ui-features-rubber = Гума
 session-object-actions-invalid-inventory-capability = Недійсна можливість інвентаря.
@@ -3048,6 +3506,7 @@ ui-options-camera-vertical-field-of-view-60-by-default-as-with = Вертика�
 ui-context-change-outfit = Змінити комплект
 ui-profile-change-image = Змінити зображення
 ui-options-commands-change-draw-distance-n-or-n-relative = Змінити дальність промальовування (+n або -n: відносно)
+ui-options-commands-change-frame-rate-limit = Змінити обмеження частоти кадрів (+n або -n — відносна зміна, 0 — без обмежень)
 ui-profile-change-picture = Змінити зображення
 build-ui-contents-change-content-permissions = Змінити дозволи вмісту
 ui-sound-every-message = Кожне повідомлення
@@ -3058,6 +3517,7 @@ common-loading-region = Завантаження регіону…
 app-loading-scene = Завантаження сцени…
 ui-inventory-dialogs-loading-image = Завантаження зображення…
 ui-inventory-dialogs-loading-all-folders-before-replacing = Завантаження всіх папок перед заміною…
+ui-inventory-dialogs-loading-all-folders-before-deleting = Завантаження всіх папок перед видаленням…
 ui-object-actions-loading-object-information = Завантаження інформації про об'єкт…
 ui-object-actions-loading-suggested-amounts = Завантаження запропонованих сум…
 ui-inventory-dialogs-loading-animation-statistics = Завантаження статистики анімацій…
@@ -3164,6 +3624,10 @@ inventory-demo-nested-folder = Рівень { $level }
 inventory-demo-destination = Тестове призначення
 keybinds-middle-click = Середня кнопка
 ui-options-camera-click-my-avatar-keep-camera = Клацання на моєму аватарі: не рухати камеру
+ui-options-camera-frame-while-posing = Кадрувати аватара під час позування
+ui-options-camera-frame-while-posing-tip = Коли відкривається редактор поз, камера показує аватара в кадрі. Клацніть суглоб, щоб наблизити до нього камеру. Перетягування суглоба не рухає камеру.
+ui-options-camera-still-while-posing = Не рухати камеру під час позування
+ui-options-camera-still-while-posing-tip = Під час позування камера перестає стежити за аватаром, його точкою фокусування й частинами тіла. Під час ходьби положення камери не скидається. Обертання, масштабування, панорамування й набори налаштувань працюють і далі.
 ui-login-second-life-client-rust-vulkan = Клієнт Second Life  ·  Rust  ·  Vulkan
 ui-login-second-life-client-rust-metal = Клієнт Second Life  ·  Rust  ·  Metal
 build-ui-general-click-to = Клацання:
@@ -3197,6 +3661,7 @@ ui-chat-applink-classified-tip = Переглянути це оголошенн�
 ui-chat-applink-event-tip = Переглянути подробиці цієї події
 ui-chat-applink-chat-tip = Надіслати це повідомлення у вказаний канал
 ui-chat-applink-search-tip = Відкрити пошук
+ui-chat-applink-preferences-tip = Відкрити цей параметр у Параметри
 ui-chat-applink-blocked-tip = Ця дія не дозволена з цього посилання
 ui-chat-applink-unsupported-tip = Це посилання не підтримується
 ui-chat-applink-unsupported-label = Непідтримуване посилання
@@ -3220,6 +3685,8 @@ ui-chat-applink-blocked = Цей SLurl походить із тексту, як�
 ui-chat-applink-unsupported = SLurl, який ви клацнули, не підтримується.
 ui-chat-applink-unblock-confirm = Посилання просить розблокувати { $name }. Зняти це блокування?
 ui-chat-applink-unblock-object-confirm = Посилання просить розблокувати об'єкт { $name }. Зняти це блокування?
+ui-page-chat-question = Ця вебсторінка хоче сказати це від вашого імені на каналі { $channel }:
+ui-page-chat-say = Сказати
 external-link-blocked = Від неперевіреного браузера отримано SLurl, і його заблоковано з міркувань вашої безпеки.
 external-link-throttled = Від неперевіреного браузера за короткий час отримано кілька SLurl. Їх буде заблоковано на кілька секунд з міркувань вашої безпеки.
 ui-remote-object-title = Інформація про об'єкт
@@ -3317,19 +3784,33 @@ ui-chat-conversations = { "Розмови — " }{ $value0 }
 ui-options-conversations-at-startup = Розмови під час запуску
 ui-options-show-chat-channel = Показувати вибір каналу
 ui-options-show-chat-channel-hint = Показувати вибір каналу (/0) у полях введення чату поблизу та в нижній панелі чату. Коли його приховано, /n перед текстом усе одно надсилає на канал n.
+ui-options-chat-usernames = Показувати імена користувачів у чаті
+ui-options-chat-usernames-hint = Показує ім'я користувача біля відображуваного імені в кожному повідомленні чату поблизу та всіх розмов. На іменних табличках і у верхній панелі розмови воно залишається. Потрібно ввімкнути «Аватари › Імена › … з іменем користувача».
 ui-options-show-recent-emojis = Показувати недавні емодзі
 ui-options-show-recent-emojis-hint = Ваші останні емодзі — рядком над полями чату, щойно ви надішлете хоча б одне. Клацніть емодзі, щоб додати його до повідомлення.
 ui-options-show-recent-emojis-legacy = Показувати нещодавні емодзі (класичний стиль)
+ui-options-show-recent-emojis-legacy-places-hint = У класичному стилі чату показувати останні використані емодзі під полем введення у вікні «Розмови» й над полем введення на панелі чату. Типово вимкнено, як і в класичному переглядачі, де цей рядок приховано.
+ui-options-recent-emojis-toggle = Показувати й приховувати нещодавні емодзі за допомогою
+ui-options-recent-emojis-toggle-hint = Виберіть, як показувати й приховувати рядок нещодавніх емодзі на панелі чату й у вікні «Розмови». Якщо вибрано «Лише в налаштуваннях», видимість рядка визначає перемикач вище.
+ui-options-recent-emojis-toggle-arrow = Стрілка перед кнопкою емодзі
+ui-options-recent-emojis-toggle-right-click = Клацання правою кнопкою миші на кнопці емодзі
+ui-options-recent-emojis-toggle-off = Лише в налаштуваннях
 ui-options-script-errors = Помилки скриптів
 ui-options-script-errors-in-chat = Показувати помилки скриптів у чаті поблизу
 ui-options-script-errors-in-chat-hint = Помилки скриптів ваших об'єктів з'являються в чаті поблизу червоним, зі знаком попередження, а вікно налагодження скриптів зберігає їх, не відкриваючись. Якщо вимкнено, вікно відкривається на кожній. Бачите їх лише ви.
 ui-options-script-errors-to-channel = Також промовляти їх на каналі чату
 ui-options-script-errors-to-channel-hint = Кожна помилка скрипту також промовляється на каналі нижче, як «Об'єкт: помилка», для скрипту, який його слухає. Не більше кількох на секунду.
 ui-options-script-errors-channel-hint = Будь-який канал, зокрема від'ємний. 0 — це загальний чат: їх чують усі поруч із вами.
+ui-options-group-emotes = Групувати емоції з повідомленнями відправника
+ui-options-group-emotes-hint = У стилі Aurora об'єднувати дію («/me waves») під спільним заголовком із повідомленнями того самого відправника безпосередньо перед нею або після неї, без окремого заголовка для дії.
+ui-options-chat-people-look = Вигляд повідомлень від людей
+ui-options-chat-people-look-hint = Повідомлення від людей відображаються в стилі, вибраному в розділі «Налаштування › Aurora › Вікна › Розмови». Два параметри компактного показу на цій сторінці на них не впливають. У режимі «Компактно» в чаті поблизу й усіх розмовах кожне повідомлення займає один рядок без зображень.
 ui-options-compact-automated-chat = Стискати повідомлення, що надходять не від людей
-ui-options-compact-automated-chat-hint = Те, що кажуть об'єкти та скрипти, і повідомлення переглядача займають один малий рядок зі значком свого типу; повний розмір зберігають лише повідомлення людей. Вони більше не вважаються непрочитаними й не сповіщають вас (звук ключового слова, блимання, системне сповіщення): це роблять лише повідомлення людей.
+ui-options-compact-automated-chat-quiet-hint = Стискати те, що кажуть об'єкти та скрипти, і сповіщення переглядача в один маленький рядок зі значком їхнього виду; лише повідомлення людей зберігають повний розмір. Вони більше не вважаються непрочитаними й не привертають вашу увагу (звук ключового слова, блимання, системне сповіщення): це роблять лише повідомлення людей, окрім сповіщень про ключові слова, які повертає «Сповіщення про ключові слова також для компактних повідомлень».
 ui-options-compact-im-system-lines = Стискати також системні рядки розмов
 ui-options-compact-im-system-lines-hint = Рядки переглядача в розмові (виклик почато чи завершено, надіслано автовідповідь) займають такий самий малий рядок зі своїм значком.
+ui-options-compact-keyword-alerts = Сповіщення про ключові слова також для компактних повідомлень
+ui-options-compact-keyword-alerts-hint = Ключове слово в тому, що об'єкт каже або надсилає вам в особисті повідомлення, чи в рядку чату поблизу про вхід або вихід друга все одно відтворює звук ключового слова й показує «Сповіщення про ключове слово», як для повідомлення людини. Помилки скриптів та інші повідомлення переглядача ніколи не перевіряються на ключові слова.
 ui-options-blocked-chat = Чат заблокованих мешканців
 ui-options-blocked-chat-hint = Що показує чат поблизу, коли говорить заблокований вами мешканець. Ніколи над панеллю чату, у бульбашці, звуком чи в лічильнику непрочитаних.
 ui-options-blocked-chat-hidden = Приховано
@@ -3369,12 +3850,19 @@ appearance-editor-camera = Камера
 ui-options-appearance-camera-hint = Автоматично наводити камеру на частину тіла, яку ви редагуєте у фігурі чи шарі. Якщо вимкнено, ваш кадр зберігається; обертання, масштабування й панорамування працюють як завжди.
 ui-options-customize-animation = A-поза
 ui-options-customize-animation-hint = Під час редагування фігури чи шару ваш аватар встає й відтворює анімацію A-пози. Якщо вимкнено, аватар зберігає свою позу та анімації.
+ui-options-bento-idle = Виправити анімацію неактивності Bento
+ui-options-bento-idle-hint = Відтворює анімацію Bento з пріоритетом 0 під усіма іншими, отже руки, рот, крила і хвіст повертаються до природної пози замість того, щоб застрягти після анімації; інші також бачать це
 ui-options-typing-in-name-tags = Показувати друк в іменних табличках
 ui-options-typing-in-name-tags-hint = Іменна табличка мешканця, який друкує в чаті поблизу, повідомляє про це.
 ui-options-typing-chevron = Шеврон перед «друкує»
 ui-options-typing-chevron-hint = Додає «>» на вкладку особистої розмови, поки співрозмовник друкує.
 ui-options-flash-unread = Блимати непрочитаними розмовами
 ui-options-flash-unread-hint = Запис розмови, яка отримує повідомлення, поки ви читаєте іншу, м'яко блимає фіолетовим, а потім лишається підсвіченим, доки розмову не прочитають.
+ui-options-unread-mark = Непрочитані розмови в списку
+ui-options-unread-mark-hint = Позначка розмови з непрочитаними повідомленнями в списку «Розмови» — риска ліворуч, сіре мерехтіння тла або сіре сяйво навколо зображення. Коли надходить повідомлення, мерехтіння й сяйво анімуються, а потім тьмяніють, доки ви не прочитаєте розмову.
+ui-options-unread-mark-tick = Риска
+ui-options-unread-mark-pulse = Пульсація
+ui-options-unread-mark-glow = Сяйво
 ui-options-chat-latest-button = Показувати кнопку переходу до останніх повідомлень
 ui-options-chat-latest-button-hint = Коли ви прокручуєте розмову вгору, кнопка внизу показує, скільки повідомлень надійшло відтоді, і повертає вас до останнього.
 ui-options-chat-thumbnails = Мініатюри розмов
@@ -3384,6 +3872,8 @@ ui-options-chat-thumbnails-chat-bar = Біля панелі чату
 ui-options-chat-thumbnails-top-right = Угорі праворуч
 ui-options-chat-thumbnails-flash = Блимати мініатюрами при нових повідомленнях
 ui-options-chat-thumbnails-flash-hint = Мініатюра розмови, яка отримує повідомлення, блимає, а потім зберігає позначку, доки розмову не прочитають.
+ui-options-chat-thumbnails-scroll = Гортати мініатюри стрілками
+ui-options-chat-thumbnails-scroll-hint = Якщо мініатюри відкритих розмов не вміщаються, їх можна гортати двома стрілками. Кнопки посередині нижньої панелі залишаються на місці. Якщо вимкнено, решта розмов доступна через квадрат «+N», а мініатюри зсувають кнопки вбік.
 ui-chat-thumbnails-more = { $n ->
     [one] Ще { $n } розмова
     [few] Ще { $n } розмови
@@ -3427,6 +3917,8 @@ ui-options-show-you = Показувати «(Ви)» замість вашог�
 ui-options-show-you-hint = Ваші власні повідомлення в розмовах підписано «(Ви)», і з цього починаються ваші емоції. Рядки стенограми зберігають ваше ім'я, а інші завжди його бачать.
 ui-options-system-brackets = Брати системні повідомлення в дужки
 ui-options-system-brackets-hint = Повідомлення переглядача та сервера в розмовах, наприклад надіслана пропозиція телепорту, показуються у квадратних дужках: [Пропозицію телепорту надіслано …].
+ui-options-plain-text-chat = Повідомлення простим текстом
+ui-options-plain-text-chat-hint = Записувати кожне повідомлення одним рядком тексту, «[12:34] Ім'я: повідомлення», а не під заголовком із зображенням відправника, у чаті поблизу та всіх розмовах. Стиль «Рядки (класичний)».
 common-copy = Копіювати
 build-ui-features-copy-attributes = Копіювати атрибути
 build-ui-object-copy-object-settings-to-clipboard = Копіювати параметри об'єкта в буфер обміну
@@ -3445,6 +3937,12 @@ common-copy-slurl = Копіювати SLurl
 inventory-landmark-location-unknown = Не вдалося визначити розташування цієї закладки. Спробуйте ще раз пізніше.
 ui-options-commands-copy-camera = Копіювати камеру
 build-ui-general-copy-object-keys-shift-all-parts = Копіювати UUID об'єктів (Shift — усіх частин)
+build-ui-copied-object-uuids = { $count ->
+    [one] Скопійовано UUID об'єкта
+    [few] Скопійовано UUID об'єктів
+    [many] Скопійовано UUID об'єктів
+   *[other] Скопійовано UUID об'єктів
+    }
 ui-options-commands-copy-camera-position-to-clipboard = Копіювати позицію камери в буфер обміну
 build-ui-tools-copy-selection = Копіювати вибране
 common-copy-slurl-2 = Копіювати SLurl
@@ -3495,7 +3993,7 @@ build-ui-tools-create-ctrl-4 = Створити (Ctrl+4)
 ui-places-create-folder = Створити папку
 ui-inventory-context-create-folder-from-selection = Створити папку з вибраного…
 common-create-favorite = Додати в обране
-ui-profile-create-place = Створити місце
+ui-profile-create-pick = Створити добірку
 ui-contacts-create-a-new-contact-set-named = Створити новий набір контактів із назвою:
 ui-places-create-landmark = Створити закладку
 landmark-create-here = Додати закладку на це місце
@@ -3565,6 +4063,8 @@ world-mod-requesting-teleport = Запит телепорту…
 common-request-teleport = Попросити телепорт
 ui-contacts-ask-to-teleport-you = { "Попросити " }{ $value0 }{ " телепортувати вас?" }
 ui-contacts-offer-teleport-to = { "Запропонувати " }{ $value0 }{ " телепорт до вашого місця з таким повідомленням?" }
+ui-contacts-message-optional-hint = Повідомлення (необов'язково)
+ui-contacts-enter-confirms-tip = Клавіша Enter підтверджує дію так само, як кнопка нижче.
 ui-contacts-offer-teleport-to-residents = { $count ->
     [one] Запропонувати { $count } мешканцю телепорт до вашого місця з таким повідомленням?
     [few] Запропонувати { $count } мешканцям телепорт до вашого місця з таким повідомленням?
@@ -3629,7 +4129,7 @@ ui-options-backup-restore-confirm = Відновити
 ui-options-backup-restored = Налаштування відновлено з резервної копії.
 ui-options-backup-restore-failed = Не вдалося записати деякі файли резервної копії.
 ui-options-remove-aurora = Видалити Aurora з цього комп'ютера
-ui-options-remove-aurora-help = Видаляє те, що Aurora зареєструвала на цьому комп'ютері поза власними папками: обробник посилань, ключі та збережені паролі системного сховища облікових даних, доповнення Blender. Потім показує папки, що залишилися, щоб ви видалили їх разом із переглядачем.
+ui-options-remove-aurora-effect = Прибирає те, що Aurora зареєструвала на цьому комп'ютері поза власними папками: обробник посилань, ключі та збережені паролі в системному сховищі облікових даних, доповнення Blender. Потім показує список власних папок Aurora, що залишилися, щоб ви видалили їх разом із переглядачем. Ваші папки, у які вона зберігає файли, названо окремо: їх залишати вам.
 ui-options-remove-aurora-button = Видалити…
 uninstall-title = Видалити Aurora з цього комп'ютера?
 uninstall-text = Aurora видаляє наведене нижче, що вона зареєструвала поза власними папками. Вона працює, доки ви її не закриєте, але збережені паролі буде забуто, а кеш завантажиться знову. Обробник посилань, який відкриває іншу програму, залишається як є.
@@ -3654,16 +4154,31 @@ uninstall-kind-settings = Налаштування
 uninstall-kind-cache = Кеш
 uninstall-kind-chosen-cache = Кеш (вибрана вами папка)
 uninstall-kind-logs = Журнали
+uninstall-kind-instances = Файли стану запущених переглядачів
 uninstall-kind-media-plugins = Медіаплагіни
+uninstall-kind-ffmpeg-pack = ffmpeg, завантажений для запису Режисера
+uninstall-kind-bug-reports = Збережені звіти про помилки
 uninstall-kind-transcripts = Історія розмов (вибрана вами папка)
+uninstall-kind-photos = Фото
+uninstall-kind-films = Фільми
 uninstall-kind-blender-backups = Резервні копії налаштувань Blender, створені інсталятором доповнення
+uninstall-kind-blender-live = Ключі з'єднання LiveMesh (Blender і Maya)
+uninstall-kind-dlss = Файли NVIDIA DLSS
 uninstall-kind-menu-entry = Пункт меню робочого столу
 uninstall-kind-viewer = Переглядач
+uninstall-kept = Ваші власні папки
+uninstall-kept-text = Ці папки належать вам і можуть містити інші файли: не видаляйте їх, не переглянувши вміст. Aurora зберігає в них історію вашого чату, фото або фільми.
+uninstall-kept-cache = Тут Aurora зберігала свій кеш, часто це багато гігабайтів. Перегляньте вміст: якщо там немає нічого вашого, папку можна видалити.
+uninstall-kept-shared = Цією папкою користується ще один переглядач і зберігає в ній власні файли.
+uninstall-kept-own = Власна папка Aurora в ній: { $path }
+uninstall-kept-inside = Вона розташована всередині папки, указаної вище: перемістіть те, що хочете зберегти, перш ніж видаляти ту.
 uninstall-open-folder = Відкрити папку
 uninstall-quit = Закрити Aurora
 common-distance = Відстань
 common-draw-distance = Дальність промальовування
 app-chat-commands-draw-distance-set-to-m = { "Дальність промальовування встановлено на " }{ $value0 }{ " м." }
+app-chat-commands-frame-rate-limit-set = Обмеження частоти кадрів встановлено на { $limit } кадрів/ с.
+app-chat-commands-frame-rate-limit-off = Обмеження частоти кадрів вимкнено.
 app-stream-title-now-playing = Зараз грає: { $title }
 app-stream-title-toast = ♫ Зараз грає ♫
 app-chat-commands-maximum-bandwidth-set-to-kbps = { "Максимальну пропускну здатність встановлено на " }{ $value0 }{ " кбіт/с." }
@@ -3715,6 +4230,10 @@ ui-options-temporary-tags = Показувати іменні таблички �
 ui-options-temporary-tags-help = Стосується табличок Aurora і класичних табличок. Таймер перезапускається, коли аватар знову з'являється в полі зору.
 ui-options-tag-show-time = Тривалість показу
 ui-options-tag-show-time-help = Згасає протягом останньої секунди, як у класичному переглядачі.
+ui-options-tag-declutter = Розсувати іменні таблички, що перекриваються
+ui-options-tag-declutter-help = Іменні таблички, які перекривають одна одну, розсуваються.
+ui-options-tag-keep-on-screen = Утримувати іменні таблички в межах екрана
+ui-options-tag-keep-on-screen-help = Іменна табличка біля краю огляду залишається цілою, а не обрізається.
 ui-minimap-far = Далеко
 build-ui-floaters-divide = Розділити
 build-ui-floaters-divide-land-the-selection-will-become-a-new-parcel = Розділити землю? Вибране стане новою ділянкою.
@@ -3754,6 +4273,67 @@ content-perms-next-owner = Наступний власник:
 content-perms-starting = Запуск запитів на зміну дозволів…
 content-perms-reading = Завантаження вмісту об'єкта…
 content-perms-finished = Оновлення дозволів надіслано, предметів: { $count }. Пропущено об'єктів: { $skipped }.
+content-perms-nested = Включати вкладені об'єкти
+content-perms-nested-help = Також змінює вміст вкладених об’єктів, до 5 рівнів углиб. Кожен об’єкт розміщується у світі на 2 м вище прима, у якому він міститься. Запущені скрипти зупиняються, вміст змінюється, скрипти запускаються знову, а об’єкт зберігається назад. Дозволи поверненого об’єкта встановлюються та перевіряються перед видаленням тимчасової копії зі світу. Об’єкти без права копіювання, передачі чи змінення залишаються закритими. Потрібен дозвіл на будівництво в місці розміщення об’єктів.
+content-perms-nested-preview = { $objects ->
+    [one] У контейнері буде відкрито { $objects } об'єкт. Пропущено: { $skipped }.
+    [few] У контейнері буде відкрито { $objects } об'єкти. Пропущено: { $skipped }.
+    [many] У контейнері буде відкрито { $objects } об'єктів. Пропущено: { $skipped }.
+   *[other] У контейнері буде відкрито { $objects } об'єкта. Пропущено: { $skipped }.
+    }
+content-perms-nested-entry = { $name } ({ $reason })
+content-perms-nested-separator = { ", " }
+content-perms-nested-skip-no-copy = немає дозволу на копіювання або передавання
+content-perms-nested-skip-no-modify = немає дозволу на зміну
+content-perms-nested-skip-depth = понад 5 рівнів вкладеності
+content-perms-nested-rezzing = Розміщення об'єкта «{ $name }» у світі (рівень { $level })…
+content-perms-nested-stopping = Зупинення скриптів об'єкта «{ $name }»…
+content-perms-nested-applying = Зміна вмісту об'єкта «{ $name }»…
+content-perms-nested-restoring = Повторний запуск скриптів об'єкта «{ $name }»…
+content-perms-nested-saving = Збереження об'єкта «{ $name }» назад у контейнер…
+content-perms-nested-deleting = Видалення розміщеної у світі копії «{ $name }»…
+content-perms-nested-finished = Оновлено предметів: { $count }. Вкладених об'єктів: { $objects }. Пропущено: { $skipped }.
+content-perms-nested-kept-next = { $kept ->
+    [one] Через розбіжність назв біля оригіналів залишено { $kept } копію.
+    [few] Через розбіжність назв біля оригіналів залишено { $kept } копії.
+    [many] Через розбіжність назв біля оригіналів залишено { $kept } копій.
+   *[other] Через розбіжність назв біля оригіналів залишено { $kept } копії.
+    }
+content-perms-nested-stopped = Зупинено: тимчасові копії у світі було вилучено, оригінальні елементи залишено без змін.
+content-perms-nested-stop-help = Зупиняє операцію та видаляє тимчасові копії, які ще перебувають у світі. Оригінали залишаються без змін. Об’єкти, які вже збережено назад, зберігають зміни.
+content-perms-nested-scripts-warning = Кожен об'єкт розміщується у світі, тому ще до зупинки його скриптів виконуються дії, передбачені під час розміщення, наприклад вибух, телепортація або передавання предмета. Щоб запобігти цьому в регіоні, яким ви керуєте, спершу ввімкніть «Вимкнути скрипти» в розділі «Регіон / землеволодіння», а після завершення вимкніть цей параметр.
+content-perms-nested-original-kept = Після збереження «{ $name }» назад у контейнер не вдалося вилучити початковий предмет. У контейнері залишилися обидва предмети.
+content-perms-nested-copy-left = Не вдалося видалити розміщену у світі копію «{ $name }». Видаліть її вручну.
+content-perms-nested-save-unconfirmed = сервер не підтвердив збереження
+content-perms-nested-saved-perms-unconfirmed = Зупинено. Не вдалося підтвердити дозволи об'єкта, збереженого назад у контейнер. Тимчасові робочі копії залишено у світі. Перевірте їх перед видаленням.
+content-perms-nested-timeout = сервер регіону не відповів вчасно
+content-perms-nested-rez-refused = Зупинено. Сервер регіону відхилив запит на розміщення «{ $name }» у світі ({ $reason }).
+content-perms-nested-rez-timeout = Зупинено. Об'єкт «{ $name }» не з'явився протягом 15 секунд. Якщо він з'явиться пізніше над примом, видаліть його.
+content-perms-nested-not-ours = Зупинено. Об'єкт, що з'явився внаслідок розміщення «{ $name }», не походить із цього контейнера, тому його залишено у світі.
+content-perms-nested-unverified = Зупинено. Не вдалося підтвердити, що об'єкт «{ $name }» розміщено саме з цього контейнера, тому його залишено у світі.
+content-perms-nested-group-split = Зупинено. «{ $name }» (кілька об'єктів, збережених разом) повернуто як один об'єкт. Його складові залишено у світі. Щоб знову об'єднати їх, виберіть усі й заберіть разом.
+content-perms-nested-failed = “{ $name }» залишено незмінним: { $reason }.
+content-perms-nested-original-gone = «{ $name }» зберігається у світі: його збереження назад не було підтверджено, і його початковий елемент зник.
+content-perms-nested-gone = об'єкт зник зі світу
+content-perms-nested-land-denied = Зупинено. Ви не маєте дозволу на будівництво над цим примом, де мали б розміститися об'єкти.
+content-perms-nested-parcel-full = Зупинено: у пакунку не залишилося місця для тимчасових копій у світі.
+content-perms-nested-rlva = Зупинено. Розміщення об'єктів у світі обмежено правилами RLVa.
+content-perms-nested-too-many = забагато скриптів
+content-perms-nested-unreadable = не вдалося прочитати його вміст
+content-perms-demo-chest = Сховища
+content-perms-demo-notes = Нотатки у скриньці зберігання
+content-perms-demo-outer = Зовнішній блок
+content-perms-demo-glow = Скрипт, який змушує об'єкт світитися
+content-perms-demo-readme = Прочитайте мене першим.
+content-perms-demo-inner = Внутрішній контейнер
+content-perms-demo-inner-note = Примітка у внутрішньому полі
+content-perms-demo-tiny = Дуже маленький квадрат
+content-perms-demo-spin = Скрипт обертання об'єкта
+content-perms-demo-heirloom = Сімейний скарб
+content-perms-demo-sealed = Запечатана коробка
+content-perms-demo-linked = Група зв'язаних об'єктів
+content-perms-demo-pebble = Малий заокруглений камінь
+content-perms-demo-stack = Скупчення скриньок
 build-ui-floaters-content-permissions-sent = Дозволи вмісту надіслано.
 ui-inventory-dialogs-duration-s = { "Тривалість: " }{ $value0 } с
 ui-land-dialogs-ban-duration = Тривалість заборони доступу
@@ -3762,12 +4342,19 @@ ui-land-environment-day-length-hours = Тривалість доби (годин
 ui-options-chat-bubble-duration = Тривалість бульбашки чату
 ui-options-chat-console-max-lines = Максимум рядків чату над панеллю чату
 ui-options-chat-console-max-lines-hint = Рахуються перенесені рядки тексту; заголовки карток не рахуються. Зберігає найновіші повідомлення цілком. 0 приховує це відображення.
+ui-options-chat-lines-direction = Розташування рядків чату поблизу
+ui-options-chat-lines-direction-hint = Показувати рядки чату поблизу над зображенням світу біля панелі чату. У режимі «Автоматично» рядки розташовуються над панеллю або під нею, якщо там більше місця.
+ui-options-chat-lines-direction-auto = Автоматично
+ui-options-chat-lines-direction-up = Над панеллю чату
+ui-options-chat-lines-direction-down = Під панеллю чату
 ui-options-chat-bubbles = Чат у бульбашках над аватарами
 ui-options-chat-bubbles-hint = Те, що кажуть мешканці поблизу, з'являється над їхньою головою, під іменем, на 24 секунди
 ui-options-chat-bubbles-hide-console = Не над панеллю чату
 ui-options-chat-bubbles-hide-console-hint = Рядки мешканців лишаються в чаті поблизу, але більше не з'являються над панеллю чату; рядки об'єктів і далі з'являються
 ui-options-typing-bubbles = Друк у бульбашках
 ui-options-typing-bubbles-hint = Три крапки в бульбашці мешканця, який друкує
+ui-options-object-chat-bubbles = Репліки чату в бульбашках над об'єктами
+ui-options-object-chat-bubbles-hint = Показує репліки об'єктів поблизу над ними протягом 24 секунд. Використовується колір «Об'єкти» з розділу «Вигляд › Повідомлення». Лише в Aurora.
 ui-options-chat-bubble-opacity = Непрозорість іменних табличок і бульбашок
 ui-options-toasts = Спливні сповіщення
 ui-options-toast-friends-online = Друзі в мережі / не в мережі
@@ -3782,18 +4369,70 @@ ui-options-toast-friends-seconds-hint = Як довго спливні спов�
 ui-options-toast-friends-seconds-aurora = Для спливних сповіщень класичного переглядача («Налаштування › Aurora › Сповіщення»): центр сповіщень Aurora має власний час
 ui-options-toast-gap = Проміжок між сповіщеннями
 ui-options-toast-gap-hint = Відстань між двома спливними сповіщеннями або картками сповіщень у стосі
-ui-options-friend-request-prompt = Пропозиції дружби посередині екрана
-ui-options-friend-request-prompt-hint = Велика картка із зображенням мешканця замість спливного сповіщення; «Пізніше» залишає пропозицію під дзвіночком
-ui-friend-prompt-wants = хоче стати вашим другом
-ui-friend-prompt-note = Ви зможете бачити, чи в мережі одне одного.
 ui-friend-prompt-later = Пізніше
-ui-friend-prompt-later-hint = Залишити пропозицію під дзвіночком і відповісти пізніше
-ui-friend-prompt-more = { $count ->
-    [one] Чекає ще { $count } пропозиція дружби
-    [few] Чекають ще { $count } пропозиції дружби
-    [many] Чекає ще { $count } пропозицій дружби
-   *[other] Чекає ще { $count } пропозиції дружби
+ui-moment-later-hint = Відповісти пізніше: під дзвіночком або у вашій розмові з цим мешканцем.
+ui-gift-moment-from = Подарунок від { $name }
+ui-gift-moment-from-several = { $count ->
+    [one] { $count } подарунок від { $name }
+    [few] { $count } подарунки від { $name }
+    [many] { $count } подарунків від { $name }
+   *[other] { $count } подарунка від { $name }
     }
+ui-gift-moment-accept-all = Прийняти всі ({ $count })
+ui-gift-moment-made-by = Автор
+ui-gift-moment-you-can = Ви можете
+ui-gift-moment-kept = У вашому інвентарі
+ui-gift-moment-kept-more = { $count ->
+    [one] { $name } та ще { $count }
+    [few] { $name } та ще { $count }
+    [many] { $name } та ще { $count }
+   *[other] { $name } та ще { $count }
+    }
+ui-gift-moment-open-inventory = Відкрити інвентар
+ui-gift-moment-decline = Відхилити цей подарунок?
+ui-teleport-moment-decline = Відхилити цю пропозицію телепорту?
+ui-options-prompts = Імерсивні сповіщення
+ui-options-prompts-gifts = Подарунки
+ui-options-prompts-gifts-hint = Подарунки від інших мешканців з'являються в центрі екрана, а не як спливне сповіщення.
+ui-options-prompts-colors = Узгоджувати з кольорами предмета
+ui-options-prompts-colors-hint = Ефект використовує кольори зображення предмета.
+ui-options-prompts-teleports = Пропозиції телепорту
+ui-options-prompts-teleports-hint = Пропозиції телепорту з'являються в центрі екрана із зображенням місця, а не як спливне сповіщення.
+ui-options-prompts-requests = Запити на телепорт
+ui-options-prompts-requests-hint = Запити приєднатися до вас з'являються в центрі екрана, а не як спливне сповіщення.
+ui-options-prompts-friends = Запити на дружбу
+ui-options-prompts-friends-hint = Запити на дружбу від будь-кого з'являються в центрі екрана, а не як спливне сповіщення.
+ui-options-prompts-from = Показувати так від
+ui-options-prompts-from-hint = Подарунки, пропозиції телепорту та запити на телепорт від усіх інших з'являються як спливні сповіщення.
+ui-options-prompts-sent = Показувати ефект під час надсилання
+ui-options-prompts-sent-hint = Коли ви надсилаєте подарунок, пропозицію телепорту чи запит на дружбу, від вашого аватара до отримувача летить вогник, а коли той приймає — назад. Бачите його лише ви.
+ui-options-prompts-light = Освітлювати об'єкти поблизу
+ui-options-prompts-light-hint = Ефект також освітлює аватари й об'єкти навколо. Бачите це лише ви. Потрібні локальні джерела світла.
+ui-teleport-moment-invites = { $name } запрошує вас до
+ui-teleport-moment-wants = Хоче приєднатися до вас
+ui-teleport-moment-invite = Запросити
+ui-teleport-moment-coming = Прямує до
+ui-teleport-moment-here = Зараз тут
+ui-teleport-moment-place = Місце перебування
+ui-teleport-moment-region = Регіон
+ui-teleport-moment-there = Зараз там
+ui-teleport-moment-people = { $count ->
+    [one] { $count } людина
+    [few] { $count } людини
+    [many] { $count } людей
+   *[other] { $count } людини
+}
+ui-teleport-moment-welcome = Ласкаво просимо до
+ui-teleport-moment-near = { $name } за { $distance } м від вас
+ui-friend-moment-wants = Хоче з вами дружити
+ui-friend-moment-friends = Тепер ви друзі з
+ui-friend-moment-note = Кожен із вас бачитиме, коли інший у мережі
+ui-friend-moment-decline = Відхилити цей запит на дружбу?
+ui-friend-moment-joined = Дата приєднання
+ui-friend-moment-joined-date = { $month } { $year }
+ui-friend-moment-now = Просто зараз
+ui-friend-moment-away = За { $distance } м
+ui-friend-moment-elsewhere = Не поблизу
 ui-options-region-message-prompt = Повідомлення регіону посередині екрана
 ui-options-region-message-prompt-hint = Картка, яку ви закриваєте кнопкою OK, замість спливного сповіщення; повідомлення все одно записується в чат поблизу
 ui-region-message-prompt-sent = надсилає повідомлення регіону
@@ -3936,6 +4575,7 @@ dev-toolbox-kind-toggle = Перемикач
 dev-toolbox-kind-copy = Копіювання
 dev-toolbox-kind-live = Живий перегляд
 dev-toolbox-kind-window = Вікно
+dev-toolbox-kind-action = Дія
 dev-toolbox-group-favorites = Обране
 dev-toolbox-group-favorites-hint = закріплені
 dev-toolbox-group-reports = Звіти
@@ -3947,6 +4587,8 @@ dev-toolbox-group-rendering-hint = малюються поверх зображ�
 dev-toolbox-group-objects = Об'єкти й аватари
 dev-toolbox-group-objects-hint = діють на ціль
 dev-toolbox-group-network = Мережа й продуктивність
+dev-toolbox-group-prompts = Імерсивні сповіщення
+dev-toolbox-group-prompts-hint = попередній перегляд, нічого не надсилається
 dev-toolbox-j1 = Налагодження в журнал
 dev-toolbox-j2 = Налагодження в буфер обміну
 dev-toolbox-j3 = Копіювати попередження
@@ -3960,6 +4602,7 @@ dev-toolbox-l1 = Під курсором
 dev-toolbox-l2 = Вдягнені предмети цілі
 dev-toolbox-l3 = Живі проблеми
 dev-toolbox-n3 = Завантаження
+dev-toolbox-n4 = Завантаження інвентарю
 dev-toolbox-r1 = Показати прозорість
 dev-toolbox-r2 = … також прив'язані до скелета об'єкти
 dev-toolbox-r3 = Прохід і альфа для кожної грані
@@ -3982,6 +4625,7 @@ dev-toolbox-o6 = Складність в іменних табличках
 dev-toolbox-o7 = Огляд об'єктів
 dev-toolbox-o8 = Стан аватарів
 dev-toolbox-o9 = Стежити за скульптами
+dev-toolbox-o10 = Поля влучень аватара
 dev-toolbox-n1 = Графік мережі
 dev-toolbox-n2 = Зведення регіону
 dev-toolbox-p1 = Продуктивність
@@ -3992,6 +4636,17 @@ dev-toolbox-p5 = Що обходить синхронізація
 dev-toolbox-p6 = Профіль у журнал
 dev-toolbox-m1 = Налагодження медіа
 dev-toolbox-t1 = Самоперевірка RLVa
+dev-toolbox-t2 = Перезавантажити шейдери
+dev-toolbox-v1 = Подарунок
+dev-toolbox-v2 = Три подарунки
+dev-toolbox-v3 = Пропозиція телепорту
+dev-toolbox-v4 = Запит на телепорт
+dev-toolbox-v5 = Запит на дружбу
+dev-toolbox-v6 = Вогник надісланого подарунка
+dev-toolbox-preview-nobody = У полі зору немає нікого, хто міг би отримати вогник.
+dev-toolbox-shader-reload-started = Перезавантаження шейдерів із локальної копії вихідного коду…
+dev-toolbox-shader-reload-done = Шейдери перезавантажено за { $ms } мс. Змінено файлів: { $files }
+dev-toolbox-shader-reload-failed = Не вдалося перезавантажити шейдери. Залишено поточні шейдери. Помилка: { $error }
 dev-toolbox-live = Наживо
 dev-toolbox-see-warnings = Переглянути й копіювати (J3)
 dev-toolbox-no-warning = Жодного попередження від запуску
@@ -4033,6 +4688,7 @@ dev-toolbox-what-l2 = Приєднані об'єкти цілі, їхні нам
 dev-toolbox-what-l3 = Останні 20 попереджень, завжди актуальні
 dev-toolbox-what-n2 = Без назви регіону й без жодних адрес
 dev-toolbox-what-n3 = Пам'ять текстур, завантаження, меші й матеріали
+dev-toolbox-what-n4 = Теки прочитано, помилка і вихід, завантажувач читає в польоті і повторює спроби; без назв
 dev-toolbox-hide-names = Приховати імена мешканців
 dev-toolbox-hide-names-hint = Аватар 1, Аватар 2… у скопійованому тексті. Радимо для публічної проблеми.
 dev-toolbox-with-system = Додати конфігурацію системи (J4)
@@ -4123,6 +4779,7 @@ ui-context-information-options = Інформація
 ui-context-reset-options = Скинути
 ui-context-moderation-options = Модерація
 ui-context-clicked-object = Клацнутий об'єкт
+ui-context-wearer = Аватар
 ui-audio-disable = Вимкнути
 common-disabled = Вимкнено
 ui-options-disabled = Вимкнено
@@ -4135,6 +4792,7 @@ ui-context-drop = Скинути
 ui-context-drop-question = Ви збираєтеся скинути свій приєднаний об'єкт. Справді продовжити?
 ui-inventory-context-detach-from-yourself = Від'єднати від себе
 ui-perf-per-item-details-unavailable-with-this-graphics-card = Відомості для кожного предмета недоступні з цією відеокартою
+monitor-gpu-by-pass = Час виміряно окремо для кожного проходу на цій відеокарті. Рельєф і небо враховано в категорії «Об'єкти й аватари», а поверхню води, сяйво й мокру землю — у категорії «Прозорі об'єкти й частинки».
 ui-place-details-location-details = Відомості про місце
 ui-place-details-location-details-2 = { "Відомості про місце: " }{ $value0 }
 common-expand = Розгорнути
@@ -4144,7 +4802,7 @@ demo-aurora-viewer-developer = Розробник Aurora Viewer.
 common-water = Вода
 world-inventory-preview-water-haze-density-refraction-wave-scale-normal-texture = { "Вода\u000A\u000AЩільність серпанку: " }{ $value0 }{ "\u000AЗаломлення: " }{ $value1 }{ "\u000AМасштаб хвиль: " }{ $value2 }{ "\u000AТекстура нормалей: " }{ $value3 }
 demo-env-turquoise-water = Бірюзова вода
-ui-notifications-clear-notifications-that-are-not-awaiting-a-response = Очистити сповіщення, які не чекають відповіді
+ui-notifications-clear-all-tip = Прибрати всі сповіщення та перемістити їх до Історії без відповіді. Залишаються: пропозиції дружби, телепорту й предметів від мешканця, запити щодо ваших обмежень RLVa, вікна скриптів, дзвінки, запити щодо рейтингу вмісту, запит про плату за вступ до групи, оновлення Aurora та перезапуск регіону. Запрошення до груп, вкладення оголошень груп і візитні картки прибираються.
 common-clear = Очистити
 ui-places-clear-teleport-history = Очистити історію телепортів
 ui-places-history-time-zone = Часовий пояс
@@ -4157,6 +4815,10 @@ ui-minimap-clear-all-markers = Прибрати всі позначки
 ui-perf-effects = Ефекти
 build-ui-texture-high = Висока
 ui-chat-emoji = Емодзі
+ui-chat-recent-emojis-show = Показувати недавні емодзі
+ui-chat-recent-emojis-hide = Сховати останні емоджи
+ui-chat-recent-emojis-right-click-show = Клацніть правою кнопкою миші, щоб показати нещодавні емодзі
+ui-chat-recent-emojis-right-click-hide = Клацніть правою кнопкою миші, щоб приховати нещодавні емодзі
 ui-chat-gif = GIF
 ui-chat-gif-search = Шукати в { $service }
 ui-chat-gif-favorites = Обране
@@ -4211,7 +4873,7 @@ inventory-operations-save-rejected-http = { "Не вдалося зберегт�
 common-save = Зберегти
 ui-appearance-save-what-i-am-wearing-as-a-new-outfit = Зберегти те, що на мені, як новий комплект:
 ui-appearance-gallery-save-to-this-outfit = Зберегти в цей комплект
-ui-profile-save-location = Зберегти місце
+ui-profile-save-pick = Зберегти добірку
 ui-inventory-dialogs-save-changes = Зберегти зміни?
 common-save-as = Зберегти як
 ui-appearance-save-as = Зберегти як…
@@ -4229,8 +4891,11 @@ ui-options-input-used-for-voice = Вхід для голосу
 ui-environment-sky-environment = Середовище неба
 ui-environment-water-environment = Середовище води
 build-ui-features-convex-hull = Опукла оболонка
+build-ui-features-physics-none-root-hint = Тільки дочірні прості множини посилань можуть використовувати фізичну форму None: коренева проста множина або проста множина самостійно зберігає Prim або опуклу оболонку.
 common-environment = Середовище
 ui-environment-shared-environment = Спільне середовище
+ui-environment-lighting-closed-for-shared = Особисте освітлення закрито: відновлено спільне оточення регіону або ділянки.
+ui-environment-shared-environment-pick-tip = Повернути небо, воду й добовий цикл до спільного оточення регіону або ділянки
 ui-options-shared-environment-region-parcel-eep-day-cycle = Спільне середовище = добовий цикл EEP регіону / ділянки
 ui-bars-shared-environments-region = Спільні середовища (регіон)
 common-sending-to-destination = Надсилання до пункту призначення…
@@ -4269,6 +4934,12 @@ ui-land-experiences-blocked-experiences = Заблоковані пригоди:
 ui-land-access-export-completed-and-saved-to = { "Експорт завершено й збережено в " }{ $path }.
 ui-land-access-export = Експортувати
 ui-options-exposure = Експозиція
+ui-options-exposure-steady-dark = Стала яскравість у тьмяних кімнатах
+ui-options-exposure-steady-dark-help = Тьмяна кімната зберігає яскравість, коли ви обертаєтеся і її лампи зникають з огляду. Темними показуються лише місця майже без світла.
+ui-options-local-exposure = Локальна експозиція
+ui-options-local-exposure-help = Врівноважує вигляд із темними та яскравими частинами: тьмяна кімната зберігає яскравість, коли в огляд потрапляють яскраві двері, а невеликі яскраві ділянки трохи приглушуються. Рівномірно освітлене місце не змінюється.
+ui-options-local-exposure-strength = Сила локальної експозиції
+ui-options-local-exposure-strength-help = Наскільки застосовувати врівноваження. Типово 100 %.
 ui-context-eject = Вигнати з ділянки
 ui-inventory-properties-experience = Пригода:
 demo-land-aurora-experience = Пригода Aurora
@@ -4321,7 +4992,6 @@ voice-controls-sort-recent = Сортувати за недавніми мовц
 build-ui-tools-rotate-ctrl-shift = Обертати (Ctrl+Shift)
 build-ui-tools-orbit-camera-ctrl = Обертати камеру (Ctrl)
 build-ui-tools-pan-camera-ctrl-shift = Панорамувати камеру (Ctrl+Shift)
-ui-profile-let-other-residents-know-your-favorite-places-in-second = Розкажіть іншим мешканцям про свої улюблені місця в Second Life.
 build-ui-tools-drag-to-move-ctrl-to-lift-ctrl-shift-to = Перетягніть, щоб перемістити, Ctrl — щоб підняти, Ctrl-Shift — щоб обернути
 ui-places-drag-a-landmark-here-to-add-it-to-your = Перетягніть сюди закладку, щоб додати її в обране.
 demo-family = Сім'я
@@ -4419,7 +5089,29 @@ ui-options-reduce-motion = Зменшити анімації
 ui-options-reduce-motion-help = Пульсації, тремтіння й обертові індикатори завмирають (попередження про перезапуск регіону, ефект розміщення, підскакування іменної таблички під вказівником), а вікна, меню, перемикачі й розділи з'являються одразу, без згасання чи розгортання.
 ui-options-accessibility = Спеціальні можливості
 ui-options-vision = Зір
+ui-options-pointer = Курсор
+ui-options-pointer-size = Розмір курсора
+ui-options-pointer-size-help = Розмір курсорів Aurora у фізичних пікселях. Якщо вибрано системний курсор, його розмір визначає операційна система.
+ui-options-pointer-look = Вигляд курсора
+ui-options-pointer-look-help = Форма, яку використовуватиметься, якщо курсор спеціальної дії не буде активним. Стрілка теми використає кольори активної теми.
+ui-options-pointer-original = Стрілка теми
+ui-options-pointer-arrow = Стрілка
+ui-options-pointer-crosshair = Вказівник у формі хрестика
+ui-options-pointer-ring = Кільцевий вказівник
+ui-options-pointer-system = Початковий системний курсор
+ui-options-touch-cursor = Курсор дотику
+ui-options-touch-size = Розмір курсора дотику
+ui-options-touch-size-help = Розмір курсора у вигляді руки, який з'являється, коли об'єкта можна торкнутися.
+ui-options-touch-look = Вигляд курсора дотику
+ui-options-touch-look-help = Виберіть вигляд курсора у формі руки для об'єктів, яких можна торкнутися.
+ui-options-touch-finger = Рука з вказівним пальцем
+ui-options-touch-click = Рука для клацання
+ui-options-touch-move = Рука для переміщення
+ui-options-touch-pointer = Звичайний курсор
 ui-options-reading = Читання
+ui-options-previews = Попередні перегляди
+ui-options-preview-camera-buttons = Кнопки камери під переглядами
+ui-options-preview-camera-buttons-help = Показує кнопки для обертання, підняття, опускання та масштабування 3D-переглядів (Огляд, Пошук об'єктів поблизу, вікно AO, вікно імпорту), коли перетягувати важко. Без них перетягуйте перегляд або надайте йому фокус і користуйтеся клавішами зі стрілками, + та -.
 ui-options-motion = Рух
 ui-options-hearing = Слух
 ui-options-high-contrast = Висока контрастність
@@ -4427,6 +5119,22 @@ ui-options-high-contrast-help = Для слабкого зору: білий т�
 ui-options-high-contrast-skin = Поки висока контрастність увімкнена («Спеціальні можливості»), вона замінює кольори оформлення.
 ui-options-disable-glass = Вимкнути скло
 ui-options-disable-glass-help = Вікна, панелі, меню й діалоги лишаються непрозорими, без розмиття світу за ними. Висока контрастність уже це робить.
+ui-options-scrolling = Прокручування
+ui-options-scroll-bar-width = Ширина смуги прокручування
+ui-options-scroll-bar-width-help = Наскільки широкою є кожна смуга прокручування. Дуже широка має 24 пункти, тобто розмір цілі, який вимагають настанови з доступності.
+ui-options-scroll-bar-standard = Стандартна
+ui-options-scroll-bar-wide = Широка
+ui-options-scroll-bar-extra-wide = Дуже широка
+ui-options-scroll-bar-visible = Добре помітні смуги прокручування
+ui-options-scroll-bar-visible-help = Світлий повзунок із рисками для захоплення на заглибленій доріжці, щонайменше 40 пунктів завдовжки. Коли ви наводите на нього вказівник або перетягуєте, він заповнює всю смугу.
+ui-options-scroll-bar-arrows = Кнопки зі стрілками на кінцях
+ui-options-scroll-bar-arrows-help = Кнопка на кожному кінці кожної смуги прокручування зсуває на один рядок за клацання й продовжує, доки її утримують.
+ui-options-scroll-fine-drag = Точне керування з Shift
+ui-options-scroll-fine-drag-help = Утримуйте Shift під час перетягування повзунка смуги прокручування, щоб рухатися вчетверо повільніше й ніколи не більше ніж на один рядок на піксель у довгих списках. Відпустіть Shift, щоб продовжити з того місця, де повзунок.
+ui-options-scroll-track-pages = Клацання по доріжці зсуває на сторінку
+ui-options-scroll-track-pages-help = Клацання поруч із повзунком прокручує на одну сторінку в цей бік і далі гортає, поки кнопку утримують. Вимкнено: повзунок переходить туди, де ви клацнули.
+ui-options-scroll-autoscroll = Автопрокручування середньою кнопкою
+ui-options-scroll-autoscroll-help = Натисніть середню кнопку миші в списку, а потім ведіть мишу вгору або вниз: список прокручується в той бік, тим швидше, що далі ви відведете. Після клацання прокручування триває до наступного клацання, Escape, коліщатка або переходу вказівника на інше вікно; якщо кнопку утримувати, воно припиняється, коли ви її відпустите.
 ui-options-interface-colors = Кольори інтерфейсу
 ui-options-opacity = Непрозорість
 ui-options-opacity-help = Наскільки тло вікон і панелей приховує світ. Текст і зображення лишаються суцільними.
@@ -4455,10 +5163,13 @@ ui-options-surface-color = Тло вікон
 ui-options-surface-color-help = Панелі, поля й кнопки виводяться з нього.
 ui-options-text-color = Текст
 ui-options-text-color-help = Другорядний текст виводиться з нього. За потреби він стає світлішим або темнішим, щоб лишатися читабельним на тлі.
+ui-options-teal-color = Колір виділення
+ui-options-teal-color-help = Бірюзовий колір оформлення: позначки вдягнутого чи активного, звання в іменних табличках, значки сповіщень, позначки в меню та кінець смуг поступу. Посилання в чаті мають власні кольори на вкладці «Кольори».
 ui-options-all-interface-colors = Усі кольори інтерфейсу
 ui-options-reset-all = Скинути все
 ui-options-interface-colors-text-adjusted = Текст скориговано, щоб він лишався читабельним на цьому тлі (контраст щонайменше 4,5:1).
 ui-options-interface-colors-accent-adjusted = Акцент скориговано, щоб він лишався помітним на цьому тлі (контраст щонайменше 3:1).
+ui-options-interface-colors-teal-adjusted = Колір виділення скориговано, щоб він залишався читабельним на цьому тлі (контраст щонайменше 4,5:1).
 ui-options-color-blindness = Дальтонізм
 ui-options-color-blindness-help = Кольори інтерфейсу підлаштовуються під ваш колірний зір: те, що розрізняється кольором (у мережі, немає на місці, зайнятий, успіх, попередження, помилки…), легко розрізнити. Крапки статусу також відрізняються формою.
 ui-options-color-blindness-strength = Сила
@@ -4555,6 +5266,8 @@ ui-appearance-portrait-studio = Студія
 ui-appearance-portrait-region = Регіону
 ui-appearance-portrait-hide-others = Приховати інших аватарів під час фото
 ui-appearance-portrait-keep = Зберегти ці налаштування для наступних портретів
+ui-appearance-portrait-wait = Пауза перед автоматичним знімком у серії
+ui-appearance-portrait-wait-help = Додатковий час після завантаження кожного комплекту, щоб налаштувати прозорість і положення стоп перед знімком. Для зміни положення стоп виберіть «Моя поточна поза».
 ui-appearance-portrait-take = Зробити фото
 ui-appearance-portrait-taking = Фотографування…
 ui-appearance-portrait-use = Використати це фото
@@ -4595,11 +5308,14 @@ app-outfit-hd-sending = Надсилання HD-зображення (L$ { $cost
 app-outfit-hd-saved = HD-зображення в комплекті (L$ { $cost }).
 app-outfit-hd-failed = HD-зображення не надіслано: { $error }
 app-outfit-hd-outfit-gone = HD-зображення не надіслано: комплекту більше немає.
-app-outfit-hd-price-changed = Вартість завантаження змінилася на L${ $cost }. Щоб підтвердити суму, повторно виберіть HD-зображення.
 app-outfit-hd-unknown = Результат вивантаження HD-зображення невідомий: перевірте папку комплекту, перш ніж пробувати знову.
 app-outfit-hd-refused = Сервер відхилив HD-зображення.
 ui-appearance-batch-title = Портрети комплектів
 ui-appearance-batch-choose = Комплекти для фотографування
+ui-appearance-batch-choose-folder = Комплекти для фотографування в папці «{ $folder }»
+ui-appearance-batch-all = Усі комплекти
+ui-appearance-batch-chosen = { $chosen } з { $total }
+ui-appearance-batch-select-missing = Без зображення
 ui-appearance-batch-none = Жоден із цих комплектів не ваш, щоб його фотографувати.
 ui-appearance-batch-progress = Фото { $index } з { $count }…
 ui-appearance-batch-paused = Призупинено — фото { $index } з { $count }
@@ -4622,6 +5338,7 @@ ui-appearance-batch-wearing = Комплект вдягається…
 ui-appearance-batch-loading = Завантаження комплекту… { $worn } / { $total } предметів
 ui-appearance-batch-loading-look = Завантаження комплекту… текстури й шари
 ui-appearance-batch-framing = Кадрування…
+ui-appearance-batch-adjusting = Налаштуйте прозорість або позу…
 ui-appearance-batch-shooting = Фотографування портрета…
 ui-appearance-batch-saving = Збереження зображення…
 ui-appearance-batch-done = Готово
@@ -4699,6 +5416,12 @@ ui-inventory-controls-keep-by-default = Зберігати за замовчув
 ui-login-stored-in-windows-credential-manager-as-the-hash-sent = Зберігається в диспетчері облікових даних Windows як хеш, що надсилається під час входу (ніколи як звичайний текст); будь-хто у вашому сеансі Windows може увійти
 ui-login-stored-in-the-macos-keychain-as-the-hash-sent = Зберігається у в'язці ключів macOS як хеш, що надсилається під час входу (ніколи як звичайний текст); будь-хто у вашому сеансі macOS може увійти
 ui-login-stored-in-the-secret-service-as-the-hash-sent = Зберігається у сховищі паролів вашого робочого столу (Secret Service: KWallet, GNOME Keyring, KeePassXC…) як хеш, що надсилається під час входу (ніколи як звичайний текст); будь-хто у вашому сеансі, поки він розблокований, може увійти. Без сховища пароль не запам'ятовується
+ui-login-store-waiting = Читання збереженого пароля із системного сховища облікових даних. Якщо система попросить, розблокуйте його.
+ui-login-store-refused = Системне сховище облікових даних не видало збережений пароль: воно заблоковане, відмовило в доступі або не запущене. Розблокуйте його та повторіть спробу або введіть пароль.
+ui-login-store-retry = Повторити
+ui-login-store-waiting-mfa = Читання збереженої авторизації 2FA із системного сховища облікових даних. Якщо система попросить, розблокуйте його або введіть код із застосунку автентифікації.
+ui-login-store-mfa-code = Ввести код
+ui-login-store-refused-mfa = Системне сховище облікових даних не видало збережену авторизацію 2FA: воно заблоковане, відмовило в доступі або не запущене. Розблокуйте його та повторіть спробу або введіть код, коли з'явиться запит.
 ui-options-left-right-strafe-instead-of-turning-shift-reverses-this = Ліворуч/праворуч — рух убік замість повороту (Shift навпаки)
 ui-context-freeze = Заморозити
 world-inventory-demo-demo-gesture = Демо-жест
@@ -4737,6 +5460,11 @@ ui-options-dof-transition = Перехід фокуса
 ui-options-dof-transition-help = Час фокусування на новій точці (0,5 с за замовчуванням).
 ui-options-dof-quality = Якість
 ui-options-dof-quality-help = Вибірки розмиття: більше — плавніше й дорожче (0,7 за замовчуванням).
+ui-options-motion-blur = Розмивання руху
+ui-options-motion-blur-enable = Розмивання руху
+ui-options-motion-blur-enable-help = Розмиває рухливі об'єкти і весь екран, коли камера обертається, як затвор камери; типово вимкнено у Aurora.
+ui-options-motion-blur-strength = Сила
+ui-options-motion-blur-strength-help = Час, протягом якого затвор відкритий, у частках однієї шістдесятої секунди за будь-якої частоти кадрів. Типове значення — 50 %, що відповідає куту затвора 180°.
 demo-grab-move = Захоплення: переміщення
 demo-place-great-viking-hall-feasts-combat-and-fireside-tales = Великий зал вікінгів: бенкети, бої й оповіді біля вогнища.
 ui-options-graphics = Графіка
@@ -4839,6 +5567,13 @@ ui-display-name-could-not-set-your-display-name-please-try-again = Не вдал
 ui-land-options-cannot-disable-scripts-damage-is-enabled-throughout-the-region = Не можна вимкнути скрипти. У всьому регіоні ввімкнено пошкодження, тож скрипти мають бути дозволені, щоб працювала зброя.
 ui-land-files-could-not-read-the-file = Не вдалося прочитати файл.
 build-mod-cannot-take-objects-from-multiple-regions-at-once = Не можна взяти об'єкти з кількох регіонів одночасно
+build-take-no-permitted-objects = Неможливо взяти жоден об'єкт із цього виділення
+build-take-properties-unavailable = Не вдалося взяти, оскільки дозволи об'єкта не отримано. Повторіть спробу.
+build-take-region-changed = Не вдалося взяти, оскільки регіон змінився
+build-take-objects-changed = Не вдалося взяти, оскільки об'єкт більше недоступний або його дозволи чи обмеження змінилися
+build-take-folder-changed = Не вдалося взяти, оскільки папка призначення більше недоступна
+build-copy-no-permission = Не вдалося скопіювати об'єкт «{ $name }». Ви не маєте дозволу на його копіювання.
+build-copy-no-permission-unnamed = Не вдалося скопіювати об'єкт. Ви не маєте дозволу на його копіювання.
 world-groups-could-not-join-the-session-it-no-longer-exists = Не вдалося приєднатися до сеансу (його вже не існує).
 world-groups-could-not-join-the-session = Не вдалося приєднатися до сеансу{ $value0 }
 ui-contacts-cannot-rename-contact-set-to-the-new-name-is = Не вдалося перейменувати набір контактів «{ $set }» на «{ $new }»: нова назва неприпустима або вже використовується.
@@ -4869,6 +5604,8 @@ ui-land-general-script-info = Відомості про скрипти
 world-profiles-joined-today = Зареєстровано сьогодні
 keybinds-insert = Insert
 ui-context-inspect-2 = Оглянути
+ui-context-inspect-avatar = Перевірити аватар
+inspect-window = Перевірити
 inspect-col-name = Назва об'єкта
 inspect-col-description = Опис
 inspect-col-owner = Власник
@@ -4887,6 +5624,130 @@ inspect-creator-profile-tip = Профіль первісного автора �
 inspect-totals-visible = Видимі грані
 inspect-totals-complexity = Складність
 inspect-totals-textures = Текстури
+inspect-tab-objects = Об'єкти
+inspect-objects-title = { $count ->
+    [one] { $count } об'єкт
+    [few] { $count } об'єкти
+    [many] { $count } об'єктів
+   *[other] { $count } об'єкта
+    }
+inspect-summary-items = { $count ->
+    [one] { $count } предмет
+    [few] { $count } предмети
+    [many] { $count } предметів
+   *[other] { $count } предмета
+    }
+inspect-open-profile = Відкрити профіль
+inspect-over-limit = За межами дозволеного
+inspect-limit-tip = Ваша межа складності: { $limit }
+inspect-search = Пошук елементів або творців
+inspect-outlined = { $name } описано у світі
+inspect-area-head = Голова
+inspect-area-body = Тіло
+inspect-area-arms = Руки і ноги
+inspect-area-legs = Ноги і ступні
+inspect-area-hud = ХУД
+inspect-area-other = Інше
+inspect-area-world = Об'єкти
+inspect-own-eyes = Системні очі
+inspect-own-body = Тіло системи
+inspect-own-description = Частина самого аватара, а не долучення
+inspect-own-maker = Аватар · Second Life
+inspect-own-place = Аватар
+inspect-thousands = { $n }k
+inspect-megabytes = { $n } МБ
+inspect-section-complexity = Складність { $value }
+inspect-no-match = Нічого не відповідає «{ $query }».
+inspect-spoken-worn = { $name }, носять на { $point }, складність { $complexity }, створено { $creator }
+inspect-spoken-object = { $name }, власник { $owner }, складність { $complexity }, створено { $creator }
+inspect-look-at-tip = Пересунути фотоапарат до нього
+inspect-profile-tip = Відкрити профіль творця
+inspect-made-by = Створено
+inspect-owned-by = Власник
+inspect-worn-on = Де вдягнено
+inspect-prims-count = { $count ->
+    [one] { $count } прим
+    [few] { $count } прими
+    [many] { $count } примів
+   *[other] { $count } прима
+    }
+inspect-percent = { $percent }%
+inspect-tile-tmem = Пам'ять текстур
+inspect-tile-vram = ОЗУ
+inspect-tile-prims = Прими
+board-close = Закрити { $title }
+board-grow = Збільшити { $title }
+board-remove = Вилучити { $name }
+board-more = і ще { $count }
+board-more-short = +{ $count }
+board-some-of = { $shown } з { $all }
+board-of-all = з { $all }
+stage-turn-left = Повернути ліворуч
+stage-turn-right = Повернути праворуч
+stage-higher = Погляньте вище.
+stage-lower = Погляд з нижньої частини
+stage-nearer = Ближче
+stage-further = Дальше.
+stage-reset = На початок
+stage-hint = Перетягніть, щоб повернути, перетягніться правою кнопкою миші, щоб пересунути
+stage-hint-short = Перетягування: обертати · Правою кнопкою: переміщувати · Подвійне клацання на порожньому місці: скинути
+stage-hint-reset = Подвійне клацання на порожньому місці: скинути
+stage-light = Світле тло
+stage-dark = Темне тло
+stage-playing = AO
+stage-paused = Призупинено
+stage-pause-tip = Призупинити їх анімацію
+stage-play-tip = Відтворити їх анімацію
+stage-loading = Підготовка тривимірного перегляду…
+stage-nothing = Поки що немає нічого, що можна було б показати у 3D.
+stage-refused = Тривимірний перегляд вимкнено, а RLVa обмежує те, що ви можете бачити.
+inspect-your-limit = Ваше обмеження: { $limit }
+inspect-without-it = { $value } без цього
+inspect-you = Ви
+inspect-person = Людина
+inspect-difference = Різниця
+inspect-drawn-in-full = Намальовано повністю
+inspect-nobody = Складність ніхто ще не знає.
+inspect-aside-count = { $count } відкладено
+inspect-is-aside = відкласти
+inspect-set-aside = Відкласти
+inspect-set-aside-tip = Переглянути складність без цього елемента. Тільки у цьому вікні: нічого не змінюється у світі.
+inspect-put-back = Поклади назад
+inspect-put-back-tip = Перерахувати цей елемент
+inspect-complexity-spoken = Складність { $value }, номер { $rank } з { $count } люди тут
+inspect-stage-outfit = Одежда.
+inspect-stage-objects = Об'єкти
+inspect-stage-back = Повернутися до всього
+inspect-place-made-by = { $place } · створено { $name }
+inspect-owned-by-name = Власник { $name }
+inspect-tile-items = Елементи
+inspect-tile-figures = Діаграми
+inspect-col-item = Назва
+inspect-point = Точка
+inspect-look-at = Подивитися
+inspect-selected-count = { $count } вибрано
+inspect-worn-count = { $count } зношений
+inspect-creators-word = творці
+inspect-areas-word = ділянки тіла
+inspect-owners-word = власники
+inspect-triangles-word = трикутники
+inspect-made-of = { $count } з { $all } елементи
+inspect-kilobytes = { $n } КБ
+inspect-linkset-order = { $count }, у лівій частині
+inspect-reset-columns = Скинути стовпці
+inspect-by-creators = { $count ->
+    [one] { $items } від { $count } автора
+    [few] { $items } від { $count } авторів
+    [many] { $items } від { $count } авторів
+   *[other] { $items } від { $count } автора
+    }
+inspect-owner-button = Профіль власника
+inspect-group-button = Профіль групи
+inspect-creator-button = Профіль творця
+inspect-land-others = Інші { $n }
+inspect-land-these = Ці { $n }
+inspect-land-free = Безкоштовний { $n }
+inspect-land-unknown = Вільну місткість ділянки буде показано, коли всі об'єкти перебуватимуть на тій самій ділянці, що й ви.
 world-inventory-demo-instructions = Інструкції
 build-ui-features-intensity = Інтенсивність
 ui-environment-intensity-of-lighting-effects-such-as-realistic-bright-skies = Інтенсивність ефектів освітлення, як-от реалістичного яскравого неба та динамічної експозиції. За замовчуванням 1,0; 0 вимикає її; значення між 0 і 1 змішують навколишнє та HDR-освітлення.
@@ -4926,7 +5787,7 @@ media-plugins-page-waiting = Завантаження медіаплагінів
 media-plugins-page-failed = Медіаплагіни ще не вдалося завантажити («Налаштування › Звук і голос › Медіа»)
 media-plugins-page-offer = Вебсторінкам і медіа потрібна підтримка вебу й медіа Aurora (близько { $size } МБ).
 media-plugins-consent-title = Завантажити підтримку вебу й медіа?
-media-plugins-consent = Вебсторінкам (профілі, пошук, вебпереглядач) і медіа на об'єктах потрібна підтримка вебу й медіа Aurora: близько { $size } МБ, які завантажуються один раз із GitHub і зберігаються на цьому комп'ютері.
+media-plugins-consent-updates = Вебсторінки (профілі, пошук, веббраузер) та медіа на об'єктах потребують підтримки вебу й медіа в Aurora: близько { $size } МБ, завантажується з GitHub, зберігається на цьому комп'ютері та оновлюється разом із переглядачем.
 media-plugins-consent-later = Не зараз
 media-plugins-consent-later-hint = Ви можете завантажити її пізніше в «Налаштування › Звук і голос › Медіа» або там, де мала б з'явитися вебсторінка чи медіа.
 common-inventory = Інвентар
@@ -4965,6 +5826,9 @@ ui-login-critical-message-read = Повідомлення прочитано, я
 ui-login-next-server = Інший сервер входу
 ui-login-next-server-body = Сервер входу вашого гріда просить продовжити вхід на { $server }. Туди буде надіслано ваш пароль і дані для входу.
 ui-login-next-server-accept = Я довіряю цьому серверу й хочу увійти
+ui-login-unencrypted = Вхід без шифрування
+ui-login-unencrypted-body = Адреса входу на { $server } починається з http:// замість https://, тому вхід не буде зашифровано. Хто бачить ваш трафік, наприклад у загальнодоступній мережі Wi-Fi, спільній мережі чи на шляху до гріда, може прочитати пароль і скористатися обліковим записом. Нічого ще не надіслано. Можна попросити оператора гріда надати адресу https://. Вибір зберігається для цього сервера.
+ui-login-unencrypted-accept = Увійти без шифрування
 demo-arriving-with-textures = Прибуття з текстурами ✨
 demo-flash-message = Ти тут? ({ $n })
 demo-snooze-message = Оновлення групи номер { $n } з площі
@@ -5000,14 +5864,17 @@ build-ui-texture-saving-materials-to-inventory-is-not-available-yet = Збере
 ui-places-teleport-history-is-empty-try-search = Історія телепортів порожня. Спробуйте «Пошук».
 ui-environment-intensity-of-indirect-environment-lighting-at-zero-hdr-scale = Інтенсивність непрямого освітлення від середовища. За нуля масштаб HDR стає параметром «Яскравість»
 interaction-the-offer-or-owner-has-changed-close-and-try = Пропозиція або власник змінилися. Закрийте вікно й спробуйте ще раз.
+interaction-object-changed-nothing-was-paid = Нічого не сплачено: цей об'єкт змінився. Перевірте його й повторіть спробу.
+interaction-object-not-confirmed-nothing-was-paid = Нічого не сплачено: регіон не відповів вчасно. Повторіть спробу за мить.
 build-ui-contents-opening-items-inside-an-object-is-not-available-yet = Відкриття предметів усередині об'єкта поки недоступне.
 ui-profile-this-user-has-no-picks = У цього користувача немає добірок
 ui-profile-this-user-has-no-classified-listings = У цього користувача немає оголошень
 ui-inventory-controls-library = Бібліотека
-ui-options-camera-the-camera-can-move-beyond-the-draw-distance-below = Камера може виходити за межі дальності промальовування, опускатися під землю й наближатися до об'єктів
+ui-options-camera-the-camera-can-go-below-ground-and-closer-to = Камера може опускатися під землю, наближатися до об'єктів і віддалятися далі.
 ui-options-camera-after-a-teleport-in-the-region-the-camera-returns = Після телепорту в межах регіону камера повертається за ваш аватар. Якщо вимкнено, вона лишається на місці.
 ui-options-camera-the-camera-follows-your-avatar-with-a-slight-lag = Камера стежить за вашим аватаром із затримкою: більші значення рухають її плавніше й повільніше (за замовчуванням 1, 0 = без затримки)
 ui-options-camera-the-camera-follows-the-object-it-is-focused-on = Камера стежить за об'єктом, на якому сфокусована, коли той рухається
+app-inventory-thumbnail-snapshot-unavailable = Цей дисплей неможливо захопити: натомість виберіть файл або вставте UUID текстури.
 app-inventory-thumbnail-invalid-capture = Неправильний знімок.
 ui-land-dialogs-deeding-this-parcel-requires-the-group-to-permanently-have = Щоб передати цю ділянку групі, група має постійно мати достатньо кредиту на використання землі.{ $contribution }{ " Ціну купівлі власникові не повертають. Якщо передану землю продадуть, виручку порівну розподілять між учасниками групи.\u000A\u000AПередати ці " }{ $value0 }{ " м² землі групі «" }{ $group }»?
 session-connection-to-the-region-was-lost = З'єднання з регіоном втрачено.
@@ -5053,14 +5920,17 @@ build-land-region-does-not-allow-terraforming = { "Регіон " }{ $value0 }{ 
 world-groups-the-session-was-closed = Сеанс закрито{ $value0 }
 world-inventory-actions-the-selection-contains-a-no-copy-item = Вибране містить предмет без дозволу на копіювання.
 world-inventory-actions-the-selection-contains-a-protected-or-worn-item = Вибране містить захищений або вдягнутий предмет.
+world-inventory-actions-the-selection-contains-a-protected-item = Серед вибраного є захищений предмет.
 world-inventory-actions-the-selection-contains-a-protected-system-or-worn-item = Вибране містить захищений, системний або вдягнутий предмет.
 world-inventory-actions-the-selection-exceeds-marketplace-limits = Вибране перевищує обмеження Marketplace.
 inventory-operations-the-selection-is-empty-or-too-large = Предмети не вибрано або вибрано забагато предметів.
 ui-inventory-dialogs-the-selection-can-no-longer-be-purged = Вибрані предмети вже неможливо видалити остаточно.
 outfits-the-outfit-was-sent-but-could-not-be-read = Комплект надіслано, але перечитати його не вдалося. Оновіть перед повторною спробою.
 world-appearance-the-current-outfit-cannot-be-deleted = Поточний комплект не можна видалити.
-world-appearance-the-outfit-exceeds-the-38-attachment-limit = Комплект перевищує обмеження в 38 приєднаних об'єктів.
+world-appearance-an-outfit-holding-worn-or-locked-items-cannot-be-deleted = Цей комплект містить вдягнуті або заблоковані предмети, і його не можна видалити.
+world-appearance-outfit-exceeds-attachment-limit = Комплект перевищує обмеження в { $limit } приєднань.
 world-appearance-the-outfit-exceeds-the-limit-of-60-layers-per = Комплект перевищує обмеження в 60 шарів на тип одягу.
+world-appearance-clothing-layers-full = Використовуються всі 60 шарів одягу. Вилучити шар перед тим, як надягати цей елемент.
 common-boreal-lagoon = Північна лагуна
 demo-place-aurora-lagoon = Лагуна Aurora
 demo-place-aurora-lagoon-boreal-lagoon = Лагуна Aurora, Північна лагуна
@@ -5081,6 +5951,8 @@ ui-bars-clock-click-hint = Клацніть годинник: SLT або міс�
 ui-bars-tip-date = Дата (тихоокеанський час)
 ui-bars-slt-date = { $weekday } { $day } { $month }
 ui-bars-tip-fps = Кадрів за секунду
+ui-bars-tip-fps-fg = { $shown } показано, { $drawn } намальовано
+ui-bars-fps-fg = Побудова кадрів: { $rates }
 ui-bars-tip-network = Втрати / пропускна здатність
 ui-bars-tip-music = Музика ділянки
 ui-bars-tip-music-none = немає
@@ -5123,6 +5995,7 @@ ui-bars-immersive-hide-tags = Приховати іменні таблички
 toolbar-use-name-tag-preferences = Як у налаштуваннях іменних табличок
 ui-bars-immersive-show-huds = Показати HUD
 ui-bars-immersive-hide-huds = Приховати HUD
+ui-bars-customize-bars = Налаштування інтерфейсу
 session-inventory-upload-the-clothing-upload-timed-out-reload-inventory-before-trying = Час очікування завантаження одягу на сервер минув. Перезавантажте інвентар і спробуйте ще раз.
 session-inventory-upload-the-clothing-upload-was-interrupted = Завантаження одягу на сервер перервано.
 ui-place-details-could-not-find-the-region-s-location-it-may = Не вдалося знайти розташування регіону. Можливо, він тимчасово недоступний або його видалено.
@@ -5164,6 +6037,9 @@ build-ui-general-next-owner = Наступний власник:
 build-ui-floaters-next-owner-can = Наступний власник може:
 world-mod-could-not-save-the-profile = Не вдалося зберегти профіль ({ $reason }).
 ui-land-general-owner-contributes-when-deeding-land = Власник робить внесок під час передавання землі
+world-status-auto-reply-rejects-friendship = Мешканець, якому ви написали, увімкнув автоматичне відхилення всіх запитів на дружбу. Він просить не турбувати його такими запитами, але ви й надалі можете надсилати йому особисті повідомлення.
+world-status-auto-reply-rejects-teleports = Мешканець, з яким ви повідомили, увімкнуло режим, який відкидає всі пропозиції та запити телепортації. Вони не хочуть, щоб їх турбували запити на телепортацію, але ви все одно можете надіслати їм повідомлення IM.
+world-status-auto-reply-mode = Мешканець, якому ви надіслали повідомлення, увімкнуло режим автоматичної відповіді і не бажає бути турбованим. Ваше повідомлення все одно з'явиться у його вікні IM для пізнішого читання.
 world-status-the-resident-you-messaged-is-away-your-message-will = Мешканця, якому ви написали, немає на місці. Ваше повідомлення з'явиться в його вікні особистих повідомлень, щоб його можна було прочитати пізніше.
 world-status-the-resident-you-messaged-has-blocked-all-messages-from = Мешканець, якому ви написали, заблокував усі ваші повідомлення.
 inventory-operations-the-script-contains-compilation-errors-check-the-code-and = Скрипт містить помилки компіляції. Перевірте код і спробуйте ще раз.
@@ -5239,6 +6115,11 @@ ui-options-loading-and-teleport-screens-show-your-last-view-blurred = Екран
 ui-inventory-dialogs-no-copy = без копіювання
 ui-inventory-dialogs-no-transfer = без передавання
 ui-inventory-dialogs-left-out = пропущено
+inventory-give-protected = Цей предмет міститься в захищеній папці інвентарю.
+inventory-give-take-off-first = Зніміть цей предмет, перш ніж передавати його.
+inventory-give-transfer-required = Цей предмет не можна подарувати без дозволу на передавання.
+inventory-give-trash = Відновіть цей предмет із Кошика, перш ніж передавати його.
+inventory-give-use-original = Передайте сам предмет або папку замість посилання.
 ui-inventory-dialogs-no-copy-one-resident = Предмет без дозволу на копіювання можна передати лише одному мешканцеві за раз.
 ui-inventory-dialogs-not-given = { $count ->
     [one] { $number } предмет не можна передати, його буде пропущено.
@@ -5253,6 +6134,12 @@ ui-inventory-dialogs-no-copy-will-leave = { $count ->
    *[other] { $number } предмета без копіювання покинуть ваш інвентар.
 }
 ui-inventory-dialogs-items-will-be-moved-to-trash = Предмети буде переміщено в кошик.
+ui-inventory-dialogs-detach-and-delete = Зняти й видалити
+ui-inventory-dialogs-detach-and-delete-body = Деякі з цих предметів ваш аватар носить на собі. Їх буде знято або від'єднано, а потім переміщено до Кошика.
+ui-inventory-delete-detach-cannot = Вдягнуті предмети більше не можна зняти або від'єднати, тому їх не видалено.
+ui-inventory-delete-detach-refused = Неможливо зняти або від'єднати цей предмет і видалити його.
+ui-inventory-delete-detach-busy = В інвентарі триває інша операція. Спробуйте ще раз, коли вона завершиться.
+ui-inventory-delete-detach-timeout = Не вдалося видалити вдягнуті предмети, бо їх не вдалося зняти.
 ui-environment-sunrise = Схід сонця
 ui-bars-sunrise = Схід сонця
 build-ui-tools-link = Зв'язати
@@ -5311,14 +6198,45 @@ ui-options-gpu-recovery = Знову відкривати після скида�
 ui-options-gpu-recovery-tip = Після скидання драйвера відеокарти (часто через навантаження від іншої програми) Aurora знову відкриває вікно на цій відеокарті зі збереженням сеансу. Якщо протягом кількох хвилин станеться ще одне скидання, вікно відкриється з безпечними налаштуваннями графіки. Після третього скидання Aurora закриється. Якщо параметр вимкнено, Aurora закривається з повідомленням про втрату зв'язку з відеокартою. Типово ввімкнено.
 busy-pause-window-title = { $title } — Призупинено
 video-memory-full-notice = Відеопам'ять заповнена, і світ неможливо намалювати. Закрийте програми, що використовують відеокарту: світ повернеться сам.
+ray-tracing-aside-title = Трасування променів призупинено
+ray-tracing-aside-hint = Відеопам'ять заповнена, тому світ поки малюється без трасування променів. Воно повернеться саме, щойно з'явиться місце. { $hint } Ваші налаштування залишаються без змін.
+ray-tracing-aside-close = Щоб звільнити місце, закрийте інші програми, які використовують відеокарту.
+ray-tracing-aside-lower = Щоб звільнити місце, закрийте інші програми, які використовують відеокарту, або зменште «{ $setting }».
+ray-tracing-aside-lower-either = Щоб звільнити місце, закрийте інші програми, які використовують відеокарту, або зменште «{ $setting }» чи «{ $other }».
+ray-tracing-aside-mode = Щоб звільнити місце, закрийте інші програми, які використовують відеокарту, або виберіть нижче значення «{ $mode }».
+ray-tracing-aside-mode-or = Щоб звільнити місце, закрийте інші програми, які використовують відеокарту, виберіть нижче значення «{ $mode }» або зменште «{ $other }».
+ray-tracing-aside-open = Відкрити налаштування графіки
+ray-tracing-aside-photo = Знято без трасування променів: відеопам'ять заповнена. Ваші налаштування залишаються без змін.
+ray-tracing-aside-film = Цей фільм створюється без трасування променів: відеопам'ять заповнена. Ваші налаштування залишаються без змін.
+ray-tracing-back-title = Трасування променів повернулося
+ray-tracing-back = У відеопам'яті знову є місце.
+shader-notice-compiling = Компіляція шейдера
+shader-notice-loading = Завантаження шейдера
 video-memory-full-window-title = { $title } — Відеопам'ять заповнена
+picture-order-title = Відеопам'ять заповнена
+picture-order-photo = Знято зі стандартним порядком прозорих поверхонь: відеопам'ять заповнена. Ваші налаштування залишаються без змін.
+picture-order-film = Цей фільм створюється зі стандартним порядком прозорих поверхонь: відеопам'ять заповнена. Ваші налаштування залишаються без змін.
+picture-order-without-ray-tracing-photo = Знято без трасування променів і зі стандартним порядком прозорих поверхонь: відеопам'ять заповнена. Ваші налаштування залишаються без змін.
+picture-order-without-ray-tracing-film = Цей фільм створюється без трасування променів і зі стандартним порядком прозорих поверхонь: відеопам'ять заповнена. Ваші налаштування залишаються без змін.
 busy-pause-forced-notice = Рендеринг призупинено з Інструментів розробника (R13). Натисніть R13 ще раз, щоб продовжити.
 toolbar-command-gaming-mode = Ігровий режим
 gaming-mode-notice = Ігровий режим: Aurora відпочиває, поки ви граєте. Поверніться до вікна, щоб продовжити.
 gaming-mode-notice-button = Ігровий режим: Aurora відпочиває, поки ви граєте. Натисніть «Ігровий режим» ще раз, щоб продовжити.
+gaming-mode-after-recording = Ігровий режим увімкнеться, коли запис закінчиться.
 gaming-mode-window-title = { $title } — Ігровий режим
 ui-options-gaming-mode-leave-on-focus = Виходити з ігрового режиму, коли Aurora знову на передньому плані
 ui-options-gaming-mode-leave-on-focus-tip = Ігровий режим (кнопка панелі інструментів) перестає малювати світ і сповільнює Aurora, щоб гра отримала відеокарту, а ви лишаєтеся в мережі. Якщо ввімкнено, режим завершується, щойно ви повертаєтеся до вікна; якщо вимкнено, його завершує лише його кнопка. Увімкнено за замовчуванням
+ui-options-low-power-limit = Обмежувати частоту кадрів у режимі енергозбереження
+ui-options-low-power-limit-tip = Коли в системних налаштуваннях увімкнено режим енергозбереження, Aurora відтворює менше кадрів на секунду, щоб заощадити енергію. Якість зображення не змінюється. Типово ввімкнено.
+ui-options-low-power-limit-value = Обмеження в режимі енергозбереження
+ui-options-heat-limit = Обмежувати частоту кадрів у разі перегрівання комп'ютера
+ui-options-heat-limit-tip = Коли macOS повідомляє про високу температуру комп'ютера, Aurora знижує частоту кадрів, щоб комп'ютер устиг охолонути до того, як macOS уповільнить його роботу. Поки комп'ютер залишається теплим, обмеження діє ще дві хвилини. За критичної температури частота не перевищує { $critical } кадрів/с. Якість зображення не змінюється. Експериментальну функцію типово вимкнено.
+ui-options-heat-limit-value = Обмеження в разі перегрівання
+ui-options-power-saving-low-power = Увімкнено режим енергозбереження. Частоту кадрів обмежено до { $fps } кадрів/с.
+ui-options-power-saving-heat = Комп'ютер нагрівся. Частоту кадрів обмежено до { $fps } кадрів/с.
+power-saving-title = Частоту кадрів обмежено
+power-saving-low-power = Увімкнено режим енергозбереження. Щоб заощадити енергію, Aurora відтворює щонайбільше { $fps } кадрів/с. Якість зображення не змінюється. Див. «Налаштування › Графіка › Плавність › Обмежувати частоту кадрів у режимі енергозбереження».
+power-saving-heat = Комп'ютер нагрівся. Поки він охолоджується, Aurora відтворює щонайбільше { $fps } кадрів/с. Якість зображення не змінюється. Див. «Налаштування › Графіка › Плавність › Обмежувати частоту кадрів у разі перегрівання комп'ютера».
 ui-land-sound-restrict-voice-chat-to-this-parcel = Обмежити голосовий чат цією ділянкою
 ui-land-sound-restrict-gesture-and-object-sounds-to-this-parcel = Обмежити звуки жестів і об'єктів цією ділянкою
 common-limits = Обмеження
@@ -5336,6 +6254,7 @@ ui-options-stream-title-announce = Надсилати назву в канал
 ui-options-stream-title-announce-help = Також шепотіти назву в цьому каналі для скриптів, що його слухають
 ui-options-stream-title-channel = Канал
 ui-options-mute-when-minimized = Вимикати звук, коли вікно згорнуто
+ui-options-mute-when-minimized-or-hidden-help = Вимикає весь звук, коли переглядач згорнуто. Самої втрати фокуса недостатньо. У Wayland звук також вимикається, якщо вікно не видно, наприклад воно на іншому робочому просторі або, у деяких середовищах, повністю закрите іншим вікном. У цей час мікрофон вимкнено.
 ui-options-camera-smoothing = Згладжування
 build-land-smooth = Згладити
 ui-bars-block-list = Список заблокованих
@@ -5494,6 +6413,7 @@ world-groups-session-error-not-a-mod = Ви не модератор сеансу
 world-groups-session-error-muted = Модератор групи вимкнув вам текстовий чат.
 world-groups-session-error-removed = Вас вилучено з групи.
 world-groups-session-error-close-on-no-ability = Ви більше не маєте права бути в цьому сеансі чату.
+world-groups-session-error-initialization-timed-out = Сеанс не почався вчасно.
 ui-sound-private-message-received = Отримано особисте повідомлення
 ui-options-messages = Повідомлення
 ui-options-group-messages = Повідомлення груп
@@ -5529,6 +6449,7 @@ inventory-operations-change-sent-but-could-not-read-it-back-reload = Зміну 
 build-ui-tools-linked-edit = Редагування зв'язаних
 ui-appearance-unsaved-changes = Незбережені зміни
 common-edit = Редагувати
+common-modify = Змінити
 build-ui-tools-edit-ctrl-3 = Редагувати (Ctrl+3)
 ui-place-details-edit-this-landmark = Редагувати цю закладку
 ui-appearance-edit-this-outfit = Редагувати цей комплект
@@ -5634,6 +6555,8 @@ ui-options-auto-media = Автомедіа
 ui-land-mod-media = Медіа
 ui-options-hud-media = Медіа HUD
 ui-options-media-on-other-people-s-attachments-mediashowonothers-disabled-by = Медіа на приєднаних об'єктах інших людей (MediaShowOnOthers, за замовчуванням вимкнено)
+build-ui-texture-media-not-loaded = Медіа цього об'єкта ще завантажується. Зачекайте кілька секунд і повторіть спробу.
+build-ui-texture-media-copy-again = Медіа скопійованої грані ще завантажувалося, тому його не вставлено. Скопіюйте грань ще раз, а потім вставте.
 build-ui-texture-multiple-media = Кілька медіа
 ui-options-scripted-media = Медіа зі скриптів
 ui-options-media-filter = Медіафільтр
@@ -5679,6 +6602,10 @@ common-name = Ім'я
 common-name-2 = Ім'я:
 ui-appearance-name-a-z = Назва: А → Я
 ui-appearance-name-z-a = Назва: Я → А
+ui-appearance-date-newest-first = Дата: найновіша першою
+ui-appearance-date-oldest-first = Дата: найстаріша першою
+ui-appearance-favorites-to-top = Улюблені до верху
+ui-appearance-images-to-top = Зображення вгору
 ui-people-name = Ім'я [{ $value0 }]
 ui-display-name-current-name = { "Поточне ім'я: " }{ $value0 }{ "  (" }{ $value1 })
 common-display-name = Відображуване ім'я
@@ -5695,6 +6622,10 @@ world-mutes-empty-name = Порожнє ім'я.
 ui-options-probe-count = Кількість зондів
 ui-options-probe-range = Дальність зондів
 ui-options-probe-range-help = На яку відстань навколо вас сцена отримує зонди відбиття в межах дальності промальовування (більша відстань не потребує більше відеопам'яті)
+ui-options-probe-refresh = Частота оновлення зондів
+ui-options-probe-refresh-help = Скільки граней зондів перезнімається за секунду, коли кожен зонд уже має свій знімок. Менше значення заощаджує час графіки, але відбиття повільніше реагують на зміни в сцені. Нові зонди знімаються одразу за будь-якої частоти.
+ui-options-probe-refresh-suffix = { " /с" }
+ui-options-share-suffix = { " %" }
 ui-options-maximum-pages-videos-loaded-at-once-plugininstancestotal = Максимум сторінок / відео, завантажених одночасно (PluginInstancesTotal)
 ui-options-maximum-particles-0-disabled = Максимум частинок (0 = вимкнено)
 ui-options-names = Імена
@@ -5763,7 +6694,6 @@ demo-nova-example = Nova Example
 ui-options-cloud-bar = Хмара + смужка
 ui-options-particle-cloud-until-the-avatar-and-its-attachments-load = Хмара частинок, доки аватар і його приєднані об'єкти не завантажаться (як у класичному переглядачі), або показувати їх у міру завантаження; смужка прогресу під іменем
 ui-environment-clouds = Хмари
-common-numpad = Цифрова клавіатура
 build-ui-tools-link-number = { "Номер у зв'язці: " }{ $n }
 ui-inventory-properties-anyone = Будь-хто:
 common-object = Об'єкт
@@ -5786,6 +6716,11 @@ ui-options-objects-and-culling = Об'єкти й відсікання
 ui-land-general-objects-included-in-sale = Об'єкти входять у продаж
 ui-land-general-objects-not-included-in-sale = Об'єкти не входять у продаж
 ui-minimap-physical-objects = Фізичні об'єкти
+ui-minimap-own-pictures = Докладна карта (з сітками)
+ui-minimap-own-pictures-tip = Малює карту з того, що ви бачили навколо, разом із сітками та об'єктами, там, де карта гріда сітки не показує. Зберігається лише на цьому комп'ютері.
+ui-map-detail-pictured = Докладна карта: знято { $percent } %
+ui-minimap-marks-see-through-tiles = Наскільки прозорі позначки об'єктів поверх карти гріда
+ui-minimap-marks-see-through-pictures = Наскільки прозорі позначки об'єктів поверх докладної карти
 ui-inventory-controls-coalesced-objects-only = Лише об'єднані об'єкти
 ui-minimap-scripted-objects = Об'єкти зі скриптами
 ui-minimap-temporary-objects = Тимчасові об'єкти
@@ -5801,6 +6736,44 @@ ui-options-screen-indirect-light = Непряме світло (GTAO)
 ui-options-screen-indirect-intensity = Інтенсивність непрямого світла
 ui-options-screen-indirect-intensity-help = Скільки світла відбивають навколишні поверхні: 1 — фізичне відбиття, більші значення сильніше показують кольори
 ui-options-screen-indirect-light-help = Світло, відбите навколишніми поверхнями (освітлена стіна забарвлює підлогу поруч), додається поверх затінення GTAO, яке не змінюється; приблизно на десяту частку мілісекунди більше роботи для відеокарти
+ui-options-ray-tracing = Відстеження променів
+ui-options-ray-traced-shadows = Сонячні тіні з відстеженням променів
+ui-options-ray-traced-shadows-help = Сонячні і місячні тіні відслідковуються по променях замість читання з карти тіней: точно визначено, де предмети торкаються один одного і на будь- якій відстані. Потрібно мати тінь і графічну карту з функцією відстеження променів, а також більшу вартість графічної карти
+ui-options-ray-traced-lights = Локальні світлі тіні
+ui-options-ray-traced-lights-help = Тінь від точкових світильників навколо (ламп, свічок), які не відкидають ніяких тіней, а також від проекторів, якщо увімкнено параметр Проекторні тіні, замість їхніх карт тіней. Найдорожчий з варіантів відстеження променів: найкраще залишити без змін на інтегрованих графіках
+ui-options-rt-quality = Якість відстеження променів
+ui-options-rt-quality-help = Усі ефекти трасування залишаються ввімкненими. На нижчих рівнях використовується менше вибірок, а непряме освітлення обчислюється на грубішій сітці. Це підвищує частоту кадрів на менш потужних відеокартах. Високий рівень забезпечує повну якість зображення Deluxe (RT). Вибір рівня також визначає, які джерела світла відкидають тіні.
+ui-options-rt-sun-softness = М'якість тіней від сонця
+ui-options-rt-sun-softness-help = М'якість країв тіней від сонця за трасування променів. Значення 1 відповідає справжньому Сонцю, 0 дає різкі краї, а більші значення імітують сонце за серпанком.
+ui-options-rt-lamp-softness = М'якість тіней від локальних джерел світла
+ui-options-rt-lamp-softness-help = М'якість країв тіней від ламп за трасування променів. За значення 1 враховується розмір кожної лампи, а 0 дає різкі краї.
+ui-options-rt-shadow-lamps = Світла, що відкидають тіні
+ui-options-rt-shadow-lamps-help = Скільки найближчих світильників відкидають сліди тіні; інші все ще світяться, без тіні. Менше коштує менше на графічній карті
+ui-options-ray-traced-indirect = Непряме світло з відстеженням променів
+ui-options-ray-traced-indirect-help = Світло, що відбивається від поверхні навколо, відслідковується за межами того, що показано на екрані, замість непрямого світла GTAO
+ui-options-gi-probes = Глобальні зонди освітлення
+ui-options-gi-probes-bounces-help = Зонди, розподілені по сцені, зберігають світло кількох відбиттів: світло огинає кути. Приблизно 0,8 мс на відеокарті.
+ui-options-gi-sky-kept = Світло неба в закритих кімнатах
+ui-options-gi-sky-kept-help = Скільки розсіяного світла неба залишає кімната там, де зонди виявляють, що неба не видно. За 100 % так само ясно, як без трасування променів, а саме під це побудовано більшість місць. За 0 % кімнату освітлюють лише її лампи, поверхні, що світяться, і світло, яке проникає ззовні: темно, якщо її не освітлено навмисно.
+ui-options-gi-sky-kept-note = За замовчуванням 100 %: у закритих кімнатах так само ясно, як без трасування променів. Зменште значення для кімнат, які освітлюються лише власними лампами та світлом ззовні.
+ui-options-ray-traced-reflections = Відбиття з просвітленням
+ui-options-ray-traced-reflections-help = Відбиття того, що не показано на екрані, замість відбиття простору екрана, яке має бути ввімкнено
+ui-options-ray-tracing-unsupported = Ця графічна карта або її драйвер не має відстеження променів
+ui-options-ray-tracing-vr = Недоступний у сеансі, запущеному для VR
+ui-options-ray-tracing-aside = Призупинено, поки відеопам'ять заповнена. Повернеться саме, щойно з'явиться місце.
+ui-options-tab-ray-tracing = Відстеження променів
+ui-options-mesh-optimization = Оптимізація сіток
+ui-options-lod-test-bar = Показувати панель перевірки оптимізацій
+ui-options-lod-test-bar-hint = На панелі внизу екрана можна одним клацанням увімкнути або вимкнути кожну оптимізацію, підсвітити змінені нею об'єкти й оцінити вплив кожної комбінації на швидкодію за частотою кадрів, часом роботи відеокарти та кількістю трикутників.
+ui-options-deluxe-rt-warning-title = Ввімкнути Deluxe (RT)?
+ui-options-deluxe-rt-warning-text = Режим Deluxe (RT) — Висока, у якому тінь і непряме світло відслідковуються графічною карткою. Для цього режиму потрібна карта з апаратним відстеженням променів (NVIDIA RTX, AMD Radeon RX 6000 або пізніше, Intel Arc) та найновіший драйвер, а вартість цього параметра значно перевищує вартість режиму Високий: на картках середнього класу частота кадрів може значно впасти у заповнених місцях. Відстеження променів ще перевіряється: якщо зображення виглядає неправильно або переглядач сповільнюється, поверніться до режиму Високий. На вкладці Відстежування променів зберігаються параметри.
+ui-options-deluxe-rt-warning-turn-on = Ввімкнути
+ui-options-gpu-resets-warning-title = Підвищити графіку зараз?
+ui-options-gpu-resets-warning-text = Відеокарту двічі скинуто за останні кілька хвилин, тому Aurora перейшла на безпечну графіку (рівень «Картопля»). Ще одне скидання в найближчі кілька хвилин закриє Aurora. Зачекайте кілька хвилин або перезапустіть Aurora, перш ніж підвищувати графіку.
+ui-options-gpu-resets-warning-keep = Залишити безпечну графіку
+ui-options-gpu-resets-warning-raise = Усе одно підвищити
+ui-options-ray-tracing-needs-shadows = Потрібні тіні
+ui-options-ray-tracing-needs-ssr = Потрібні відбиття на екрані
 ui-perf-ambient-occlusion-reflections-water-mirrors-probes-screen-space-reflections = Фонове затінення, відбиття (вода, дзеркала, зонди), відбиття в екранному просторі
 build-ui-texture-occlude-water = Затуляти воду
 build-ui-floaters-occlude-water = Затуляти воду
@@ -5874,6 +6847,9 @@ ui-environment-water-settings = Налаштування води
 ui-environment-sky-settings = Налаштування неба
 ui-environment-search-by-name = Пошук за назвою
 ui-environment-no-match = Жодна назва не містить «{ $query }».
+ui-environment-sort-by-name = Впорядкувати за алфавітом
+ui-environment-sorted-by-name = Поточний порядок впорядкування за назвою. Натисніть, щоб відновити порядок з вашого інвентарю.
+ui-environment-in-inventory-order = Упорядкувати предмети від А до Я. Зараз вони відображаються в порядку інвентарю.
 ui-environment-day-cycle-settings = Налаштування добового циклу
 ui-bars-sound-and-voice-settings = Налаштування звуку й голосу…
 demo-waterfront-parcel = Ділянка біля води
@@ -5909,6 +6885,7 @@ ui-chat-participants = Учасники ({ $n })
 ui-chat-search-or-start = Шукати або почати…
 ui-chat-contacts-sub = Друзі й набори контактів
 ui-chat-contacts-friends-sub = Друзі · у мережі: { $online }
+ui-chat-contacts-groups-sub = Групи · { $count }
 ui-chat-in-earshot = У межах чутності: { $n }
 ui-chat-head-in-earshot = { $n ->
     [one] { $n } людина в межах чутності
@@ -5986,6 +6963,7 @@ ui-chat-copy-message = Копіювати повідомлення
 ui-chat-quote-message = Цитувати
 ui-chat-drop-to-give = Перетягніть сюди, щоб передати отримувачеві { $name }
 ui-chat-give-from-inventory = Передати предмет з інвентарю…
+ui-chat-share-drag-here = Щоб передати предмети, перетягніть їх сюди з інвентарю.
 ui-chat-channel = Канал
 ui-chat-channel-tip = Канал чату (/n перед текстом)
 ui-chat-channel-reset = Назад до каналу 0
@@ -6039,12 +7017,28 @@ ui-pay-missing = Бракує { $amount }
 ui-pay-missing-help = Купіть їх, а потім заплатіть.
 ui-pay-buy-currency = Купити L$
 ui-pay-failed = Платіж не пройшов.
+ui-pay-unanswered = Відповіді від сервера ще немає. Платіж { $amount } міг бути здійснений: перевірте баланс, перш ніж платити ще раз.
 ui-pay-confirm = Заплатити { $amount } отримувачеві { $name }?
 ui-pay-confirm-help = Запитується для сум понад { $amount } (Налаштування).
 ui-pay-sent = { $amount } надіслано отримувачеві { $name }
 ui-pay-new-balance = Новий баланс: { $amount }
 ui-pay-owned-by = Власник: { $name }
 ui-pay-object-amounts = Виберіть суму, яку пропонує об'єкт:
+ui-pay-terminal-ready = Безконтактна
+ui-pay-terminal-ready-help = Щоб заплатити, натисніть і утримуйте свою картку.
+ui-pay-terminal-reading = Зчитування картки
+ui-pay-terminal-reading-help = Тримайте...
+ui-pay-terminal-playing-help = Скасувати повертає картку
+ui-pay-terminal-sending = Надіслати
+ui-pay-terminal-sending-help = Картка прочитана, очікування відповіді...
+ui-pay-terminal-accepted = Прийнято платіж
+ui-pay-terminal-accepted-help = { $name } отримано { $amount }
+ui-pay-terminal-cancelled = Оплату скасовано
+ui-pay-terminal-cancelled-help = Картку вилучено занадто рано: нічого не було заплачено
+ui-pay-terminal-amount = Сума
+ui-pay-terminal-amount-help = Введіть суму, яку слід заплатити
+ui-pay-terminal-price-help = Виберіть ціну, яку потрібно заплатити
+ui-pay-terminal-short = Баланс занижений
 ui-pay-classic-resident = Заплатити мешканцеві
 ui-pay-classic-group = Заплатити групі
 ui-pay-classic-pay = Заплатити:
@@ -6099,7 +7093,7 @@ common-aurora-plaza = Площа Aurora
 demo-land-aurora-plaza-offline-demo = Площа Aurora (офлайн-демо)
 ui-options-commands-place-a-world-map-beacon-at-a-position-cpcampos = Поставити маяк карти світу в положенні (формат cpcampos) або на аватарі поблизу
 ui-options-commands-move-the-camera-to-a-copied-position = Перемістити камеру в скопійоване положення
-ui-options-caps-frames-per-second-less-heat-and-noise-enabled = Обмежує кількість кадрів за секунду (менше нагрівання й шуму). За замовчуванням увімкнено, 60 FPS
+ui-options-limit-frame-rate-help = Обмежте частоту кадрів, щоб зменшити нагрівання та шум. Обмеження ввімкнене за замовчуванням. Значення за замовчуванням: 60 кадрів/с. На фільм, який рендерить Режисер, воно не поширюється.
 demo-place-aurora-beach = Пляж Aurora
 build-ui-object-plane = Площина
 build-ui-texture-planar = Площинне
@@ -6133,7 +7127,7 @@ common-worn = Вдягнуте
 ui-appearance-items-worn-on = { "Вдягнуто на " }{ $value0 }{ $name }
 build-ui-features-range = Дальність
 ui-minimap-chat-range = Дальність чату
-ui-appearance-worn-38-attachments = Вдягнуто (приєднаних об'єктів: { $count }/38)
+ui-appearance-worn-attachments = Вдягнуто (приєднання: { $count }/{ $limit })
 ui-worldmap-position = Положення
 build-ui-object-position-meters = Положення (метри)
 ui-options-camera-camera-position = Положення камери
@@ -6156,6 +7150,9 @@ world-profiles-lifetime-premium = Довічний Premium
 world-profiles-premium = Premium
 world-profiles-premium-plus = Premium Plus
 ui-context-take = Взяти
+ui-context-take-not-owned = Ви володієте не всіма об'єктами, які берете.
+ui-context-take-permissions-warning = Якщо продовжити, буде застосовано дозволи наступного власника, і це може обмежити вашу можливість змінювати або копіювати ці об'єкти.
+ui-context-take-question = Ви справді хочете взяти ці предмети?
 world-notifications-take-l-from-your-account = Знімати L$ з вашого рахунку
 world-notifications-take-control-of-your-keys = Перехоплювати керування вашими клавішами
 ui-context-take-copy = Взяти копію
@@ -6289,6 +7286,7 @@ ui-options-preset-potato = Картопля
 ui-options-preset-low = Низький
 ui-options-preset-medium = Середній
 ui-options-preset-high = Високий
+ui-options-preset-deluxe = Делюкс (RT)
 ui-options-preset-custom = Власний
 ui-options-preset-mac-mid-high = Вище середнього (рекомендовано для цього Mac)
 graphics-saved-title = Збережені графічні профілі
@@ -6309,6 +7307,13 @@ ui-options-projector-shadow-limit = Проєктори з тінями
 ui-options-projector-shadow-limit-help = Максимальна кількість одночасних тіней від проєкторів (1–16). Більше проєкторів — більше часу GPU і відеопам'яті.
 ui-options-contact-shadows = Контактні тіні
 ui-options-contact-shadows-help = Чіткі сонячні тіні в місцях дотику (ноги на землі, об'єкти на поверхні, складки), які карта тіней надто груба, щоб показати. Трохи навантажує відеокарту
+ui-options-soft-shadows = М'які тіні
+ui-options-soft-shadows-help = Що далі об'єкт від поверхні, на яку падає його тінь, то м'якші її краї, як у реальному світі. Наприклад, тінь високого стовпа розмивається до верхівки, а тінь стопи лишається чіткою. Експериментальну функцію типово вимкнено. Обробка на відеокарті займає частку мілісекунди.
+ui-options-shadow-softness = М'якість тіней
+ui-options-shadow-softness-help = Розмір джерела світла для м'яких тіней. Значення 1 відповідає кутовому діаметру 2,3°, а 2 — більшому джерелу, що вдвічі сильніше пом'якшує тіні. Справжньому Сонцю відповідає приблизно 0,2. За значення 0 джерело точкове й тіні залишаються такими, як раніше, зокрема й тіні від проєкторів.
+ui-options-shadow-softness-needs-soft = Щоб скористатися цим параметром, увімкніть «М'які тіні».
+ui-options-shadow-intensity = Інтенсивність тіні
+ui-options-shadow-intensity-help = Наскільки темними є тіні сонця: 1 — нормальна темрява, нижче — більше світла проникає у тінь
 ui-options-when-i-am-away = Коли мене немає на місці:
 ui-options-when-the-window-is-not-in-the-foreground-the = Коли вікно не на передньому плані, переглядач сповільнюється, щоб звільнити системні ресурси. Увімкнено за замовчуванням
 ui-options-glow-amount-instead-of-the-image-red-glow-10 = Сила світіння замість зображення (червоний = світіння × 10, зелений = × 2)
@@ -6321,6 +7326,7 @@ ui-options-camera-exit-with-mouse-wheel = Вихід коліщатком миш
 ui-contacts-leave-group = Вийти з групи
 ui-contacts-leave-group-2 = Вийти з групи «{ $n }»?
 ui-inventory-controls-exit-linked-mode = Вийти з режиму посилань
+ui-inventory-controls-clear-filters = Очистити фільтри
 ui-options-shortcuts = Комбінації клавіш
 ui-options-search-shortcuts = Пошук дій, категорій або клавіш…
 ui-options-clear-shortcut-search = Очистити пошук комбінацій клавіш
@@ -6329,7 +7335,11 @@ ui-bars-editable-shortcuts-preferences-shortcuts = Комбінації клав
 link-trust-shortened-link-the-real-destination-is-hidden = Скорочене посилання: справжню адресу приховано.
 demo-root-touch = Кореневий прим: дотик
 build-ui-contents-refresh = Оновити
+build-ui-contents-filters = Фільтри вмісту
+build-ui-contents-next-owner-permissions = Дозволи наступного власника
 build-contents-create-failed = Не вдалося створити предмет в об'єкті: { $message }
+build-contents-cant-modify-content = У вас немає дозволу змінювати вміст цього об'єкта.
+build-contents-delete-unavailable = Нічого не видалено. Оновіть вміст об'єкта та повторіть спробу.
 build-ui-tools-random = Випадково
 keybinds-zoom-camera-in = Наблизити камеру
 ui-contacts-attach-to-conversations = Прикріпити до вікна «Розмови»
@@ -6424,6 +7434,11 @@ ui-options-planar-scene-reflection-high-and-ultra-are-costly = Планарне 
 ui-options-reflections = Відбиття
 ui-options-water-reflections = Відбиття у воді
 ui-options-screen-space-reflections-ssr = Відбиття в екранному просторі (SSR)
+ui-options-normal-precision = Точність відбиття
+ui-options-normal-precision-help = Наскільки чітко зберігається напрямок кожної поверхні для відбиття. Стандартне може показувати кроки у відображенні гладких, кривих поверхонь, таких як фарба автомобіля; Високе вилучає їх і використовує більше пам'яті відеокарти. Автоматично використано значення Високе для відбивання за допомогою слідування променям, де кроки показано найбільше, а Стандартний — у інших випадках
+ui-options-normal-precision-automatic = Автоматично
+ui-options-normal-precision-standard = Стандартна
+ui-options-normal-precision-high = Високий
 ui-options-automatic-rejections = Автоматичне відхилення
 ui-notifications-decline = Відхилити
 ui-options-reject-chat-from-groups-whose-notices-you-do-not = Відхиляти чат груп, оголошення яких ви не отримуєте
@@ -6441,11 +7456,12 @@ ui-options-look-at-lines-help = Лінія від кожного аватара 
 ui-options-my-look-at = Моя ціль погляду
 ui-options-private-look-at = Не надсилати мою ціль іншим
 ui-options-private-point-at = Не надсилати підказки про ціль виділення
+ui-options-private-point-at-help = Приховувати від інших, який об'єкт ви редагуєте, не піднімати руку аватара й не показувати промінь редагування.
 ui-options-private-edit-beam = Приховати промінь редагування
 ui-options-private-edit-beam-help = Повністю приховує промінь під час редагування або захоплення об’єктів як на вашому екрані, так і для інших. Не впливає на підказки цілі вибору та промені передавання чи скидання предметів.
 ui-options-private-look-at-help = Інші бачать, що ви дивитеся прямо перед собою, а не туди, куди ви справді дивитеся
 ui-options-private-local-look-at = Не надсилати ціль узагалі, навіть собі
-ui-options-private-local-look-at-help = Голова й очі вашого аватара дивляться прямо перед собою, а не на те, на що дивитеся ви, і у вашому власному вигляді теж. Разом із налаштуванням вище не надсилається нічого
+ui-options-no-look-at-target-help = Очі вашого аватара дивляться прямо, а не туди, куди ви дивитеся, навіть у вашому власному вигляді, а голова перестає стежити за вашим поглядом (нахил шиї з пози знову видно). З увімкненим налаштуванням вище взагалі нічого не надсилається.
 ui-options-limit-look-at-distance = Обмежити відстань від голови
 ui-options-head-follows-mouse = Голова стежить за мишею
 ui-options-head-vertical-range = Вертикальний діапазон
@@ -6486,6 +7502,17 @@ ui-inventory-dialogs-replace-links-drop = Перетягніть сюди пре
 ui-inventory-dialogs-replace-links-filter = Фільтр предметів за назвою…
 ui-inventory-dialogs-replace-links-none = Жоден предмет цього типу не відповідає фільтру.
 ui-inventory-dialogs-replace-links-refused = Цей предмет не може замінити ці посилання: виберіть предмет того самого типу поза Кошиком і Бібліотекою.
+ui-inventory-dialogs-replace-links-delete-only = Лише видалити посилання
+ui-inventory-dialogs-replace-links-delete-to = Видалити посилання на «{ $value0 }»
+ui-inventory-dialogs-replace-links-delete-help = Усі посилання на цей предмет буде видалено без заміни, крім тих, що в папці поточного комплекту та в Кошику. Вони не потрапляють до Кошика, і скасування не може їх повернути. Сам предмет залишиться.
+ui-inventory-dialogs-replace-links-delete-found = { $count ->
+    [one] Знайдено { $number } посилання
+    [few] Знайдено { $number } посилання
+    [many] Знайдено { $number } посилань
+   *[other] Знайдено { $number } посилання
+    }
+ui-inventory-dialogs-replace-links-delete = Видалити посилання
+ui-inventory-dialogs-replace-links-delete-body-part = Це посилання на частину тіла. Клацніть «Видалити посилання» ще раз, щоб видалити їх.
 ui-inventory-dialogs-replace-links-found = { $count ->
     [one] { $number } посилання для заміни
     [few] { $number } посилання для заміни
@@ -6555,14 +7582,16 @@ controls-pan-tip = Переміщення камери вгору, вниз, л�
 controls-pan = Зсув
 controls-object-view = Вигляд об'єкта
 controls-object-view-tip = Клацання у світі фокусує камеру на цьому місці, як з Alt.
-controls-reset-camera = Скинути камеру (як у Налаштування › Камера)
-controls-reset-view = Назад до аватара
+controls-reset-rear-view = Скинути вигляд: камера знову позаду аватара у вигляді ззаду
 controls-shots = Набори камери
 controls-shots-none = Немає наборів камери
 controls-shot-name = Назва цього положення камери
 controls-shot-save = Зберегти
 controls-shot-save-tip = Зберегти положення камери
 controls-shot-delete = Видалити
+controls-position-tip = Позиція камери: встановити, де саме камера буде розташована за аватаром
+camera-position-hint = У метрах від аватара: X вперед, Y ліворуч, Z вгору. Ctrl + коліщатко піднімає камеру, Shift + колесо фокусує точку.
+camera-position-save = Зберегти як позицію фотоапарата…
 camera-presets = Набори камери
 camera-presets-tip = Набори камери: збережіть кадр і використовуйте його знову
 camera-presets-none = Наборів ще немає: скомпонуйте кадр, а потім збережіть його нижче.
@@ -6585,7 +7614,7 @@ camera-preset-lens-tip = Фокусна відстань, діафрагма й 
 camera-preset-looks = Фільтри
 camera-preset-looks-tip = Фільтри фото та їхні налаштування
 camera-preset-light = Світло
-camera-preset-light-tip = Вибране вами середовище (небо, вода, добовий цикл, особисте освітлення) і час доби
+camera-preset-light-kept-tip = Вибране вами оточення (небо, вода, денний цикл, особисте освітлення), час доби та студійне освітлення режиму фото, якщо ви його розмістили.
 camera-preset-save = Зберегти набір
 camera-preset-replace = Замінити набір
 camera-preset-delete = Видалити набір
@@ -6600,6 +7629,12 @@ camera-preset-choose-object = Виберіть об'єкт, за яким сте
 camera-preset-object-gone = Цього об'єкта вже немає в сцені.
 camera-preset-object-away = { $name } немає поблизу: камера залишилася на місці.
 camera-preset-too-far = Місце набору «{ $name }» за { $meters } м звідси: камера залишилася на місці.
+camera-preset-lights-left-out = { $count ->
+    [one] { $count } джерело студійного світла з набору пропущено: щонайбільше { $most } навколо вас.
+    [few] { $count } джерела студійного світла з набору пропущено: щонайбільше { $most } навколо вас.
+    [many] { $count } джерел студійного світла з набору пропущено: щонайбільше { $most } навколо вас.
+   *[other] { $count } джерела студійного світла з набору пропущено: щонайбільше { $most } навколо вас.
+    }
 camera-preset-no-region = Ви ще не в регіоні.
 camera-preset-locked = Набори камери заблоковано RLVa.
 controls-use-preset = Застосувати набір
@@ -6668,6 +7703,14 @@ ui-inventory-recent-set-period = Заданий період
 ui-inventory-recent-note-period = Нещодавні: останні { $days } дн. { $hours } год.
 ui-land-general-reclaim-land = Повернути землю
 common-collapse = Згорнути
+common-window-outside = Пересунути за межі вікна переглядача
+common-window-reset = Скинути позицію і розмір
+common-window-inside = Повернути до вікна переглядача
+common-window-rename-name = Двічі клацніть, щоб перейменувати
+common-carry-hint = Клацніть, щоб пересунути його сюди, клацніть Esc, щоб відпустити
+common-window-paused-photo = Призупинено, коли відкрито режим фото
+common-window-paused-director = Призупинено під час відтворення директором
+common-window-paused-interface = Призупинено, коли інтерфейс вимкнено
 common-compact-view = Компактний вигляд
 common-full-view = Повний вигляд
 ui-inventory-controls-collapse-displayed-folders = Згорнути показані папки
@@ -6677,6 +7720,9 @@ ui-land-covenant-region = Регіон:
 ui-place-details-region = { "Регіон: " }{ $LOADING }
 ui-place-details-region-2 = { "Регіон: " }{ $NOT_AVAILABLE }
 ui-minimap-region = { "Регіон: " }{ $n }
+ui-minimap-scale-m = { $d }{ " м" }
+ui-minimap-height-above = { $d }{ " м вище" }
+ui-minimap-height-below = { $d }{ " м нижче" }
 ui-place-details-region-3 = { "Регіон: " }{ $value0 }
 ui-widgets-adult-region = Регіон для дорослих
 ui-widgets-general-region-all-ages = Загальний регіон (для всіх вікових груп)
@@ -6764,12 +7810,16 @@ ui-options-network = Мережа
 ui-options-maximum-bandwidth = Максимальна пропускна здатність
 ui-options-maximum-bandwidth-hint = Скільки можуть надсилати симулятори. З більшим значенням об'єкти, аватари та їхній одяг надходять швидше; коли пакети губляться, переглядач сам просить менше.
 ui-options-download-connections = З'єднання для завантаження
-ui-options-download-connections-hint = Скільки текстур і мешів завантажується одночасно. «Автоматично» підлаштовується під з'єднання; «Обмежено» допомагає, коли мережа обривається під час завантаження регіону. Якщо відомо, що мережевий адаптер втрачає зв'язок за великої кількості завантажень, їх завжди обмежено. Застосовується під час наступного запуску.
+ui-options-download-connections-help = Скільки текстур і сіток завантажується одночасно. «Автоматично» підлаштовується під з'єднання; «Обмежено» допомагає, коли мережа пропадає під час завантаження регіону; «Власне» дає змогу задати кількість. З мережевим адаптером, про який відомо, що він втрачає зв'язок за великої кількості завантажень, їх ніколи не буває більше 24. Зміна застосовується одразу.
 ui-options-download-connections-detected = На цьому комп'ютері завантаження обмежено: знайдено { $adapter }.
 ui-options-download-connections-blocked = Недоступно на цьому комп'ютері: { $adapter } втрачає з'єднання, коли одночасно виконується забагато завантажень.
 ui-options-download-connections-automatic = Автоматично
 ui-options-download-connections-adaptive = Підлаштовуватися під з'єднання (найшвидше)
 ui-options-download-connections-limited = Обмежено (24 одночасно)
+ui-options-download-connections-custom = Власне
+ui-options-downloads-at-once = Одночасних завантажень
+ui-options-downloads-at-once-help = Найбільша кількість текстур, сіток та інших файлів, які завантажують світ одночасно, на будь-якому гріді. Менше число допомагає з VPN або слабким з'єднанням. Більше завантажує швидше на доброму з'єднанні, але на гріді OpenSim велике число може обривати деякі з'єднання. Застосовується одразу: вже розпочаті завантаження спершу завершаться.
+ui-options-downloads-at-once-most = На цьому комп'ютері щонайбільше { $count }: { $adapter } втрачає з'єднання, коли одночасно виконується забагато завантажень.
 ui-options-no-neighbour-regions = Лише регіон, у якому я перебуваю
 ui-options-no-neighbour-regions-help = Не під'єднуватися до сусідніх регіонів: менше навантаження на мережу й комп'ютер, але їх не видно, перетин меж пішки чи на транспорті менш надійний і може знадобитися телепорт. Повністю діє після наступного телепорту.
 ui-perf-network-to-world = Мережа до світу
@@ -6832,12 +7882,6 @@ appearance-xml-export-failed = Не вдалося зберегти файл з�
 appearance-xml-export-refused = Для експорту потрібен дозвіл на зміну цього предмета.
 appearance-xml-export-mine = Експортувати XML моєї зовнішності…
 appearance-xml-saved = Зовнішність збережено в { $file }.
-appearance-xml-left-out = { $count ->
-    [one] Пропущено { $count } вдягнутий предмет: для експорту потрібен дозвіл на його зміну.
-    [few] Пропущено { $count } вдягнуті предмети: для експорту потрібен дозвіл на їхню зміну.
-    [many] Пропущено { $count } вдягнутих предметів: для експорту потрібен дозвіл на їхню зміну.
-   *[other] Пропущено { $count } вдягнутого предмета: для експорту потрібен дозвіл на їхню зміну.
-    }
 common-unmute = Увімкнути звук
 ui-options-restore-default-shortcuts = Відновити комбінації клавіш за замовчуванням
 ui-options-restore-the-local-environment-selected-sky-water-and-day = Відновлювати локальне середовище (вибрані небо, воду й добовий цикл) під час наступного входу
@@ -6895,6 +7939,7 @@ ui-options-commands-teleport-home = Телепорт додому
 ui-options-commands-teleport-to-a-position-in-the-region = Телепорт у позицію в регіоні
 ui-options-based-on-detected-video-memory = Залежно від виявленої відеопам'яті
 ui-options-sensitivity = Чутливість
+ui-options-sensitivity-help = Наскільки швидко миша повертає вид: в огляді від першої особи, під час перетягування правою кнопкою та коли ви перетягуєте камеру з Alt, у вигляді об'єкта чи на своєму аватарі.
 build-ui-floaters-server = Сервер
 ui-options-l-sound-threshold = Поріг звуку L$
 ui-options-only-avatars-above-the-limit-shown-as-silhouettes = Лише аватари понад ліміт (показані силуетами)
@@ -6992,6 +8037,7 @@ world-appearance-aurora-silhouette = Силует Aurora
 world-inventory-demo-demo-silhouette = Демосилует
 demo-sit-sit-down = Сидіння: сісти
 ui-chat-trusted-site = Довірений сайт
+ui-chat-link-says-another-site = У цьому посиланні написано { $says }, але воно веде на { $site }.
 ui-chat-preview-open = Відкрити в браузері
 ui-chat-preview-copy = Копіювати зображення
 ui-chat-preview-copy-working = Підготовка зображення для буфера обміну…
@@ -7064,6 +8110,9 @@ ui-options-sound-reverb = Реверберація оточення
 ui-options-sound-reverb-help = Звуки світу відлунюють відповідно до місця, де ви перебуваєте: коротко в маленькій кімнаті, довго у великій залі, майже ніяк просто неба. Звуки інтерфейсу, голосовий чат, музика й медіа залишаються сухими. Якщо вимкнено, кожен звук сухий, як у класичному переглядачі
 ui-inventory-dialogs-ease-out-s = { "Плавне завершення: " }{ $value0 } с
 ui-options-audio-output = Аудіовихід
+ui-options-voice-output = Голосовий вивід
+ui-options-voice-output-used-for-voice-chat = Використовується для голосового чату. Звуки світу, музика й медіа відтворюються через пристрій виведення звуку.
+ui-options-same-as-audio-output = Те саме, що і звуковий вивід
 ui-options-commands-output-to-a-channel = Виводити в канал
 ui-places-do-you-really-want-to-teleport-to = { "Ви справді хочете телепортуватися до " }{ $name }?
 build-ui-tools-lift-ctrl = Підняти (Ctrl)
@@ -7072,6 +8121,7 @@ ui-options-mouse = Миша
 keybinds-mouse-back = Миша: назад
 keybinds-mouse-forward = Миша: вперед
 keybinds-mouse = { "Миша " }{ $value0 }
+ui-options-with-username-hint = Під іменем на іменних табличках і поряд з іменем у чаті, якщо ввімкнено «Чат › Показувати імена користувачів у чаті»
 ui-options-below-the-name-from-green-to-red-based-on = Під іменем, від зеленого до червоного залежно від ліміту складності (як у класичному переглядачі)
 ui-options-below-the-name-from-green-to-red-based-on-2 = Під іменем, від зеленого до червоного залежно від ліміту складності (як у класичному переглядачі); сірим для вас самих
 common-subdivide = Поділити
@@ -7148,6 +8198,8 @@ follow-title = Стеження
 follow-distance = Відстань до цілі
 follow-teleport-if-stuck = Телепортуватися, якщо шлях заблоковано
 follow-teleport-if-stuck-tip = Якщо шлях заблоковано, телепортуватися поруч із ціллю й продовжити стеження. Якщо вимкнено, стеження припиняється.
+follow-teleport-if-stuck-blocked = Прямий телепорт вимкнено в регіоні призначення.
+follow-teleport-if-stuck-stopped = Слідування припинено: прямий телепорт вимкнено в регіоні призначення.
 follow-recovering = Продовження після телепорту…
 ui-context-go-to-avatar = Підійти
 ui-context-stop-following = Припинити стеження
@@ -7165,7 +8217,6 @@ build-mod-deletion-requested-object-s-owned-by-others-likely-to = Запит н�
 ui-options-deleting = Видалення…
 ui-contacts-remove-this-resident-s-display-name = Вилучити відображуване ім'я цього мешканця
 common-delete = Видалити
-ui-profile-delete-this-favorite = Видалити цей обраний запис?
 ui-contacts-remove-this-resident-from-the-selected-contact-set = Вилучити цього мешканця з вибраного набору контактів
 common-remove-this-friend = Вилучити цього друга
 ui-profile-delete-this-classified = Видалити це оголошення?
@@ -7215,6 +8266,8 @@ ui-emoji-favorites = Обране
 ui-emoji-favorite = Обране
 ui-emoji-no-favorites = Обраного ще немає: клацніть емодзі правою кнопкою, щоб зберегти його тут.
 ui-options-vertical-synchronization = Вертикальна синхронізація
+ui-options-direct-present = Пряме виведення
+ui-options-direct-present-tip = Зменшує затримку та може підвищити частоту кадрів. Зображення може розриватися, коли камера швидко повертається. За замовчуванням вимкнено.
 ui-options-borderless-fullscreen = Повноекранний режим
 ui-options-borderless-fullscreen-help = Заповнює поточний монітор, без рамок. Alt+Enter вмикає або вимикає його (не під час введення тексту).
 ui-options-graphics-card = Відеокарта
@@ -7301,6 +8354,13 @@ ui-options-sharp-textures-viewed-at-an-angle = Чіткі текстури пі�
 ui-options-maximum-texture-resolution = Максимальна роздільна здатність текстур
 ui-options-world-textures-load-no-larger-more-fit-before-blurring = Текстури світу завантажуються не більшими за це значення: більше з них вміщається в пам'ять текстур, перш ніж деякі стануть розмитими
 ui-options-texture-resolution-pixels = { $size } пкс
+ui-options-pbr-rendering = PBR-рендеринг
+ui-options-pbr-rendering-hint = Вимкніть, щоб заощадити відеопам'ять. Aurora зберігає базовий колір і прозорість (альфу) об'єктів та ландшафту й пропускає додаткові PBR-карти текстур.
+ui-options-adaptive-texture-loading = Адаптивне завантаження текстур
+ui-options-adaptive-texture-loading-auto = Автоматично
+ui-options-adaptive-texture-loading-hint = Щоб зменшити ривки після прибуття, під час швидкого руху або завантаження багатьох об'єктів, нові текстури світу спершу завантажуються з меншою деталізацією, а потім стають чіткішими. HUD і запечені текстури вашого аватара зберігають деталізацію. «Автоматично» застосовується з інтегрованою графікою (крім Apple silicon), за менш ніж 2 ГБ відеопам'яті, менш ніж 8 ГБ оперативної пам'яті або обмеження текстур 512 чи 1024 пікселі.
+ui-options-world-texture-priority = Спершу текстури довкілля
+ui-options-world-texture-priority-hint = З-поміж текстур подібного розміру на екрані перевагу мають текстури довкілля. Текстури на інших аватарах та їхніх комплектах можуть з'являтися пізніше.
 ui-options-textures-meshes-animations-shared-across-regions-objects-per-region = Текстури, меші, анімації (спільні для всіх регіонів), об'єкти кожного регіону, інвентар
 ui-place-details-title = Назва:
 ui-contacts-titles = Звання
@@ -7375,6 +8435,16 @@ ui-options-camera-show-interface = Показувати інтерфейс у в
 ui-options-camera-show-avatar-mouselook = Показувати мій аватар у вигляді від першої особи
 ui-options-camera-follow-eyes = Закріпити камеру між очима
 ui-options-camera-follow-eyes-tip = У вигляді від першої особи стежити за анімованою точкою між вашими очима. Напрямок погляду й далі керується мишею. За замовчуванням вимкнено.
+ui-options-camera-over-the-shoulder = Вигляд з-за плеча
+ui-options-camera-over-the-shoulder-tip = Огляд від першої особи (M) дивиться з-за плеча вашого аватара, а не його очима. Миша цілиться та керує, як в огляді від першої особи, а аватар залишається видимим. Наближення до голови, як і раніше, дає вид від першої особи. За замовчуванням вимкнено.
+ui-options-camera-ots-distance = Відстань позаду
+ui-options-camera-ots-distance-tip = Наскільки далеко позаду вашого аватара розташована камера
+ui-options-camera-ots-side = Бік
+ui-options-camera-ots-side-tip = Менше нуля: камера дивиться з-за правого плеча; більше нуля: з-за лівого
+ui-options-camera-ots-height = Висота
+ui-options-camera-ots-height-tip = Наскільки вище від центру аватара розташована камера, коли ви дивитеся прямо. Вона повертається разом із прицілом.
+ui-options-camera-ots-focus = Відстань прицілювання
+ui-options-camera-ots-focus-tip = На якій відстані перед аватаром погляд збігається з тим, у що ви цілитеся
 ui-options-camera-follow-joint = Стежити за частиною тіла
 ui-options-camera-follow-joint-tip = У вигляді від третьої особи рухати камеру й фокус разом із цією анімованою частиною тіла, зберігаючи поточну композицію кадру. За замовчуванням вимкнено.
 ui-options-camera-follow-intensity = Інтенсивність стеження
@@ -7464,6 +8534,7 @@ ui-options-page-was-reset = { $page }: налаштування за замов�
 ui-options-all-were-reset = Усі налаштування повернуто до значень за замовчуванням
 ui-options-modified-were-reset = Змінені налаштування повернуто до значень за замовчуванням
 ui-options-changes-apply-immediately = Зміни застосовуються одразу
+ui-options-cache-folder-at-restart = Папка кешу зміниться після перезапуску Aurora
 ui-options-search-settings = Пошук налаштування…
 ui-options-search-title = Пошук
 ui-options-search-found = { $count ->
@@ -7493,6 +8564,8 @@ ui-options-modified-reset-text = Кожен змінений вами парам
 ui-options-modified-reset = Змінено: клацніть, щоб повернути значення за замовчуванням
 ui-options-open-page = Відкрити сторінку
 ui-options-go-to-setting = Перейти до цього параметра
+ui-options-copy-setting-link = Скопіювати посилання до параметра
+ui-options-setting-unavailable = Цей параметр недоступний.
 ui-options-show-related = Показати пов'язані параметри ({ $count })
 ui-options-hide-related = Приховати пов'язані параметри ({ $count })
 ui-options-section-world = Світ і відображення
@@ -7521,6 +8594,7 @@ ui-options-section-extras = Додатково
 ui-options-fun-plates = Іменні таблички
 ui-options-fun-classic-tags = Ці параметри граються з іменними табличками: класичні іменні таблички, вибрані на сторінці «Aurora», залишаються як є.
 ui-options-fun-reduced-motion = Увімкнено «Зменшити анімації»: таблички не хитаються, а лічильник показується без ефектів.
+ui-options-fun-classic-pay = Термінал є у вікні оплати Aurora. Якщо на сторінці Aurora вибрано класичне вікно, оплата відбувається одразу після клацання.
 ui-options-fun-jiggle = Желейні іменні таблички
 ui-options-fun-jiggle-help = Табличка тремтить, як желе, щоразу, коли до неї торкається вказівник, без затримки: що більше ви вовтузитеся, то сильніше вона труситься. Табличка, що збільшується, пружно проскакує свій розмір і заспокоюється.
 ui-options-fun-click-combo = Лічильник комбо клацань
@@ -7570,6 +8644,7 @@ ui-options-my-look-at-is-private = Що інші бачать про те, ку�
 ui-options-look-at-distance = Відстань
 ui-options-typing = Набір тексту
 ui-options-feet = Ноги
+ui-options-ground-sit = Сидіння на землі
 ui-options-typing-and-voice = Набір тексту й голос
 ui-options-conversations = Розмови
 ui-options-recording = Запис
@@ -7595,11 +8670,12 @@ ui-options-crash-github-hint = Забуває авторизацію GitHub, з�
 ui-options-crash-github-forget = Забути
 ui-options-your-data = Ваші дані
 ui-options-privacy-policy = Політика конфіденційності
-ui-options-privacy-policy-hint = Що Aurora Viewer надсилає, кому і що зберігає на цьому комп'ютері — на aurora-viewer.org.
+ui-options-privacy-policy-hint = Що Aurora Viewer надсилає, кому і що зберігає на цьому комп'ютері — на auroraviewer.com.
 ui-options-privacy-policy-open = Прочитати
 ui-options-bars = Панелі
 ui-options-at-startup = Під час запуску
 ui-options-no-system-font = Немає (вбудований шрифт)
+ui-options-system-fonts-searching = Пошук шрифтів…
 ui-options-system-font-help = Шрифт, установлений на цьому комп'ютері, замість вбудованих
 ui-options-preview = Попередній перегляд
 ui-options-skin-folder = Папка оформлення
@@ -7611,6 +8687,8 @@ ui-options-asked-elsewhere = Запитується на інших сторін
 ui-options-warnings-and-notices = Попередження й повідомлення
 ui-options-confirm-hide-interface = Підтверджувати приховування інтерфейсу
 ui-options-confirm-hide-interface-help = З класичними панелями приховування інтерфейсу спершу запитує підтвердження й пояснює, як його повернути.
+ui-options-warn-live-preview = Попереджати, якщо текстуру або матеріал неможливо переглянути
+ui-options-warn-live-preview-help = У інструменті вибору вікна збирання, якщо ви натиснете пункт не копіювати, програма нічого не застосує до тих пір, поки ви не натиснете кнопку Гаразд: скажіть так.
 ui-options-poser-confirm-close-help = Запитувати, перш ніж закриття редактора поз зупинить позу, суглоби якої ви редагували.
 ui-options-debug-settings-warning = Попереджати під час відкриття налагоджувальних налаштувань
 ui-options-debug-settings-warning-help = Показувати попередження про зміну налагоджувальних налаштувань щоразу, коли відкривається вікно.
@@ -7702,17 +8780,24 @@ login-safe-graphics-use = Використати безпечну графіку
 login-safe-graphics-keep = Залишити мої налаштування
 login-safe-graphics-active-title = Безпечну графіку ввімкнено
 login-safe-graphics-active = Aurora працює на рівні «Картопля», бо відеокарта перестала відповідати. Щойно причину буде усунено (драйвер оновлено, оверлеї вимкнено), поверніть свої налаштування.
+login-safe-graphics-asked = Aurora запустилася на безпечній графіці (рівень «Картопля»), як того вимагав параметр --safe. Ваші власні налаштування відкладено: поверніть їх тут, коли причину буде усунено (драйвер оновлено, накладки вимкнено).
+login-safe-graphics-older = Aurora працює на безпечній графіці (рівень «Картопля»), але ваші поточні налаштування відкласти не вдалося. «Відновити мою графіку» поверне старіші налаштування, відкладені раніше.
+login-safe-graphics-unread = Не вдалося прочитати відкладені налаштування, тому нічого не змінено. Спробуйте «Відновити мою графіку» ще раз за мить (файл може утримувати інша програма) або виберіть «Залишити безпечну графіку», щоб відмовитися від них.
+login-safe-graphics-not-kept = Aurora працює на безпечній графіці (рівень «Картопля»), але ваші налаштування відкласти не вдалося, тому повертати нічого. Коли причину буде усунено (драйвер оновлено, накладки вимкнено), виберіть свій рівень знову в Налаштування › Графіка.
 login-safe-graphics-restore = Відновити мою графіку
 login-safe-graphics-stay = Залишити безпечну графіку
 login-photo-quality-off-title = «Якість фото» вимкнено
 login-photo-quality-off = Минулого разу Aurora неочікувано закрилася, коли «Якість фото» тримала всі налаштування графіки на максимумі. Тепер її вимкнено, тож вікно фото відкривається як звичайно; ваші власні налаштування графіки не змінилися. Її можна знову ввімкнути у вікні фото або в Налаштування › Графіка.
 login-photo-quality-off-ok = OK
 login-photo-quality-off-back-on = Увімкнути знову
+login-vr-start-off-title = Запущено без VR
+login-vr-start-off = Минулого разу Aurora несподівано закрилася, коли програма VR (наприклад, SteamVR) намагалася задіяти відеокарту. Тому цього разу Aurora запущено без VR. Параметр «Налаштовувати VR під час запуску» вимкнено в розділі «Налаштування › Камера › VR», а кнопка VR пропонує перезапустити переглядач у режимі VR. Коли захочете знову спробувати запуск із VR, увімкніть цей параметр.
+login-vr-start-off-ok = ОК
+login-vr-start-off-back-on = Налаштовувати VR під час запуску
 login-camera-limits-title = Обмеження камери знову ввімкнено
-login-camera-limits = Як і в класичному переглядачі, камера знову тримається в межах дальності промальовування й зупиняється перед стінами та об'єктами. Щоб знову вимкнути це: Налаштування › Камера › Поведінка, «Камера без обмежень» і «Вимкнути зіткнення камери».
+login-camera-limits-stays-above-ground-again = Камера знову залишається над землею і трохи осторонь від об'єктів та зупиняється перед стінами. Щоб знову вимкнути ці обмеження, увімкніть «Камера без обмежень» та «Вимкнути зіткнення камери» в Налаштування › Камера › Поведінка.
 login-camera-limits-ok = OK
 login-camera-limits-preferences = Налаштування камери
-ui-perf-downloaded = Завантажено
 common-teleport-2 = Телепорт
 common-teleport-accepted = Телепорт прийнято…
 world-mod-teleporting = Телепортація…
@@ -7731,10 +8816,13 @@ ui-inventory-thumbnail-image-uuid = UUID зображення
 ui-inventory-thumbnail-invalid-image-uuid = Неправильний UUID зображення.
 ui-texture-picker-invalid-uuid = Неправильний UUID
 ui-texture-picker-confirm-no-copy = Текстура без копіювання: підтвердьте кнопкою OK.
+ui-texture-picker-live-preview-texture = Неможливо показати перегляд цієї текстури, оскільки вона не є копією.
+ui-texture-picker-live-preview-material = Неможливо показати попередній перегляд цього матеріалу, оскільки він не є копією.
 ui-texture-picker-owner-only = Текстуру без передавання можна накласти лише на об'єкт, яким ви володієте і який не продається.
 ui-texture-picker-preview = Попередній перегляд
 ui-texture-picker-adjust-list-width = Змінити ширину списку
 ui-texture-picker-local-files = Локальні файли
+ui-texture-picker-copy-only = Дозволено лише текстури, які ви можете копіювати.
 ui-texture-picker-local-add-tip = Виберіть файли на цьому комп'ютері, щоб випробувати їх без вивантаження. Їх бачите лише ви.
 ui-texture-picker-local-upload-tip = Відкрити цей файл в імпортері, щоб вивантажити його.
 build-review-face-selection = Знову показати вибране
@@ -7805,7 +8893,9 @@ common-empty-trash = Очистити Кошик
 ui-options-clear-cache = Очистити кеш
 ui-options-cache-folder = Розташування
 ui-options-cache-folder-help = Папка кешу. Нова папка застосовується під час наступного запуску; кеш у старій папці тоді видаляється й завантажується знову за потреби.
-ui-options-cache-folder-next-start = Під час наступного запуску: { $path } (поточний кеш буде видалено)
+ui-options-cache-move-text = Кеш буде переміщено до { $path } після перезапуску Aurora. Примітка: це очистить кеш, і за потреби його буде завантажено знову.
+ui-options-cache-move-title = Кеш буде переміщено
+ui-options-cache-folder-pending = Переміститься сюди після перезапуску Aurora. До того кеш залишається в { $path }
 ui-options-change-folder = Змінити папку
 ui-options-default-folder = Папка за замовчуванням
 ui-profile-real-life = Реальне життя
@@ -7817,6 +8907,9 @@ demo-toast-are-you-there = Ти тут? Приходь подивитися на
 demo-toast-group-message = Зустріч починається за десять хвилин біля сцени
 demo-toast-emote = махає біля фонтану 👋
 demo-toast-group-emote = готує сцену
+demo-gift-cardigan = Кардиган «Тернова в'язка»
+demo-gift-rings = Персні-печатки
+demo-gift-shorts = Шорти «Шипшина»
 demo-friend-prompt-message = Привіт! Ми познайомилися вчора на вечірці біля лагуни, будемо на зв'язку? 🌊
 demo-region-message-restart = Регіон буде перезапущено через 10 хвилин для обслуговування. Знайдіть безпечне місце або телепортуйтеся до лагуни; ми скоро повернемося. Дякуємо за терпіння!
 demo-region-message-event = Танцювальна вечірка на площі починається за 5 хвилин 🎶
@@ -7879,6 +8972,15 @@ demo-chat-range-stage = Ведучий на сцені
 demo-chat-range-object-far = Розіграш починається на дальній сцені!
 demo-chat-range-kiosk = Інфокіоск
 demo-chat-range-object-near = Торкнися мене, щоб отримати нотатку.
+demo-compact-wrap-shout = Всі на танцпол, наступний сет починається через п'ять хвилин, тому випий, знайди своїх друзів і повернися в середину кімнати до того, як світло згасне!
+demo-compact-wrap-paragraph = Вибачте за це! Підготовка деяких збірок займає більше часу, ніж інших. Поки що, коли буде показано повідомлення про оновлення, вам не потрібно відразу виходити з програми, і ми дякуємо вам за терпіння під час покращення переглядача.
+demo-compact-wrap-emote = він махає всім і сідає в велике крісло біля каміна з чашкою чаю і дуже товстою книжкою.
+demo-compact-wrap-link = Примітки до цього розкладу наведено тут:
+demo-compact-wrap-short = Дякую!
+demo-compact-wrap-object-name = Панель привітання довгого залу
+demo-compact-wrap-object-text = Вітаємо! Натисніть на цю дошку, щоб дізнатися правила залу, події тижня і місце розташування магазинів по іншу сторону мосту.
+demo-emotes-nova = /me ставить лавку біля фонтану
+demo-emotes-orion = Звідси виглядає чудово!
 demo-chat-bubbles-whisper = Пс-с, сад на даху вже відкритий
 demo-object-chat-greeter = Привітальник на площі
 demo-object-chat-welcome = Ласкаво просимо на площу! Торкніться мене, щоб отримати нотатку з подіями цього тижня.
@@ -7910,6 +9012,7 @@ demo-aurora-local-own-shout = шоу починається за п'ять хв�
 demo-aurora-local-emote = /me махає всім рукою
 demo-can-i-join-you = Можна до тебе приєднатися?
 demo-no-teleport-offline = демонстрація працює офлайн, телепортуватися нікуди
+demo-teleport-access-neighbour = Дорослий сусід (демо)
 demo-experience-door = Двері клубу
 demo-experience-door-hover = Двері клубу: клацніть, щоб піднятися
 demo-experience-pad = Телепортаційний майданчик
@@ -7926,6 +9029,8 @@ common-blank = Порожня
 demo-purple = Фіолетовий
 ui-context-visit-link = Перейти за посиланням
 ui-context-visit-anyway = Усе одно перейти
+ui-context-open-in-your-web-browser = Відкрити у веббраузері?
+ui-context-a-web-page-wants-to-open-this-address-in-your = Вебсторінка хоче відкрити цю адресу у вашому веббраузері. Відкриття вебсторінок із невідомого джерела може наразити ваш комп'ютер на небезпеку.
 ui-options-show-glow = Показувати світіння
 ui-options-show-shadow-cascades = Показувати каскади тіней
 ui-options-shadow-cascade-each-pixel-reads-instead-of-the-image = Замість зображення — каскад тіні, який читає кожен піксель (червоний, зелений, синій — від найближчого), темніше там, де піксель у тіні
@@ -7942,6 +9047,7 @@ ui-options-magenta-where-a-light-reaches-a-pixel-the-sort-missed = Пурпур�
 ui-options-sort-of-the-reflection-probes = Сортування зондів відбиття
 ui-options-magenta-where-a-probe-covers-a-pixel-the-sort-missed = Пурпуровий там, де зонд покриває піксель, хоча його немає серед відсортованих для цього пікселя: таких місць не має бути
 ui-context-show-in-inventory = Показати в інвентарі
+ui-context-show-in-inventory-none = В інвентарі немає предмета з точно такою самою назвою, як у цього об'єкта.
 ui-place-details-show-the-corresponding-location-on-the-map = Показати відповідне місце на карті
 common-view-conversation-history = Переглянути історію розмови
 common-view-profile = Переглянути профіль
@@ -7987,6 +9093,14 @@ hover-height-separate-on-object = Окрема висота, коли сидит
 hover-height-separate-on-ground = Окрема висота, коли сидите на землі
 hover-height-separate-tip = Надсилається в регіон щоразу, коли ви сідаєте або встаєте. Коли вимкнено, застосовується висота стоячи.
 hover-height-follows-standing = Використовує висоту стоячи.
+hover-height-crouching = Навприсядки
+hover-height-separate-crouching = Окрема висота навприсядки
+hover-height-separate-crouching-tip = Висота надсилається регіону щоразу, коли ви присідаєте або підводитеся, стоячи на місці чи рухаючись навприсядки. Якщо вимкнено, використовується висота для положення стоячи.
+hover-height-crouch-glide = Тривалість плавного переходу (с)
+hover-height-crouch-glide-tip = Час переходу між висотою стоячи та навприсядки в цьому переглядачі. Значення 0 змінює висоту миттєво. Інші мешканці бачать перехід так, як його відтворюють їхні переглядачі.
+hover-height-ground-automatic = Автоматична висота сидіння на землі
+hover-height-ground-automatic-tip = Лише в Aurora. Щоразу, коли ви сідаєте на землю, зокрема на схил чи підлогу з примів, коригує висоту, яку переглядач надсилає регіону, щоб тіло торкалося поверхні, а не зависало над нею чи провалювалося. Це видно в усіх переглядачах. Межу задає «Максимальне коригування» в розділі «Налаштування › Аватари › Анімації › Сидіння на землі» (типово 0,25 м). Поки функцію ввімкнено, вона утримує тіло на землі, тому вказану вище висоту сидіння буде скориговано знову, щойно ви сядете або зміниться анімація.
+hover-height-ground-automatic-now = Поточне автоматичне коригування: { $value } м
 hover-tips-bubble = Бульбашка
 hover-tips-card = Картка
 hover-tips-readout = Показники
@@ -8070,7 +9184,6 @@ photo-section-resolution = Роздільна здатність
 photo-section-destination = Призначення
 photo-section-in-image = На зображенні
 photo-section-camera = Камера
-photo-section-file = Файл і папка
 photo-aspect-window = Вікно
 photo-resolution-window = Вікно
 photo-resolution-custom = Власна
@@ -8086,8 +9199,15 @@ photo-section-dof = Глибина різкості
 photo-section-light = Світло
 photo-light-time = Час доби для фото
 photo-light-time-current = Поточний
+photo-light-group-environment = Оточення
+photo-light-group-sun = Сонце
+photo-light-group-shadows = Тіні та експозиція
+photo-light-group-scene = У сцені
 photo-light-exposure = Експозиція
 photo-light-exposure-reset = Повернути експозицію з налаштувань
+photo-light-shadow-softness = М'якість тіней
+photo-light-shadow-intensity = Інтенсивність тіні
+photo-light-shadow-reset = Повернутися до значення параметрів
 photo-light-pause-clouds = Зупинити хмари
 photo-light-pause-clouds-hint = Для нерухомого неба.
 photo-light-attached = Світло на аватарах
@@ -8101,14 +9221,121 @@ photo-light-sun-azimuth-reset = Повернути азимут сонця ва�
 photo-light-sun-elevation-reset = Повернути висоту сонця вашого середовища
 photo-light-keep = Залишити це світло
 photo-light-keep-tip = Залишає час доби, небо, воду, добовий цикл і сонце фото як ваше власне середовище після закриття цього вікна.
+photo-placed-title = Студійне освітлення
+photo-placed-none = Власні джерела світла для фото. Їх бачите лише ви, і нічого не розміщується у світі.
+photo-placed-count = { $count } з { $most }
+photo-placed-add = Додати світло
+studio-lights-add-tip = Додати джерело світла просто перед камерою, щонайдалі за 10 м від об'єкта зйомки. Воно спрямоване на об'єкт у фокусі або на ваш аватар, якщо такого немає.
+studio-lights-settings = Налаштування світла: джерела поблизу та тіні
+photo-placed-only = Лише студійне світло
+photo-placed-only-hint = Прибирає лампи цього місця та вдягнуті джерела світла. Сонце, місяць і небо залишаються.
+photo-placed-most = Щонайбільше джерел світла: { $most }. Приберіть одне, щоб додати інше.
+photo-placed-number = Світло { $number }
+photo-placed-switch-off = Вимкнути світло { $number }
+photo-placed-switch-on = Увімкнути світло { $number }
+photo-placed-summary = { $brightness }% · { $distance } м
+photo-placed-type = Тип
+photo-placed-bulb = Лампа
+photo-placed-bulb-tip = Світить на всі боки та крізь стіни, без тіні, якщо для ламп не ввімкнено трасування променів.
+photo-placed-spot = Прожектор
+photo-placed-spot-tip = Круглий промінь, що відкидає тіні. Кращий вибір у приміщенні.
+photo-placed-softbox = Софтбокс
+photo-placed-softbox-tip = Широке джерело світла з власним розміром і м'якими тінями. Добре для портретів.
+photo-placed-bokeh = Боке
+photo-placed-bokeh-tip = Хмара маленьких вогників за об'єктом зйомки, які глибина різкості перетворює на кружальця. Вона не освітлює ваш аватар.
+photo-placed-cloud-plain = Щоб отримати яскраві кружальця, підсиліть «Відблиски» в «Усі налаштування» › «Глибина різкості».
+photo-placed-cloud-off = Вогники виглядають лише маленькими крапками: глибину різкості вимкнено. Увімкніть її в «Усі налаштування» › «Глибина різкості».
+photo-placed-cloud-away = Тут вогники виглядають лише маленькими крапками. Глибина різкості режиму фото перетворює їх на кружальця.
+photo-placed-cloud-cut-out = Не потрапить на це фото: його тло прозоре.
+photo-placed-cloud-mix = Суміш кольорів
+photo-placed-cloud-mix-tip = Наскільки кольори вогників можуть відрізнятися від кольору самого джерела. За 0% усі вони цього кольору, за 100% — усіх кольорів.
+photo-placed-cloud-count = Вогники
+photo-placed-cloud-spread = Розкид
+photo-placed-cloud-point = Розмір вогника
+photo-placed-behind = Перемістити за об'єкт
+photo-placed-behind-tip = Перемістити хмару за об'єкт у фокусі з погляду камери або за ваш аватар, якщо такого немає. Відстань до неї не змінюється.
+photo-placed-no-shadows = Без тіні: якість тіней фото вимкнено.
+photo-placed-brightness = Яскравість
+photo-placed-brightness-tip = Нижче 0% світло затемнює те, на що падає.
+photo-placed-shade-color-tip = Нижче 0% світло однаково забирає всі кольори.
+photo-placed-color = Колір
+studio-lights-warmth-tip = Від теплого до холодного. Переміщення замінює вибраний вами колір.
+photo-placed-color-tip = Вибрати будь-який колір
+photo-placed-reach = Дальність
+photo-placed-size = Розмір
+photo-placed-beam = Ширина променя
+photo-placed-tilt = Кут, вгору/вниз
+photo-placed-turn = Кут, ліворуч/праворуч
+photo-placed-texture = Текстура
+photo-placed-texture-none = Немає: круглий промінь
+studio-lights-texture-tip = Спроєктувати зображення: гобо, що постачається з Aurora, текстуру чи знімок, які ви можете копіювати, або зображення з вашого комп'ютера. Набори камери та «Не вимикати» не зберігають зображення з вашого комп'ютера.
+photo-placed-texture-title = Текстура світла { $number }
+photo-placed-roll = Обертання текстури
+photo-placed-blur = Розмиття текстури
+photo-placed-position = Положення
+photo-placed-around = Навколо
+photo-placed-height = Висота
+photo-placed-distance = Відстань
+photo-placed-to-camera = Перемістити до камери
+studio-lights-to-camera-tip = Перенести світло просто перед камеру, щонайдалі за 10 м від об'єкта зйомки, спрямувавши на об'єкт у фокусі або на ваш аватар, якщо такого немає.
+photo-placed-aim = Спрямувати на об'єкт
+photo-placed-aim-tip = Спрямувати прямо на об'єкт у фокусі або на ваш аватар, якщо такого немає. Світло залишається на місці, а його кути повертаються до 0.
+photo-placed-remove = Прибрати це світло
+studio-lights-none = Власні джерела світла навколо вас. Їх бачите лише ви. Вони світять, поки відкрите це вікно або режим фото, а з «Не вимикати» — будь-коли.
+studio-lights-nearest = Навколо понад { $most }: з увімкнених світять { $most } найближчих.
+studio-lights-elsewhere = { $count ->
+    [one] { $count } джерело світла в іншому місці
+    [few] { $count } джерела світла в інших місцях
+    [many] { $count } джерел світла в інших місцях
+   *[other] { $count } джерела світла в інших місцях
+    }
+studio-lights-elsewhere-remove = Прибрати їх
+studio-lights-elsewhere-ask = { $count ->
+    [one] Прибрати { $count } джерело світла в іншому місці?
+    [few] Прибрати { $count } джерела світла в інших місцях?
+    [many] Прибрати { $count } джерел світла в інших місцях?
+   *[other] Прибрати { $count } джерела світла в інших місцях?
+    }
+studio-lights-elsewhere-text = Ті, що не вимикаються, теж буде прибрано. Це неможливо скасувати. Джерела світла навколо вас залишаться.
+studio-lights-keep = Не вимикати
+studio-lights-keep-anytime-hint = Світить будь-коли, крім того часу, коли Режисер показує доріжку з власними джерелами світла, і повертається після нового входу.
+studio-lights-keep-hint-studio = Залишається тут після нового входу.
+studio-lights-keep-most = Не вимикати можна щонайбільше джерел світла: { $most }.
+studio-lights-stays = Залишається з
+studio-lights-stays-place = Цим місцем
+studio-lights-stays-place-tip = Залишається на місці, коли ви йдете.
+studio-lights-stays-avatar = Моїм аватаром
+studio-lights-stays-avatar-tip = Рухається та повертається разом із вашим аватаром, у світі та в Студії аватара.
+studio-lights-stays-studio-tip = Залишається навколо подіуму щоразу, коли ви відкриваєте Студію аватара.
+studio-lights-softbox-plain = Тут його тінь проста, щоб не втрачати швидкість. М'якою вона є в режимі фото та Студії аватара або з трасуванням променів для ламп.
+studio-lights-no-projector-shadows = Без тіні: тіні проєкторів вимкнено в Налаштуваннях.
+studio-lights-track-view = Джерела світла доріжки в позиції відтворення. Додайте зміну світла, щоб налаштувати їх.
+studio-lights-track-whole = Решта стосується всієї доріжки.
+studio-lights-track-unset = Залишити як раніше
+studio-lights-track-add-tip = Ще одне джерело світла в доріжці, вимкнене до цієї зміни.
+studio-lights-track-remove = Прибрати з усієї доріжки
+studio-lights-track-empty = У цій доріжці немає світла.
+studio-lights-track-lacking = Ваші джерела світла навколо, яких немає в доріжці: { $count }
+studio-lights-track-take = Взяти мої
+studio-lights-track-take-tip = Скопіювати їх у доріжку. Ваші залишаться без змін.
 photo-dof-enable = Глибина різкості
 photo-dof-enable-hint = Поки це вікно відкрите; «Налаштування › Графіка» зберігають власне значення.
+photo-dof-enable-short = Лише в режимі фото
+photo-dof-reset-to = Повернути { $value }, як у Налаштуваннях
 photo-dof-aperture = Діафрагма
 photo-dof-focus = Фокус
 photo-dof-focus-click = Клацання
 photo-dof-focus-pointer = Вказівник
 photo-dof-focus-manual = Вручну
 photo-dof-distance = Відстань
+photo-dof-bokeh = Боке
+photo-dof-highlights = Відблиски
+photo-dof-highlights-tip = Маленькі вогні поза фокусом стають яскравими кружальцями, такими великими, як задають діафрагма й найбільше розмиття. При 0 вони зливаються з розмиттям.
+photo-dof-shape = Форма
+photo-dof-shape-round = Кругла
+photo-dof-shape-tip = Форма кружалець: круглі або з такою кількістю сторін, як в об'єктива з частково закритою діафрагмою.
+photo-dof-rim = Обідок
+photo-dof-rim-tip = Край кружалець: м'який нижче 0, яскраве кільце вище 0.
 photo-profile-caption = Підпис
 photo-profile-caption-hint = Напишіть щось про це фото…
 photo-profile-location = Додати місце
@@ -8148,7 +9375,6 @@ photo-cannot-afford = Щоб зберегти фото в інвентар, по
 photo-encoding = Підготовка текстури…
 photo-uploading = Вивантаження в інвентар…
 photo-uploaded = Збережено у Фотоальбом.
-photo-upload-price-changed = Вартість вивантаження змінилася на L$ { $cost }: спробуйте ще раз, щоб її підтвердити.
 photo-upload-unknown = Результат вивантаження невідомий: перевірте Фотоальбом, перш ніж пробувати знову.
 photo-upload-refused = Сервер відхилив фото.
 photo-upload-failed = Фото не вивантажено: { $error }
@@ -8157,19 +9383,24 @@ photo-file-format = Файл
 photo-jpeg-quality = Якість JPEG
 photo-interface = Інтерфейс
 photo-interface-hint = Лише з пропорціями вікна
+photo-interface-viewfinder-hint = Не у видошукачі
 photo-huds = HUD
 photo-freeze = Застиглий кадр
 photo-quality = Якість фото
 photo-quality-hint = Усе по максимуму для фото: дальність, деталізація, тіні, відбиття, чіткі текстури, MSAA 8x і відмальовування з подвійним розміром. Ваші налаштування повертаються після закриття.
+photo-quality-short = Усі графічні налаштування на максимумі
 photo-quality-warning-title = Підняти графіку до максимуму?
 photo-quality-warning-text = Якість фото піднімає кожен параметр графіки до максимуму, поки вікно фото відкрите: дальність промальовування, рівень деталізації (LOD), тіні, відбиття, текстури в повній роздільній здатності, MSAA 8x і зображення, відмальоване з подвійним розміром. На скромному комп'ютері чи відеокарті переглядач може сильно сповільнитися, зависнути або аварійно завершити роботу. Ваші налаштування повертаються, коли ви вимикаєте цей режим або закриваєте вікно фото.
 photo-quality-warning-ok = Усе одно увімкнути
 photo-quality-loading = Завантаження деталей… (текстур: { $count })
+photo-quality-capped = Якість фото обмежено, щоб залишити запас відеопам'яті
 photo-quality-off-after-crash = Вимикати якість фото після збою
-photo-quality-off-after-crash-help = Якщо Aurora аварійно завершує роботу або її зупинено, коли увімкнено «Якість фото», під час наступного запуску цей режим вимикається, і про це сказано на екрані входу.
+photo-quality-off-after-trouble-help = Якщо Aurora аварійно завершує роботу або її зупиняють, коли ввімкнено «Якість фото», під час наступного запуску цю функцію буде вимкнено, і про це повідомить екран входу. Якщо відеокарту скинуто двічі за кілька хвилин, «Якість фото» вимикається одразу, навіть коли це налаштування вимкнено.
 photo-freeze-hint = Знято зараз і залишається на екрані до збереження
+photo-freeze-short = Знято зараз, тримається до збереження
 photo-freeze-world = Заморозити світ
 photo-freeze-world-hint = Аватари, анімації і все, що рухається, завмирають, а камера рухається далі.
+photo-freeze-world-short = Усе завмирає, крім камери
 photo-freeze-world-tip = Заморозити світ: аватари, анімації і все, що рухається, завмирають, камера залишається вільною
 photo-auto-refresh = Автооновлення
 photo-auto-refresh-hint = Попередній перегляд стежить за камерою
@@ -8177,7 +9408,9 @@ photo-focal = Фокусна відстань
 photo-focal-hint = Еквівалент повного кадру, задає кут огляду
 photo-vf-menu = Швидке меню
 photo-vf-menu-tip = Швидке меню ({ $key })
-photo-vf-menu-hint = Клацання: наступне значення · { $key } або Escape: закрити
+photo-vf-menu-close = { $key } або Esc, щоб закрити
+photo-vf-menu-scene = Сцена
+photo-vf-menu-viewfinder = Видошукач
 photo-vf-drawer = Усі налаштування
 photo-vf-drawer-tip = Усі налаштування фото
 photo-vf-light-tip = Світло фото: небо, вода і сонце
@@ -8238,13 +9471,47 @@ photo-look-spotlight = Прожектор
 photo-look-the-matrix = Матриця
 photo-look-toy-camera = Іграшкова камера
 photo-look-video = Відео
+photo-looks-replace = Замінити
+photo-looks-empty = Поки що ефекту немає. Вказівник миші вказує на фільтр нижче, щоб спробувати його, а потім клацніть або перетягніть його сюди.
 photo-looks-settings = Налаштування: { $name }
+photo-looks-active = Активні
+photo-looks-count = { $count } з { $max }
+photo-looks-expand-all = Розгорнути все
+photo-looks-collapse-all = Згорнути все
+photo-looks-hint = Застосовано згори вниз. Перетягніть карту, щоб змінити її порядок, або натисніть Alt + ↑ ↓ на карті. Клацніть правою кнопкою миші на картці, щоб вилучити її.
+photo-looks-right-click-out = Клацання правою кнопкою миші: вилучити з активних ефектів
+photo-looks-drop = Перетягніть ефект сюди або натисніть на один з ефектів нижче
+photo-looks-full = { $max } з { $max }: вилучити одну або ввімкнути Замінити, щоб замінити одну.
+photo-looks-catalogue = Каталог ефектів
+photo-looks-catalogue-tip = Вказівка на ефект, щоб спробувати його на фотографії; клацніть, щоб додати ефект, або перетягніть його між активними ефектами
+photo-looks-catalogue-fold = Показати або сховати каталог
+photo-looks-replace-tip = Замінити: клацання у каталозі змінює вибрану картку замість додавання нової
+photo-looks-replacing = Клацання обмінює { $name }
+photo-looks-done = Готово
+photo-looks-take-out-zone = Покладіть сюди, щоб витягнути.
+photo-looks-hide = Сховати { $name } (зберігає своє місце)
+photo-looks-show = Показати { $name }
+photo-looks-more = Інші дії
+photo-looks-move-up = Вгору
+photo-looks-move-down = Вниз
+photo-looks-replace-one = Замінити…
+photo-looks-take-out = Видалити
+photo-looks-not-in-360-tag = Не на 360°
+photo-looks-all = Усе
+photo-looks-favorites = Улюблені: всі ефекти, які ви обрала
+photo-looks-favorites-empty = Поки що немає улюблених. Вказівник миші вказує на ефект, а потім клацніть його зіркою: ефект буде показано першим у списку, а також тут.
+photo-looks-favorite = Додати до улюблених
+photo-looks-unfavorite = Вилучити з улюблених
+photo-looks-card = { $name }, { $place } з { $count }. Alt + клавіші зі стрілками для пересування.
 photo-looks-reset = Значення за замовчуванням
+photo-looks-legacy-note = Фільтри старого переглядача не мають додаткових параметрів.
 photo-looks-lut-note = LUT застосовується як є: лише його сила.
 photo-knob-amount = Кількість
 photo-knob-grain-size = Розмір зерна
 photo-knob-contrast = Контрастність
 photo-knob-grain = Зерно
+photo-knob-toning = Тонування
+photo-knob-local-contrast = Локальний контраст
 photo-knob-shadows = Тіні
 photo-knob-lights = Світлі тони
 photo-knob-middle = Середні тони
@@ -8321,6 +9588,8 @@ ui-options-world-look-choose-help = Відкриває вікно «Фільтр
 ui-options-world-look-open = Вибрати…
 photo-lut-mine = Мої LUT
 photo-lut-failed = LUT не прочитано: { $error }
+photo-lut-importing = Вибрані LUT ще імпортуються: спробуйте ще раз за мить.
+photo-lut-import-stopped = Імпорт LUT зупинився, не завершившись
 photo-look-a-fine-grain = Дрібне зерно
 photo-look-a-fine-grain-tip = Легке плівкове зерно, найпомітніше в середніх тонах
 photo-look-a-silver-grain = Срібний чорно-білий
@@ -8402,18 +9671,11 @@ photo-vf-third-person = Позаду аватара
 photo-vf-view = Вигляд
 photo-vf-sky-current = Поточне небо
 photo-vf-time = Час доби
-photo-vf-clouds = Хмари
 photo-vf-clouds-frozen = Хмари зупинено
 photo-vf-world-frozen = Світ заморожено
-photo-vf-clouds-moving = Рухаються
-photo-vf-clouds-still = Зупинено
 photo-vf-lights-off = Світло на аватарах вимкнено
-photo-vf-lights-on = Увімк.
-photo-vf-lights-out = Вимк.
-photo-vf-on = Увімк.
+photo-vf-world-lights-off = Світло світу вимкнено
 photo-vf-off = Вимк.
-photo-vf-visible = Видимі
-photo-vf-hidden = Приховані
 photo-vf-peaking = Підсвічування фокуса (MF)
 photo-vf-peaking-white = Білий
 photo-vf-peaking-red = Червоний
@@ -8434,6 +9696,16 @@ photo-vf-destination-tip = Призначення: диск, інвентар а
 photo-vf-quality-tip = Якість фото: усе по максимуму для фото (клацніть, щоб перемкнути)
 photo-vf-hud-tip = HUD на екрані й на фото (клацніть, щоб перемкнути)
 photo-vf-poser-tip = Редактор поз: позуйте аватар, не залишаючи кадру
+photo-vf-inventory-tip = Інвентар: змінюйте вдягнене або додавайте предмети, не виходячи з видошукача
+photo-vf-inventory-blocked-tip = Ваш інвентар заблоковано обмеженням (RLVa)
+photo-vf-edit-tip = Редагування: переміщуйте об'єкти та вдягнене, не виходячи з видошукача
+photo-vf-edit-blocked-tip = Редагування заблоковано обмеженням (RLVa)
+photo-vf-dock-display = Відображення
+photo-vf-dock-pad = Панель камери
+photo-vf-dock-inventory = Інвентар
+photo-vf-dock-edit = Редагувати
+photo-vf-dock-show-all = Показати все
+photo-vf-window-waits = Відкрито за режимом фото: ви побачите це вікно, коли вийдете
 photo-vf-time-tip = Час доби для фото: клацніть, щоб вибрати наступний
 photo-vf-dof-off-tip = Глибину різкості вимкнено: клацніть, щоб увімкнути
 photo-vf-dof-on = Глибину різкості ввімкнено
@@ -8459,7 +9731,7 @@ photo-vf-cam-orbit-tip = Камера обертається навколо то
 photo-vf-cam-free = Вільна
 photo-vf-cam-free-tip = Вільна камера: аватар залишається, камера літає
 photo-vf-cam-first = 1-ша особа
-photo-vf-cam-first-tip = Вигляд очима аватара (M)
+photo-vf-cam-first-eyes-tip = Вигляд з очей аватара
 photo-vf-pad-turn = Обертання
 photo-vf-pad-turn-tip = Штовхніть: камера обертається (як Ctrl + Alt + перетягування на зображенні)
 photo-vf-pad-look = Огляд
@@ -8551,7 +9823,7 @@ photo-vf-help-adjust = Налаштування, не відводячи пог�
 photo-vf-help-wheel = Коліщатко
 photo-vf-help-wheel-text = Масштаб камери, як і поза видошукачем (Ctrl або Shift окремо зберігають свої висоти камери)
 photo-vf-help-alt-shift-wheel = Alt + Shift + коліщатко
-photo-vf-help-alt-shift-wheel-text = Діафрагма (від f/1.4 до f/22)
+photo-vf-help-aperture-text = Діафрагма (від f/0.5 до f/128)
 photo-vf-help-alt-wheel = Alt + коліщатко
 photo-vf-help-alt-wheel-text = Підкреслене значення нижньої панелі (спершу фокусна відстань). Клацання по значенню підкреслює його, перетягування або коліщатко над ним змінює його; відстань перемикає на ручне фокусування
 photo-vf-help-alt-ctrl-wheel = Alt + Ctrl + коліщатко
@@ -8568,15 +9840,16 @@ photo-vf-help-disp-text = Відображення: повне → основн�
 photo-vf-help-guide-text = Напрямні: третини, золотий перетин, діагоналі, центр
 photo-vf-help-menu-text = Швидке меню: формат, розмір, призначення, світло, звуки…
 photo-vf-help-first-person-text = Вигляд від першої особи і назад
+photo-vf-help-dock = Клацання правою кнопкою на доку
+photo-vf-help-dock-text = Виберіть, які його кнопки показувати; кнопки затвора та виходу показуються завжди
 photo-vf-help-h = H або F1
 photo-vf-help-h-text = Ця довідка
 photo-vf-help-escape = Escape
-photo-vf-help-escape-text = Закриває меню, потім виходить із режиму фото
+photo-vf-help-escape-order = Закриває меню, виділення, редагування або інвентар, а потім виходить із режиму фото
 photo-vf-help-free-camera = Вільна камера: клавіші руху, утримуйте праву кнопку, щоб оглядатися. Видошукач не перехоплює жодної з цих клавіш.
 photo-vf-hints = Список керування
-photo-vf-shown = Показано
-photo-vf-hidden-one = Приховано
 photo-vf-keep-framing = Зберігати кадр
+photo-vf-keep-framing-tip = Режим фото знову відкривається у вигляді, в якому він був закритий (клацніть, щоб переключитися)
 photo-vf-dial-focal = фокусна відстань
 photo-vf-dial-aperture = діафрагма
 photo-vf-dial-exposure = експозиція
@@ -8606,17 +9879,20 @@ photo-vf-hints-hidden = Список керування приховано · { 
 photo-focal-reset = Повернути кут огляду переглядача
 photo-free-camera = Вільна камера
 photo-free-camera-hint = Аватар залишається на місці; { $key } або закриття вікна повертає камеру.
+photo-free-camera-short = { $key } повертає камеру
 photo-free-camera-controls = Керування…
 photo-free-camera-controls-tip = Вікно «Керування», яке керує вільною камерою
 photo-look-at-camera = Дивитися в камеру
 photo-look-at-camera-hint = Ваші голова й очі стежать за камерою; люди поблизу бачать, куди ви дивитеся
+photo-look-at-camera-short = Ваші голова й очі стежать за нею
 photo-look-others = Інші дивляться в камеру
 photo-look-others-hint = Люди поблизу, які прийняли ваш запит на позування, теж дивляться в камеру, лише у вашому вигляді й на ваших фото. Попросіть їх у редакторі поз
+photo-look-others-short = Лише ті, хто погодився позувати
 photo-look-intensity = Сила погляду
 photo-look-intensity-hint = Наскільки голова повертається до камери; решту роблять очі. 100 % — прямо в камеру, 50 % — поворот у три чверті, 0 % — погляд збоку
+photo-look-intensity-short = 100% — прямо на неї
 photo-turn-to-camera = Повернутися до камери
 photo-turn-to-camera-tip = Ваш аватар один раз повертається обличчям до камери
-photo-turn-now = Повернутися зараз
 photo-base-name = Назва файлу
 photo-timestamp = Дата і час у назві
 photo-folder = Папка
@@ -8637,6 +9913,21 @@ photo-saved = Збережено: { $name }
 photo-saved-title = Фото збережено
 photo-failed = Фото не збережено: { $error }
 photo-draw-failed = Не вдалося відмалювати фото.
+photo-draw-why-memory =
+    { $failed }
+    Бракує відеопам'яті.
+photo-draw-why-lost =
+    { $failed }
+    Відеокарту було скинуто.
+photo-draw-why-late =
+    { $failed }
+    Зображення не було готове вчасно.
+photo-draw-why-nothing =
+    { $failed }
+    Зображення не отримано.
+photo-draw-why-360 =
+    { $failed }
+    Триває створення знімка 360°.
 photo-open = Відкрити
 photo-exit-full-frame = Esc — вийти з повного кадру
 photo-guide-thirds = Правило третин
@@ -8646,6 +9937,7 @@ photo-guide-center = Центр
 photo-guide-off = Без напрямних
 photo-save-dialog = Зберегти фото
 photo-folder-dialog = Папка для фото
+photo-dialog-already-open = Вікно «{ $dialog }» уже відкрите: спершу завершіть роботу з ним або закрийте його.
 photo-images = Зображення
 keybinds-photo-window = Вікно фото
 keybinds-photo-to-disk = Зробити фото на диск
@@ -8678,6 +9970,8 @@ ui-display-name-your-display-name-must-contain-characters-other-than-punctuation
 ui-display-name-your-name-is-not-yet-known = Ваше ім'я ще невідоме…
 ui-contacts-do-you-want-to-revoke-s-edit-permissions = { "Відкликати права на редагування в мешканця " }{ $value0 }?
 ui-contacts-do-you-want-to-remove-multiple-residents-from-your = Вилучити кількох мешканців зі списку друзів?
+ui-contacts-grant-modify-rights-selected = Надання дозволу на зміну дає іншим мешканцям змогу змінювати, видаляти чи забирати будь-які ваші об'єкти в Second Life. Добре подумайте, перш ніж надавати такі дозволи.{ "\u000A" }Надати вибраним мешканцям дозвіл на зміну?
+ui-contacts-revoke-modify-rights-selected = Скасувати дозвіл на зміну для вибраних мешканців?
 ui-contacts-do-you-want-to-remove-from-your-friends-list = { "Вилучити " }{ $value0 }{ " зі списку друзів?" }
 ui-places-do-you-really-want-to-clear-your-teleport-history = Справді очистити історію телепортів?
 ui-context-do-you-really-want-to-teleport-to = { "Справді телепортуватися в " }{ $region }?
@@ -8717,6 +10011,14 @@ ui-places-all = Усі місця
 ui-places-all-hint = Закладки, обране й відвідані місця
 ui-places-favorites-hint = Перетягуйте, щоб змінити порядок панелі обраного
 ui-places-history = Історія
+ui-places-legacy-history-import = Імпортувати зі знайдених класичних переглядачів
+ui-places-legacy-history-folder = Вибрати папку класичного переглядача…
+ui-places-legacy-history-imported-at-login = { $count ->
+    [one] Під час входу з історії телепортацій класичних переглядачів імпортовано { $count } місце.
+    [few] Під час входу з історії телепортацій класичних переглядачів імпортовано { $count } місця.
+    [many] Під час входу з історії телепортацій класичних переглядачів імпортовано { $count } місць.
+   *[other] Під час входу з історії телепортацій класичних переглядачів імпортовано { $count } місця.
+    }
 ui-places-history-hint = Кожен телепорт, спершу найновіші
 ui-places-folder-hint = Папка закладок
 ui-places-folders = Папки закладок
@@ -8793,7 +10095,17 @@ ui-worldmap-layer-options = Параметри шарів
 ui-worldmap-moderate-events = Події з помірним вмістом
 ui-worldmap-adult-events = Події для дорослих
 ui-worldmap-grid-coordinates = Координати гріда
+ui-worldmap-globe = Глобус
+ui-worldmap-globe-hint = Показувати карту як глобус за будь-якого масштабу
+ui-worldmap-sectors = Сектори
+ui-worldmap-sectors-hint = Показувати названі області гріду з атласу спільноти, який веде Veyrn Ashrynthal
+ui-worldmap-sectors-agni-only = Сектори нанесено на карту лише в основному гріді Second Life.
+ui-worldmap-scale-km = { $d }{ " км" }
+ui-worldmap-sector-tip = Сектор: { $name }
+ui-worldmap-region-borders = Межі регіонів
 ui-worldmap-double-click-teleport = Двічі клацніть, щоб телепортуватися
+ui-worldmap-keep-place-on-teleport = Зберігати місце на карті після телепортації
+ui-worldmap-keep-place-on-teleport-help = Після телепортації на карті залишається попереднє місце. Карта не переміщується до вашого нового розташування.
 ui-worldmap-zoom-in = Наблизити
 ui-worldmap-zoom-out = Віддалити
 ui-worldmap-hide-card = Приховати (позначка залишається)
@@ -8823,6 +10135,8 @@ ui-options-commands-cmd-dice-faces = cmd кубики грані
 ui-options-commands-cmd-kbps = cmd кбіт/с
 ui-options-commands-cmd-width = cmd ширина
 ui-options-commands-cmd-meters = cmd метри
+ui-options-commands-cmd-fps = cmd кадрів на секунду
+ui-options-commands-frame-rate-limit = Обмеження частоти кадрів
 ui-options-commands-cmd-name = cmd ім'я
 ui-options-commands-cmd-pos-focus-roll = cmd позиція|фокус|крен
 ui-options-commands-cmd-region = cmd регіон
@@ -8868,6 +10182,7 @@ build-ui-texture-suction = присоски
 build-ui-texture-weave = плетіння
 fetch-redirect-failed = Помилка перенаправлення
 world-mod-declined = відхилено
+fetch-invalid-url = Некоректна адреса URL
 fetch-request-failed = Помилка запиту
 session-land-unreadable-response = нечитабельна відповідь
 session-land-no-land-resources = Регіон не надає можливості LandResources.
@@ -8878,6 +10193,8 @@ login-too-many-redirects = Забагато перенаправлень
 login-next-server-refused = Сервер входу попросив продовжити вхід без шифрування або за неправильною адресою: вхід зупинено.
 login-server-error = Сервер входу не зміг завершити вхід (HTTP { $status }). Зазвичай це проблема на боці гріда: спробуйте ще раз за кілька хвилин і перевірте сторінку стану гріда, чи немає відомої проблеми. Якщо це повторюється, перевірте мережу і налаштування брандмауера.
 login-not-a-login-server = Ця адреса відповіла, але не як сервер входу: вона надіслала вебсторінку або щось інше замість відповіді на вхід. Перевірте URI входу гріда (він часто відрізняється від адреси вебсайту гріда) і спробуйте ще раз.
+login-timed-out = Сервер входу не відповів протягом { $seconds } с. Перевірте з'єднання з мережею (наприклад, чи не ввімкнули або вимкнули VPN чи проксі під час входу) і спробуйте ще раз. Якщо проблема повторюється, перевірте на сторінці стану гріду, чи відомо про цей збій.
+login-not-https = Цей сервер не використовує https на цьому порту, тому нічого не надіслано. Використовуйте URI входу точно так, як його надає грід: його адресу http:// з портом (часто :8002) або адресу https://, яка зазвичай не має порту.
 build-ui-floaters-transfer = передача
 fetch-transport-error = Помилка транспорту
 ui-debug-overlay-too-small = замалий
@@ -8943,6 +10260,19 @@ world-teleport-invites-offer-a-teleport = Запропонувати телеп�
 world-teleport-invites-offer-received = { $name }{ " пропонує телепортувати вас до себе: " }{ $message }
 world-teleport-invites-rating-exceeded = { "Цей регіон містить вміст категорії " }{ $rating }{ ", але ваші поточні налаштування не дозволяють вміст категорії " }{ $rating }{ ". Ми можемо змінити ваші налаштування й продовжити телепорт, або ви можете скасувати цей телепорт." }
 world-teleport-invites-rating-blocked = Однак цей регіон містить вміст, доступний лише дорослим.
+world-teleport-access-blocked-title = Телепортація заблокована
+world-teleport-access-adults-only = У регіоні, який ви намагаєтеся відвідати, міститься { $rating } матеріалів, доступ до яких дозволено лише дорослим.
+world-teleport-access-change-and-reteleport = Регіон, який ви намагаєтеся відвідати, містить матеріали з рейтингом { $rating }. Ваші поточні налаштування виключають матеріали з рейтингом { $rating }. Можна змінити налаштування й продовжити телепортацію або скасувати її.
+world-teleport-access-change = Регіон, який ви намагаєтеся відвідати, містить матеріали з рейтингом { $rating }. Ваші поточні налаштування виключають матеріали з рейтингом { $rating }. Можна змінити налаштування або скасувати телепортацію. Після зміни налаштувань спробуйте телепортуватися знову.
+world-teleport-access-out-of-sync = У нас виникають технічні проблеми з вашим телепортом, оскільки ваші параметри не синхронізовані з сервером.
+world-teleport-access-rated = Вибране вами місце має рейтинг «{ $rating }».
+world-teleport-access-allow = Ваші поточні налаштування не дозволяють вміст із рейтингом { $rating }. Дозвіл на нього оновить налаштування.
+world-teleport-access-allow-button = Дозволити вміст { $rating }
+world-teleport-access-not-on-account = Регіон, який ви намагаєтеся відвідати, має оцінку { $rating }, яка не доступна для вашого типу облікового запису.
+world-teleport-access-change-and-continue = Змінити і продовжити
+world-teleport-access-change-preferences = Змінити параметри
+world-teleport-access-preference-changed-title = Оцінка вмісту змінена
+world-teleport-access-preference-changed = Ви більше не будете отримувати сповіщення про те, що збираєтеся відвідати регіон з вмістом { $rating }. У майбутньому ви можете змінити параметри вмісту за допомогою пункту меню Параметри › Приватність.
 world-teleport-invites-resident-cannot-visit = Мешканець не може відвідати цей регіон.
 world-teleport-invites-request-received = { $name }{ " просить телепорт до вашого місця. " }{ $message }
 ui-bars-click-to-copy-the-slurl-or-enter-a-destination = { $loc }{ "\u000AСкопіюйте SLurl або введіть пункт призначення" }
@@ -9004,7 +10334,6 @@ ui-bars-conversations-open = Відкрити розмови
 ui-bars-conversations-no-nearby-flash = Не блимати для чату поблизу
 ui-bars-unread = { $value0 }{ " (непрочитаних: " }{ $unread }{ ")" }
 ui-options-mb-of-video-memory-detected = { "Виявлено відеопам'яті: " }{ $value0 }{ " МБ" }
-ui-perf-active-queued = { "активні: " }{ $value0 }{ " · у черзі: " }{ $value1 }
 ui-environment-skies-waters-day-cycles = { "небо: " }{ $value0 }{ " · вода: " }{ $value1 }{ " · добові цикли: " }{ $value2 }
 ui-land-access-entries-imported = { "Імпортовано записів: " }{ $value0 }{ "." }
 build-mod-object-s-sent-to-trash = { "Переміщено в Кошик об'єктів: " }{ $value0 }
@@ -9027,6 +10356,7 @@ common-for-sale = Продається:
 ui-land-general-for-sale-to = Продаж для:
 ui-profile-coming-soon = Незабаром
 ui-profile-aurora-my-profile = Мій профіль
+ui-profile-aurora-help = Профіль жителя: хто він, що ви можете з ним робити, а також його вибірки, оголошення, перше життя, веб- профіль і ваші нотатки. Налаштування › Aurora › Профілі повертає вікно старого переглядача.
 ui-profile-aurora-conversation = Розмова
 ui-profile-aurora-call = Подзвонити
 ui-profile-aurora-add-friend = Додати в друзі
@@ -9059,6 +10389,7 @@ ui-profile-aurora-their-map = Знаходити цю людину на карт
 ui-profile-aurora-their-objects = Змінювати, видаляти або брати її об'єкти
 ui-profile-aurora-received-tip = { $right }: { $state }
 ui-profile-aurora-tab-profile = Профіль
+ui-profile-aurora-tab-picks = Добірки
 ui-profile-aurora-tab-classifieds = Оголошення
 ui-profile-aurora-tab-first-life = Реальне життя
 ui-profile-aurora-tab-web = Веб
@@ -9093,7 +10424,14 @@ ui-profile-aurora-unsaved = Незбережені зміни ({ $parts })
 ui-profile-aurora-part-bio = біографія
 ui-profile-aurora-part-first-life = реальне життя
 ui-profile-aurora-part-notes = примітки
+ui-profile-aurora-part-places = { $count ->
+    [one] { $count } запис в добірках
+    [few] { $count } записи в добірках
+    [many] { $count } записів в добірках
+   *[other] { $count } запису в добірках
+    }
 ui-profile-aurora-part-classified = оголошення
+ui-profile-aurora-snapshot = Зображення
 ui-profile-aurora-teleport = Телепортувати
 ui-profile-aurora-description = Опис
 ui-profile-aurora-category = Категорія
@@ -9109,6 +10447,11 @@ ui-profile-aurora-copy-slurl = Копіювати SLurl
 ui-profile-aurora-here = Моє розташування тут
 ui-profile-aurora-add-here = Додати місце, де я перебуваю
 ui-profile-aurora-picks-count = { $count } з { $limit } (ліміт облікового запису)
+ui-profile-aurora-picks-empty = Ще немає вибору
+ui-profile-aurora-picks-empty-text = { $name } не поділив( ла) жодного вибору.
+ui-profile-aurora-picks-empty-own = Поділитися тим, що важливо для вас
+ui-profile-aurora-picks-empty-own-text = Інші мешканці бачать їх у вашому профілі й телепортуються туди одним клацанням.
+ui-profile-aurora-delete-pick = Вилучити вибір «{ $name }»?
 ui-profile-aurora-classifieds-empty = Немає оголошень
 ui-profile-aurora-classifieds-empty-text = { $name } не має опублікованих оголошень.
 ui-profile-aurora-classifieds-empty-own = Розкажіть про місце чи послугу
@@ -9151,6 +10494,9 @@ ui-options-balance-change-above-which-received-spent-l-sounds-are = Зміна �
 keybinds-esc = Esc
 ui-options-camera-esc-keeps-the-camera-direction-and-turns-the-avatar = Esc зберігає напрямок камери й повертає до нього аватар
 ui-options-camera-esc-turns-avatar = Esc повертає аватар
+build-material-loading = Завантаження матеріалу Blinn-Phong цієї грані…
+build-material-loading-wait = Нічого не змінено: матеріал Blinn-Phong однієї з виділених граней ще завантажується. Повторіть спробу за мить.
+build-material-loading-left = Матеріал Blinn-Phong однієї з граней ще завантажується: її залишено без змін.
 build-materials-send-failed = { "Не вдалося надіслати: " }{ $e }
 world-mod-teleport-failed = { "Не вдалося телепортуватися: " }{ $reason }
 world-mod-teleport-completed-from = Телепорт виконано з { $slurl }
@@ -9159,6 +10505,10 @@ common-scale = Масштаб
 demo-scale-scale-alpha-mask = Масштаб (SCALE), альфа-маска
 ui-environment-hdr-scale = Масштаб HDR
 ui-land-media-automatic-scaling = Автоматичне масштабування
+ui-options-window-scale = Масштаб вікон
+ui-options-window-scale-help = Перетягніть повзунок, щоб одразу змінити розмір вікон, діалогів і сповіщень. Середнє положення відповідає типовому розміру (100%). Також можна ввести значення у відсотках і натиснути Enter.
+ui-options-bar-scale = Масштаб панелей
+ui-options-bar-scale-help = Перетягніть повзунок, щоб одразу змінити розмір верхньої панелі, панелей інструментів, панелі чату та їхніх меню. Середнє положення відповідає типовому розміру (100%). Також можна ввести значення у відсотках і натиснути Enter.
 ui-environment-personal-lighting = Особисте освітлення
 common-personal-lighting = Особисте освітлення…
 ui-options-listen = Слухати
@@ -9267,6 +10617,7 @@ ui-env-editor-unable-to-edit = Цей предмет не можна редаг�
 ui-env-editor-load-failed = Не вдалося завантажити налаштування «{ $name }».
 ui-env-editor-applied = Застосовано лише до вас.
 ui-env-editor-saved = Збережено у ваш інвентар.
+ui-env-editor-away-not-saved = Не вдалося зберегти налаштування «{ $name }»: { $error }
 ui-env-editor-copied = Копія вже прямує у ваш інвентар.
 ui-env-editor-source-unknown = Дозволи показаних налаштувань невідомі: їх можна редагувати й застосовувати лише до себе.
 ui-env-editor-source-no-save = Показані налаштування не можна зберегти: їх можна лише застосувати до себе.
@@ -9424,6 +10775,7 @@ hud-move-locked = Заблокувати швидке переміщення
 hud-local-scale-reset = Скинути до 100 %
 hud-local-scale-forget = Забути збережений розмір
 hud-local-scale-help = Утримуйте клавішу HUD: перетягування лівою кнопкою переміщує, коліщатко змінює розмір, Shift зменшує крок. Розмір зберігається на цьому комп'ютері за назвою й автором, для цього облікового запису. Під час редагування HUD коліщатко без цієї клавіші масштабує вигляд усіх HUD.
+cli-usage-text = { "Aurora Viewer\u000A\u000AВикористання: aurora-viewer [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                     [--login <first> <last>] [--safe] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>   Назвати це вікно (\"Aurora Viewer <version> - <text>\") та його файл\u000A                   журналу (aurora-<text>.log, у демо-режимі aurora-demo-<text>.log)\u000A  --fps-limit <fps>  Обмежити цей процес до 1..500 FPS без збереження налаштувань\u000A  --language <code>  Замінити мову інтерфейсу цього процесу (" }{ $languages }{ ")\u000A  --grid <name>    Запустити на agni, aditi, збереженому гріді або URI входу (також --loginuri <uri>)\u000A  --login <first> <last>  Увійти одразу із запам'ятованим паролем цього облікового запису\u000A  <slurl>, --url <slurl>  Почати в цьому місці; усе після нього не читається. Вже запущений\u000A                   переглядач отримає його натомість\u000A  --vr             Увійти у VR, щойно з'явиться світ (гарнітуру під'єднано)\u000A  --safe           Запустити з безпечною графікою (рівень Potato); ваші налаштування\u000A                   відкладаються, щоб їх можна було відновити з екрана входу\u000A  -V, --version   Показати версію зібраного переглядача, не запускаючи його\u000A  --uninstall      Прибрати те, що Aurora зареєструвала поза своїми папками (обробник посилань,\u000A                   сховище облікових даних, додаток Blender), вивести це та залишені папки й вийти\u000A  -h, --help       Показати цю довідку\u000A\u000AТестові перемикачі — це змінні середовища (AURORA_DEMO=1, AURORA_CAPTURE=...):\u000Aдив. README.md." }
 demo-media-page = { "data:text/html;charset=utf-8,<html><body style='margin:0;height:100vh;background:linear-gradient(135deg,%232a1f4a,%230f6d6d);color:white;font:56px sans-serif;text-align:center'><h1 style='margin:40px 0 10px'>Медіа Aurora</h1><p id='t' style='font-size:90px;margin:10px'>--</p><button onclick=\"document.body.style.background='%237a3b9c';this.textContent='Натиснуто!'\" style='font-size:48px;padding:10px 40px'>Натиснути</button><br><input placeholder='Введіть текст' style='font-size:44px;margin-top:30px;width:70%'><script>setInterval(function(){document.getElementById('t').textContent=new Date().toLocaleTimeString()},250)</script></body></html>" }
 demo-nearby-media-page-cinema = { "data:text/html;charset=utf-8,<html><head><title>Кінотеатр на площі</title></head><body style='margin:0;height:100vh;background:%23402060;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>Кінотеатр</h1></body></html>" }
 demo-nearby-media-page-next-door = { "data:text/html;charset=utf-8,<html><head><title>Сусідня ділянка</title></head><body style='margin:0;height:100vh;background:%23205040;color:white;font:64px sans-serif;text-align:center'><h1 style='margin-top:180px'>По сусідству</h1></body></html>" }
@@ -9596,6 +10948,11 @@ monitor-status-cost = Вартість монітора: { $cost } на кадр
 monitor-status-exported = Звіт: { $file }
 monitor-overview-sub = Усе, що споживає переглядач, за останні 60 секунд
 monitor-alert-texture-pressure = Бюджет текстур під тиском: зниження { $step } / { $steps }, текстур знижено: { $lowered }. Відеопам'ять близька до бюджету драйвера.
+monitor-info-textures-given-back = { $place ->
+    [gaming] Ігровий режим. Відеопам'ять, яку займали текстури, звільнено для інших програм. Текстури завантажаться знову після виходу з ігрового режиму.
+    [minimized] Вікно згорнуто. Відеопам'ять, яку займали текстури, звільнено для інших програм. Текстури завантажаться знову, коли ви повернетеся.
+   *[behind] Вікно у фоновому режимі. Відеопам'ять, яку займали текстури, звільнено для інших програм. Текстури завантажаться знову, коли ви повернетеся.
+    }
 monitor-alert-vram-over = Відеопам'ять перевищує бюджет драйвера: { $usage } з { $budget }. Відтворення може сповільнитися.
 monitor-alert-losses = Втрати в мережі: { $loss } пакетів за останню секунду.
 monitor-see-memory = Переглянути пам'ять
@@ -9610,6 +10967,13 @@ monitor-cores-used = Ядер: { $used }
 monitor-unit-pct-aurora = % Aurora
 monitor-tile-cpu-sub = Медіа { $media } · комп'ютер { $machine }
 monitor-fps = { $fps } кадр/с
+perf-drawn = { $drawn } набрано
+perf-drawn-ms = відображено { $ms } мсек
+monitor-fps-shown = { $fps } ФПЗ/{ $shown }
+fg-tag = Передній план
+fg-tag-tip = Створення кадрів показує ці кадри: DLSS створює один кадр між кожними двома кадрами, які буде намальовано переглядачем.
+fg-tag-tip-fsr = Створення кадрів показує ці кадри: FSR створює один кадр між кожними двома, які намальовує переглядач.
+fg-tag-tip-metalfx = Генерація кадрів показує ці кадри: MetalFX створює по одному між кожними двома, які малює переглядач.
 monitor-unit-ms-frame = мс на кадр
 monitor-tile-gpu-sub = Тіні { $shadows } · об'єкти { $objects }
 monitor-peak = пік { $value }
@@ -9798,6 +11162,7 @@ monitor-of-value = з { $value }
 monitor-vram-render = Відтворення (цілі, тіні, таблиці)
 monitor-vram-driver = Вільне місце й драйвер
 monitor-no-reduction = без зниження
+monitor-textures-given-back = звільнено
 monitor-pages-target = { $pages } при цілі { $target }
 monitor-lowered = Знижені текстури
 monitor-lowered-count = { $count } за цей сеанс
@@ -9819,6 +11184,15 @@ monitor-palettes-sent = Записано палітр скелетів
 monitor-cull-sent = Записано таблиць відсікання
 monitor-journal = Журнал потоку відтворення
 monitor-per-frame = { $value } на кадр
+monitor-network-circuits = { $circuits ->
+    [one] { $circuits } канал UDP
+    [few] { $circuits } канали UDP
+    [many] { $circuits } каналів UDP
+   *[other] { $circuits } каналу UDP
+    }
+monitor-network-scope = Вхідний трафік охоплює UDP симулятора та тіла відповідей HTTP, що відстежуються; вони зараховуються після завершення запитів. Вихідний трафік вимірює UDP симулятора.
+monitor-asset-queue = У черзі на завантаження ресурсів: { $count }
+monitor-asset-downloads = Завантаження ресурсів
 monitor-network-sub = { $circuits ->
     [one] { $circuits } UDP-канал
     [few] { $circuits } UDP-канали
@@ -9883,11 +11257,12 @@ monitor-read-value = Прочитано { $value }
 monitor-written-value = Записано { $value }
 monitor-cache-title = Дисковий кеш
 monitor-folder-objects = Об'єкти регіону
+monitor-folder-terrain = Віддалений рельєф
 monitor-last-trim = Останнє очищення { $minutes } хв тому: файлів: { $files }, звільнено { $freed }
 monitor-hits-title = Частка влучань у кеш
 monitor-since-open = відколи відкрито цей вигляд
 monitor-hits-j2k = Текстури (JPEG 2000)
-monitor-hits-bc7 = Текстури, уже стиснені (BC7)
+monitor-hits-record = Текстури (формат Aurora)
 monitor-reads = Читань: { $count }
 monitor-origins-title = Читання й записи за джерелом
 monitor-last-seconds = останні секунди
@@ -10036,6 +11411,8 @@ update-title = Доступне оновлення
 update-downloading-title = Завантаження оновлення
 update-ready-title = Усе готово до оновлення
 update-intro = На вас чекає нова версія Aurora.
+update-installed-version = Встановлено версію { $version }
+update-released-installed = Випущено { $date } · у вас версія { $version }
 update-release-notes = Що нового
 update-downloading = Триває завантаження…
 update-transfer = { $downloaded } / { $total } МБ
@@ -10056,6 +11433,7 @@ update-notice-title = Доступна Aurora { $version }
 update-notice-ready-title = Aurora { $version } готова до встановлення
 update-notice-body = На вас чекає нова версія Aurora: { $current } → { $version }.
 update-notice-install = Встановити…
+update-notice-how = Як оновити…
 update-demo-finish = Завершити демонстрацію
 update-check = Перевірити оновлення
 update-check-hint = Показати доступні оновлення, зокрема пропущені версії.
@@ -10073,6 +11451,13 @@ update-login-required = Вхід заблоковано: встановіть о
 update-login-checking = Перевірка оновлень перед входом…
 update-login-test = Тестове встановлення: вхід у грід вимкнено.
 update-no-notes = Що нового, дивіться на сторінці випуску.
+update-notes-breaking = Несумісні зміни
+update-notes-features = Нові функції
+update-notes-fixes = Виправлення
+update-notes-performance = Швидкодія
+update-notes-maintenance = Технічне обслуговування
+update-notes-docs = Документація
+update-notes-other = Інші зміни
 update-preparing = Перевірка й підготовка файлів…
 update-restart = Встановити й перезапустити Aurora
 update-restarting = Підготовка до перезапуску…
@@ -10084,6 +11469,8 @@ update-error-filesystem = Не вдалося підготувати встан�
 update-error-package = Пакет неповний або недійсний. Поточне встановлення збережено.
 update-error-unsupported = Цей випуск не можна встановити автоматично з цієї папки. Завантажте його з його сторінки й розпакуйте в окрему папку.
 update-error-protected = Aurora не може замінити себе тут: ця папка належить ізольованому пакету (Flatpak, Snap, AppImage) або ваш обліковий запис не може в неї записувати. Оновіть програму тим самим способом, яким її встановили, або завантажте нову версію з її сторінки.
+update-packaged = Оновлення Aurora встановлює менеджер пакунків вашої системи. Скористайтеся ним, щоб оновити Aurora.
+update-packaged-settings = Оновлення Aurora встановлює менеджер пакунків вашої системи. Aurora лише повідомляє, коли для входу потрібне оновлення.
 update-error-drive-root = Aurora не може оновитися в папці в корені диска, як-от E:\Aurora Viewer. Перемістіть папку на рівень нижче, наприклад у E:\Games\Aurora Viewer, запустіть Aurora звідти, потім оновіть.
 update-error-unsupported-macos = У macOS нову версію встановлюють вручну. Завантажте її з її сторінки, потім замініть Aurora Viewer у папці «Програми» новою.
 update-error-startup = Не вдалося запустити помічник оновлення. Поточне встановлення збережено.
@@ -10184,6 +11571,7 @@ script-search-query = Знайти
 script-search-replacement = Замінити на
 script-search-insensitive = Без урахування регістру
 script-search-up = Шукати вгору
+script-search-whole-words = Цілі слова
 script-search-find = Знайти
 script-search-replace = Замінити
 script-search-replace-all = Замінити все
@@ -10231,6 +11619,8 @@ script-preferences-include-path = Папка для #include
 script-preferences-choose-directory = Вибрати папку…
 script-preferences-owner-say = Перенаправляти llOwnerSay у налагодження скриптів
 script-preferences-recompile = Дозволити перекомпіляцію без змін коду
+script-recompile = Перекомпілювати
+script-recompile-hint = Скомпілювати скрипт повторно, навіть якщо він не змінився
 script-preferences-external = Команда зовнішнього редактора
 script-preferences-external-hint = Використовуйте %s для файлу; беріть у лапки шляхи з пробілами.
 script-preferences-websocket = Увімкнути синхронізацію WebSocket
@@ -10267,6 +11657,7 @@ script-color-control = Керування потоком
 script-color-preprocessor = Препроцесор
 script-color-variable = Змінні
 script-preproc-processing = Обробка скрипту препроцесором…
+script-error-in-include = (у файлі { $file }, рядок { $line })
 script-preproc-failed = Помилка препроцесора. Ваш код збережено.
 script-preproc-expression = Неправильний цілочисловий вираз в умові препроцесора.
 script-preproc-macro = Неправильне визначення або аргументи макросу.
@@ -10336,6 +11727,8 @@ replace-volume-only = Виберіть прим або меш.
 replace-independent = Заміна має бути одним окремим примом, без зв'язків і сидячих аватарів.
 replace-modify = Прими мають бути вашими й доступними для змін, без сидячих аватарів.
 replace-same-region = Ціль і заміна мають бути в тому самому регіоні й мати того самого власника.
+replace-holds-selection = Спершу завершіть або скасуйте «Замінити цей прим» в інструментах будівництва: ця операція утримує виділення. З вибраними об'єктами нічого не зроблено.
+area-search-select-only-left-out = Нічого не зроблено: параметри «Вибирати лише» в інструментах будівництва виключають усі вибрані вами об'єкти.
 replace-missing = Частина більше не доступна. Перезавантажте виділення.
 replace-identity-lost = Частина зникла або змінила регіон. Заміну зупинено; перевірте частини й стани скриптів, перш ніж продовжувати.
 replace-pick-first = Спершу виберіть прим для заміни.
@@ -10385,6 +11778,9 @@ build-compact-summary-details = { " - " }{ $capacity }    { $counts }
 build-compact-link-action = Зв'язати
 build-compact-unlink-action = Роз'єднати
 build-compact-link-value = Частина { $number }
+build-face-button = Лице { $number }: виберіть його на кожному з вибраних прим. Shift+click: додати або вилучити його.
+build-face-invert = Інвертувати вибрані обличчя
+build-face-all = Вибрати всі обличчя
 build-compact-move = Перемістити
 build-compact-rotate = Обернути (Ctrl)
 build-compact-stretch = Розтягнути (Ctrl+Shift)
@@ -10430,9 +11826,16 @@ build-compact-probes = Вибирати зонди відбиття
 build-compact-owned-only = Вибирати лише мої об'єкти
 build-compact-movable-only = Вибирати лише переміщувані
 build-compact-surrounding = Вибирати охопленням
+build-show-detailed-selection = Показувати виділення докладно
+build-occlude-selection = Приховувати перекриті лінії виділення
+build-show-detailed-selection-tip = Показувати ребра сітки кожного вибраного прима. Вимкніть докладне виділення, щоб бачити лише контури примів.
+build-occlude-selection-tip = Приховувати лінії виділення за непрозорими об'єктами, зокрема за іншими вибраними примами.
+build-selection-wireframe-unavailable = Цей графічний пристрій підтримує лише контури виділення.
 build-options-menu = Параметри
 build-options-locked-only = Вибирати лише заблоковані об'єкти
 build-options-copyable-only = Вибирати лише об'єкти, які можна копіювати
+build-options-invisible = Вибирати невидимі об'єкти
+build-options-invisible-tip = Поки відкрите вікно будівництва, клацання, створення, піпетки та фокус камери також діють на невидимі грані та прозорі частини текстур.
 build-options-group-owned = Включати об'єкти, що належать групі
 build-options-hidden-selection = Показувати приховане виділення
 build-options-light-radius = Показувати радіус світла для виділення
@@ -10447,6 +11850,22 @@ build-compact-paste-system = Вставити із системного буфе
 build-compact-paste-vector = Вставити скопійований вектор
 build-compact-copy-vector = Копіювати вектор
 build-compact-camera = Камера
+build-tool-in-use = Використовується
+build-create-options-toggle = Показати / сховати параметри
+build-create-keep-creating = Продовжити створення
+build-create-center-on-prim = Центрувати на первинному
+build-create-copy-prim-rotation = Скопіювати поворот
+build-create-align-to-surface = Вирівняти за поверхнею
+build-create-open-build-too = Відкрити також збірку
+build-create-close-with-build = Закрити зі збиранням
+build-capture-shape-button = Скопіювати форму примара: натисніть на це, а потім на примара у світі
+build-capture-shape-armed = Клацніть на елементі, щоб скопіювати його форму (клавіша Escape скасує дію)
+build-capture-shape-full = Зберігаються 20 форм. Вилучити одну, щоб копіювати іншу
+build-capture-shape-remove = Вилучити цю форму
+build-capture-shape-tooltip = Скопійована форма ({ $kind })
+build-capture-shape-not-a-prim = Можна скопіювати тільки форму прим
+build-capture-shape-mesh-or-sculpt = Неможливо скопіювати форму сітки або скульптурного елемента
+build-capture-shape-no-modify = Вам потрібні права для зміни цього прим, щоб копіювати його форму
 build-compact-move-tool = Переміщення
 build-compact-edit = Редагування
 build-compact-create = Створення
@@ -10552,12 +11971,11 @@ workspace-outfit-items =
 ui-inventory-received-purchases = Отримані предмети
 ui-inventory-no-received-purchases = Отриманих предметів поки немає.
 import-local-settings = Налаштування завантаження мешів
-import-local-clear = Вилучити з виділення
-import-local-rez = Розмістити прим для цього попереднього перегляду
 ui-context-sit-stand = Сісти / встати
 ui-context-save-backup = Резервна копія
 ui-context-save-collada = Collada
 ui-context-save-obj = OBJ
+ui-context-save-gltf = glTF
 ui-context-remove-from-display-exceptions = Вилучити з винятків показу
 script-color-hint = Можливий колір: клацніть, щоб відкрити вибір кольору.
 script-edit-line-comment = Перемкнути рядкові коментарі (Ctrl+K або Ctrl+/)
@@ -10654,7 +12072,15 @@ people-view-sort-options = Параметри вигляду/сортуванн�
 people-filter-by-name = Фільтр за іменем…
 people-edit-contact-hold = Утримуйте ліву кнопку миші, щоб змінити налаштування контакту.
 people-show-contact-sheet = Показати дані контакту
+people-show-group-sheet = Показати подробиці групи
 people-contact-details-empty = Немає контакту для показу
+people-group-details-empty = Немає групи для показу
+people-contact-sheet-collapse = Згорнути дані контакту
+people-contact-sheet-expand = Розгорнути подробиці контакту
+people-contact-sheet-no-room = Панель занадто вузька, щоб показувати дані контакту поруч зі списком
+people-group-sheet-collapse = Згорнути подробиці групи
+people-group-sheet-expand = Розгорнути подробиці групи
+people-group-sheet-no-room = Панель занадто вузька, щоб показувати подробиці групи поруч зі списком
 people-view-rich = Докладні рядки
 people-view-compact = Компактно (по рядку на кожного, для натовпу)
 people-alerts-options = Попередження й параметри
@@ -10780,11 +12206,34 @@ people-sets-priority-hint = Перетягніть набір угору або 
 people-sets-no-sets = Наборів контактів поки немає
 people-sets-edit = Редагувати цей набір
 people-recent-ago = { $when } тому
+people-recent-seconds = { $count ->
+    [one] { $count } секунда
+    [few] { $count } секунди
+    [many] { $count } секунд
+   *[other] { $count } секунди
+    }
+people-recent-minutes = { $count ->
+    [one] { $count } хвилина
+    [few] { $count } хвилини
+    [many] { $count } хвилин
+   *[other] { $count } хвилини
+    }
+people-recent-hours = { $count ->
+    [one] { $count } година
+    [few] { $count } години
+    [many] { $count } годин
+   *[other] { $count } години
+    }
+people-recent-last-interaction = Остання взаємодія: { $date } на { $time } { $zone }
 people-recent-empty = Поки нікого: тут з'являються мешканці, з якими ви розмовляєте.
 people-blocked-all = Усе
 people-blocked-voice = Голос
 people-blocked-text = Текст
 people-blocked-sounds = Звуки
+people-blocked-worn-sounds = Звуки вдягненого
+people-blocked-rezzed-sounds = Звуки розміщених об'єктів
+people-blocked-gesture-sounds = Звуки жестів
+people-blocked-sounds-derendered = Звуки мешканця, прибраного з відображення, не можна блокувати за видом. Спершу видаліть їх із чорного списку ресурсів.
 people-blocked-block = Заблокувати
 ui-bars-invisible = Невидимість
 ui-bars-invisible-tip = Ваші друзі не бачать, що ви в мережі.
@@ -10806,6 +12255,10 @@ radar-col-seen-short = Видно
 radar-col-range-short = Відст.
 ui-options-camera-reset-all = Скинути камеру
 ui-options-camera-reset-all-tip = Повертає всі налаштування цієї сторінки до значень за замовчуванням: вигляд ззаду, положення камери й точку фокусу, кут огляду, відстань, згладжування, обмеження й вигляд від першої особи.
+ui-chat-close-all-ims = Закрити всі IM розмов
+ui-chat-close-all-ims-question = Закрити всі IM розмов і завершити активний виклик?
+ui-chat-confirm-close-all-ims = Підтверджувати перед закриттям всіх IM розмов
+ui-chat-confirm-close-all-ims-help = Запитувати перед закриттям всіх IM розмов, якщо в одній з них активний голосовий дзвінок.
 ui-chat-close-conversation = Закрити розмову
 ui-chat-close-conversation-leave = Закрити розмову (вихід із сеансу)
 ui-chat-snooze = Відкласти
@@ -10816,8 +12269,32 @@ ui-chat-snooze-invalid = Введіть ціле число хвилин.
 ui-chat-menu-activate-group = Зробити групу активною
 ui-options-snap-windows = Прилипання вікон
 ui-options-snap-windows-help = Утримуйте Alt під час переміщення вікна, щоб приліпити його до іншого вікна, панелі або краю екрана. Без Alt переміщення нічого не прикріплює. Прикріплені вікна рухаються разом; Alt від'єднує вікно, яке ви перетягуєте, і дає змогу прикріпити його деінде. Під час зміни розміру прилипання відбувається автоматично; Alt вимикає його під час зміни розміру.
+ui-options-display-recovery = Відновити розташування вікна при зміні екранів
+ui-options-display-recovery-help = Відновлює переглядач і відокремлені вікна на збережені дисплеї, змінюючи їх розташування відповідно до змін масштабу дисплея. Якщо дисплей від'єднано або смуга заголовка не з'являється на екрані, Aurora пересуває вікно на доступний дисплей.
 ui-options-windows-stop-at-edges = Вікна зупиняються біля країв екрана
 ui-options-windows-stop-at-edges-help = Якщо позначено, вікно з цього боку повністю залишається на екрані. Якщо не позначено, його можна пересунути за цей край; частина його рядка заголовка завжди залишається на екрані, щоб повернути його. Вікно ніколи не виходить за верхній край екрана.
+ui-title-buttons-collapse = Згорнути або перейти до компактного вигляду
+ui-title-buttons-expand = Розгорнути або перейти до повного вигляду
+ui-title-buttons-help = Довідка
+ui-title-buttons-menu = Кнопки рядка заголовка
+ui-title-buttons-sync = Синхронізувати з усіма вікнами
+ui-title-buttons-preferences = Налаштування рядка заголовка…
+ui-title-buttons-sample-title = Вікно
+ui-options-title-bars = Рядки заголовків вікон
+ui-options-title-bars-note = Кнопка закриття та власні кнопки вікна завжди залишаються. Дія прихованої кнопки доступна в контекстному меню рядка заголовка. У цьому меню також можна вибрати кнопки окремо для кожного типу вікон.
+ui-options-title-bars-sample = Усі вікна
+ui-options-title-bars-sample-hint = Так виглядає рядок заголовка в усіх вікнах, для яких не вибрано власних кнопок.
+ui-options-title-bars-sync-hint = Коли синхронізацію ввімкнено, зміна в рядку заголовка будь-якого вікна застосовується до всіх вікон і всі вони показують однакові кнопки. Якщо ввімкнути синхронізацію з рядка заголовка, кнопки цього вікна з'являться в усіх вікнах. Власні налаштування кожного типу вікон зберігаються й відновлюються після вимкнення синхронізації.
+ui-options-title-bars-button-hint = Показувати в рядку заголовка кожного вікна, де є ця кнопка, якщо для вікон цього типу не вибрано інше.
+ui-options-title-bars-windows-like = { $title } та подібні вікна
+ui-options-title-bars-window-hint = Власні налаштування цього типу вікон мають перевагу над загальними. Щоб їх змінити, клацніть правою кнопкою миші рядок заголовка. Щоб повернутися до загальних налаштувань, скиньте цей рядок.
+ui-options-title-bars-hidden = Приховано: { $buttons }
+ui-options-title-bars-shown = Показано: { $buttons }
+ui-options-title-bars-none = Жоден тип вікон не має власного набору кнопок. Клацніть рядок заголовка правою кнопкою миші, щоб вибрати кнопки для вікон цього типу.
+ui-options-title-bars-synced = Усі вікна синхронізовано. Ці налаштування збережено. Вони відновляться, коли ви вимкнете «Синхронізувати з усіма вікнами».
+ui-options-title-bars-reset = Усі кнопки в усіх вікнах
+ui-options-title-bars-reset-hint = Знову показати всі кнопки в усіх вікнах і скинути власні налаштування кожного типу вікон.
+ui-options-title-bars-reset-button = Показати всі
 ui-options-reset-windows = Положення й розміри вікон
 ui-options-reset-windows-help = Повертає кожне вікно на його місце й до розміру за замовчуванням, розгорнутим. Ваші налаштування зберігаються.
 ui-options-reset-windows-button = Скинути вікна…
@@ -10827,6 +12304,8 @@ ui-options-windows-were-reset = Вікна повернулися на свої 
 ui-options-edge-left = Ліворуч
 ui-options-edge-right = Праворуч
 ui-options-edge-bottom = Знизу
+ui-options-windows-tear-off = Дозволити перетягувати вікна за межі вікна переглядача
+ui-options-windows-tear-off-help = Якщо ввімкнено, перетягніть вікно за рядок заголовка за межі переглядача, щоб відокремити його й перенести, наприклад, на інший екран. Якщо вимкнено, вікно зсувається за край екрана, як у Firestorm. Кнопка «Винести за межі вікна переглядача» в рядку заголовка працює в обох випадках.
 ui-snap-alt-no-snap = не прилипати
 ui-snap-alt-snap = прилипнути й прикріпити
 ui-snap-alt-detach = від'єднати це вікно
@@ -10889,7 +12368,7 @@ ui-options-aurora-people-help = Рядки із зображенням, знач
 ui-options-aurora-people-rows = Докладні рядки
 ui-options-aurora-people-table = Таблиця (класичний)
 ui-options-aurora-profiles = Профілі
-ui-options-aurora-profiles-help = Заголовок із зображенням, значками й діями, а вміст у картках; або вікна з вкладками Second Life, «Стрічка», «Обране»…, як у класичному переглядачі. Для аватарів і груп.
+ui-options-aurora-profiles-styles-help = Шапка із зображенням, значками й діями та вмістом у картках або вікна з вкладками на кшталт Second Life, Стрічка та Добірки, як у Firestorm. Обидва стилі застосовуються до аватарів і груп.
 ui-options-aurora-profiles-aurora = Aurora
 ui-options-aurora-profiles-classic = Вікно (класичний)
 ui-options-aurora-profiles-rights = Права дружби
@@ -10934,11 +12413,17 @@ ui-options-aurora-pay-window = Вікно оплати
 ui-options-aurora-pay-window-help = Оплата мешканцям, групам і об'єктам.
 ui-options-aurora-pay-aurora = Aurora
 ui-options-aurora-pay-classic = Вікно (класичний)
+ui-options-aurora-pay-contactless = Безконтактна оплата
+ui-options-aurora-pay-contactless-help = У вікні Aurora, заплатіть за допомогою клацання і утримання кнопки на вашій картці до тих пір, поки не ввімкнеться чотири світлодіоди терміналу, або за допомогою кнопки «Оплатити», яка утримує картку за вас. Якщо ви відпустите її раніше, операція буде скасовано. Вимкнено: оплата здійснюється за допомогою натискання кнопки Оплати.
 ui-options-aurora-money-tracker-help = L$, отримані й сплачені протягом сеансу.
 ui-options-aurora-controls = Керування камерою й рухом
 ui-options-aurora-controls-help = Вікна «Камера» й «Рух».
 ui-options-aurora-controls-aurora = Aurora
 ui-options-aurora-controls-classic = Вікна (класичний)
+ui-options-aurora-controls-compact = Керування компактною камерою
+ui-options-aurora-controls-compact-help = Вікно «Керування» відкривається в компактному режимі на вкладці «Камера» з джойстиками, керуванням масштабом і креном. Кнопка в рядку заголовка перемикає компактний і повний режими та оновлює цей параметр. Якщо вибрано класичні вікна, камера відкривається в невеликому вікні, як у класичному переглядачі.
+ui-options-aurora-controls-compact-movement = Компактне керування рухом
+ui-options-aurora-controls-compact-movement-help = Вкладку Рух вікна Керування буде відкрито у компактному вигляді: кнопки руху, а також кнопки ходьби, бігу і польоту. За допомогою кнопки заголовка можна перемикатися між компактним і повним виглядом, а так само встановити цей параметр.
 ui-options-aurora-restart-alert = Попередження про перезапуск
 ui-options-aurora-restart-alert-help = Картка зі зворотним відліком або жовте вікно посередині, як у класичному переглядачі.
 ui-options-aurora-restart-card = Картка
@@ -10979,6 +12464,12 @@ ui-options-aurora-ground-feet-avatars = Максимум інших аватар
 ui-options-aurora-ground-feet-avatars-help = Коригувати положення ніг у найближчих аватарів у полі зору. Ваш аватар не враховується. Значення 0 вимикає коригування для інших аватарів. Типове значення — 5.
 ui-options-aurora-ground-feet-height-help = Найбільше зміщення кожної стопи по вертикалі відносно анімації. Більше значення дає змогу дотягнутися до віддаленішої опори. Типове значення — 0,4 м, максимальне — 1 м.
 ui-options-aurora-ground-feet-help = Замінює розміщення ніг класичного переглядача на пристосування до схилів і окремих сходинок у режимі Aurora. Піднімання стоп і пози з високим пріоритетом мають перевагу. Якщо вимкнено, вбудовані анімації стояння, присідання й відновлення положення працюють як звичайно. Обидві корекції ніколи не застосовуються одночасно.
+ui-options-aurora-ground-sit = Динамічне сидіння на землі
+ui-options-aurora-ground-sit-help = Лише в Aurora. Користувацькі анімації сидіння створюють для певного розміру тіла й рівної поверхні, тому аватари можуть зависати над землею або провалюватися в неї. На кожному етапі анімації тіло опускається, доки сідниці, коліно чи стопа не торкнуться землі. Якщо нога над схилом усе ще зависає або провалюється, вона згинається за рельєфом. У присіді або навприсядки зберігається положення стоп, якщо відповідну функцію ввімкнено. Застосовується до вашого аватара та найближчих аватарів (параметр «Максимум інших аватарів» у розділі «Ноги»). Зміни видно лише користувачам Aurora. Щоб вашу висоту сидіння бачили всі, увімкніть «Автоматична висота сидіння на землі» у вікні «Висота зависання». Типово вимкнено.
+ui-options-aurora-ground-sit-experimental = Пристосовувати положення рук, колін і спини до поверхні (експериментально)
+ui-options-aurora-ground-sit-experimental-help = Експериментальна функція лише для Aurora. Доповнює «Динамічне сидіння на землі». Руки, що спираються на землю, торкаються її, підняте коліно розгинається, щоб опустити стопу, а в положенні лежачи на спині тіло повторює нахил поверхні. Коригуються лише пози з вертикальним положенням тулуба й лежачи на спині. Деякі пози все ще можуть виглядати неприродно. Типово вимкнено.
+ui-options-aurora-ground-sit-height = Максимальне коригування
+ui-options-aurora-ground-sit-height-help = Найбільша зміна висоти сидіння на землі вгору чи вниз для функцій «Динамічне сидіння на землі» та «Автоматична висота сидіння на землі». Типове значення — 0,25 м, максимальне — 0,5 м.
 ui-options-aurora-animation-clock = Синхронізація анімацій
 ui-options-aurora-animation-clock-experimental = Експериментально: синхронізоване відтворення ще перевіряється в гріді для аватарів і анімешів. За замовчуванням залишається класичний режим.
 ui-options-aurora-clouds = Хмари
@@ -10997,6 +12488,7 @@ ui-options-plates-friend-tint-help = Легкий відтінок кольор�
 ui-options-plates-hover-expand = Розгортати табличку під час наведення
 ui-options-plates-hover-expand-help = Табличка під мишею стає повною, поки на ній миша.
 ui-options-plate-click = Клацання по табличці
+ui-options-plate-click-own-help = Дія клацання лівою кнопкою миші на чиїйсь тарілці; курсор перетворюється на руку. На вашій власній тарільці, після клацання буде відкрито ваш профіль або меню, якщо ви вибрали один з них; утримування кнопки все ще повертає ваш аватар.
 ui-options-plate-shift-click = Shift + ліве клацання по табличці
 ui-options-plate-shift-click-help = Окрема дія з утримуваною Shift на чиїйсь табличці. Alt і Ctrl + Shift зберігають свою звичну поведінку.
 ui-options-plate-ctrl-click = Ctrl + ліве клацання по табличці
@@ -11025,6 +12517,9 @@ ui-options-chat-logs-show-help = Коли розмова відкриваєть�
 ui-options-chat-service-history = Історія Chat Service
 ui-options-chat-service-history-help = Грід зберігає історію ваших особистих розмов. Цей параметр визначає, чи завантажуватиме Aurora цю історію, зберігатиме її копію разом з історією чату на цьому комп'ютері (лише якщо ввімкнено збереження особистих повідомлень) і показуватиме її в розмовах. Вимкнення параметра нічого не видаляє з гріду. Зміна набуде чинності під час наступного входу.
 chat-service-delete-failed = Частину локальної історії чату не вдалося безпечно видалити. Вона залишатиметься прихованою, доки ви успішно не видалите її за допомогою команди «Видалити історію чату…».
+chat-service-teleport-request-sent = { "Запит на телепортацію надіслано мешканцю " }{ $name }
+chat-service-inventory-offer-sent = { "Предмет інвентарю «" }{ $item }{ "» запропоновано мешканцю " }{ $name }
+chat-service-friendship-offer-sent = { "Ви запропонували дружбу мешканцю " }{ $name }
 ui-options-reopen-ims = Знову відкривати розмови під час входу
 ui-options-reopen-ims-help = Знову відкривати особисті й групові розмови, залишені відкритими наприкінці останнього сеансу. Конференції не враховуються; заблоковані групові чати залишаються закритими.
 ui-options-history-fade = Видимість рядків стенограми
@@ -11033,9 +12528,22 @@ ui-options-open-on-offline = Відкривати розмови, коли на�
 ui-options-open-on-offline-help = Відкриває вікно розмов, коли під час входу надходять особисті повідомлення чи запрошення, надіслані, поки вас не було.
 ui-options-chat-logs-dated = Файли з датою
 ui-options-chat-logs-dated-help = Один файл на місяць для кожної розмови (name-2026-10) і один на день для чату поблизу (chat-2026-10-12) замість одного файлу, що постійно зростає.
+ui-options-chat-logs-dated-shared = Якщо ввімкнено спільне використання, Aurora дописує повідомлення у файли, які читає класичний переглядач, незалежно від наявності дати. Параметр «Файли з датою» діє лише у власній папці Aurora.
 ui-options-chat-logs-note = Ці файли — звичайний текст, який може прочитати будь-хто, хто користується цим комп'ютером. Вони залишаються на цьому комп'ютері, окремо для кожного облікового запису й кожного гріда, і ніколи не додаються до звіту про помилку.
 ui-options-chat-logs-open = Відкрити папку
 ui-options-chat-logs-folder-help = Файли цього облікового запису буде переміщено в нову папку.
+ui-options-chat-logs-legacy-sharing = Папка { $folder } використовується спільно з класичним переглядачем
+ui-options-chat-logs-legacy-append-only = Розпізнаються обидва варіанти назв — First Last.txt і first_last.txt. Aurora дописує нові рядки до наявних файлів, ніколи не перезаписуючи й не перейменовуючи їх.
+ui-options-chat-logs-legacy-found = { $count ->
+    [one] У папці { $folder } знайдено історію чату ({ $count } файл). Використовувати її спільно з класичним переглядачем?
+    [few] У папці { $folder } знайдено історію чату ({ $count } файли). Використовувати її спільно з класичним переглядачем?
+    [many] У папці { $folder } знайдено історію чату ({ $count } файлів). Використовувати її спільно з класичним переглядачем?
+   *[other] У папці { $folder } знайдено історію чату ({ $count } файлу). Використовувати її спільно з класичним переглядачем?
+    }
+ui-options-chat-logs-legacy-folder-found = Знайдено папку історії чату класичного переглядача ({ $folder }). Використовувати її спільно з класичним переглядачем?
+ui-options-chat-logs-other-account = Ця папка належить іншому обліковому запису ({ $folder }). Залишено поточну папку.
+ui-options-chat-logs-main-grid-folder = У цій папці ({ $folder }) зберігаються журнали основного гріду, а не Second Life Beta (Aditi). Залишено поточну папку.
+ui-options-chat-logs-switch-to = Перемкнути на { $folder }
 ui-options-chat-logs-moved = { $count ->
     [one] Переміщено { $count } файл.
     [few] Переміщено { $count } файли.
@@ -11043,6 +12551,7 @@ ui-options-chat-logs-moved = { $count ->
    *[other] Переміщено { $count } файлу.
     }
 ui-options-chat-logs-move-failed = Не вдалося перемістити файли: попередню папку збережено.
+ui-options-chat-logs-change-failed = Не вдалося змінити папку. Збережено попередню папку.
 ui-options-chat-logs-erase = Видалити історію чату…
 ui-options-chat-logs-erase-title = Видалити історію чату цього облікового запису?
 ui-options-chat-logs-erase-text = З цього комп'ютера буде видалено всі файли розмов цього облікового запису в цьому гріді — особисті повідомлення, групові чати, конференції та чат поблизу. Дію неможливо скасувати. Інші облікові записи не постраждають. Грід зберігає свою копію ваших особистих розмов. Aurora більше не показуватиме з цієї копії повідомлення, надіслані до видалення історії чату.
@@ -11189,6 +12698,7 @@ search-page = Сторінка { $page }
 search-next-page = Далі
 search-previous-page = Назад
 search-no-results = Немає результатів
+search-results-list = Результати пошуку
 search-searching = Пошук…
 search-not-found = «{ $text }» не знайдено
 search-too-short = Пошукові слова занадто короткі, тому пошук не виконано.
@@ -11197,6 +12707,11 @@ search-disabled = Класичний пошук вимкнено в цьому �
 search-no-date-offset = Для пошуку подій не вказано дату.
 search-no-event-category = Для пошуку подій не вказано категорію.
 search-no-query = Для пошуку подій не вказано запит.
+search-places-relevance = Важливість
+search-places-traffic-desc = Трафік: від високого до низького
+search-places-name-asc = Назва пакета: від А до Я
+search-places-name-desc = Назва пакета: від Я до А
+search-places-traffic-fallback = Відповідність недоступна; результати впорядковані за потоком.
 search-no-content = Щоб шукати, позначте принаймні один рейтинг вмісту («Загальний», «Помірний» або «Для дорослих»).
 search-rating-not-allowed = Ваш обліковий запис або ваші налаштування вмісту не дають доступу до цього рейтингу.
 search-maturity-gm = Загальний і помірний
@@ -11232,6 +12747,8 @@ web-browser-stop = Зупинити завантаження
 web-browser-secure = Захищене з'єднання (https)
 web-browser-not-secure = З'єднання не захищене
 web-browser-loading = Завантаження…
+web-view-copy-link-address = Копіювати адресу посилання
+web-view-open-link-external = Відкрити посилання в зовнішньому браузері
 marketplace-unavailable = Marketplace з'явиться тут після підключення до Second Life.
 ui-bars-avatar-welcome-pack = Вітальний набір аватара…
 avatar-welcome-unavailable = На цьому гріді немає вітального набору аватара.
@@ -11457,8 +12974,8 @@ search-aurora-remind = Нагадати мені
 ui-context-do-not-show-again = Більше не показувати
 ui-options-confirm-teleports = Підтверджувати телепорти
 ui-options-ask-before-teleporting-to-a-landmark-a-history-entry = Питати перед телепортом до закладки, запису історії або за телепорт-посиланням
-ui-options-confirm-inventory-delete = Запитувати перед переміщенням предметів інвентарю до Кошика
-ui-options-confirm-inventory-delete-help = Питати перед переміщенням предметів до Кошика. Остаточне видалення з Кошика завжди потребує підтвердження.
+ui-options-confirm-delete-items = Питати перед переміщенням предметів до Кошика або їх видаленням з об'єкта
+ui-options-confirm-delete-items-help = Питати перед переміщенням предметів до Кошика або перед їх видаленням із вмісту об'єкта. Перед остаточним видаленням із Кошика запит з'являється завжди.
 ui-options-warn-hypergrid-suitcase = Попереджати про вдягнені предмети, що залишаться тут
 ui-options-warn-hypergrid-suitcase-help = Перед телепортом через Hypergrid показує вдягнені предмети, яких немає в My Suitcase: інший грід не зможе їх завантажити
 ui-hypergrid-suitcase-title = Частина того, що ви вдягнули, залишиться тут
@@ -11572,6 +13089,305 @@ ui-land-overview-none = Немає
 ui-land-overview-visitor = Відвідувач
 ui-land-overview-officer = Офіцер
 ui-land-overview-view-as = Переглянути як
+ui-land-state-on = Увімкнено
+ui-land-state-off = Вимкнено
+ui-land-head-rename-tip = Перейменувати ділянку
+ui-land-head-region-tip = Відкрити «Регіон / землеволодіння»
+ui-land-head-previewing-visitor = Перегляд від імені відвідувача. Зміни недоступні.
+ui-land-head-previewing-officer = Перегляд від імені офіцера групи «{ $group }». Зміни недоступні.
+ui-land-manage-lock-preview-officer = Ви переглядаєте ділянку як офіцер групи «{ $group }». Зміни недоступні. Щоб змінити налаштування, поверніть попереднє значення параметра «Переглянути як».
+ui-land-manage-officers-can-all = Офіцери можуть змінювати всі налаштування на цій сторінці.
+ui-land-manage-officers-cannot = Офіцери не можуть змінювати такі налаштування: { $powers }.
+ui-land-who-can = Хто може
+ui-land-on-this-land = На цій землі
+ui-land-who-everyone = Усі
+ui-land-who-group = Група
+ui-land-who-owner-only = Лише власник
+ui-land-who-nobody = Ніхто
+ui-land-who-bring-objects = Вносити об'єкти
+ui-land-who-run-scripts = Запускати скрипти
+ui-land-who-edit-terrain = Змінювати рельєф
+ui-land-who-terrain-everyone-tip = Змінювати рельєф цієї ділянки може будь-хто.
+ui-land-who-terrain-owner-tip = Змінювати рельєф можуть лише власник та учасники групи з відповідними повноваженнями.
+ui-land-who-terrain-region-tip = Правила регіону забороняють змінювати рельєф усім.
+ui-land-who-comes-anyone = Усі
+ui-land-who-comes-group-and-list = Група й мешканці зі списку дозволених
+ui-land-who-comes-list-only = Лише мешканці зі списку дозволених
+ui-land-covenant-updated = Оновлено { $date }
+ui-land-covenant-none = Це землеволодіння не має угоди.
+ui-land-covenant-read = Прочитати угоду
+ui-land-covenant-resale-allowed = Перепродаж дозволено
+ui-land-covenant-resale-not-allowed = Перепродаж заборонено
+ui-land-covenant-join-allowed = Об'єднання та поділ дозволено
+ui-land-covenant-join-not-allowed = Об'єднання та поділ заборонено
+ui-land-facts-owner = Власник
+ui-land-facts-passes = Перепустки: L$ { $price } за { $hours } год
+ui-land-facts-area = Площа
+ui-land-facts-whole-region = Увесь регіон
+ui-land-facts-region-fraction = 1/{ $parts } площі регіону
+ui-land-facts-region-percent = { $percent }% площі регіону
+ui-land-facts-land-impact = Навантаження на ділянку
+ui-land-facts-of = із { $max }
+ui-land-facts-for-sale = Продається
+ui-land-facts-rating = Рейтинг
+ui-land-facts-type = Тип
+ui-land-facts-claimed = У власності з
+ui-land-facts-category = Категорія
+ui-land-foot-show-on-map = Показати на карті
+ui-land-foot-create-landmark = Додати закладку
+ui-land-foot-home-here = Станьте на цю ділянку, щоб зробити її своєю домівкою.
+ui-land-foot-buy-pass = Купити перепустку
+ui-land-foot-buy-land = Купити землю
+ui-land-overview-read-more = Докладніше
+ui-land-covenant-view = Переглянути
+ui-land-facts-traffic-daily = Оновлюється щодня
+ui-land-details = Подробиці
+ui-land-details-access = Доступ
+ui-land-details-you = { $name } (ви)
+ui-land-foot-set-home = Зробити домівкою
+ui-land-read-description = Опис
+ui-land-m-a-picture = Зображення задано
+ui-land-m-no-picture = Немає зображення
+ui-land-m-access-all-sub = Увійти можуть усі, крім мешканців, яким заборонено доступ.
+ui-land-m-access-group-sub = { $n ->
+    [one] А також { $n } мешканець зі списку дозволених
+    [few] А також { $n } мешканці зі списку дозволених
+    [many] А також { $n } мешканців зі списку дозволених
+   *[other] А також { $n } мешканця зі списку дозволених
+    }
+ui-land-m-people = { $n ->
+    [one] { $n } людина
+    [few] { $n } люди
+    [many] { $n } людей
+   *[other] { $n } людини
+    }
+ui-land-m-av-sounds-all = Тут можуть звучати жести й приєднані об'єкти всіх мешканців.
+ui-land-m-av-sounds-group = Тут можуть звучати жести й приєднані об'єкти лише учасників групи.
+ui-land-m-av-sounds-none = Жести й приєднані об'єкти тут не відтворюють звуків.
+ui-land-m-available = Доступно: { $n }
+ui-land-m-build-all = Тут будь-хто може розміщувати об'єкти.
+ui-land-m-build-group = Тут можуть розміщувати об'єкти лише учасники групи.
+ui-land-m-build-you = Тут лише ви можете розміщувати об'єкти.
+ui-land-m-entry-all = Об'єкти з інших ділянок можуть потрапляти сюди.
+ui-land-m-entry-group = З інших ділянок сюди можуть потрапляти лише об'єкти учасників групи.
+ui-land-m-entry-you = Об'єкти з інших ділянок не можуть потрапляти сюди.
+ui-land-m-scripts-all = Тут можуть виконуватися скрипти всіх мешканців.
+ui-land-m-scripts-group = Тут можуть виконуватися лише скрипти учасників групи.
+ui-land-m-scripts-here = Скрипти на цій землі
+ui-land-m-scripts-here-says = Перегляньте, які скрипти споживають найбільше пам'яті й процесорного часу.
+ui-land-m-scripts-you = Тут можуть виконуватися лише ваші скрипти.
+ui-land-m-buy-group-says = Купити цю ділянку для однієї з ваших груп.
+ui-land-m-cap-allow = Хто може
+ui-land-m-cap-auto-return = Автоповернення
+ui-land-m-cap-cannot-undo = Дію неможливо скасувати
+ui-land-m-cap-damage = Безпека
+ui-land-m-cap-day = Добовий цикл
+ui-land-m-cap-impact = Навантаження на ділянку
+ui-land-m-cap-media = Медіа
+ui-land-m-cap-music = Музика
+ui-land-m-cap-on-land = На цій землі
+ui-land-m-cap-owner = Власник · { $owner } · з { $date }
+ui-land-m-cap-owner-only = Власник · { $owner }
+ui-land-m-cap-owners = Власники об'єктів
+ui-land-m-cap-search = Пошук
+ui-land-m-cap-sell = Продаж
+ui-land-m-cap-xp-allowed = Дозволені пригоди
+ui-land-m-cap-xp-blocked = Заблоковані пригоди
+ui-land-m-category = Категорія
+ui-land-m-category-says = Категорія, у якій ділянка відображається в пошуку.
+ui-land-m-count-of = Символів: { $n } із { $max }
+ui-land-m-day-cycle = Добовий цикл
+ui-land-m-day-words = Тривалість доби — { $length } год, зміщення — { $offset } год
+ui-land-m-days = { $n ->
+    [one] { $n } день
+    [few] { $n } дні
+    [many] { $n } днів
+   *[other] { $n } дня
+    }
+ui-land-m-hours = { $n ->
+    [one] { $n } година
+    [few] { $n } години
+    [many] { $n } годин
+   *[other] { $n } години
+    }
+ui-land-m-minutes = { $n ->
+    [one] { $n } хвилина
+    [few] { $n } хвилини
+    [many] { $n } хвилин
+   *[other] { $n } хвилини
+    }
+ui-land-m-deed-abandon = Передати групі або відмовитися
+ui-land-m-deed-abandon-says = Передати ділянку її групі або повернути регіону. Жодну з цих дій не можна скасувати.
+ui-land-m-discard = Відкинути
+ui-land-m-discard-close = Відкинути й закрити
+ui-land-m-edit-sale = Змінити умови продажу
+ui-land-m-empty = Порожньо
+ui-land-m-env-custom-sub = Власний добовий цикл, який можна змінити тут.
+ui-land-m-env-info = Зміни середовища надсилаються під час збереження.
+ui-land-m-env-inventory-sub = Добовий цикл із вашого інвентарю.
+ui-land-m-env-region-sub = Небо й вода регіону.
+ui-land-m-fix-auto-return = Повернути через { $time }
+ui-land-m-fix-terrain = Лише ви
+ui-land-m-fly-on = Тут усі можуть літати.
+ui-land-m-fly-off = Тут літати можете лише ви.
+ui-land-m-foot-changes = { $n ->
+    [one] { $n } незбережена зміна
+    [few] { $n } незбережені зміни
+    [many] { $n } незбережених змін
+   *[other] { $n } незбереженої зміни
+    }
+ui-land-m-foot-locked = Тут нічого не можна змінити.
+ui-land-m-foot-quiet = Зміни набудуть чинності після збереження.
+ui-land-m-foot-saved = Збережено
+ui-land-m-foot-waiting = Очікування відповіді регіону…
+ui-land-m-for-sale = Продається
+ui-land-m-forget-stream = Забути
+ui-land-m-group-says = На учасників цієї групи поширюються наведені нижче групові налаштування.
+ui-land-m-impact-n = Навантаження на ділянку: { $n }
+ui-land-m-in-search = Показувати в пошуку
+ui-land-m-keep-old = Відновити попереднє
+ui-land-m-media-desc = Опис медіа
+ui-land-m-media-none = Медіа не задано.
+ui-land-m-media-url = URL-адреса медіа
+ui-land-m-music-says = Музику чують усі, хто перебуває на ділянці.
+ui-land-m-music-url = Музичний потік
+ui-land-m-name = Назва
+ui-land-m-no-group-choice = Цей параметр не передбачає окремого варіанта для групи.
+ui-land-m-no-group-set = Ділянці не призначено групу.
+ui-land-m-no-one = Ніхто
+ui-land-m-only-you = Лише ви
+ui-land-m-out-of = із { $max }
+ui-land-m-owned-by-owner = Власник
+ui-land-m-set-to-group = Група
+ui-land-m-owned-by-others = Інші
+ui-land-m-selected = Вибрано
+ui-land-m-parcel-only = Лише на ділянці
+ui-land-m-pass-price = Ціна
+ui-land-m-pass-to = Кому продаються
+ui-land-m-pass-words = L${ $price } за { $hours } год
+ui-land-m-passes-on = Відвідувачі, яких немає в списку, можуть купити перепустку для входу.
+ui-land-m-passes-off = Відвідувачі, яких немає в списку, не можуть купити перепустку.
+ui-land-m-payment-says = Увійти можуть лише мешканці, які надали платіжні дані.
+ui-land-m-put-back = Повернути на місце
+ui-land-m-rating = Рейтинг
+ui-land-m-rating-says = Позначити ділянку в пошуку рейтингом «Помірний».
+ui-land-m-rating-region = Визначається рейтингом регіону.
+ui-land-m-reclaim-says = Повернути ділянку власникові регіону.
+ui-land-m-recommended = { $value } (рекомендовано)
+ui-land-m-remove = Вилучити
+ui-land-m-return = Повернути
+ui-land-m-return-after = Повернути через
+ui-land-m-return-on = Об'єкти інших мешканців повернуться власникам через { $time }.
+ui-land-m-return-off = Об'єкти інших мешканців залишаться тут, доки ви їх не повернете.
+ui-land-m-risk-access = Тепер увійти можуть усі, кому не заборонено доступ.
+ui-land-m-risk-auto-return = Якщо вказати менше ніж 15 хвилин, об'єкти відвідувачів можуть повернутися до них, поки вони ще ними користуються.
+ui-land-m-risk-build = Тепер тут будь-хто може розміщувати об'єкти.
+ui-land-m-risk-damage = Тепер тут можна завдати шкоди аватарам.
+ui-land-m-risk-sale-anyone = Будь-хто може купити цю ділянку за L${ $price }.
+ui-land-m-risk-sale-buyer = { $who } може купити цю ділянку за L${ $price }.
+ui-land-m-risk-sale-objects = Об'єкти на ділянці продаються разом із нею.
+ui-land-m-risk-scripts = Тепер тут можуть виконуватися скрипти всіх мешканців.
+ui-land-m-risk-search = Розміщення в пошуку коштує L${ $fee } на тиждень.
+ui-land-m-risk-terrain = Тепер будь-хто може змінювати рельєф.
+ui-land-m-routing-point = Відвідувачі завжди прибувають до точки приземлення.
+ui-land-m-routing-anywhere = Відвідувачі прибувають туди, куди телепортуються.
+ui-land-m-routing-blocked = Відвідувачі не можуть сюди телепортуватися.
+ui-land-m-safe-on = Тут нікому не можна завдати шкоди.
+ui-land-m-safe-off = Тут можна завдати шкоди аватарам.
+ui-land-m-sale-words = L${ $price } · покупець: { $who }
+ui-land-m-save-stream = Зберегти потік
+ui-land-m-saved-streams = Збережені потоки:
+ui-land-m-sec-rules = Правила
+ui-land-m-holds-general = Назва, опис і пошук.
+ui-land-m-holds-access = Хто може ввійти й куди прибуває.
+ui-land-m-holds-rules = Що тут можуть робити відвідувачі.
+ui-land-m-holds-objects = Місткість і автоповернення.
+ui-land-m-holds-media = Голос, музика й медіа.
+ui-land-m-holds-experiences = Скрипти, що можуть впливати на відвідувачів.
+ui-land-m-holds-environment = Небо й вода.
+ui-land-m-holds-ownership = Продаж, передавання групі або відмова від ділянки.
+ui-land-m-save-first = Спершу збережіть або відкиньте зміни.
+ui-land-m-day-elsewhere = Зміни не збережено. Добовий цикл можна змінювати лише для землі в регіоні, де ви перебуваєте.
+ui-land-m-undo-elsewhere = Запит на скасування не надіслано. Добовий цикл можна змінювати лише для землі в регіоні, де ви перебуваєте.
+ui-land-env-other-region = Змінити середовище ділянки в іншому регіоні неможливо. Спершу перейдіть до цього регіону.
+ui-land-m-review-save = { $n ->
+    [one] Зберегти { $n } зміну?
+    [few] Зберегти { $n } зміни?
+    [many] Зберегти { $n } змін?
+   *[other] Зберегти { $n } зміни?
+    }
+ui-land-m-access-allowed-only = Лише мешканці зі списку дозволених
+ui-land-m-cap-visitors = Відвідувачі
+ui-land-m-cap-arrival = Прибуття
+ui-land-m-people-row = Люди
+ui-land-m-people-counts = Дозволено доступ: { $allowed } · заборонено: { $banned }
+ui-land-m-pass-hours = Тривалість (год)
+ui-land-m-env-source = Використовувати
+ui-land-m-sec-general = Загальні
+ui-land-m-sec-access = Доступ
+ui-land-m-sec-objects = Об'єкти
+ui-land-m-sec-media = Звук і медіа
+ui-land-m-sec-environment = Середовище
+ui-land-m-sec-ownership = Право власності
+ui-land-m-see-says = Аватари з інших ділянок можуть бачити місцевих аватарів і спілкуватися з ними в чаті.
+ui-land-m-sell-passes = Продавати перепустки
+ui-land-m-set = Задати
+ui-land-m-sound-local-on = Звуки жестів та об'єктів чути лише на цій ділянці.
+ui-land-m-sound-local-off = Звуки жестів та об'єктів чути й за межами ділянки.
+ui-land-m-teleport = Перейти туди
+ui-land-m-terrain-on = Будь-хто може змінювати рельєф.
+ui-land-m-terrain-off = Лише ви можете змінювати рельєф.
+ui-land-m-type-name = Введіть «{ $name }» для підтвердження.
+ui-land-m-undo = Скасувати дію
+ui-land-m-unit-minutes = хвилин
+ui-land-m-unit-hours = годин
+ui-land-m-voice = Голос
+ui-land-m-voice-on = Тут аватари можуть спілкуватися голосом.
+ui-land-m-voice-parcel = Голос чути лише на цій ділянці.
+ui-land-m-voice-off = Голосовий чат тут вимкнено.
+ui-land-m-was = Було: { $value }
+ui-land-m-who-comes-in = Хто може ввійти
+ui-land-m-worth-a-look = Варто перевірити
+ui-land-m-worth-build = Будувати може будь-хто, а об'єкти не повертаються, тому тут може накопичуватися сміття.
+ui-land-m-worth-terrain = Будь-хто може змінювати рельєф.
+ui-land-m-xp-allow = Дозволити
+ui-land-m-xp-block = Заблокувати
+ui-land-m-xp-info = Зміни дозволів для пригод надсилаються під час збереження.
+ui-land-manage-impact-region = Регіон: { $used } із { $max }
+ui-land-p-of-max = із { $max }
+ui-land-p-for = На
+ui-land-p-nearby = Поблизу
+ui-land-p-nearby-tip = Заборонити їм доступ зараз на вибраний вище строк.
+ui-land-p-choose-tip = Виберіть із друзів, тих, хто поруч, за пошуком імені або за UUID.
+ui-land-p-permanent = Безстроково
+ui-land-p-sent = Заборони доступу та зміни списків надсилаються одразу. Кожну дію можна скасувати.
+ui-land-people-tab = Люди
+ui-land-p-undo-full = Після скасування кількість мешканців у списку перевищила б { $max }, тому нічого не змінено.
+ui-land-p-did-ban = Мешканцю { $name } заборонено доступ.
+ui-land-p-did-ban-several = { $count ->
+    [one] { $count } мешканця забанено.
+    [few] { $count } мешканців забанено.
+    [many] { $count } мешканців забанено.
+   *[other] { $count } мешканця забанено.
+    }
+ui-land-p-did-allow = Мешканцю { $name } завжди дозволено доступ.
+ui-land-p-did-remove = { $count ->
+    [one] Зі списку вилучено { $count } мешканця.
+    [few] Зі списку вилучено { $count } мешканців.
+    [many] Зі списку вилучено { $count } мешканців.
+   *[other] Зі списку вилучено { $count } мешканця.
+    }
+ui-land-p-ban-hint = Введіть ім'я для заборони доступу й натисніть Enter
+ui-land-p-allow-hint = Введіть ім'я для надання доступу й натисніть Enter
+ui-land-p-dur-hour = 1 година
+ui-land-p-dur-day = 1 день
+ui-land-p-dur-week = 1 тиждень
+ui-land-p-change-duration = Змінити тривалість
+ui-land-p-remove-tip = Вилучити зі списку
+ui-land-p-duration-tip = Змінити строк заборони доступу
+ui-land-p-searching = Пошук…
+ui-land-p-type-more = Для пошуку за іменем введіть принаймні 3 літери.
+ui-land-p-nobody = Мешканця з таким іменем не знайдено.
 region-title = Регіон / землеволодіння
 region-help = Регіон, у якому ви перебуваєте, і його землеволодіння: правила, стан симулятора, угода
 region-people-tab = Люди
@@ -12125,6 +13941,7 @@ ui-land-manage-lock-preview = Ви переглядаєте ділянку як 
 ui-land-manage-lock-public = Ви бачите налаштування, але не можете їх змінити: громадською землею керує Linden Lab.
 ui-land-manage-lock-group = Ви бачите налаштування, але не можете їх змінити: це можуть лише офіцери { $group } з відповідними правами.
 ui-land-manage-lock-owner = Ви бачите налаштування, але не можете їх змінити: це може лише власник ділянки.
+ui-land-manage-lock-but-ownership = Те, що ви ще можете робити з цією ділянкою, міститься в розділі «{ $section }».
 ui-land-manage-missing-power = Лише читання: потрібне право групи «{ $power }».
 ui-land-manage-access-estate = Землеволодіння не дозволяє ділянкам обмежувати доступ.
 ui-land-manage-set-by-estate = Вимагається землеволодінням.
@@ -12203,6 +14020,8 @@ ui-land-dialogs-return-objects-of-owners = { $owners ->
    *[other] Повернути { $owners } власникам їхні об'єкти ({ $count })?
     }
 ui-land-dialogs-objects-of-owners-returned = Об'єкти вибраних власників повернуто.
+ui-group-profile-title-loading = Профіль групи — завантаження...
+ui-group-profile-title-named = Профіль групи — { $name }
 ui-group-profile-view = Переглянути профіль групи
 ui-group-profile-members-and-roles = Учасники й ролі
 ui-group-profile-leave = Вийти
@@ -12329,6 +14148,7 @@ ui-group-profile-online-now-title = Зараз у мережі
 ui-group-profile-all-members = Учасники ›
 ui-group-profile-nobody-online = Зараз нікого немає в мережі.
 ui-group-profile-me = Я в цій групі
+ui-group-profile-my-settings = Мої налаштування групи
 ui-group-profile-title-shown = Показане звання
 ui-group-profile-receive-notices = Отримувати оголошення
 ui-group-profile-receive-chat = Отримувати чат
@@ -12373,6 +14193,21 @@ ui-group-notices-message = Повідомлення…
 ui-group-notices-drop = Перетягніть предмет або орієнтир з інвентарю, обраного чи місць (потрібні дозволи на копіювання й передачу).
 ui-group-notices-not-attachable = Цей предмет не можна вкласти: він має бути з дозволами копіювати й передавати і не бути вдягненим.
 ui-group-notices-remove-attachment = Вилучити вкладення
+ui-group-notices-copy-tip = Скопіювати це повідомлення до інших груп, яким ви можете надіслати повідомлення: кожне з них відкриється у власному вікні, готове до надсилання
+ui-group-notices-copy-to = Скопіювати це повідомлення до
+ui-group-notices-copy-replaces = { $group } (замінює повідомлення, яке записується)
+ui-group-notices-copy-limit = До { $count } груп одночасно: копіюйте ще раз, щоб отримати більше.
+ui-group-notices-copy-tick-pinned = Позначити прикріплені групи
+ui-group-notices-copy-others = Інші групи
+ui-group-notices-copy-copied = { $group } (скопійовано)
+ui-group-notices-copy-clear = Зняти вибір
+ui-group-notices-copy-do = { $count ->
+    [0] Копіювати
+    [one] Копіювати до { $shown } групи
+    [few] Копіювати до { $shown } груп
+    [many] Копіювати до { $shown } груп
+   *[other] Копіювати до { $shown } групи
+    }
 ui-group-notices-send = { $count ->
     [one] Надіслати { $shown } учаснику
     [few] Надіслати { $shown } учасникам
@@ -12452,6 +14287,10 @@ ui-group-admin-nobody = Жодна роль не має цього права.
 ui-group-admin-bans-count = Заборон доступу: { $count } із { $max } можливих
 ui-group-admin-ban-residents = Заборонити доступ мешканцям
 ui-group-admin-no-bans = Нікому не заборонено доступ до цієї групи.
+ui-group-admin-bans-filter = Фільтрувати мешканців, яким заборонено доступ…
+ui-group-admin-bans-col-resident = Мешканець
+ui-group-admin-bans-col-date = Дата заборони
+ui-group-admin-bans-none-found = Не знайдено мешканців, яким заборонено доступ.
 ui-group-admin-unban = Зняти заборону
 ui-group-admin-already-banned = Уже заборонено доступ: { $names }
 ui-group-admin-cannot-ban-yourself = Не можна заборонити доступ самому собі.
@@ -12738,8 +14577,6 @@ demo-buy-land-plan-annual = Premium, US$ 99,00/рік, оплата щороку
 demo-buy-land-land-use-up = Збільшити щомісячну плату за користування землею до US$ 15,00/місяць.
 demo-buy-land-land-use-same = Ваша плата за користування землею не зміниться.
 demo-buy-land-bought = Імітована купівля землі: ділянка ваша (демо).
-import-permissions-tab = Дозволи
-import-permissions-help = Ці налаштування застосовуються до вивантажених текстур, звуків, анімацій, матеріалів і мешів.
 import-permissions-sharing = Спільний доступ
 import-preview-enlarge = Збільшити попередній перегляд
 import-preview-enlarged = Збільшений попередній перегляд — { $name }
@@ -12748,9 +14585,6 @@ import-permissions-basic-help = Задайте дозволи для кожно�
 import-permissions-type = Тип імпорту
 import-permissions-fair-use = Передавання залишається обов'язковим, коли копіювання вимкнено.
 import-alpha-cutoff-short = Поріг
-import-triangles-unit = трикутників
-import-lod-count-short = Трикутників: { $count }
-import-lod-retained = збережено { $percent } %
 import-mesh-account-denied = Цей обліковий запис не має права вивантажувати меші.
 import-fix-errors-before-upload = Виправте помилки у файлі перед вивантаженням.
 import-price-pending = Ціна вивантаження для цього типу ресурсу недоступна.
@@ -12815,6 +14649,7 @@ gesture-demo-animation-name = Демо-поза
 gesture-demo-sound-name = Демо-дзвіночок
 gesture-demo-clap-name = Демо-оплески
 gesture-demo-hug-name = Демо-обійми
+gesture-demo-voice-level = Рівень голосу { $level }
 gesture-demo-channel-name = Демо-команда каналу
 gesture-demo-channel-replace-name = Демо-заміна каналу
 demo-channel-listener-name = Демо-слухач
@@ -13246,6 +15081,21 @@ resource-preview-map-rights = Для текстури на заміну потр
 resource-preview-map-protected = Захищена текстура
 resource-preview-local-maps = Цей матеріал використовує локальні текстури. Після збереження вони залишаються локальними й показуються на об'єктах лише в цьому переглядачі.
 resource-preview-upload-map = Вивантажте локальну текстуру. Перевірте плату у вікні «Імпорт»; ця карта буде замінена після завершення вивантаження.
+material-variants-title = Варіанти
+material-variants-count = { $count ->
+    [one] { $count } варіант
+    [few] { $count } варіанти
+    [many] { $count } варіантів
+   *[other] { $count } варіанта
+    }
+material-variants-original = { $name } (оригінал)
+material-variants-add = Новий варіант: копія оригіналу, відкрита тут
+material-variants-new = Варіант
+material-variants-duplicate = Дублювати цей варіант разом із незбереженими змінами
+material-variants-delete = Перемістити цей варіант до Кошика
+material-variants-locked = Збережіть або скасуйте зміни, щоб перемкнути варіант.
+material-variants-elsewhere = Варіанти зберігаються поруч з оригіналом: спершу скопіюйте цей матеріал у свій інвентар.
+material-variants-failed = { $name }: { $reason }
 texture-library-side = Показувати збоку
 texture-library-bottom = Показувати внизу
 texture-library-empty = Помістіть ресурси в #Aurora/Aurora Library або будь-яку з її вкладених папок.
@@ -13494,6 +15344,22 @@ bridge-object-info-result =
     Ваше поточне положення: { $observer }
 bridge-query-timeout = Міст не повернув запитану інформацію вчасно. Спробуйте ще раз.
 bridge-query-interrupted = Запит інформації перервано зміною регіону або з'єднання з мостом. Спробуйте ще раз.
+ao-import-unfinished-retry = Незавершений AO імпортування вже існує в #Aurora/{ $folder }. Використовуйте повідомлення про відновлення у AO Закрити вікно перед повторенням спроби.
+ao-unfinished-import = { $count ->
+    [one] Незавершений імпорт AO в #Aurora/{ $folder }: { $count } набір.
+    [few] Незавершений імпорт AO в #Aurora/{ $folder }: { $count } набори.
+    [many] Незавершений імпорт AO в #Aurora/{ $folder }: { $count } наборів.
+   *[other] Незавершений імпорт AO в #Aurora/{ $folder }: { $count } набору.
+    }
+ao-finish-import = Завершити імпорт
+ao-show-in-inventory = Показати в інвентарі
+ao-duplicate-native = { $count ->
+    [one] В іншій папці #Aurora/{ $folder } є { $count } набір. Об'єднати цю папку з активною папкою AO?
+    [few] В іншій папці #Aurora/{ $folder } є { $count } набори. Об'єднати цю папку з активною папкою AO?
+    [many] В іншій папці #Aurora/{ $folder } є { $count } наборів. Об'єднати цю папку з активною папкою AO?
+   *[other] В іншій папці #Aurora/{ $folder } є { $count } набору. Об'єднати цю папку з активною папкою AO?
+    }
+ao-native-already-exists = Вбудований перевищення анімації з цією назвою вже існує
 ao-combine-title = Об'єднання анімацій
 ao-combine-existing = Перемістити сюди анімації зі стану { $state }
 ao-combine-existing-help = Позначені анімації буде вилучено з основного списку.
@@ -13509,6 +15375,30 @@ build-linked-previous = Попередній зв'язаний прим
 picker-inventory-tab = Інвентар
 picker-local-tab = Локальні
 picker-aurora-tab = Aurora Library
+picker-gobos-tab = Гобо
+picker-gobos-hint = Зображення для світла прожектора. Постачаються разом з Aurora.
+picker-gobos-filter = Фільтр гобо
+picker-gobos-none = Жодне гобо не відповідає фільтру.
+gobo-sharp-circle = Чіткий круг
+gobo-soft-circle = М'який круг
+gobo-window = Вікно
+gobo-window-blinds = Жалюзі
+gobo-sixteen-panes = Шістнадцять шибок
+gobo-georgian-window = Георгіанські шибки
+gobo-dappled-leaves = Листя з просвітами
+gobo-bare-branches = Голі гілки
+gobo-clouds = Хмари
+gobo-water-ripples = Брижі на воді
+gobo-flames = Полум'я
+gobo-bark = Кора
+gobo-dots = Крапки
+gobo-grain = Зерно
+gobo-art-deco = Ар-деко
+gobo-moroccan-tiles = Марокканська плитка
+gobo-honeycomb = Стільники
+gobo-star = Зірка
+gobo-beauty-dish = Портретна тарілка
+gobo-strip-light = Стрипбокс
 picker-empty-library = Ваша Aurora Library порожня.
 build-link-pending = Запит на зв'язування надіслано — очікування симулятора.
 build-link-unconfirmed = Симулятор не підтвердив зв'язування.
@@ -13516,6 +15406,7 @@ water-effects-title = Вода
 water-effects-enabled = Покращені ефекти води
 water-effects-help = Локальні ефекти для води регіону. Об'єкти й аватари зберігають фізику симулятора.
 water-effects-quality = Якість ефектів
+water-effects-quality-detail-help = Визначає відстань взаємодії, деталізацію моделювання та кількість крапель і бульбашок. За низької якості форма хвиль також зберігається лише в межах 500 м, піна зблизька виглядає простіше, без найдрібніших брижів, а на пляжі замість кожної хвилі, що набігає на пісок, видно нерухому мокру смугу. Окремі налаштування зберігаються.
 water-effects-waves = Геометричні хвилі
 water-effects-shore = Піна біля берега
 water-effects-contact = Піна навколо об'єктів
@@ -13524,6 +15415,8 @@ water-effects-interactions = Брижі й кільватерні сліди в�
 water-effects-caustics = Каустика під водою
 water-effects-splashes = Бризки й водяний пил
 water-effects-bubbles = Бульбашки під водою
+water-effects-wet-avatars = Мокрі аватари
+water-effects-wet-avatars-help = Ділянки тіла й одягу аватарів, які були у воді, залишаються мокрими — темнішими й блискучими. Вони висихають приблизно за хвилину.
 water-effects-medium = Середовище
 water-effects-absorption = Колір глибини й серпанок під водою
 water-effects-fresnel = Відбиття залежно від кута огляду
@@ -13540,11 +15433,6 @@ texture-library-open-hint = Двічі клацніть, щоб відкрити
 import-preview-settings = Параметри перегляду
 import-section-avatar = Аватар
 import-section-journal = Журнал
-import-collision-step-source = Рівень деталізації
-import-collision-step-hulls = Створити опуклі оболонки
-import-collision-use-triangles = Використати трикутну сітку
-import-collision-results = Результати — Трикутники: { $triangles } · Вершини: { $vertices } · Оболонки: { $hulls }
-import-collision-results-pending = Результати — Трикутники: н/д · Вершини: н/д · Оболонки: н/д
 import-avatar-joints = Суглоби:
 import-avatar-model = Модель
 import-avatar-positions = Перевизначення положення для суглоба «{ $joint }»:
@@ -13571,7 +15459,6 @@ import-log-loaded = { $models ->
 import-log-calculating = Обчислення даних моделі.
 import-log-lod-ready = LOD{ $level }: підготовлено трикутників: { $triangles }.
 import-log-model-detail = Модель { $model }, LOD{ $level }: вершин: { $vertices }, граней: { $faces }.
-import-collision-analyze = Аналізувати
 import-collision-analyzing = Аналіз…
 import-fill-mode = Режим заповнення
 poser-title = Редактор поз
@@ -13648,9 +15535,13 @@ poser-finger-col-middle = середина
 poser-finger-col-tip = кінчик
 poser-hint-rotation = градуси, система батьківського суглоба
 poser-hint-position = метри, осі аватара · ланцюжок слідує
+poser-hint-position-only = метрів, осі avatar · тільки ця з'єднання
+poser-move-joint-only = Пересунути тільки цей зв'язок
+poser-move-joint-only-hint = Пересунути цей зв'язок безпосередньо, не згинаючи його ланцюга. Режим дзеркала також пересуває протилежний зв'язаний елемент.
 poser-hint-scale = коефіцієнти · центральний куб = рівномірно
 poser-ball-rotation = Перетягніть, щоб обертати · вирівняно з камерою
 poser-ball-position = Перетягніть маркер у світі · ланцюжок згинається
+poser-ball-position-only = Перетягніть ручку тільки у світі · цій з'єднаній
 poser-ball-scale = Куби у світі: одна вісь · центр: рівномірно
 poser-whole-pose = Уся поза
 poser-save-options = Параметри збереження
@@ -13757,6 +15648,7 @@ poser-bone-toe = Пальці ніг
 poser-mode-rotation = Обертання
 poser-mode-position = Положення
 poser-mode-scale = Масштаб
+poser-scale-change = Показувати на повзунках лише мої зміни (1 — без змін)
 poser-mirror = Віддзеркалити на інший бік
 poser-flip = Перевернути
 poser-symmetry-lr = Ліво → право
@@ -13787,12 +15679,18 @@ poser-sensitivity-hint = Масштабує чутливість перетяг�
 poser-fine-adjustment = Утримуйте Shift під час перетягування, щоб обертати в 10 разів точніше. Числове обертання змінюється кроками по 0,01°; положення — кроками по 1 мм.
 poser-unlock-pelvis = Розблокувати таз у .bvh
 poser-overwrite = Підтверджувати перед перезаписом пози
+poser-replace-ask = Замінити те, що там уже є?
+poser-replace = Замінити
 poser-file-filter = Поза Aurora чи класичного переглядача, вбудована анімація або BVH
 poser-import-legacy = Імпортувати пози класичного переглядача або Alchemy…
 poser-import-legacy-title = Папка з позами класичного переглядача або Alchemy
 poser-legacy-invalid = Цей файл не є позою класичного переглядача або Alchemy.
 poser-imported = Додано поз до бібліотеки: { $added }. Уже наявні, збережено: { $kept }. Нечитабельні: { $unreadable }.
 poser-saved-to = Позу збережено в { $path }.
+poser-saved-with-bvh = Позу збережено в { $path }, а файл .bvh — у { $bvh }.
+poser-save-not-undone = Після невдалого збереження не вдалося відновити { $path } у попередньому стані. Залишено на диску: { $kept }
+poser-export-shown = Для змінених суглобів тепер показано результат експорту — ваші зміни без анімації, яка відтворювалася.
+poser-lock-needs-export = Увімкнено «Також .bvh». Зафіксувати суглоб можна, коли для всіх суглобів, які згинаються під час фіксації, показано результат експорту. Спершу поверніть ці суглоби: { $joints }.
 poser-save-as = Зберегти як…
 poser-pose-filter = Поза Aurora
 poser-format-limits = Локальний формат пози зберігає масштаби й об'єми зіткнень. Вбудовані анімації та BVH не містять доріжок масштабу; BVH також не містить об'ємів зіткнень. Вивантаження завжди відкриває звичайний попередній перегляд і підтвердження ціни.
@@ -13801,6 +15699,7 @@ poser-face = Обличчя
 poser-hands = Кисті
 poser-misc = Інші кістки
 poser-search = Знайти кістку…
+poser-face-position-drag = Перетягніть суглоб, щоб змістити його на 0,1 мм за кожен піксель, або клацніть, щоб ввести положення.
 poser-position = Локальне положення (метри)
 poser-rotation = Локальне обертання (градуси)
 poser-markers = Показувати маркери суглобів і маніпулятори
@@ -13832,6 +15731,7 @@ poser-misc-short = Інше
 poser-subject-tip = Виберіть, чию позу змінювати: свою, свого анімеша чи мешканця поблизу
 poser-switch-to = Змінити позу: { $name }
 poser-pick-joint = Клацніть суглоб на аватарі, щоб змінити його позу.
+poser-pick-joint-hidden = Клацніть на оці, щоб показати суглоби.
 poser-ask-tip = Попросити дозволу змінювати позу їхнього аватара. Позу бачитимете лише ви.
 poser-asked = Запитано
 poser-accepted = Прийнято
@@ -13843,12 +15743,6 @@ poser-part-hints = Ctrl+клацніть іншу частину тіла, що�
 poser-avatar-hints = Клацніть іншого аватара, який погодився, щоб змінити його позу
 poser-start-short = Почати
 poser-stop-short = Зупинити
-poser-tip-joints-always = Суглоби: показуються завжди
-poser-tip-joints-always-detail = Клацніть, щоб показувати їх лише коли вказівник над аватаром.
-poser-tip-joints-hover = Суглоби: показуються під вказівником
-poser-tip-joints-hover-detail = Клацніть, щоб показувати їх постійно.
-poser-tip-joints-off = Суглоби: приховано
-poser-tip-joints-off-detail = Приховано з повного вікна. Клацніть, щоб показати їх.
 poser-tip-dof = Глибина різкості
 poser-tip-dof-detail = Розмиває те, що перед аватаром і за ним, поки ви позуєте.
 poser-tip-switch = Ctrl+клацання на аватарах
@@ -13871,6 +15765,7 @@ poser-tip-reset-pose-detail = Кожен суглоб повертається �
 poser-options-closing = Під час закриття вікна
 poser-options-stop = Зупинити позування
 poser-options-confirm-close = Запитувати, перш ніж втратити позу
+poser-options-markers = Маркери суглобів
 poser-options-handles = Маркери
 poser-options-natural = Природне обертання
 poser-options-files = Збереження
@@ -13878,6 +15773,8 @@ poser-options-overwrite = Запитувати, перш ніж замінити
 poser-show-gizmo = Показувати маркери на вибраному суглобі
 poser-handles = Маркери
 poser-values-total = Загалом
+poser-tip-values-total-scale = Кожен повзунок показує повний розмір суглоба з урахуванням його початкового розміру.
+poser-tip-values-change-scale = Кожен повзунок показує лише ваші зміни від початку налаштування пози. Значення 1 означає, що змін не було.
 poser-values-change = Зміна
 poser-handles-show = Показати
 poser-handles-hide = Сховати
@@ -14045,6 +15942,8 @@ ik-edit-options = Параметри
 ao-underwater-swimming = Плавання під водою
 ao-underwater-swimming-fallback = Використовує список плавання на поверхні, доки тут не призначено анімацій.
 ao-quick-manager = Налаштування
+ao-mini-title = Міні-вікно AO
+ao-quick-pin = Відкрити вікно mini AO
 ao-quick-previous = Попередня анімація ({ $state })
 ao-quick-next = Наступна анімація ({ $state })
 ao-quick-cycle = Перемикати автоматично ({ $state }, кожні { $seconds } с)
@@ -14079,6 +15978,9 @@ received-delivery-several = { $count ->
     }
 received-delivery-demo = Приклад покупки з Marketplace
 received-marketplace-folder = MarketPlace
+received-inbox-destination-blocked = Для цієї дії скористайтеся звичайною папкою інвентарю. Щоб вставити предмет до папки «Отримані предмети», скопіюйте його й виберіть у ній папку покупки.
+received-inbox-copy-only = Щоб вставити предмет у цю папку покупки, скопіюйте один предмет із дозволом на копіювання.
+received-inbox-edit-move-out = Щоб змінити властивості цього предмета, перемістіть його з папки «Отримані предмети» Marketplace до іншої папки.
 received-filing-demo-gift = Приклад подарунка
 received-filing-demo-photo = Приклад фото
 received-filing-demo-object = Подарунок від об'єкта зі скриптом
@@ -14129,6 +16031,10 @@ rlva-hidden-region = (Прихований регіон)
 rlva-hidden-parcel = (Прихована ділянка)
 rlva-enable = Увімкнути RLVa
 rlva-enable-hint = Дозволити об'єктам керувати діями переглядача через команди RestrainedLove. Заблокований сеанс може вимагати входу в останньому положенні. За замовчуванням вимкнено.
+rlva-restart-hint = RLVa запускається під час входу до системи. Після запуску програми її вмикання або вимикання набере чинності при наступному запускі переглядача: обмеження, які встановлено для об'єктів, залишаться чинними до цього часу.
+rlva-toggle-title = RLVa
+rlva-toggle-enabled-restart = RLVa буде ввімкнено після перезапуску.
+rlva-toggle-disabled-restart = RLVa буде вимкнено після перезапуску.
 rlva-blocked = Цю дію обмежено RLVa.
 rlva-active = Активні обмеження
 rlva-none = Немає активних обмежень
@@ -14238,6 +16144,21 @@ rlva-hide-layers-hint = Повідомляти, що шару одягу нем�
 rlva-add-prefix = Префікс папки для додавання
 rlva-replace-prefix = Префікс папки для заміни
 rlva-prefix-hint = Перевизначає режим вдягання скриптом для папок, назва яких починається з цього тексту. Порожнє поле вимикає це; префікси прихованих папок, як-от .name, ігноруються.
+rlva-tools-retained = Тримати до реєстрації
+rlva-read-at-login = Зміни вступлять у силу під час наступного входу до системи.
+rlva-debug-commands-chat = Крім того, кожна команда отримує рядок у вікні балачки під назвою об'єкта: що виконується цією командою, які помилки трапляються і чому, що очікує на входження до системи.
+rlva-blocked-start-im = Неможливо запустити IM сеанс з { $recipient } через RLV обмеження
+rlva-blocked-start-conference = Неможливо розпочати конференцію з@ info [RECIPIENT] через RLV обмеження
+rlva-anonym-waiting = (Завантаження…)
+rlva-anonym-unknown = (Невідомо)
+rlva-blocked-teleport = Неможливо запустити телепортацію через обмеження RLV
+rlva-blocked-permission-attach = Обмеження RLV не дозволяють приєднати «{ $object }».
+rlva-blocked-permission-teleport = Через обмеження RLV об'єкту «{ $object }» не дозволено телепортувати вас.
+rlva-blocked-view-notecard = Неможливо відкрити картку нотаток через обмеження RLVa.
+rlva-blocked-view-script = Неможливо відкрити скрипт через обмеження RLVa.
+rlva-blocked-view-texture = Неможливо відкрити текстуру через обмеження RLVa.
+rlva-debug-explicit-point = Ігнорувати назви точок долучення на елементах інвентарю та теках
+rlva-debug-explicit-point-hint = Якщо точка долучення заблокована, функція «Вдягти і додати» надсилає об'єкт до його типової точки замість точки, яку вказує його назва або назва теки (неповний список).
 contact-visual-priority = Пріоритет { $rank } з { $total }
 contact-visual-higher = Підвищити пріоритет
 contact-visual-lower = Знизити пріоритет
@@ -14389,6 +16310,16 @@ build-ui-floaters-limit-select-distance = Обмежити відстань ви
 build-ui-floaters-limit-drag-distance = Обмежити відстань перетягування (метри)
 build-layout-handles = Маніпулятори редагування
 build-ui-floaters-handle-size = Розмір (%)
+build-layout-clicks = Клацання на об'єктах
+build-ui-floaters-shift-click = Shift + клацання
+build-ui-floaters-ctrl-click = Ctrl + клацання
+build-ui-floaters-click-object = Додати або вилучити об'єкт
+build-ui-floaters-click-face = Вибрати обличчя
+build-ui-floaters-clicks-hint = За допомогою інструменту Редагування, поза діапазоном Вирівняти. Натискання комбінації клавіш Ctrl + Shift + клацання додає або вилучає об'єкт, який було клацнуто.
+build-ui-floaters-ctrl-right-click = Ctrl + клацання правою кнопкою
+build-ui-floaters-right-click-menu = Відкрити меню
+build-ui-floaters-right-click-edit = Редагувати об'єкт
+build-ui-floaters-double-click-linked = Подвійне клацання на примі перемикає режим «Редагувати зв'язані частини»
 build-layout-hidden = Приховані параметри
 build-layout-organize = Упорядкувати параметри…
 build-layout-finish = Завершити впорядкування
@@ -14408,6 +16339,11 @@ build-layout-loading = Завантаження налаштувань…
 build-layout-drop-hidden = Перетягніть сюди, щоб приховати
 build-layout-drop-here = Перетягніть сюди
 build-layout-drag-hint = Перетягніть, щоб перемістити. Відпустіть над виділеною ціллю.
+build-layout-button-icon = Піктограма
+build-layout-button-label = Мітка
+build-layout-button-both = Піктограма і мітка
+build-detach-shown = У власному вікні: клацніть, щоб сховати його. Перетягніть це вікно за заголовком до вікна збирання, щоб повернути його назад.
+build-detach-hidden = У власному вікні, приховано: клацніть, щоб показати його.
 build-layout-export = Експортувати
 build-material-diffuse-tint = Дифузний відтінок
 build-material-specular-tint = Дзеркальний відтінок
@@ -14415,24 +16351,38 @@ build-material-base-tint = Базовий відтінок
 build-material-emissive-tint = Відтінок випромінювання
 build-material-tint-needs-specular = Застосуйте дзеркальну карту, щоб змінити цей відтінок.
 build-material-tint-needs-pbr = Застосуйте матеріал PBR до кожної вибраної грані, щоб змінити ці відтінки.
+build-material-save-as = Зберегти матеріал як
+build-material-save-name = Назва нового матеріалу у вашому інвентарі:
+build-material-new-material = Новий матеріал
+build-material-save-not-allowed = Для збереження потрібна копія матеріалу PBR на кожній вибраній поверхні, права копіювання і зміни для об'єкта, а також копію матеріалу у вашому інвентарі з правами копіювати і змінювати.
+build-material-saved = Матеріал "{ $name }" збережено у вашому інвентарі.
+build-material-save-failed = Не вдалося зберегти матеріал до вашого інвентарю.
 blender-live-title = LiveMesh
 blender-live-invalid-source = Недійсний або повторюваний ідентифікатор живого об'єкта.
 blender-live-connection = З'єднання
 blender-live-objects = Об'єкти
-blender-live-plugins = Плагіни
-blender-shape-send = Додати скелет з моєю фігурою
+livemesh-import-connect = З'єднайте Blender з додатком версії 0. 11. 0 або пізнішою, або Maya з додатками версій 0, 2 і пізніше, щоб підготувати імпорт LOD.
+livemesh-import-preparing = Підготовка об'єкта і його LOD у Blender або Maya…
+livemesh-import-ready = Отримано LOD. Готові до імпорту.
+livemesh-import-failed = Помилка підготовки імпорту: { $error }
+livemesh-import-timeout = Blender або Maya не завершили підготовку імпорту. Перевірте з'єднання (в Blender використовуйте режим об'єкта) і спробуйте ще раз.
 import-preview-bend = Тестовий згин (°)
-blender-shape-apply = Застосувати мою фігуру до вибраного скелета
+livemesh-shape-apply-tooltip = Позначте пункт Змінити права доступу, а потім змініть скелет, вибраний у Blender або Maya, і його зв'язані мережі (за допомогою MayaStar для обладнання MayaStar). Виберіть локальну модель скелета, сумісну з Second Life.
+livemesh-shape-update-apply = Оновіть додаток Blender до версії 0.10.0 або пізнішої, або додаток Maya до вершини 04.0 чи пізніше, а потім знову під'єднайте його.
+livemesh-shape-applied = Форма, застосована до вибраного скелета.
+livemesh-shape-tooltip = Позначте пункт Змінити права доступу до зношеної форми і створіть нове підроблене тіло посилання у Blender або Maya.
 blender-shape-missing = Спочатку мають завантажитися вдягнута фігура та її дозволи в інвентарі.
 blender-shape-no-modify = Цю фігуру не можна змінювати в Second Life. Передавання недоступне.
+livemesh-shape-connect = Спочатку з'єднайте додаток Aurora у Blender або Maya.
+livemesh-shape-update-plugin = Оновіть додаток Blender до версії 0.9.0 або пізнішої, або додаток Maya до 0,3.0 чи пізніше, а потім знову під'єднайте його.
 blender-shape-sending = Передавання фігури…
 blender-shape-changed = Вдягнута фігура або її дозвіл «Змінювати» змінилися. Передавання скасовано.
+livemesh-shape-timeout = Blender або Maya не підтвердили імпортування. Спробуйте знову (у Blender, перемкніться на режим об'єкта).
+livemesh-shape-success = Форму імпортовано як нове оброблене тіло посилання.
 blender-shape-failed = Не вдалося передати фігуру: { $error }
 blender-shape-invalid = Ця фігура не містить дійсного придатного визначення аватара.
 blender-shape-too-large = Ця фігура перевищує ліміт передавання 8 МіБ.
-blender-live-bundled-version = Aurora LiveMesh { $version }
 blender-live-detect = Шукати Blender
-blender-live-choose-blender = Встановити в Blender…
 blender-live-choose-executable = Виберіть виконуваний файл Blender, щоб установити плагін
 blender-live-choosing = Виберіть виконуваний файл Blender…
 blender-live-checking = Перевірка вибраного Blender…
@@ -14457,7 +16407,6 @@ blender-live-invalid-executable = Виберіть виконуваний фай
 blender-live-installer-timeout = Blender не завершив роботу вчасно. Повторіть операцію. Під час установлення попередні файли зберігаються в резервній копії.
 blender-live-installer-no-report = Blender не зміг виконати цю операцію. Перевірте, чи цей виконуваний файл запускається нормально, і спробуйте ще раз.
 blender-live-empty = У цьому попередньому перегляді немає об'єктів.
-blender-live-visible = Показувати цей об'єкт на моєму аватарі
 blender-live-upload = Імпортувати
 blender-live-restore = Відновити вилучені об'єкти
 blender-live-upload-frozen = Знімок LiveMesh. Подальші живі зміни не впливають на цю чернетку. Щоб отримати новий знімок, знову натисніть «Імпортувати».
@@ -14470,6 +16419,9 @@ blender-live-package-extension = Blender 4.2+ (розширення)
 blender-live-package-legacy = Blender 2.93–4.1 (класичний додаток)
 blender-live-addon-saved = Плагін збережено. Встановіть цей ZIP у налаштуваннях Blender.
 blender-live-addon-error = Не вдалося зберегти плагін: { $error }
+blender-live-maya-instructions = Зберегти файл ZIP і розпакувати його, а потім перетягнути install. mel до вікна перегляду Maya. Відкрити LiveMesh з полиці Aurora, додати ваші мережі і натиснути кнопку З'єднати.
+blender-live-save-maya = Зберегти додаток Maya…
+blender-live-maya-saved = Додаток збережено. Розпакуйте файл ZIP і перетягніть install. mel до вікна Maya.
 blender-live-invalid-size = Знімок LiveMesh перевищує свій ліміт передавання або розміру після декодування.
 blender-live-invalid-compression = Недійсний або неповний стиснутий знімок LiveMesh.
 blender-live-invalid-packed = Недійсна упакована геометрія LiveMesh.
@@ -14484,7 +16436,9 @@ blender-live-invalid-color = Порожня поверхня або недійс
 blender-live-invalid-weights = Вершина без ваги, недійсна нормаль або недійсний індекс суглоба.
 blender-live-invalid-revision = У межах одного з'єднання ревізії мають зростати.
 blender-live-port = Порт
-blender-live-addon-outdated = Плагін Blender застарів і не може під'єднатися. Оновіть його на вкладці «Плагіни», а потім перезапустіть Blender.
+livemesh-plugin-connected = Додаток з'єднано
+livemesh-token-refused = Програма спробувала з'єднатися без цього ключа перегляду. З'єднати можна лише додаток Aurora у Blender або Maya.
+livemesh-waiting-plugin = Очікування на Blender або Maya...
 blender-live-stopped = Попередній перегляд вимкнено
 blender-live-start = Увімкнути попередній перегляд
 blender-live-stop = Зупинити й вилучити
@@ -14501,7 +16455,6 @@ blender-live-counts =
         [many] { $triangles } трикутників
        *[other] { $triangles } трикутника
     }
-blender-live-revision = Ревізія { $revision }
 blender-live-error = Попередній перегляд: { $error }
 blender-live-no-avatar = Ваш аватар ще недоступний. Надішліть знову, коли він з'явиться.
 blender-live-instructions = У Blender установіть Aurora LiveMesh, виберіть свої меші, а потім відкрийте Sidebar › Aurora › Connect to Aurora.
@@ -14565,25 +16518,154 @@ blender-live-invalid-link = Недійсна ієрархія живих об'є
 blender-object-root = { $name } (корінь)
 blender-object-child = { $name } — зв'язано з { $root }
 blender-object-child-frame = Положення й обертання відносно кореня: { $root }
-blender-live-linkset-counts =
-    { $objects ->
-        [one] { $objects } об'єкт
-        [few] { $objects } об'єкти
-        [many] { $objects } об'єктів
-       *[other] { $objects } об'єкта
-    } · { $prims ->
+blender-object-linkset = { $name } — корінь #1 · примів: { $prims }
+blender-object-linked-prim = #{ $number } · { $name }
+blender-live-tab-avatar = Аватар
+blender-live-more = Більше
+blender-live-linked-prims = Показати або приховати зв'язані прими
+blender-live-tag-rigged = Зі скелетом
+blender-live-where = Де
+blender-live-size-note = Розмір множить те, що надсилає додаток, отже, при подальшому редагуванні у Blender або Maya цей розмір буде збережено.
+livemesh-shape-section = Ваша форма в Blender або Maya
+blender-live-plugins-help = Aurora встановить відповідний додаток у кожному Blender, зберігає резервну копію попереднього і ніколи не встановлює стару версію.
+blender-live-ago-seconds = { $count } s
+blender-live-ago-minutes = { $count } хв
+blender-live-ago-hours = { $count } h
+blender-live-show-all = Показати все
+blender-live-hide-all = Сховати всі
+blender-live-bend-section = Перевірити ваги
+blender-live-elbows = Локті
+blender-live-knees = Коліна
+blender-live-bend-hold = Тримайте цю позу замість моїх анімацій
+blender-live-bend-note = Тільки ви бачите кривину на вашому аватарі. Ваша анімація, вигляд інших мешканців і імпорт залишаються незмінними.
+fit-lab-section = Встановити лабораторію
+fit-lab-help = Манекени, одягнені у те, що ви носите, кожен з яких має інше тіло, стоять перед вами, щоб показати вам, як одяг підходить до кількох форм. Ви бачите їх тільки ви: нічого не надсилається і не зберігається.
+fit-lab-body-me = Я
+fit-lab-body-slim = Смарт
+fit-lab-body-curvy = Криві
+fit-lab-body-full = Повна фігура
+fit-lab-body-athletic = Спортивний
+fit-lab-body-tall = Високий
+fit-lab-body-petite = Малий
+fit-lab-motion = Рух
+fit-lab-motion-stand = Встати
+fit-lab-motion-walk = Ходьба
+fit-lab-motion-sit = Сісти
+fit-lab-motion-range = Діапазон руху
+fit-lab-pose = Поза
+fit-lab-pose-all = Всі, по черзі
+fit-lab-pose-arms-up = Руки вверх.
+fit-lab-pose-reach = Дотягнутися вперед
+fit-lab-pose-hug = Руки перехрещені.
+fit-lab-pose-squat = Присядь
+fit-lab-pose-kneel = На коліна.
+fit-lab-pose-knee-up = Коліна підняті.
+fit-lab-pose-twist = Скручування
+fit-lab-pose-bend = Нахилитися вперед
+fit-lab-motion-like-me = Як і я.
+fit-lab-show = Показати манекени
+fit-lab-place = Приведи їх сюди.
+fit-lab-remove = Вилучити манекени
+fit-lab-choose = Виберіть принаймні одне тіло.
+fit-lab-clip = Показувати, де проходить тіло
+fit-lab-clip-note = Червоний: тіло виходить з одягу. Бурштиновий: тіла і одяг зустрічаються. На вашому аватарі і манекенах, як це видно з камери. Все інше, що ви носите, вважається тілом: зніміть куртку або волосся, яке ви носили над одягом.
+blender-live-levels-note = Підготовано в Blender або Maya з параметрів LiveMesh кожного об'єкта.
+blender-live-quick-look-drag = Перетягніть, щоб перевернути його, двічі клацніть на ньому, щоб знову повернути його.
+blender-live-quick-look-bend = Нахилені, як на вкладці «Аватар»: лікті { $elbows }°, коліна { $knees }°.
+blender-live-undo = Скасувати
+blender-live-warning-textures = Текстури пропущено, показано простий колір
+blender-live-warning-not-sent = Не в перегляді
+blender-live-undo-derez = Derezzed { $name } · все ще в списку додатків
+blender-live-undo-detach = Відокремлений { $name } · все ще у списку додатків
+blender-live-undo-drop = Упав { $name } на землю.
+blender-live-undo-attach = { $name } переміщено до точки { $point }
+livemesh-tab-setup = Установлення
+livemesh-connected-blender = Blender { $version } під'єднано
+livemesh-connected-maya = Maya { $version } під'єднано
+livemesh-summary-changed = Ревізія { $revision } · змінено { $ago } тому
+livemesh-summary-nothing = Ще нічого не надіслано
+livemesh-summary-waiting = Під'єднайтеся з панелі Aurora у Blender або Maya
+livemesh-summary-off = Увімкніть, щоб бачити свої меші на собі наживо
+livemesh-figure-objects = Об'єкти
+livemesh-figure-prims = Прими
+livemesh-figure-triangles = Трикутники
+livemesh-figure-joints = Суглоби
+livemesh-figure-materials = Матеріали
+livemesh-figure-changed = Остання зміна
+livemesh-footer = Цей попередній перегляд бачите лише ви
+livemesh-addon-outdated = Плагін Blender застарів і не може під'єднатися. Оновіть його на вкладці «Установлення», а потім перезапустіть Blender.
+livemesh-view = Вигляд
+livemesh-search-objects = Пошук об'єктів
+livemesh-sort-by = Сортувати за
+livemesh-sort-name = Назвою
+livemesh-sort-changed = Останньою зміною
+livemesh-sort-triangles = Трикутниками
+livemesh-show = Показати
+livemesh-show-all = Усі
+livemesh-show-rigged = Зі скелетом
+livemesh-show-static = Статичні
+livemesh-no-match = Жоден об'єкт не відповідає пошуку.
+livemesh-no-match-filter = Немає об'єктів цього виду: у меню «Вигляд» показано лише об'єкти зі скелетом або лише статичні.
+livemesh-empty-off = Попередній перегляд вимкнено
+livemesh-empty-off-text = Увімкніть його вище, а потім під'єднайтеся з Blender або Maya. Ваші меші показуються на вас наживо.
+livemesh-empty-waiting = Від плагіна ще нічого немає
+livemesh-empty-waiting-text = У Blender виділіть свої меші, а потім відкрийте Sidebar › Aurora › Connect to Aurora. У Maya відкрийте LiveMesh з полиці Aurora.
+livemesh-open-setup = Відкрити «Установлення»
+livemesh-hide-object = Приховати з попереднього перегляду
+livemesh-show-object = Показати в попередньому перегляді
+livemesh-row-open-tip = Відкрити: швидкий перегляд, розташування та показники
+livemesh-thousands = { $count } тис.
+livemesh-row-prims = { $prims ->
         [one] { $prims } прим
         [few] { $prims } прими
         [many] { $prims } примів
        *[other] { $prims } прима
-    } · { $triangles ->
-        [one] { $triangles } трикутник
-        [few] { $triangles } трикутники
-        [many] { $triangles } трикутників
-       *[other] { $triangles } трикутника
+    } · { $triangles }
+livemesh-follows-avatar = Рухається за вашим аватаром
+livemesh-follows-avatar-text = Меші зі скелетом вдягнені на вас локально. Зігніть лікті й коліна, щоб перевірити ваги.
+livemesh-check-weights = Перевірити ваги
+livemesh-import-note = Відкривається в імпортері з рівнями деталізації, можна одразу оцінити вартість.
+livemesh-import-tip = Blender або Maya готує рівні деталізації, а потім із ними відкривається імпортер
+livemesh-import-busy = Імпортер зайнятий іншою моделлю.
+livemesh-placing = Розміщення об'єкта…
+livemesh-bend-only-you = згин бачите лише ви
+livemesh-bend-shown = Лікті { $elbows }°, коліна { $knees }° на вашому аватарі та у швидкому перегляді
+livemesh-shape-create-title = Додати скелет з моєю фігурою
+livemesh-shape-create-text = Нове еталонне тіло зі скелетом, за яким можна моделювати
+livemesh-shape-apply-title = Застосувати мою фігуру до виділеного скелета
+livemesh-shape-apply-text = Підганяє скелет, виділений у Blender або Maya, і його меші
+livemesh-get-started = Початок роботи
+livemesh-get-started-note = близько хвилини
+livemesh-step-install = Установіть плагін
+livemesh-step-install-text = Aurora знаходить Blender і встановлює плагін за вас
+livemesh-step-connect = Під'єднайтеся з Blender
+livemesh-step-connect-text = Виділіть свої меші, а потім Sidebar › Aurora › Connect to Aurora
+livemesh-step-see = Побачте це на собі наживо
+livemesh-step-see-text = Кожна зміна в Blender з'являється тут за мить. Бачите її лише ви.
+livemesh-blender = Blender
+livemesh-maya = Maya
+livemesh-blender-included = LiveMesh { $version } у комплекті
+livemesh-maya-included = LiveMesh для Maya { $version }
+livemesh-not-searched = Пошук Blender ще не виконувався.
+livemesh-up-to-date = Актуальна версія
+livemesh-install-in-blender = Установити в Blender
+livemesh-maya-plugin = Aurora LiveMesh для Maya
+livemesh-save-plugin = Зберегти плагін
+livemesh-save-blender-plugin = Зберегти плагін Blender
+livemesh-port-local = на 127.0.0.1, лише цей комп'ютер
+livemesh-port-note = Порт можна змінити, лише коли попередній перегляд вимкнено.
+fit-lab-note = манекени бачите лише ви
+fit-lab-bodies = Тіла, вдягнені в те, що на вас
+fit-lab-motion-range-short = Діапазон
+fit-lab-clip-out = Тіло проступає
+fit-lab-clip-meet = Тіло й одяг стикаються
+fit-lab-place-short = Перенести сюди
+fit-lab-standing = { $count ->
+        [one] Перед вами стоїть { $count } манекен
+        [few] Перед вами стоять { $count } манекени
+        [many] Перед вами стоять { $count } манекенів
+       *[other] Перед вами стоять { $count } манекена
     }
-blender-object-linkset = { $name } — корінь #1 · примів: { $prims }
-blender-object-linked-prim = #{ $number } · { $name }
 inventory-bulk-permissions = Масова зміна дозволів
 inventory-bulk-adjust = Змінити дозволи предметів
 inventory-bulk-reading = Читання вибраних папок і підпапок…
@@ -14608,6 +16690,17 @@ parcel-visibility-always-visible = Завжди видимі ділянки
 parcel-visibility-always-visible-help = Ці ділянки залишаються видимими під час фільтрування, незалежно від їхнього власника чи групи. Додайте поточну ділянку або виберіть сусідню у вікні «Про землю» і додайте вибрану ділянку. Вилучіть запис, щоб повернути звичайні правила фільтрування.
 parcel-visibility-add-selected = Додати вибрану ділянку
 parcel-visibility-empty = Ділянок не додано
+parcel-environment-apply-save = Застосувати тільки до себе, для цієї посилки
+parcel-environment-save = Зберегти це середовище для цього пакета: воно повернеться кожного разу, коли ви будете тут
+parcel-environment-forget = Забути середовище, збережене для цього пакета
+parcel-environment-not-saved = Цей пакет ще не відомий, тому його середовище не було збережено. Спробуйте ще раз за хвилину.
+parcel-environment-left = Ви покинули пакет до того, як його середовище вдалося зберегти, тому він не був збережений.
+parcel-environment-title = Середовище, збережене для пакетів
+parcel-environment-help = Ваше власне середовище для пакета: воно замінює ваше локальне середовищі, коли ви перебуваєте у цьому середовищі, і те, яке було раніше, повертається після того, як ви вийдете з цього середовища. Ви бачите його тільки ви. Зберегти його можна за допомогою вікна Середовище або пункту меню Середовища у вашому інвентарі.
+parcel-environment-empty = Середовище не збережено
+parcel-environment-remove-all = Вилучити всі
+parcel-environment-remove-all-title = Вилучити всі середовища, збережені для пакета?
+parcel-environment-remove-all-text = Збережені вами середовища для ділянок у цій мережі буде видалено. Середовища в інших мережах залишаться. Цю дію не можна скасувати.
 demo-parcel-visibility-pinned = Завжди видима сусідня ділянка
 demo-parcel-visibility-long = Обсерваторія Aurora і Північні сади — Центр для відвідувачів і Виставковий павільйон
 portal-title = Портали
@@ -14663,6 +16756,15 @@ ui-options-auto-replace-new-list = Новий список
 ui-options-auto-replace-new-list-hint = Назва нового списку
 ui-options-auto-replace-import = Імпортувати список…
 ui-options-auto-replace-defaults = Стандартні списки
+ui-options-auto-replace-delete-title = Видалити список «{ $name }»?
+ui-options-auto-replace-delete-text = { $count ->
+    [one] Разом із ним буде видалено { $shown } ключове слово.
+    [few] Разом із ним буде видалено { $shown } ключові слова.
+    [many] Разом із ним буде видалено { $shown } ключових слів.
+   *[other] Разом із ним буде видалено { $shown } ключового слова.
+    } Цю дію не можна скасувати.
+ui-options-auto-replace-defaults-title = Відновити типові списки?
+ui-options-auto-replace-defaults-text = Вони замінять усі списки тут разом із доданими або зміненими вами ключовими словами. Спершу експортуйте списки, які хочете зберегти.
 ui-options-auto-replace-imported = Список { $name } імпортовано
 ui-options-auto-replace-exported = Збережено в { $path }
 ui-options-auto-replace-no-list = Немає списку
@@ -14689,6 +16791,10 @@ inventory-new-outfit = Новий комплект
 inventory-listing-refresh = Оновити оголошення
 inventory-recover-folder = Перемістити в «Знахідки»
 inventory-show-main = Показати в основному поданні
+inventory-open-current = Відкрити
+inventory-folder-back = Назад
+inventory-folder-forward = Уперед
+inventory-folder-up = Перейти на один рівень вгору
 inventory-copy-outfit-list = Копіювати список комплектів
 appearance-outfit-copy-entry = { $item } - { $creator }
 appearance-outfit-copy-preparing = Підготовка списку комплекту…
@@ -14712,6 +16818,7 @@ wearable-not-worn = Вдягніть цей предмет, перш ніж йо
 wearable-changed = Цей предмет зовнішності змінився або більше не вдягнутий. Відкрийте його знову, щоб редагувати.
 wearable-error = Не вдалося прочитати або зберегти цей ресурс зовнішності.
 wearable-readonly = Цей предмет не можна змінювати.
+wearable-texture-not-material = Файл матеріалу не підходить для поля текстури. Виберіть текстуру.
 wearable-local-preview = Під час збереження посилання на локальні текстури зберігаються, а зображення не вивантажуються.
 wearable-loading = Завантаження предмета зовнішності…
 wearable-saving = Збереження…
@@ -14897,6 +17004,22 @@ scene-nav-vertical = Вертикальний персонаж
 about-tab-info = Відомості
 about-tab-licences = Ліцензії
 about-tab-libraries = Бібліотеки
+about-tab-credits = Подяки
+about-credits-team = Команда Aurora Viewer
+about-credits-team-intro = Aurora Viewer створюють його команда та учасники:
+about-credits-founders = Засновники
+about-credits-project-management = Керування проєктом
+about-credits-development = Розробка
+about-credits-infrastructure-management = Керування інфраструктурою
+about-credits-quality-assurance = Забезпечення якості
+about-credits-community-management = Керування спільнотою
+about-credits-community-mediation = Медіація у спільноті
+about-credits-every-contributor = Усі учасники
+about-credits-authors = Автори коду, на який спирається Aurora
+about-credits-authors-intro = Aurora Viewer переносить код переглядача Second Life, Firestorm і Alchemy. Ті, хто написав або змінив код, на який він спирається, згідно з його ліцензіями:
+about-credits-who-wrote-what = Хто що написав
+about-credits-secondlife = Учасники розробки переглядача Second Life
+about-credits-secondlife-intro = Second Life створюють для вас Ліндени за участі таких авторів внесків у відкритий код:
 about-copy = Копіювати в буфер обміну
 about-copied = Скопійовано
 about-copy-hint = Копіює все наведене вище англійською — для звернення в підтримку або звіту про помилку.
@@ -14916,6 +17039,8 @@ about-commit = Коміт збірки
 about-build = Профіль збірки
 about-language = Мова
 about-window-size = Розмір вікна
+about-window-scale = Масштабування вікон
+about-bar-scale = Масштабування панелей
 about-rlva = RestrainedLove API
 about-off = Вимк.
 about-os = Версія ОС
@@ -14952,6 +17077,7 @@ ui-appearance-folders-delete-confirm = { $count ->
    *[other] Перемістити папку «{ $name }» і її { $count } комплекту в Кошик?
     }
 ui-appearance-folders-holds-current = У цій папці комплект, який ви зараз носите.
+ui-appearance-folders-cannot-move = Папку комплектів можна перемістити, лише якщо вона містить виключно комплекти й папки. Загалом їх має бути не більше ніж 255, а глибина вкладення папок не може перевищувати чотирьох рівнів.
 ui-appearance-folders-move = Перемістити в папку
 ui-appearance-folders-other = Інші комплекти
 ui-appearance-folders-empty = Порожня папка
@@ -14967,9 +17093,14 @@ object-export-collada = Collada (.dae)
 object-export-obj = Wavefront OBJ (.obj)
 object-export-collada-files = Файл Collada
 object-export-obj-files = Файл Wavefront OBJ
+object-export-gltf = Двійковий glTF (.glb)
+object-export-gltf-files = двійковий файл glTF
+object-export-gltf-png = Файл glTF зберігає свої текстури всередині, у форматі PNG.
 object-export-object-info = Відомості про об'єкт
 object-export-prims = Примів для експорту: { $count }/{ $total }
 object-export-textures = Текстур для експорту: { $count }/{ $total }
+object-export-materials = Матеріали PBR, доступні для експорту: { $count }/{ $total }
+object-export-materials-gltf-only = Лише формат glTF зберігає матеріали PBR; інші залишають текстуру кожної грані або її колір, якщо текстуру не збережено.
 object-export-waiting = Читання властивостей і форм об'єктів…
 object-export-nothing = Жоден із цих примів не можна зберегти: можна лише ті прими, якими ви володієте й які створили самі (меш або скульпт-карту також мали вивантажити ви).
 object-export-options = Параметри
@@ -14986,11 +17117,23 @@ object-export-writing = Запис файлу…
 object-export-saving-textures = Збереження текстур (залишилося: { $count })
 object-export-success = { $object } успішно збережено в { $file }.
 object-export-failure = Не вдалося експортувати { $object } в { $file }.
+object-export-shapes-missing = { $count ->
+    [one] Не вдалося експортувати { $count } прим.
+    [few] Не вдалося експортувати { $count } прими.
+    [many] Не вдалося експортувати { $count } примів.
+   *[other] Не вдалося експортувати { $count } прима.
+    }
 object-export-textures-missing = { $count ->
     [one] Не вдалося зберегти { $count } текстуру.
     [few] Не вдалося зберегти { $count } текстури.
     [many] Не вдалося зберегти { $count } текстур.
    *[other] Не вдалося зберегти { $count } текстури.
+    }
+object-export-materials-missing = { $count ->
+    [one] Не вдалося прочитати { $count } матеріал PBR.
+    [few] Не вдалося прочитати { $count } матеріали PBR.
+    [many] Не вдалося прочитати { $count } матеріалів PBR.
+   *[other] Не вдалося прочитати { $count } матеріалу PBR.
     }
 particle-editor-title = Редактор частинок
 particle-editor-menu-tip = Виберіть об'єкт, яким ви володієте, щоб налаштувати його частинки.
@@ -15072,13 +17215,15 @@ inventory-favorites-show-parent-folders = Показувати батьківс�
 inventory-favorites-show-parent-folders-help = Показувати обране в його початковому дереві папок. За замовчуванням вимкнено: обране відображається безпосередньо в списку; обрана папка зберігає свій вміст.
 inventory-folder-colors = Кольори папок
 inventory-folder-colors-help = Додає «Колір папки…» в меню папки, щоб надати її значку колір на ваш вибір. Кольори зберігаються лише в цьому переглядачі: ніхто інший їх не бачить.
-inventory-folder-color = Колір папки…
+inventory-folder-colors-inherit = Нові папки успадковують колір батьківської
+inventory-folder-colors-inherit-help = Папка, створена всередині кольорової папки, отримує той самий колір.
 inventory-folder-color-title = Колір папки
 inventory-folder-color-custom = Власний колір
 inventory-folder-color-restore = Відновити стандартний
 inventory-folder-color-private = Ці кольори бачите лише ви.
 inventory-folder-color-many = Папок: { $count }
 inventory-folder-color-none = Виберіть папку, щоб розфарбувати її.
+inventory-folder-color-subfolders = Також зафарбувати вкладені папки ({ $count })
 area-search-group = Група
 area-search-last-owner = Останній власник
 area-search-land-impact = Навантаження на ділянку
@@ -15100,6 +17245,96 @@ area-search-copy-link = Копіювати як посилання
 area-search-reset-columns = Скинути стовпці
 area-search-regex-limit = Перевищено ліміт зіставлення. Спростіть вираз.
 area-search-reset-columns-tip = Відновити стандартні стовпці.
+area-search-metres = { $n } m
+area-search-band-reach = В межах досяжності
+area-search-band-close = Поблизу
+area-search-band-around = Навколо тебе
+area-search-band-further = Далі
+area-search-band-far = Далеко
+area-search-band = Площа
+area-search-within = В межах { $distance }
+area-search-within-across = В межах { $distance } поперечно
+area-search-between = { $from }–{ $to }
+area-search-any-distance = Показувати кожну відстань
+area-search-from = Відстань від
+area-search-to = Відстань до
+area-search-bar-tip = { $count ->
+    [one] { $count } об'єкт, від { $from } до { $to }
+    [few] { $count } об'єкти, від { $from } до { $to }
+    [many] { $count } об'єктів, від { $from } до { $to }
+   *[other] { $count } об'єкта, від { $from } до { $to }
+    }
+area-search-of-objects = з { $total } об'єктів
+area-search-li = { $value } Лі
+area-search-li-count = { $value } удар землі
+area-search-owner-count = { $count ->
+    [one] { $count } власник
+    [few] { $count } власники
+    [many] { $count } власників
+   *[other] { $count } власника
+    }
+area-search-object-count = { $count ->
+    [one] { $count } об'єкт
+    [few] { $count } об'єкти
+    [many] { $count } об'єктів
+   *[other] { $count } об'єкта
+    }
+area-search-objects-word = об'єкти
+area-search-in-reach = тут
+area-search-tab-objects = Об'єкти
+area-search-tab-owners = Власники
+area-search-hint-wide = Об'єкти, власники, творці або UUID
+area-search-kind-heading = Тип об'єкта
+area-search-kind-tip = Клацніть: тільки ці. Знову: приховані.
+area-search-kind-any = будь- яка
+area-search-kind-only = тільки ці
+area-search-kind-hidden = Приховано
+area-search-kind-attached = Прирослі
+area-search-kind-probes = Пробування
+area-search-click-all = Усе
+area-search-click-any-short = Будь- яка
+area-search-permissions = Дозволи
+area-search-price-heading = Ціна продажу для об'єктів, виставлених на продаж
+area-search-price-to = до
+area-search-price-tip = Спочатку виберіть «На продаж».
+area-search-linked = Поєднані прості
+area-search-one-field = Пошук у одному полі
+area-search-regex-switch = Формальні вирази
+area-search-regex-invalid = Некоректний формальний вираз
+area-search-reset-filters-tip = Відновити всі фільтри; текст пошуку залишиться
+area-search-save-defaults-tip = Відкривати з цими фільтрами відтепер
+area-search-reset-search = Скинути тексти пошуку
+area-search-reset-filters = Скинути параметри фільтра
+area-search-reset-ranges = Скинути відстань і ціну
+area-search-reset-all = Скинути все
+area-search-more = Більше
+area-search-several = Вибрати кілька
+area-search-several-tip = Клацання додають до вибраного (також Ctrl або Shift + клацання, Ctrl+A)
+area-search-actions = Дії
+area-search-nothing = Об'єктів ще не отримано.
+area-search-nothing-for-sale = Тут нічого не продається.
+area-search-not-for-sale = Не продається
+area-search-from-price = від { $price }
+area-search-nearest = Найближчий перший
+area-search-heaviest = Спочатку найважчі
+area-search-order-tip = Змінити порядок: спочатку найближче або найважче
+area-search-rank = #{ $rank } з { $all }
+area-search-rank-here = #{ $rank } тут
+area-search-card-more = Показати всі фігури
+area-search-card-less = Згорнути
+area-search-open-group = Відкрити групу
+area-search-spoken = { $name }, { $distance }, удар землі { $li }, власник { $owner }
+area-search-owner-spoken = { $name }, об'єктів: { $count }, навантаження на ділянку: { $li }
+area-search-stage-line = { $distance } відсутній · { $li } вплив на землю · { $owner }
+area-search-tile-3d = Тривимірний перегляд
+area-search-on = { $count } на
+area-search-on-word = ввімкнено
+area-search-more-on = { $count ->
+    [one] Увімкнено ще { $count } фільтр
+    [few] Увімкнено ще { $count } фільтри
+    [many] Увімкнено ще { $count } фільтрів
+   *[other] Увімкнено ще { $count } фільтра
+    }
 local-appearance-warning = { $count ->
     [one] Локальні текстури / матеріали: { $count } об'єкт
     [few] Локальні текстури / матеріали: { $count } об'єкти
@@ -15115,21 +17350,11 @@ local-appearance-library = Відкрити локальні попередні 
 local-appearance-remove = Вилучити всі локальні текстури / матеріали…
 local-appearance-confirm-title = Вилучити локальні текстури й матеріали?
 local-appearance-confirm-body = Відновити серверну зовнішність для запам'ятованих об'єктів цього облікового запису й гріда (усього: { $count }), зокрема для об'єктів, яких зараз немає. Ці застосування більше не відновлюватимуться після повторного підключення. Ваші локальні файли, бібліотека попередніх переглядів і попередні перегляди мешів зберігаються.
-import-folders = Папки
 import-choose-folder = Додати папку…
-import-folders-enable = Упорядковувати папки вивантаження
 import-folders-arrange = Структура
 import-folders-mirror = Як у вихідних папках
 import-folders-type = Групувати за типом
 import-folders-flat = Одне місце призначення
-import-folders-preview = Попередній перегляд інвентаря
-import-folders-path = Шлях до папки
-import-folders-path-help = Відносні папки, розділені /. Залиште порожнім, щоб використати саме місце призначення.
-import-folders-edit-help = Змініть це місце призначення на вкладці «Папки».
-import-folders-summary = Папок: { $folders } · Вибраних файлів: { $files }
-import-folders-create = Створити папки
-import-folders-ready = Місця призначення готові. Перегляньте файли й підтвердьте їх вивантаження нижче.
-import-folders-prepare-first = Створіть заплановані папки, перш ніж розраховувати плату або вивантажувати.
 import-folders-invalid-path = Використовуйте непорожні назви папок довжиною до 63 байтів, розділені /. Керівні символи, |, . і .. не допускаються.
 import-folders-failed = Не вдалося створити папки. Підтверджені папки збережено; перевірте місце призначення, перш ніж спробувати знову. Вивантаження не розпочато.
 import-folders-empty = Ця папка не містить файлів, які підтримуються для масового вивантаження.
@@ -15142,27 +17367,21 @@ import-folders-materials = Матеріали
 import-folders-meshes = Меші
 import-folders-other = Інше
 import-window-title = Імпорт
-import-queue = Черга імпорту
 import-queue-empty = У черзі немає видимих файлів.
 import-queue-clear = Очистити чергу
-import-queue-resize = Перетягніть, щоб змінити розмір списку файлів. Двічі клацніть, щоб скинути його ширину.
-import-tab-batch = Файли
-import-tab-folder = Перегляд папок
-import-tab-permissions = Дозволи
-import-use-default-folders = Використовувати стандартні папки
 import-folders-auto-create = Відсутні папки призначення буде створено після того, як ви підтвердите вивантаження.
 import-include-source-folder = Включити вихідну папку
 import-create-folder = Створити папку
 import-create-folder-help = Помістити файли, додані безпосередньо, у нову папку у вибраному місці призначення. Папку буде створено після підтвердження імпорту.
 import-folder-name = Назва папки
 import-source-folder-name-help = Назва папки інвентаря для { $source }. Папка на вашому комп'ютері не змінюється.
-import-local-stage-upload = Додати до вивантаження ({ $count })
-import-local-stage-upload-help = Зберегти локальні попередні перегляди й підготувати вивантаження позначених файлів, зокрема прихованих. Плата за вивантаження підтверджується окремо.
 vr-view = Режим VR
 vr-unavailable = VR недоступна. Перевірте, чи під'єднано середовище виконання OpenXR і шолом.
 vr-restart-title = Шолом під'єднано
 vr-restart-body = Ваш шолом під'єднано вже після запуску Aurora. Aurora налаштовує VR під час запуску: перезапустіть її, щоб використовувати VR. Вона сама перейде у VR, щойно ви повернетеся у світ.
 vr-restart-body-set-up = Aurora налаштовує VR під час запуску, і лише після того, як ви вже користувалися VR: перезапустіть її, щоб використовувати VR. Вона сама перейде у VR, щойно ви повернетеся у світ. Відтепер Aurora також завантажуватиме ваше програмне забезпечення VR (наприклад, SteamVR) під час кожного запуску; щоб вимкнути це, скористайтеся параметром «Налаштування › Камера › VR › Налаштовувати VR під час запуску».
+vr-restart-crashed-title = Перезапустити в режимі VR?
+vr-restart-crashed-body = Цього разу Aurora запущено без VR, бо минулого разу вона несподівано закрилася, коли програма VR намагалася задіяти відеокарту. Перезапустіть Aurora, щоб знову спробувати VR. Параметр «Налаштовувати VR під час запуску» знову ввімкнеться, і Aurora автоматично перейде в режим VR, щойно ви повернетеся у світ. Якщо Aurora знову несподівано закриється, наступний запуск знову відбудеться без VR.
 vr-restart-confirm = Перезапустити у VR
 ui-options-camera-vr = VR
 ui-options-camera-vr-at-start = Налаштовувати VR під час запуску
@@ -15233,9 +17452,11 @@ ui-weather-northern-lights-direction-tip = У якому напрямку вид
 ui-weather-northern-lights-height = Висота
 ui-weather-northern-lights-height-tip = На якій висоті видно його нижній край: низько над обрієм або високо над головою
 ui-weather-northern-lights-colours = Кольори
+ui-weather-northern-lights-colours-choice-tip = Зелене сяйво, зелене під фіолетовим, зелене під червоним, як під час сильної магнітної бурі, або фірмове бірюзове сяйво Aurora під фіолетовим.
 ui-weather-northern-lights-green = Зелений
 ui-weather-northern-lights-violet = Фіолетовий
 ui-weather-northern-lights-red = Червоний
+ui-weather-northern-lights-aurora = Aurora
 ui-weather-window-tip = Дощ, сніг, вітер, грім і північне сяйво — лише для вас
 ui-weather-window-help = Погода, яку Aurora малює лише для вас: що падає і як сильно, вітер, грім і північне сяйво. Інші люди бачать свою погоду
 ui-weather-amount = Кількість
@@ -15247,6 +17468,77 @@ ui-weather-gusts-tip = Наскільки сильно дме вітер під 
 ui-weather-wind-from = Вітер звідки
 ui-weather-wind-from-tip = Звідки дме вітер, як на компасі; або власний вітер регіону
 ui-weather-wind-region = Регіону
+ui-sea = Море
+ui-sea-tab-weather = Погода
+ui-sea-source = Джерело хвиль
+ui-sea-source-tip = Що створює хвилі в режимі поліпшеної води: вітер з налаштувань погоди, поки він дме, а решту часу — вітер регіону, завжди вітер регіону, завжди вітер з налаштувань погоди або заданий тут стан моря
+ui-sea-source-auto = Автоматично
+ui-sea-source-region = Вітер регіону
+ui-sea-source-weather = Вітер з налаштувань погоди
+ui-sea-source-mine = Задати тут
+ui-sea-state = Стан моря
+ui-sea-state-tip = Сила хвилювання від дзеркального штилю до шторму, виражена швидкістю вітру, який здійняв би такі хвилі (у режимі «Задати тут»)
+ui-sea-state-value = { $speed } м/с · за шкалою Бофорта — { $force }
+ui-sea-from-tip = Звідки дме вітер, що здіймає хвилі, за компасом (у режимі «Задати тут»)
+ui-sea-preset = Набір
+ui-sea-preset-tip = Готовий або збережений вами набір параметрів моря. Визначає стан моря й усі додаткові налаштування.
+ui-sea-preset-calm = Тихе озеро
+ui-sea-preset-breeze = Бриз
+ui-sea-preset-swell = Довгі хвилі у відкритому морі
+ui-sea-preset-storm = Шторм
+ui-sea-preset-stylized = Стилізоване море
+ui-sea-preset-custom = Власний
+ui-sea-forget-tip = Видалити цей збережений набір
+ui-sea-style = Стиль
+ui-sea-style-tip = Як відображаються вітрові хвилі: хвилювання, що ще наростає, усталене хвилювання відкритого океану або кілька чітких хвиль, що перетинаються
+ui-sea-style-natural = Природний
+ui-sea-style-ocean = Океан
+ui-sea-style-stylized = Стилізований
+ui-sea-swell = Довгі хвилі
+ui-sea-swell-tip = Висота довгих хвиль, що накочуються й розбиваються об берег
+ui-sea-chop = Короткі хвилі
+ui-sea-chop-tip = Висота коротких хвиль, які здіймає вітер
+ui-sea-fetch = Довжина розгону
+ui-sea-fetch-tip = Відстань, яку вітер долає над відкритою водою. За короткого розгону хвилі залишаються низькими й короткими, за довгого — можуть вирости.
+ui-sea-sharpness = Гребені
+ui-sea-sharpness-tip = Гострота гребенів — від округлих до крутих, що загортаються
+ui-sea-foam = Піна
+ui-sea-foam-tip = Скільки піни утворюється на гребенях хвиль
+ui-sea-spray = Бризки
+ui-sea-spray-tip = Скільки води хвилі підкидають у повітря. Що вище значення, то більше бризок і то за слабшого хвилювання вони з'являються. 100 % відповідає справжньому морю.
+ui-sea-save = Зберегти як
+ui-sea-save-tip = Зберегти поточні налаштування моря як набір. Набір із такою самою назвою буде замінено.
+ui-sea-save-hint = Назва набору
+ui-sea-limit = Обмеження висоти
+ui-sea-limit-tip = Найбільша допустима висота хвилі від западини до гребеня незалежно від вітру й положення повзунків. У крайньому верхньому положенні повзунка обмеження немає.
+ui-sea-limit-none = Без обмежень
+ui-sea-extreme = Екстремальні хвилі
+ui-sea-extreme-tip = Дає змогу вийти далеко за межі реальних морських умов — збільшити довгі й короткі хвилі до шести разів, задати ураганний вітер і хвилі заввишки в десятки метрів. Човни й плавці також рухаються на цих хвилях.
+ui-sea-now = Море зараз
+ui-sea-now-tip = Вигляд моря збоку в режимі поліпшеної води. Довгі хвилі й короткі вітрові хвилі показано в масштабі. Бурштинова штрихова лінія позначає обмеження висоти.
+ui-sea-now-summary = За шкалою Бофорта — { $force } · { $speed } м/с · довгі хвилі заввишки { $swell } м і завдовжки { $length } м · короткі хвилі заввишки { $chop } м
+ui-sea-shape = Форма
+ui-sea-foam-spray = Піна й бризки
+ui-sea-limits = Обмеження
+ui-sea-water-on = Власна система відтворення води Aurora показує море за налаштуваннями цієї сторінки. Цей самий перемикач є в розділі «Налаштування › Графіка».
+ui-sea-water-off = Якщо вимкнено, використовується вода Second Life. Увімкніть, щоб застосувати налаштування моря на цій сторінці й показувати мокрих аватарів.
+ui-sea-wet-darken = Затемнення
+ui-sea-wet-darken-tip = Наскільки темнішають мокра шкіра й одяг. 100 % — звичайне відтворення, ліворуч — світліше, праворуч — темніше.
+ui-sea-wet-shine = Блиск
+ui-sea-wet-shine-tip = Наскільки блищать мокра шкіра й водонепроникні поверхні завдяки полиску й відблискам плівки води. 100 % дає половину ефекту намокання в Radiance Viewer, 200 % — повний ефект Radiance Viewer, зокрема й на тканині.
+ui-sea-wet-drying = Висихання
+ui-sea-wet-drying-tip = Як довго аватари залишаються мокрими після виходу з води. У режимі «Швидко» вони висихають удвічі швидше, ніж у режимі «Звичайно», а в режимі «Повільно» — удвічі довше.
+ui-sea-wet-drying-quick = Швидко
+ui-sea-wet-drying-normal = Звичайно
+ui-sea-wet-drying-slow = Повільно
+ui-sea-wet-beads = Краплі
+ui-sea-wet-beads-tip = Краплі води, які збираються й стікають по шкірі, шкіряних виробах та інших водонепроникних поверхнях
+ui-sea-wet-drips = Стікання води
+ui-sea-wet-drips-tip = Вода скапує з мокрих аватарів і ллється з промоклих рук. Потрібно ввімкнути «Бризки й водяний пил» у розділі «Налаштування › Графіка».
+ui-sea-wet-line = Лінія води
+ui-sea-wet-line-tip = Тонка світла лінія на межі води з аватарами й об'єктами, що стоять у ній. Рухається разом із хвилями.
+ui-sea-wet-others = Інші аватари також намокають
+ui-sea-wet-others-tip = Якщо вимкнено, намокає лише ваш аватар
 ui-weather-wind-follow-region-tip = Вітер дме так само, як власний вітер регіону; якщо вимкнено, він дме з напрямку, заданого нижче
 ui-weather-compass-n = Пн
 ui-weather-compass-ne = ПнСх
@@ -15298,9 +17590,105 @@ ui-weather-thunder-snow-note = Грім буває під час сильног�
 ui-weather-strikes-seldom = Рідко
 ui-weather-strikes-storm = Темп грози
 ui-weather-strikes-often = Часто
+ui-weather-fog = Туман
+ui-weather-fog-on-tip = Туман, що збирається у низьких місцях, дрейфує з вітром і світиться навколо світильників. Намальовано лише для вашого перегляду
+ui-weather-fog-look = Режим відтворення туману
+ui-weather-fog-look-tip = Туман на висоті має дуже низьку витрату продуктивності. Об'ємний туман показує сонячне світло і тінь у тумані. У режимі з освітленням також буде показано світлові прилади та неонові знаки, що світяться крізь туман.
+ui-weather-fog-look-height = Туман на висоті
+ui-weather-fog-look-volume = Об'ємний туман
+ui-weather-fog-look-lights = Об'ємний туман з освітленням
+ui-weather-fog-density = Густота туману
+ui-weather-fog-density-tip = Наскільки товстим є туман: легкий туман ліворуч, туман праворуч, через який не можна бачити
+ui-weather-fog-mist = Туман
+ui-weather-fog-light = Легкий туман
+ui-weather-fog-thick = Густий туман
+ui-weather-fog-dense = Дуже густий туман
+ui-weather-fog-height = Висота
+ui-weather-fog-height-tip = Наскільки високо туман досягає над землею, на якій він лежить, перш ніж розріджується
+ui-weather-fog-low = Низько до землі
+ui-weather-fog-high = Досягає вище
+ui-weather-fog-drift = Рух з вітром
+ui-weather-fog-drift-tip = Встановлює, якою мірою туман буде відповідати швидкості вітру. Якщо буде позначено цей пункт, буде використано швидкість вітру Aurora Weather wind, у іншому випадку — швидкість повітря в регіоні.
+ui-weather-fog-still = Нерухомий туман
+ui-weather-fog-windblown = Рухається з вітром
+ui-weather-fog-glow = Світло навколо світильників
+ui-weather-fog-glow-tip = Керує розсіянням світла у тумані. Лівий кінець розсіює світло рівномірно. Правий кінець концентрує світіння навколо Сонця і кожного з світильників.
+ui-weather-fog-glow-soft = Рівномірне розсіювання світла
+ui-weather-fog-glow-tight = Концентроване світіння
+ui-weather-fog-from-sky = Щільніше під туманним небом
+ui-weather-fog-from-sky-tip = Туманність неба у певній області впливає на щільність туману. Туманне небо робить туман щільнішим, а ясне — розріджує його.
+ui-weather-fog-follow-sky = Використовувати світлий колір неба
+ui-weather-fog-follow-sky-tip = Якщо буде позначено цей пункт, туман отримає свій колір від світла неба, так само як і туман. Якщо цей параметр вимкнено, туман використовуватиме власний колір.
+ui-weather-fog-colour-tip = Власний колір туману
+ui-weather-tint = Колір
+ui-weather-rain-colour = Колір дощу
+ui-weather-snow-colour = Колір снігу
+ui-weather-fall-colour-tip = Колір опадів і слідів, які вони залишають на землі й аватарах. Білий відповідає звичайному дощу або снігу.
+ui-weather-presets = Набори
+ui-weather-presets-tip = Задає одночасно колір і характер опадів, калюжі, туман, силу вітру й частинки в повітрі. Набір «Звичайна погода» відновлює початкові значення всіх цих параметрів.
+ui-weather-preset-saved-tip = Збережений вами набір задає всю погоду, включно з напрямком вітру й зображеннями. Дальність і якість відтворення не змінюються.
+ui-weather-preset-forget-tip = Видалити цей збережений набір
+ui-weather-preset-save = Зберегти як
+ui-weather-preset-save-tip = Зберегти поточні налаштування погоди як набір. Набір із такою самою назвою буде замінено.
+ui-weather-preset-save-hint = Назва набору
+ui-weather-fall-opacity = Непрозорість
+ui-weather-fall-opacity-tip = Наскільки помітні опади. 100 % — як раніше. За меншого значення вони блідіші, за більшого — до двох разів виразніші.
+ui-weather-thickness = Густина
+ui-weather-thickness-tip = Наскільки густа рідина, що падає з неба. Крізь чисту воду видно поверхню, а у воді відбивається небо. Густа рідина (кров або фарба) непрозора, а калюжі мають її колір, темніший і тьмяніший.
+ui-weather-thickness-clear = Чиста вода
+ui-weather-thickness-thick = Густа рідина
+ui-weather-fall-speed = Швидкість падіння
+ui-weather-fall-speed-tip = Як швидко падають пластівці. Попіл осідає повільніше за сніг.
+ui-weather-flutter = Коливання
+ui-weather-flutter-tip = Наскільки сильно пластівці відхиляються з боку в бік під час падіння
+ui-weather-fall-melts = Тане
+ui-weather-fall-melts-tip = Коли опади припиняються, шар на землі тане. Якщо вимкнено, він залишається, як попіл, але дощ усе одно його змиває.
+ui-weather-fog-follows-fall = Туман набуває цього кольору
+ui-weather-fog-follows-fall-tip = Під час опадів туман набуває кольору дощу чи снігу, якщо цей колір не білий
+ui-weather-debris = Частинки на вітрі
+ui-weather-debris-on-tip = Вітер, заданий на панелі «Вітер», розносить листя, пісок, папір або жарини. Пісок і папір рухаються лише за вітру. Це видно тільки вам.
+ui-weather-debris-leaves = Листя
+ui-weather-debris-sand = Пісок
+ui-weather-debris-paper = Папір
+ui-weather-debris-embers = Жарини
+ui-weather-debris-motes = Пил
+ui-weather-debris-pictures = Зображення
+ui-weather-debris-pictures-tip = До 8 власних зображень. Для кожної частинки зображення вибирається навмання, а форму визначає прозорість. На зображенні листка черешок має бути внизу. Якщо нічого не вибрано, переглядач сам малює листя й папір. Файли залишаються на цьому комп'ютері.
+ui-weather-debris-pictures-add = Додати…
+ui-weather-debris-pictures-type = Зображення
+ui-weather-debris-pictures-remove = Вилучити це зображення
+ui-weather-debris-density = Кількість
+ui-weather-debris-density-tip = Скільки частинок несе вітер. За сильного вітру й під час поривів їх більше.
+ui-weather-debris-few = Мало
+ui-weather-debris-many = Багато
+ui-weather-debris-stream = Листя на вітрі
+ui-weather-debris-stream-tip = Навіть якщо поблизу немає дерев, вітер приносить трохи листя з навітряного боку. Якщо вимкнено, листя падає лише з дерев поблизу.
+ui-weather-tumbleweeds = Перекотиполе
+ui-weather-tumbleweeds-tip = Вітер котить перекотиполе відкритою місцевістю, доки воно не зупиниться біля стіни.
+weather-preset-clear = Звичайна погода
+weather-preset-blood-rain = Кривавий дощ
+weather-preset-ash = Попіл
+weather-preset-acid-rain = Кислотний дощ
+weather-preset-dust-storm = Пилова буря
+weather-preset-autumn = Осінь
 ui-weather-northern-lights-faint = Слабке світіння
 ui-weather-northern-lights-display = Яскраве видовище
 ui-weather-northern-lights-night = Видно лише після заходу сонця.
+ui-weather-pillars = Світлові стовпи
+ui-weather-pillars-tip = Морозними безвітряними ночами крижані кристали в повітрі витягують світло кожного ліхтаря у високий блідий промінь. Працює за будь-якої погоди, зі снігом чи без. Лише в цьому переглядачі.
+ui-weather-pillars-brightness = Яскравість
+ui-weather-pillars-brightness-tip = Наскільки яскраві стовпи над ліхтарями.
+ui-weather-pillars-faint = Бліді
+ui-weather-pillars-bright = Яскраві
+ui-weather-pillars-height = Висота
+ui-weather-pillars-height-tip = Як високо стовпи підіймаються у вашому огляді.
+ui-weather-pillars-short = Низькі
+ui-weather-pillars-tall = Високі
+ui-weather-pillars-variation = Різноманітність
+ui-weather-pillars-variation-tip = Наскільки стовпи різняться від ліхтаря до ліхтаря: як високо над ним вони висять і які вони завширшки.
+ui-weather-pillars-alike = Однакові
+ui-weather-pillars-varied = Різні
+ui-weather-pillars-night = Видно лише після заходу сонця, над справжніми джерелами світла просто неба.
 ui-weather-clean-up = Очистити
 ui-weather-snow-fill = Засипати снігом
 ui-weather-enabled-tip = Погоду Aurora ввімкнено: дощ або сніг, вітер, грім і північне сяйво — як налаштовано нижче. Якщо вимкнено, нічого з цього не малюється; налаштування зберігаються
@@ -15308,10 +17696,180 @@ ui-weather-now-off = Погоду вимкнено
 ui-weather-precipitation-on-tip = Дощ або сніг падає, як налаштовано нижче; якщо вимкнено, нічого не падає і грому немає
 ui-weather-wind-on-tip = Вітер погоди жене дощ і сніг, і його чути надворі; якщо вимкнено, повітря спокійне
 ui-weather-wind-follow-region = Вітер регіону
+ui-options-legacy-lists = Імпортувати списки з старого переглядача
+ui-options-legacy-lists-help = Додає історію телепортацій, чорний список ресурсів, список фільтрів медіа й набори контактів цього облікового запису. Файли класичного переглядача відкриваються лише для читання.
+ui-options-legacy-lists-button = Імпортувати з класичного переглядача…
+ui-options-legacy-lists-no-account = Увійдіть, щоб імпортувати списки цього облікового запису.
+ui-options-legacy-lists-title = Імпорт із класичного переглядача
+ui-options-legacy-lists-policy = Вибрані списки буде додано до цього облікового запису. Історію телепортацій також можна один раз імпортувати автоматично під час першого входу в Second Life, за якого доступний імпорт. Видалені записи історії телепортацій не відновляться. Повторний імпорт інших списків може відновити вилучені записи. Об'єкти з імпортованого чорного списку ресурсів одразу зникнуть зі світу.
+ui-options-legacy-lists-searching = Пошук папок класичного переглядача…
+ui-options-legacy-lists-none = Для цього облікового запису не знайдено папки класичного переглядача зі списками.
+ui-options-legacy-lists-teleports = Історія телепортацій ({ $count })
+ui-options-legacy-lists-derender = Чорний список ресурсів ({ $count })
+ui-options-legacy-lists-media = Список фільтрів медіа ({ $count })
+ui-options-legacy-lists-contact-set-entries = Записи наборів контактів ({ $count })
+ui-options-legacy-lists-confirm = Імпортувати
+ui-options-legacy-lists-added = Додано або оновлено записів в історії телепортацій: { $teleports }, у чорному списку ресурсів: { $derender }, у фільтрі медіа: { $media }, у наборах контактів: { $sets }.
+ui-options-legacy-lists-nothing = Нових даних немає. Цей обліковий запис уже має ці списки.
+ui-options-legacy-lists-failed = Не вдалося прочитати такі файли: { $files }.
+ui-options-legacy-lists-unsaved = Не вдалося зберегти зміни в цих файлах, тому залишено попередні версії: { $files }.
+ui-options-legacy-lists-other-grid = Папка з такою самою назвою може належати іншому гріду. Перевірте, чи правильно вибрано папку.
 picker-pipette-hint = Клацніть грань об'єкта, щоб вибрати її текстуру або матеріал зі свого інвентаря.
 picker-pipette-no-texture = У вашому інвентарі не знайдено текстури, яку можна копіювати.
 picker-pipette-no-material = У вашому інвентарі не знайдено матеріалу, який можна копіювати.
 local-texture-preview-hint = Локальна текстура — попередній перегляд із файлу на цьому комп'ютері.
+toolbar-button-icons = Тільки піктограма
+toolbar-button-text = Тільки мітка
+toolbar-button-icons-text = Піктограма і мітка
+toolbar-icon-default = Відновити типову піктограму
+toolbar-icon-choose = Виберіть піктограму
+toolbar-icon-change = Змінити піктограму
+toolbar-presets = Набори
+toolbar-interfaces = Інтерфейси
+toolbar-interfaces-shown = Показано у блоку Інтерфейси
+toolbar-interfaces-hidden = Приховано від блоку інтерфейсів
+toolbar-preset-light = Aurora
+toolbar-preset-old-school = Aurora Стара школа
+toolbar-preset-photographer = Aurora Фотограф
+toolbar-preset-legacy = Класичне
+toolbar-import-textures = Імпорт текстур
+toolbar-import-sounds = Імпортувати звуки
+toolbar-import-animations = Імпорт анімації
+toolbar-import-materials = Імпортувати матеріали
+toolbar-import-meshes = Імпортувати сітку
+toolbar-import-local = Локальні файли
+toolbar-import-advanced = Додатковий імпорт
+toolbar-import-settings = Налаштування імпорту
+toolbar-import-bar = Панель імпорту
+toolbar-icon-search = Знайти піктограму…
+toolbar-in-top = У верхній панелі інструментів
+toolbar-bar-top = Верхня панель
+toolbar-drop-here = Перетягніть сюди
+toolbar-separator = Роздільник
+toolbar-interface-edit = Налаштування інтерфейсу
+toolbar-edit-done = Готово
+toolbar-edit-top = Угорі
+toolbar-edit-bottom = Унизу
+toolbar-edit-left = Ліворуч
+toolbar-edit-right = Праворуч
+toolbar-edit-help = Клацніть лівою кнопкою миші на елементі, щоб його вибрати, перетягніть його, щоб пересунути, або клацніть правою кнопкою для зміни параметрів. Закрийте це вікно, щоб завершити роботу.
+toolbar-edit-lock-paused = Інтерфейс заблоковано. Поки це вікно відкрите, інтерфейс можна редагувати. Після закриття вікна його буде знову заблоковано.
+toolbar-edit-move = Перемістити в
+toolbar-edit-split-before = Розділити перед
+toolbar-edit-split-after = Розділити після
+toolbar-edit-merge-before = Об'єднати з попереднім блоком
+toolbar-edit-merge-after = Об'єднати з наступним блоком
+toolbar-edit-merge-groups = Об'єднати ці блоки
+toolbar-drawer = Лоток
+toolbar-drawer-default-mode = Типовий спосіб показу кнопок
+toolbar-drawer-closes = Закрити після натискання кнопки
+toolbar-block-shortcut = Скорочення:
+toolbar-drawer-hides-needs-shortcut = Вимагає скорочення
+toolbar-floating-close-button = Додати кнопку закриття
+toolbar-block-name = Назва блоку:
+toolbar-block-button-mode = Показ кнопок блокування
+toolbar-button-inherited = Успадковане
+toolbar-drawer-hides-button = Сховати кнопку під час плавання
+toolbar-floating-new = Плаваючий блок
+toolbar-floating-orientation = Орієнтація
+toolbar-floating-horizontal = Горизонтально
+toolbar-floating-vertical = Вертикально
+toolbar-floating-empty = Пересунути сюди кнопки
+toolbar-shortcut-title = Комбінація клавіш
+toolbar-shortcut-block-name = Блок: { $name }
+toolbar-shortcut-none = Без скорочень
+toolbar-shortcut-press-key = Натисніть клавішу
+toolbar-shortcut-esc = Esc, щоб скасувати
+toolbar-shortcut-clear = Вилучити
+toolbar-shortcut-overrides = Забирає більше { $name }: це скорочення запускає панель інструментів замість її типового використання.
+toolbar-shortcut-overrides-gesture = Цю клавішу призначено жесту «{ $names }». Тепер сполучення виконує дію панелі інструментів, і клавіша більше не відтворює жест.
+toolbar-shortcut-used = Вже скорочення { $names }.
+toolbar-shortcut-replace = Замінити
+toolbar-shortcut-add = Додати
+toolbar-shortcut-save = Зберегти
+toolbar-shortcut-choose-key = Виберіть ключ
+toolbar-shortcut-help = Увімкніть або вимкніть клавіші Ctrl, Alt і Shift, а потім клацніть на кнопці, щоб змінити її. Потрібно натискати клавішами Ctrl або Alt, за винятком F1 до F24.
+toolbar-shortcut-inactive = Ця кнопка не знаходиться на панелі інструментів: її скорочення працюватиме після того, як ви знову розташуєте цю кнопку.
+toolbar-shortcut-refused-keyboard = Скороченнями можуть бути лише клавіші клавіатури.
+toolbar-shortcut-refused-modifier = Клавіша- модифікатор сама по собі не може бути скороченням.
+toolbar-shortcut-refused-needs-modifier = Додати Ctrl або Alt: клавішу самостійно або з клавішею Shift, введення тексту у текстові поля.
+toolbar-shortcut-refused-altgr = Ctrl+Alt з цією клавішею є AltGr, який вводить символи на багатьох клавіатурах.
+toolbar-shortcut-refused-editing = Текстові поля використовують це скорочення (вибрати все, копіювати, вирізати, вставити, скасувати, повторити).
+toolbar-shortcut-refused-navigation = Текстові поля можна пересувати і вилучати за допомогою цієї клавіші.
+toolbar-shortcut-refused-typing = Цю клавішу використовують чат і діалогові вікна.
+toolbar-shortcut-refused-system = Система зберігає це скорочення.
+toolbar-shortcut-refused-window = Це скорочення закриває або перемикає вікна.
+toolbar-shortcut-refused-zoom = Це скорочення змінює масштаб інтерфейсу.
+toolbar-spacer = Інтервал між блоками
+toolbar-add-spacer = Додати проміжок між блоками
+toolbar-button-settings = Параметри кнопок
+toolbar-button-edit = Кнопка «Редагувати»...
+toolbar-button-edit-title = Кнопка редагування
+toolbar-button-name = Назва кнопки:
+toolbar-button-display = Показувати кнопки
+toolbar-shortcut-fixed-block-help = Скорочення до фіксованого блоку показує і ховає його; під час редагування інтерфейсу, скорочення залишається показаним.
+toolbar-block-settings = Параметри блоку
+toolbar-parent-block-settings = Параметри батьківського блоку
+toolbar-block-edit = Редагувати блок…
+toolbar-block-edit-title = Редагувати блок
+toolbar-block-alignment = Вирівнювання
+toolbar-block-sizing = Розмір кнопки
+toolbar-block-fixed-options = Параметри фіксованого режиму
+toolbar-block-floating-options = Параметри плаваючого режиму
+toolbar-block-kind-fixed = Фіксований блок
+toolbar-block-kind-drawer = Лоток
+toolbar-block-kind-floating = Плаваючий блок
+toolbar-block-remove = Вилучити блок
+toolbar-move-block = Перетягніть, щоб пересунути весь блок
+toolbar-remove-block = Вилучити блок
+toolbar-drawer-empty = Цей ящик порожній.
+toolbar-drawer-drop = Перетягніть сюди кнопки, щоб додати їх або змінити порядок.
+toolbar-separator-settings = Параметри блокових інтервалів
+toolbar-separator-size = Розмір / мінімум (пкс)
+toolbar-separator-stretch = Заповнити вільний простір
+toolbar-separator-help = Гнучкі проміжки розділяють простір, залишений блоками. Розмір — це їх мінімальна ширина або висота на бічній панелі.
+toolbar-block-navigation = Навігація та SLURL
+toolbar-block-account = Рахунок і баланс
+toolbar-block-system = Годинник, індикатори й звук
+toolbar-block-status = Стан доступності
+toolbar-block-balance = Баланс
+toolbar-block-clock = Годинник
+toolbar-block-ping = Затримка регіону
+toolbar-block-fps = Частота кадрів (К/ с)
+toolbar-block-network = Мережевий трафік
+toolbar-block-media = Медіа ділянки
+toolbar-block-music = Музика ділянки
+toolbar-block-volume = Гучність
+toolbar-block-notifications = Сповіщення
+toolbar-block-conversations = Піктограми розмов
+toolbar-block-chat = Поле введення чату поблизу
+toolbar-category-all = Усі категорії
+toolbar-section-main = Основне
+toolbar-section-advanced = Розширений
+toolbar-search-all = Пошук включає додаткові команди.
+toolbar-category-avatar = Аватар і рух
+toolbar-category-communication = Спілкування
+toolbar-category-world = Світ і подорожі
+toolbar-category-creation = Створення і вміст
+toolbar-category-interface = Інтерфейс і камера
+toolbar-category-advanced = Додаткові засоби
+toolbar-category-help = Довідка
+toolbar-category-custom = Нетипові команди
+toolbar-bar-settings = Параметри панелі інструментів
+toolbar-menu-group = Menu: { $name }
+toolbar-location-bar = Панель адреси SLURL
+toolbar-add-from-menu = Додати до панелі інструментів
+toolbar-remove-from-menu = Вилучити з панелі інструментів
+toolbar-command-build-focus = Фокусування камери
+toolbar-command-build-grab = Пересунути об'єкти
+toolbar-command-build-edit = Редагувати об'єкти
+toolbar-command-build-create = Створити простий
+toolbar-command-build-land = Редагувати землю
+toolbar-command-build-tool-focus = Будівництво — камера
+toolbar-command-build-tool-grab = Збудувати — Пересунути
+toolbar-command-build-tool-edit = Збудувати — Редагувати
+toolbar-command-build-tool-create = Збудувати — Створити
+toolbar-command-build-tool-land = Будівництво — земля
 capture-360-quality-preview = Попередній перегляд (швидко)
 capture-360-quality-medium = Середня
 capture-360-quality-high = Висока
@@ -15431,7 +17989,10 @@ debug-settings-warning-ignore = Більше не показувати це по
 debug-settings-type-color = Колір
 ui-options-trees = Дерева
 ui-options-trees-hint = Деталізація дерев Linden на відстані (за замовчуванням 0,5). Якщо 0, дерева й трава не малюються.
-ui-options-about-build = Яким стає прим, створений інструментом «Створити».
+ui-options-smooth-lod = Плавна зміна деталізації
+ui-options-smooth-lod-hint = Коли змінюється рівень деталізації об'єкта, перехід між двома рівнями відбувається поступово протягом чверті секунди. На межі відстані об'єкт більше не перемикається між рівнями туди й назад.
+ui-options-object-fade = Плавна поява та зникнення об'єктів
+ui-options-object-fade-help = Об'єкти, які потрапляють у межі дальності промальовування, виходять за них або завантажуються перед вами, з'являються й зникають поступово. На аватарів і вдягнуті ними речі ефект не поширюється. Найплавніше працює з TAA або FSR. Відрізняється від Firestorm.
 ui-options-build-new-objects = Нові об'єкти
 ui-options-build-new-objects-note = Прим, створений інструментом «Створити», під час появи отримує ці налаштування.
 ui-options-build-size-hint = Ширина, глибина й висота в метрах (від 0,01 до 10)
@@ -15440,10 +18001,35 @@ ui-options-build-flesh = Плоть
 ui-options-build-physical = Фізичний
 ui-options-build-temporary = Тимчасовий
 ui-options-build-new-faces = Вигляд нових об'єктів
+ui-options-build-uploads = Вивантаження
+ui-options-build-import-bar = Вивантажувати за допомогою плаваючої панелі імпорту
+ui-options-build-import-bar-hint = Тоді у вікні імпорту немає кнопок «Додати файли» та «Папка»: файли надходять із плаваючої панелі імпорту (відкривається її гарячою клавішею або кнопкою на панелі інструментів) або їх перетягують на вікно.
 ui-options-build-editing = Редагування
+ui-options-about-build-page = Якими створюються нові об'єкти, як інструменти будування виділяють і редагують, а також редактор скриптів.
+ui-options-build-tab-editing = Виділення та редагування
+ui-options-build-create-tool = Інструмент «Створити»
+ui-options-build-keep-creating-hint = Інструмент «Створити» залишається вибраним після кожного нового об'єкта.
+ui-options-build-create-opens-build-hint = Відкриття вікна «Створити» відкриває також вікно «Будувати». Стиль Aurora.
+ui-options-build-create-closes-hint = Закриття вікна «Будувати» закриває також вікно «Створити». Стиль Aurora.
+ui-options-build-selection = Виділення
+ui-options-build-limit-select = Обмежити відстань виділення
+ui-options-build-limit-select-hint = Об'єкти, віддалені від вашого аватара далі цієї відстані, не можна виділити, а виділення, від якого ви відійшли, знімається.
+ui-options-build-limit-drag = Обмежити відстань перетягування
+ui-options-build-limit-drag-hint = Одне переміщення інструментом «Редагувати» зупиняється на цій відстані від початкової точки.
+ui-options-build-max-distance = Максимальна відстань
+ui-options-build-handle-size = Розмір маніпуляторів
+ui-options-build-decimal-precision-hint = Кількість десяткових знаків для положення, розміру й обертання на вкладці «Об'єкт».
+ui-options-build-ruler-opacity = Непрозорість
+ui-options-scripts-editor = Редактор скриптів
+ui-options-scripts-colors-note = Кольори редактора вибираються в його власних налаштуваннях, поруч з їх попереднім переглядом.
+ui-options-scripts-help-follows = Довідка LSL стежить за текстовим курсором
+ui-options-scripts-preprocessor = Препроцесор LSL
+ui-options-scripts-external-editor = Зовнішній редактор
+ui-options-scripts-messages = Повідомлення скриптів
 ui-options-build-auto-material-tab = Відкривати вкладку матеріалу, що відповідає вибраному
 ui-options-build-auto-material-tab-hint = Під час вибору об'єкта відкривається вкладка PBR, якщо одна з його граней має матеріал PBR, інакше — Blinn-Phong. Якщо вимкнено, залишається остання вибрана вкладка.
 ui-options-build-show-beams = Показувати промені вибору
+ui-options-build-show-beams-hint = Показувати ваші промені вибору і промені інших аватарів під час редагування, захоплення або передачі. Цей параметр керує лише показом; скористайтеся пунктом меню Приватність > Сховати промені редагувань, щоб зупинити локальний та мережевий промінь редагувальних променів.
 ui-options-build-beam-color = Колір променя
 ui-options-build-beam-color-hint = Колір ваших променів — такий, яким його бачать і інші.
 large-surface-title = Великі поверхні
@@ -15455,6 +18041,43 @@ ui-options-attached-particles = Частинки від вдягнутих об'
 ui-options-attached-particles-hint = Малювати частинки того, що носять аватари: іскри, дим, вогонь.
 ui-options-draw-distance-stepping = Поступова дальність промальовування
 ui-options-draw-distance-stepping-hint = Після входу й після телепорту в інший регіон дальність промальовування починається з 32 м і подвоюється до вашого значення, щоб найближче завантажувалося першим.
+ui-options-lod-repair = Виправляти неякісні рівні деталізації
+ui-options-lod-repair-hint = Якщо віддалені версії сітки майже порожні (об'єкт спотворюється або зникає за кілька метрів), мають іншу форму, ніж зблизька, або настільки ж складні, Aurora створює їм заміну з відхиленням від оригіналу приблизно в межах одного пікселя. Коли сітка вперше потрапляє в поле зору, процесор обчислює ці версії у фоновому режимі, а потім вони зберігаються в кеші. Тому в нових місцях навантаження на процесор зростає.
+lod-repair-bar-show = { $count ->
+    [0] У полі зору немає виправлених об'єктів
+    [one] Показати { $count } виправлений об'єкт
+    [few] Показати { $count } виправлені об'єкти
+    [many] Показати { $count } виправлених об'єктів
+   *[other] Показати { $count } виправленого об'єкта
+    }
+lod-repair-bar-show-hint = Об'єкти, що відображаються з виправленим рівнем деталізації, ненадовго заблимають.
+lod-repair-bar-repaired = Виправлено, коефіцієнт LOD { $factor }: { $fps } кадрів/с · трикутників: { $triangles }
+lod-repair-bar-uploaded = Як завантажено, коефіцієнт LOD { $factor }: { $fps } кадрів/с · трикутників: { $triangles }
+ui-options-lod-lighten = Спрощувати щільні сітки на відстані
+ui-options-lod-lighten-hint = Для сіток із великою кількістю трикутників, які не займають увесь екран, а також для речей на аватарах на відстані кількох метрів Aurora створює спрощені версії з відхиленням від оригіналу приблизно в межах одного пікселя. Зблизька відображається оригінал. Коли сітка вперше потрапляє в поле зору, процесор обчислює ці версії у фоновому режимі, а потім вони зберігаються в кеші. Тому в нових місцях навантаження на процесор зростає.
+lod-repair-bar-show-light = { $count ->
+    [0] У полі зору немає спрощених об'єктів
+    [one] Показати { $count } спрощений об'єкт
+    [few] Показати { $count } спрощені об'єкти
+    [many] Показати { $count } спрощених об'єктів
+   *[other] Показати { $count } спрощеного об'єкта
+    }
+lod-repair-bar-show-light-hint = Об'єкти, для яких відображається спрощена версія високого рівня деталізації, ненадовго заблимають.
+lod-repair-bar-both = Виправлено й спрощено, коефіцієнт LOD { $factor }: { $fps } кадрів/с · трикутників: { $triangles }
+lod-repair-bar-lightened = Спрощено, коефіцієнт LOD { $factor }: { $fps } кадрів/с · трикутників: { $triangles }
+lod-repair-bar-gpu = GPU: { $ms } мс
+lod-repair-bar-jobs = За останні { $seconds } с обробка сіток зайняла { $ms } мс процесорного часу ({ $levels ->
+    [one] { $levels } рівень
+    [few] { $levels } рівні
+    [many] { $levels } рівнів
+   *[other] { $levels } рівня
+    }) · кадрів довше за { $slow } мс: { $count }, найдовший — { $worst } мс
+ui-options-lod-worn-original = Зблизька показувати речі на аватарах в оригінальній якості
+ui-options-lod-worn-original-hint = Якщо ввімкнено «Спрощувати щільні сітки на відстані», для аватарів ближче за вказану нижче відстань використовуються оригінальні сітки. Якщо вимкнено, спрощені версії відображаються на будь-якій відстані.
+ui-options-lod-worn-distance = Відстань показу аватарів зблизька
+ui-options-lod-worn-distance-hint = На меншій відстані речі на аватарі відображаються в оригінальній якості (типово 2,5 м). Збільшення масштабу також вважається наближенням.
+lod-repair-bar-worn-original = Оригінальні сітки аватарів ближче ніж
+lod-repair-bar-worn-original-hint = Якщо вимкнено, речі на аватарах відображаються у спрощеному вигляді на будь-якій відстані.
 panorama-reset = Скинути вигляд
 panorama-enlarge = Збільшити
 panorama-leave-full = Вийти зі збільшеного вигляду
@@ -15490,6 +18113,75 @@ joystick-linux-layout-help = Виберіть розкладку драйвер�
 joystick-layout-positional = За розташуванням
 joystick-layout-auto = Автоматично
 joystick-layout-xinput = XInput
+bug-copy-version = Копіювати версію переглядача
+toolbar-notecard-save = Зберегти в нотатку…
+toolbar-notecard-load = Завантажити з нотатки…
+toolbar-notecard-name = Інтерфейс Aurora
+toolbar-notecard-help = Розташування й вигляд панелей інструментів, кнопок, висувних панелей і меню.
+toolbar-notecard-saved = Макет інтерфейсу збережено в інвентарі.
+toolbar-notecard-invalid = Ця нотатка не містить сумісного макета інтерфейсу.
+toolbar-notecard-unavailable = Ця нотатка більше не доступна або її не можна копіювати.
+toolbar-notecard-demo-valid = Інтерфейс фотографа
+toolbar-notecard-demo-invalid = Інша нотатка
+toolbar-notecard-too-large = Ця конфігурація інтерфейсу завелика для нотатки.
+toolbar-saved-interfaces = Збережені інтерфейси
+toolbar-saved-interfaces-empty = Інтерфейсів ще не збережено.
+toolbar-notecard-destination = Папка: { $path }
+toolbar-notecard-folder-error = Не вдалося завантажити чи створити папку інтерфейсів. Спробуйте ще раз.
+toolbar-current-preset = Вибраний інтерфейс: { $name }
+toolbar-preset-custom = Нетиповий інтерфейс
+toolbar-preset-unsaved = Незбережені зміни
+interface-notice-title = Інтерфейс тепер модульний
+interface-notice-intro = Тепер можна пересувати і змінювати розташування смуг, блоків і скриньок. Крім того, програма передбачає готові інтерфейси. Ваш інтерфейс не змінено.
+interface-notice-offer = Застосування { $interface } змінює ваші панелі інструментів і надає вікнам Aurora змінити зовнішній вигляд панелі інструментів. Ваші існуючі панелі буде збережено. Щоб відновити їх, натисніть «{ $previous }«під»{ $customize }”.
+interface-notice-later = Параметри інтерфейсу завжди доступні у «{ $customize }& у Aurora Меню.
+interface-notice-try = Спробувати інтерфейс { $interface }
+interface-notice-keep = Забери мою.
+toolbar-previous-interface = Попередній інтерфейс
+toolbar-previous-interface-tip = Відновити стовпчики, які ви мали до спробування інтерфейсу { $interface }
+toolbar-preset-save-title = Зберегти інтерфейс
+toolbar-preset-save-name = Назва інтерфейсу
+toolbar-preset-save-new = Новий власний макет інтерфейсу
+toolbar-preset-save-replace = Замінити цей особистий інтерфейс
+toolbar-preset-save-unavailable = Цей інтерфейс не можна зберегти тут. Будь ласка, виберіть іншу назву або доступний особистий інтерфес, який можна редагувати.
+toolbar-saved-missing = Цього макета інтерфейсу більше немає в списку.
+toolbar-saved-not-written = Не вдалося зберегти ваші компонування інтерфейсу на цьому комп'ютері. Aurora повторюватиме спроби, доки ви її не закриєте.
+toolbar-saved-delete-confirm = Видалити макет інтерфейсу «{ $name }»? Його буде видалено для всіх облікових записів на цьому комп'ютері. Нотатки у вашому інвентарі залишаться без змін.
+toolbar-import-notecard = Імпортувати з нотатки
+toolbar-import-notecard-short = Імпорт
+toolbar-import-notecard-tip = Додати інтерфейс із нотатки у вашому інвентарі до списку макетів інтерфейсу.
+toolbar-import-notecard-confirm = Імпортувати
+toolbar-imported = Інтерфейс «{ $name }» додано до списку макетів інтерфейсу.
+toolbar-import-existing = Інтерфейс «{ $name }» уже є в списку макетів інтерфейсу.
+toolbar-export-notecard = Експортувати в нотатку
+toolbar-export-notecard-short = Експорт
+toolbar-export-notecard-tip = Записати вибраний макет інтерфейсу в нотатку в папці «{ $folder }», щоб поділитися ним або перенести його на інший комп'ютер.
+toolbar-export-notecard-select = Виберіть макет інтерфейсу для експорту. Набір або незбережені зміни буде спершу збережено.
+toolbar-exported = Інтерфейс «{ $name }» експортовано в нотатку в папці «{ $folder }».
+toolbar-export-failed = Не вдалося експортувати інтерфейс у нотатку.
+toolbar-export-unavailable = Не вдалося експортувати «{ $name }». У папці «{ $folder }» є однойменна нотатка, яку не можна замінити. Перейменуйте інтерфейс або цю нотатку.
+teleport-failed-title = Помилка телепортації.
+teleport-error-invalid-tport = Кількість спроб телепортації обмежена 6 за хвилину. Якщо ви зіткнулися з проблемами, зачекайте хвилину і спробуйте знову. Якщо проблеми не зникнуть, вийдіть і знову увійдіть до системи.
+teleport-error-invalid-region-handoff = Сталася проблема під час обробки вашого переходу до іншої регіональної системи. Вам, можливо, слід знову увійти до системи, щоб перейти до іншого регіону. Якщо ви продовжуєте отримувати це повідомлення, будь ласка, зверніться до підтримки.
+teleport-error-blocked-tport = Вибачте, телепортація зараз заблокована. Спробуйте ще раз за хвилину. Якщо ви все ще не можете телепортуватися, будь ласка, вийдіть і знову увійдіть до системи, щоб розв'язати проблему.
+teleport-error-nolandmark-tport = Вибачте, але системі не вдалося знайти місце призначення.
+teleport-error-timeout-tport = Вибачте, але системі не вдалося завершити з'єднання телепортації. Будь ласка, спробуйте ще раз за хвилину.
+teleport-error-no-help-island = Ти не можеш телепортуватися назад на Острови Привітання.
+teleport-error-noaccess-tport = Вибачте, у вас немає доступу до цього місця призначення телепортації.
+teleport-error-missing-attach-tport = Ваші долучення ще не надійшли. Спробуйте зачекати декілька секунд або вийти і знову увійти до системи перед спробою телепортації.
+teleport-error-too-many-uploads-tport = Черга ресурсів у цій області зараз переповнена, отже ваш запит на телепортацію не буде виконано вчасно. Будь ласка, спробуйте ще раз через декілька хвилин або перейдіть до менш завантаженої області.
+teleport-error-expired-tport = Вибачте, але система не змогла виконати ваш запит на телепортацію вчасно. Будь ласка, спробуйте ще раз через декілька хвилин.
+teleport-error-expired-region-handoff = Вибачте, але системі не вдалося завершити перенесення вашого регіону вчасно. Будь ласка, спробуйте ще раз за декілька хвилин.
+teleport-error-preexisting-tport = Вибачте, але системі не вдалося запустити ваш телепорт. Будь ласка, спробуйте ще раз через кілька хвилин.
+teleport-error-no-host = Не вдалося знайти призначення телепортації. Призначення, можливо, тимчасово недоступне або його більше не існує. Будь ласка, спробуйте знову за кілька хвилин.
+teleport-error-no-inventory-host = Система інвентаризації зараз недоступна.
+teleport-error-must-get-age-region = Для входу в цей регіон вам має бути не менше 18 років.
+teleport-error-special-usage-blocked = Неможливо ввести регіон. '{ $region }«є регіоном для гри на майстерність, і ви повинні задовольняти певним критеріям, щоб брати участь. Щоб дізнатися більше, будь ласка, прочитайте Часті запитання щодо гри на магію: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
+teleport-error-special-usage-blocked-unnamed = Не вдалося ввести регіон. Це регіони для гри на майстерність, і ви повинні відповідати певним критеріям, щоб увійти до них. Щоб дізнатися більше, зверніться до Частих запитань щодо гри на магію: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
+teleport-hint-hypergrid-home-refused = Ваша домашня мережа відмовила у поверненні. Зазвичай, це означає, що параметр адреси гіпермережі не збігається з адресою, яку використовують інші мережі. Зв'язайтеся з операторами вашої домашньої мережі; знову ввійшовши до системи, ви потрапите додому.
+teleport-hint-hypergrid-unreachable = Не вдалося отримати доступ до іншої ґратки. Можливо, вона не працює або посилання вказує на стару адресу.
+teleport-hint-hypergrid-visitors-refused = Ця сітка пропускає тільки жителів деяких решток.
+teleport-hint-hypergrid-destination-gone = Ділянку призначення більше не існує або її було пересунуто. Позначки та посилання на інші ґратки можуть бути застарілими.
 proxy-socks-invalid-host = Недійсна адреса або порт проксі SOCKS 5. Перевірте «Налаштування › Мережа й кеш › Проксі».
 proxy-socks-host-connect-failed = Не вдалося під'єднатися до проксі-сервера SOCKS 5.
 proxy-socks-connect-error = Проксі SOCKS 5 відхилив з'єднання: не вдалося відкрити канал TCP.
@@ -15542,11 +18234,20 @@ ui-options-proxy-direct-voice-confirm-text = Голос не йде через �
 ui-options-proxy-direct-voice-confirm = Використовувати голос напряму
 media-off-proxy = Медіа вимкнено, поки ввімкнено проксі: вони під'єднувалися б в обхід проксі. Увімкнути їх знову можна в «Налаштування › Мережа й кеш › Проксі».
 media-off-proxy-invalid = Медіа вимкнено: налаштування проксі не можна використати. Перевірте «Налаштування › Мережа й кеш › Проксі».
+media-video-no-protection = Вебсторінки та відео вимкнено, бо ця система не дозволяє вбудованому браузеру захистити від них ваші файли.
+media-video-administrator = Вебсторінки та відео вимкнено, поки Aurora працює від імені адміністратора, бо тоді шкідлива сторінка могла б захопити весь комп'ютер.
+media-video-other-plugins = Вебсторінки та відео вимкнено, бо в папці плагінів, вибраній у налаштуваннях, немає браузера, який захищає від них ваші файли.
+media-video-not-started = Ця вебсторінка або відео не відображається, бо вбудований браузер не запустився.
+media-page-memory = Ця сторінка використовувала забагато пам'яті, тому її зупинено.
+media-page-memory-in-world = Ця сторінка використовувала забагато пам'яті, тому її зупинено: { $page }
+media-page-guide = Як їх увімкнути
+media-page-open-outside = Відкрити у власному браузері
+media-video-old-plugins = Вебсторінки та відео вимкнено, бо встановлений пакет медіаплагінів надто старий, щоб захистити від них ваші файли.
 ui-options-proxy-direct-media = Медіа без проксі
-ui-options-proxy-direct-media-help = Вебсторінки на об'єктах і в профілях не можуть використовувати проксі SOCKS 5, а відео взагалі не передається через проксі. Тому за ввімкненого проксі їх вимкнено. Увімкніть цей параметр, щоб відтворювати їх напряму. Якщо для вебсторінок задано HTTP-проксі, вони й далі відкриватимуться через нього.
+ui-options-proxy-direct-browser-media-help = Вебсторінки, відео та звук на об'єктах і в профілях не можуть проходити через проксі SOCKS 5, тому вони вимкнені, поки проксі увімкнено. Увімкніть цей параметр, щоб усе одно відтворювати їх напряму. З HTTP-проксі для вебсторінок вони залишаються увімкненими через нього.
 ui-options-proxy-direct-media-warning = Медіа завантажуються напряму, оминаючи проксі. Власник ділянки або об'єкта може побачити вашу справжню IP-адресу.
 ui-options-proxy-direct-media-confirm-title = Відтворювати медіа без проксі?
-ui-options-proxy-direct-media-confirm-text = Відео й усі вебсторінки, які не використовують HTTP-проксі, встановлюють пряме з'єднання з цього комп'ютера. Той, хто вибрав медіа для ділянки або об'єкта, може побачити вашу справжню IP-адресу. Решта з'єднань і далі проходитиме через проксі. Щоб відтворювати медіа без проксі, перезапустіть переглядач.
+ui-options-proxy-direct-browser-media-confirm-text = Вебсторінки, відео та звук поза HTTP-проксі з'єднуються напряму з цього комп'ютера. Той, хто вибрав медіа для ділянки чи об'єкта, може побачити вашу справжню IP-адресу. Усе інше й далі проходить через проксі. Перезапустіть переглядач, щоб відтворювати медіа без проксі.
 ui-options-proxy-direct-media-confirm = Відтворювати медіа напряму
 game-control-title = Ігрові контролери
 game-control-about = Призначте входи ігрового контролера діям у кожному режимі та надсилайте їх скриптам у регіоні.
@@ -15695,150 +18396,6 @@ game-control-action-boom-down = Опускання ↓
 game-control-action-escape = ESC
 picker-local-newest = Спочатку найновіші
 picker-local-name = Назва А–Я
-
-### Release translations
-
-ui-options-planet-curvature = Криві планет
-ui-options-planet-curvature-help = Малює світ на круглій планеті: відкрита вода опускається до справжнього горизонту замість того, щоб витікати на рівні очей, з небом під нею. Змінюється лише вигляд: регіони, фізика і те, що бачать інші залишаються плоскими. На Землі падіння у межах відстані малювання становить декілька сантиметрів; це показано на далекому морі. Відрізняється від старого переглядача
-ui-options-planet-radius = Радіус планети
-ui-options-planet-radius-help = Радіус намальованої планети у кілометрах. Радиус Землі дорівнює 6371 км: з висоти 10 м море закінчується приблизно на відстані 11 км. Менша планета наближає горизонт
-ui-options-camera-frame-while-posing = Кадрувати аватара під час позування
-ui-options-camera-frame-while-posing-tip = Коли відкривається редактор поз, камера показує аватара в кадрі. Клацніть суглоб, щоб наблизити до нього камеру. Перетягування суглоба не рухає камеру.
-ui-options-camera-still-while-posing = Не рухати камеру під час позування
-ui-options-camera-still-while-posing-tip = Під час позування камера перестає стежити за аватаром, його точкою фокусування й частинами тіла. Під час ходьби положення камери не скидається. Обертання, масштабування, панорамування й набори налаштувань працюють і далі.
-ui-options-group-emotes = Групувати емоції з повідомленнями відправника
-ui-options-group-emotes-hint = У стилі Aurora об'єднувати дію («/me waves») під спільним заголовком із повідомленнями того самого відправника безпосередньо перед нею або після неї, без окремого заголовка для дії.
-content-perms-nested = Включати вкладені об'єкти
-content-perms-nested-help = Також змінює вміст вкладених об’єктів, до 5 рівнів углиб. Кожен об’єкт розміщується у світі на 2 м вище прима, у якому він міститься. Запущені скрипти зупиняються, вміст змінюється, скрипти запускаються знову, а об’єкт зберігається назад. Дозволи поверненого об’єкта встановлюються та перевіряються перед видаленням тимчасової копії зі світу. Об’єкти без права копіювання, передачі чи змінення залишаються закритими. Потрібен дозвіл на будівництво в місці розміщення об’єктів.
-content-perms-nested-preview = { $objects ->
-    [one] У контейнері буде відкрито { $objects } об'єкт. Пропущено: { $skipped }.
-    [few] У контейнері буде відкрито { $objects } об'єкти. Пропущено: { $skipped }.
-    [many] У контейнері буде відкрито { $objects } об'єктів. Пропущено: { $skipped }.
-   *[other] У контейнері буде відкрито { $objects } об'єкта. Пропущено: { $skipped }.
-    }
-content-perms-nested-entry = { $name } ({ $reason })
-content-perms-nested-separator = { ", " }
-content-perms-nested-skip-no-copy = немає дозволу на копіювання або передавання
-content-perms-nested-skip-no-modify = немає дозволу на зміну
-content-perms-nested-skip-depth = понад 5 рівнів вкладеності
-content-perms-nested-rezzing = Розміщення об'єкта «{ $name }» у світі (рівень { $level })…
-content-perms-nested-stopping = Зупинення скриптів об'єкта «{ $name }»…
-content-perms-nested-applying = Зміна вмісту об'єкта «{ $name }»…
-content-perms-nested-restoring = Повторний запуск скриптів об'єкта «{ $name }»…
-content-perms-nested-saving = Збереження об'єкта «{ $name }» назад у контейнер…
-content-perms-nested-deleting = Видалення розміщеної у світі копії «{ $name }»…
-content-perms-nested-finished = Оновлено предметів: { $count }. Вкладених об'єктів: { $objects }. Пропущено: { $skipped }.
-content-perms-nested-kept-next = { $kept ->
-    [one] Через розбіжність назв біля оригіналів залишено { $kept } копію.
-    [few] Через розбіжність назв біля оригіналів залишено { $kept } копії.
-    [many] Через розбіжність назв біля оригіналів залишено { $kept } копій.
-   *[other] Через розбіжність назв біля оригіналів залишено { $kept } копії.
-    }
-content-perms-nested-stopped = Зупинено: тимчасові копії у світі було вилучено, оригінальні елементи залишено без змін.
-content-perms-nested-stop-help = Зупиняє операцію та видаляє тимчасові копії, які ще перебувають у світі. Оригінали залишаються без змін. Об’єкти, які вже збережено назад, зберігають зміни.
-content-perms-nested-scripts-warning = Кожен об'єкт розміщується у світі, тому ще до зупинки його скриптів виконуються дії, передбачені під час розміщення, наприклад вибух, телепортація або передавання предмета. Щоб запобігти цьому в регіоні, яким ви керуєте, спершу ввімкніть «Вимкнути скрипти» в розділі «Регіон / землеволодіння», а після завершення вимкніть цей параметр.
-content-perms-nested-original-kept = Після збереження «{ $name }» назад у контейнер не вдалося вилучити початковий предмет. У контейнері залишилися обидва предмети.
-content-perms-nested-copy-left = Не вдалося видалити розміщену у світі копію «{ $name }». Видаліть її вручну.
-content-perms-nested-save-unconfirmed = сервер не підтвердив збереження
-content-perms-nested-saved-perms-unconfirmed = Зупинено. Не вдалося підтвердити дозволи об'єкта, збереженого назад у контейнер. Тимчасові робочі копії залишено у світі. Перевірте їх перед видаленням.
-content-perms-nested-timeout = сервер регіону не відповів вчасно
-content-perms-nested-rez-refused = Зупинено. Сервер регіону відхилив запит на розміщення «{ $name }» у світі ({ $reason }).
-content-perms-nested-rez-timeout = Зупинено. Об'єкт «{ $name }» не з'явився протягом 15 секунд. Якщо він з'явиться пізніше над примом, видаліть його.
-content-perms-nested-not-ours = Зупинено. Об'єкт, що з'явився внаслідок розміщення «{ $name }», не походить із цього контейнера, тому його залишено у світі.
-content-perms-nested-unverified = Зупинено. Не вдалося підтвердити, що об'єкт «{ $name }» розміщено саме з цього контейнера, тому його залишено у світі.
-content-perms-nested-group-split = Зупинено. «{ $name }» (кілька об'єктів, збережених разом) повернуто як один об'єкт. Його складові залишено у світі. Щоб знову об'єднати їх, виберіть усі й заберіть разом.
-content-perms-nested-failed = “{ $name }» залишено незмінним: { $reason }.
-content-perms-nested-original-gone = «{ $name }» зберігається у світі: його збереження назад не було підтверджено, і його початковий елемент зник.
-content-perms-nested-gone = об'єкт зник зі світу
-content-perms-nested-land-denied = Зупинено. Ви не маєте дозволу на будівництво над цим примом, де мали б розміститися об'єкти.
-content-perms-nested-parcel-full = Зупинено: у пакунку не залишилося місця для тимчасових копій у світі.
-content-perms-nested-rlva = Зупинено. Розміщення об'єктів у світі обмежено правилами RLVa.
-content-perms-nested-too-many = забагато скриптів
-content-perms-nested-unreadable = не вдалося прочитати його вміст
-content-perms-demo-chest = Сховища
-content-perms-demo-notes = Нотатки у скриньці зберігання
-content-perms-demo-outer = Зовнішній блок
-content-perms-demo-glow = Скрипт, який змушує об'єкт світитися
-content-perms-demo-readme = Прочитайте мене першим.
-content-perms-demo-inner = Внутрішній контейнер
-content-perms-demo-inner-note = Примітка у внутрішньому полі
-content-perms-demo-tiny = Дуже маленький квадрат
-content-perms-demo-spin = Скрипт обертання об'єкта
-content-perms-demo-heirloom = Сімейний скарб
-content-perms-demo-sealed = Запечатана коробка
-content-perms-demo-linked = Група зв'язаних об'єктів
-content-perms-demo-pebble = Малий заокруглений камінь
-content-perms-demo-stack = Скупчення скриньок
-dev-toolbox-o10 = Поля влучень аватара
-ui-appearance-date-newest-first = Дата: найновіша першою
-ui-appearance-date-oldest-first = Дата: найстаріша першою
-ui-appearance-favorites-to-top = Улюблені до верху
-ui-appearance-images-to-top = Зображення вгору
-ui-environment-sort-by-name = Впорядкувати за алфавітом
-ui-environment-sorted-by-name = Поточний порядок впорядкування за назвою. Натисніть, щоб відновити порядок з вашого інвентарю.
-ui-environment-in-inventory-order = Упорядкувати предмети від А до Я. Зараз вони відображаються в порядку інвентарю.
-ui-chat-contacts-groups-sub = Групи · { $count }
-ui-options-soft-shadows = М'які тіні
-ui-options-soft-shadows-help = Що далі об'єкт від поверхні, на яку падає його тінь, то м'якші її краї, як у реальному світі. Наприклад, тінь високого стовпа розмивається до верхівки, а тінь стопи лишається чіткою. Експериментальну функцію типово вимкнено. Обробка на відеокарті займає частку мілісекунди.
-ui-options-shadow-softness = М'якість тіней
-ui-options-shadow-softness-help = Розмір джерела світла для м'яких тіней. Значення 1 відповідає кутовому діаметру 2,3°, а 2 — більшому джерелу, що вдвічі сильніше пом'якшує тіні. Справжньому Сонцю відповідає приблизно 0,2. За значення 0 джерело точкове й тіні залишаються такими, як раніше, зокрема й тіні від проєкторів.
-ui-options-shadow-softness-needs-soft = Щоб скористатися цим параметром, увімкніть «М'які тіні».
-ui-options-shadow-intensity = Інтенсивність тіні
-ui-options-shadow-intensity-help = Наскільки темними є тіні сонця: 1 — нормальна темрява, нижче — більше світла проникає у тінь
-ui-options-system-fonts-searching = Пошук шрифтів…
-demo-emotes-nova = /me ставить лавку біля фонтану
-demo-emotes-orion = Звідси виглядає чудово!
-demo-teleport-access-neighbour = Дорослий сусід (демо)
-photo-light-shadow-softness = М'якість тіней
-photo-light-shadow-intensity = Інтенсивність тіні
-photo-light-shadow-reset = Повернутися до значення параметрів
-world-teleport-access-blocked-title = Телепортація заблокована
-world-teleport-access-adults-only = У регіоні, який ви намагаєтеся відвідати, міститься { $rating } матеріалів, доступ до яких дозволено лише дорослим.
-world-teleport-access-change-and-reteleport = Регіон, який ви намагаєтеся відвідати, містить матеріали з рейтингом { $rating }. Ваші поточні налаштування виключають матеріали з рейтингом { $rating }. Можна змінити налаштування й продовжити телепортацію або скасувати її.
-world-teleport-access-change = Регіон, який ви намагаєтеся відвідати, містить матеріали з рейтингом { $rating }. Ваші поточні налаштування виключають матеріали з рейтингом { $rating }. Можна змінити налаштування або скасувати телепортацію. Після зміни налаштувань спробуйте телепортуватися знову.
-world-teleport-access-out-of-sync = У нас виникають технічні проблеми з вашим телепортом, оскільки ваші параметри не синхронізовані з сервером.
-world-teleport-access-rated = Вибране вами місце має рейтинг «{ $rating }».
-world-teleport-access-allow = Ваші поточні налаштування не дозволяють вміст із рейтингом { $rating }. Дозвіл на нього оновить налаштування.
-world-teleport-access-allow-button = Дозволити вміст { $rating }
-world-teleport-access-not-on-account = Регіон, який ви намагаєтеся відвідати, має оцінку { $rating }, яка не доступна для вашого типу облікового запису.
-world-teleport-access-change-and-continue = Змінити і продовжити
-world-teleport-access-change-preferences = Змінити параметри
-world-teleport-access-preference-changed-title = Оцінка вмісту змінена
-world-teleport-access-preference-changed = Ви більше не будете отримувати сповіщення про те, що збираєтеся відвідати регіон з вмістом { $rating }. У майбутньому ви можете змінити параметри вмісту за допомогою пункту меню Параметри › Приватність.
-people-show-group-sheet = Показати подробиці групи
-people-group-details-empty = Немає групи для показу
-ui-options-plate-click-own-help = Дія клацання лівою кнопкою миші на чиїйсь тарілці; курсор перетворюється на руку. На вашій власній тарільці, після клацання буде відкрито ваш профіль або меню, якщо ви вибрали один з них; утримування кнопки все ще повертає ваш аватар.
-ao-import-unfinished-retry = Незавершений AO імпортування вже існує в #Aurora/{ $folder }. Використовуйте повідомлення про відновлення у AO Закрити вікно перед повторенням спроби.
-ao-unfinished-import = { $count ->
-    [one] Незавершений імпорт AO в #Aurora/{ $folder }: { $count } набір.
-    [few] Незавершений імпорт AO в #Aurora/{ $folder }: { $count } набори.
-    [many] Незавершений імпорт AO в #Aurora/{ $folder }: { $count } наборів.
-   *[other] Незавершений імпорт AO в #Aurora/{ $folder }: { $count } набору.
-    }
-ao-finish-import = Завершити імпорт
-ao-show-in-inventory = Показати в інвентарі
-ao-duplicate-native = { $count ->
-    [one] В іншій папці #Aurora/{ $folder } є { $count } набір. Об'єднати цю папку з активною папкою AO?
-    [few] В іншій папці #Aurora/{ $folder } є { $count } набори. Об'єднати цю папку з активною папкою AO?
-    [many] В іншій папці #Aurora/{ $folder } є { $count } наборів. Об'єднати цю папку з активною папкою AO?
-   *[other] В іншій папці #Aurora/{ $folder } є { $count } набору. Об'єднати цю папку з активною папкою AO?
-    }
-ao-native-already-exists = Вбудований перевищення анімації з цією назвою вже існує
-rlva-tools-retained = Тримати до реєстрації
-rlva-read-at-login = Зміни вступлять у силу під час наступного входу до системи.
-rlva-debug-commands-chat = Крім того, кожна команда отримує рядок у вікні балачки під назвою об'єкта: що виконується цією командою, які помилки трапляються і чому, що очікує на входження до системи.
-rlva-blocked-start-im = Неможливо запустити IM сеанс з { $recipient } через RLV обмеження
-rlva-blocked-start-conference = Неможливо розпочати конференцію з@ info [RECIPIENT] через RLV обмеження
-rlva-anonym-waiting = (Завантаження…)
-rlva-anonym-unknown = (Невідомо)
-rlva-blocked-teleport = Неможливо запустити телепортацію через обмеження RLV
-rlva-blocked-permission-attach = Обмеження RLV не дозволяють приєднати «{ $object }».
-rlva-blocked-permission-teleport = Через обмеження RLV об'єкту «{ $object }» не дозволено телепортувати вас.
-rlva-blocked-view-notecard = Неможливо відкрити картку нотаток через обмеження RLVa.
-rlva-blocked-view-script = Неможливо відкрити скрипт через обмеження RLVa.
-rlva-blocked-view-texture = Неможливо відкрити текстуру через обмеження RLVa.
-rlva-debug-explicit-point = Ігнорувати назви точок долучення на елементах інвентарю та теках
-rlva-debug-explicit-point-hint = Якщо точка долучення заблокована, функція «Вдягти і додати» надсилає об'єкт до його типової точки замість точки, яку вказує його назва або назва теки (неповний список).
 phototools-environment-settings = Налаштування середовища
 phototools-quick-environments = Швидке середовище
 phototools-environment-presets = Налаштування середовища
@@ -15860,1285 +18417,6 @@ phototools-director-lens = Об'єктив режисера буде показ�
 phototools-view-angle-viewfinder = Кут перегляду залежить від віконця: ваш кут повертається, коли віконце закривається.
 ui-options-dof-show-focus-point = Показати точку фокусу
 ui-options-dof-show-focus-point-help = Маленьке перехрестя в точці фокусування об'єктива. Жовте, якщо фокус вільний, червоне — якщо зафіксований.
-
-### Updated release translations
-
-render-features-menu = Властивості відображення
-render-features-ui = Інтерфейс
-toolbar-command-ao-mini = Міні-вікно AO
-keybinds-ui-feature = Показати / сховати весь інтерфейс (Функції відтворення › Інтерфейс користувача)
-import-image-size-limit = Максимальний розмір зображення
-import-image-size-single = Максимальний розмір зображення
-import-image-size-inherit = Загальне налаштування ({ $size } пкс)
-import-image-size-pixels = { $size } пкс
-import-image-size-inherit-help = Загальний параметр відповідає обмеженню, встановленому нижче за пунктом Імпорт. Поточне значення цього параметра буде показано у дужках. Зображення більшого розміру автоматично зменшуватиметься до вибраного обмеження.
-import-image-size-global-help = Максимальний розмір зображення для імпортування. Пріоритет має вибір окремих зображень і матеріалів. Зображення більшого розміру автоматично зменшуються.
-ui-chat-applink-preferences-tip = Відкрити цей параметр у Параметри
-ui-options-bento-idle = Виправити анімацію неактивності Bento
-ui-options-bento-idle-hint = Відтворює анімацію Bento з пріоритетом 0 під усіма іншими, отже руки, рот, крила і хвіст повертаються до природної пози замість того, щоб застрягти після анімації; інші також бачать це
-build-ui-copied-object-uuids = { $count ->
-    [one] Скопійовано UUID об'єкта
-    [few] Скопійовано UUID об'єктів
-    [many] Скопійовано UUID об'єктів
-   *[other] Скопійовано UUID об'єктів
-    }
-ui-appearance-batch-choose-folder = Комплекти для фотографування в папці «{ $folder }»
-ui-appearance-batch-all = Усі комплекти
-ui-appearance-batch-chosen = { $chosen } з { $total }
-ui-appearance-batch-select-missing = Без зображення
-ui-inventory-dialogs-detach-and-delete = Зняти й видалити
-ui-inventory-dialogs-detach-and-delete-body = Деякі з цих предметів ваш аватар носить на собі. Їх буде знято або від'єднано, а потім переміщено до Кошика.
-ui-inventory-delete-detach-cannot = Вдягнуті предмети більше не можна зняти або від'єднати, тому їх не видалено.
-ui-inventory-delete-detach-refused = Неможливо зняти або від'єднати цей предмет і видалити його.
-ui-inventory-delete-detach-busy = В інвентарі триває інша операція. Спробуйте ще раз, коли вона завершиться.
-ui-inventory-delete-detach-timeout = Не вдалося видалити вдягнуті предмети, бо їх не вдалося зняти.
-common-modify = Змінити
-build-ui-contents-filters = Фільтри вмісту
-build-ui-contents-next-owner-permissions = Дозволи наступного власника
-ui-options-voice-output = Голосовий вивід
-ui-options-voice-output-used-for-voice-chat = Використовується для голосового чату. Звуки світу, музика й медіа відтворюються через пристрій виведення звуку.
-ui-options-same-as-audio-output = Те саме, що і звуковий вивід
-ui-options-copy-setting-link = Скопіювати посилання до параметра
-ui-options-setting-unavailable = Цей параметр недоступний.
-ui-context-show-in-inventory-none = В інвентарі немає предмета з точно такою самою назвою, як у цього об'єкта.
-ui-profile-aurora-help = Профіль жителя: хто він, що ви можете з ним робити, а також його вибірки, оголошення, перше життя, веб- профіль і ваші нотатки. Налаштування › Aurora › Профілі повертає вікно старого переглядача.
-ui-profile-aurora-tab-picks = Добірки
-ui-profile-aurora-part-places = { $count ->
-    [one] { $count } запис в добірках
-    [few] { $count } записи в добірках
-    [many] { $count } записів в добірках
-   *[other] { $count } запису в добірках
-    }
-ui-profile-aurora-snapshot = Зображення
-ui-profile-aurora-picks-empty = Ще немає вибору
-ui-profile-aurora-picks-empty-text = { $name } не поділив( ла) жодного вибору.
-ui-profile-aurora-picks-empty-own = Поділитися тим, що важливо для вас
-ui-profile-aurora-picks-empty-own-text = Використовуйте вибірки для підсвічування місць, людей і речей, які вас цікавлять.
-ui-profile-aurora-delete-pick = Вилучити вибір «{ $name }»?
-script-search-whole-words = Цілі слова
-ao-mini-title = Міні-вікно AO
-ao-quick-pin = Відкрити вікно mini AO
-build-layout-button-icon = Піктограма
-build-layout-button-label = Мітка
-build-layout-button-both = Піктограма і мітка
-build-detach-shown = У власному вікні: клацніть, щоб сховати його. Перетягніть це вікно за заголовком до вікна збирання, щоб повернути його назад.
-build-detach-hidden = У власному вікні, приховано: клацніть, щоб показати його.
-build-material-save-as = Зберегти матеріал як
-build-material-save-name = Назва нового матеріалу у вашому інвентарі:
-build-material-new-material = Новий матеріал
-build-material-save-not-allowed = Для збереження потрібна копія матеріалу PBR на кожній вибраній поверхні, права копіювання і зміни для об'єкта, а також копію матеріалу у вашому інвентарі з правами копіювати і змінювати.
-build-material-saved = Матеріал "{ $name }" збережено у вашому інвентарі.
-build-material-save-failed = Не вдалося зберегти матеріал до вашого інвентарю.
-toolbar-add-from-menu = Додати до панелі інструментів
-toolbar-remove-from-menu = Вилучити з панелі інструментів
-toolbar-command-build-edit = Редагувати об'єкти
-toolbar-command-build-create = Створити простий
-toolbar-command-build-land = Редагувати землю
-
-### Updated release translations
-
-inventory-search-no-copy = без копіювання
-inventory-search-no-modify = неможливо змінити
-inventory-search-no-transfer = без передавання
-ui-options-chat-keep-focus-hint = Enter надсилає повідомлення, і рядок чату залишається активним для наступного повідомлення, навіть якщо він порожній. Натисніть Esc або клацніть у світі, щоб повернутися до керування рухом.
-ui-options-chat-enter-toggles-hint = У вікні «Розмови» Enter у порожньому полі повертає керування рухом у чаті поблизу, приватних повідомленнях і групових чатах. Натисніть Enter у світі, щоб знову писати.
-build-ui-features-physics-none-root-hint = Тільки дочірні прості множини посилань можуть використовувати фізичну форму None: коренева проста множина або проста множина самостійно зберігає Prim або опуклу оболонку.
-controls-position-tip = Позиція камери: встановити, де саме камера буде розташована за аватаром
-camera-position-hint = У метрах від аватара: X вперед, Y ліворуч, Z вгору. Ctrl + коліщатко піднімає камеру, Shift + колесо фокусує точку.
-camera-position-save = Зберегти як позицію фотоапарата…
-photo-looks-replace = Замінити
-photo-looks-empty = Поки що ефекту немає. Вказівник миші вказує на фільтр нижче, щоб спробувати його, а потім клацніть або перетягніть його сюди.
-photo-looks-active = Активні
-photo-looks-count = { $count } з { $max }
-photo-looks-expand-all = Розгорнути все
-photo-looks-collapse-all = Згорнути все
-photo-looks-hint = Застосовано згори вниз. Перетягніть карту, щоб змінити її порядок, або натисніть Alt + ↑ ↓ на карті. Клацніть правою кнопкою миші на картці, щоб вилучити її.
-photo-looks-right-click-out = Клацання правою кнопкою миші: вилучити з активних ефектів
-photo-looks-drop = Перетягніть ефект сюди або натисніть на один з ефектів нижче
-photo-looks-full = { $max } з { $max }: вилучити одну або ввімкнути Замінити, щоб замінити одну.
-photo-looks-catalogue = Каталог ефектів
-photo-looks-catalogue-tip = Вказівка на ефект, щоб спробувати його на фотографії; клацніть, щоб додати ефект, або перетягніть його між активними ефектами
-photo-looks-catalogue-fold = Показати або сховати каталог
-photo-looks-replace-tip = Замінити: клацання у каталозі змінює вибрану картку замість додавання нової
-photo-looks-replacing = Клацання обмінює { $name }
-photo-looks-done = Готово
-photo-looks-take-out-zone = Покладіть сюди, щоб витягнути.
-photo-looks-hide = Сховати { $name } (зберігає своє місце)
-photo-looks-show = Показати { $name }
-photo-looks-more = Інші дії
-photo-looks-move-up = Вгору
-photo-looks-move-down = Вниз
-photo-looks-replace-one = Замінити…
-photo-looks-take-out = Видалити
-photo-looks-not-in-360-tag = Не на 360°
-photo-looks-all = Усе
-photo-looks-favorites = Улюблені: всі ефекти, які ви обрала
-photo-looks-favorites-empty = Поки що немає улюблених. Вказівник миші вказує на ефект, а потім клацніть його зіркою: ефект буде показано першим у списку, а також тут.
-photo-looks-favorite = Додати до улюблених
-photo-looks-unfavorite = Вилучити з улюблених
-photo-looks-card = { $name }, { $place } з { $count }. Alt + клавіші зі стрілками для пересування.
-photo-looks-legacy-note = Фільтри старого переглядача не мають додаткових параметрів.
-photo-knob-toning = Тонування
-photo-knob-local-contrast = Локальний контраст
-build-face-button = Лице { $number }: виберіть його на кожному з вибраних прим. Shift+click: додати або вилучити його.
-build-face-invert = Інвертувати вибрані обличчя
-build-face-all = Вибрати всі обличчя
-ui-options-aurora-controls-compact = Керування компактною камерою
-ui-options-aurora-controls-compact-movement = Компактне керування рухом
-ui-options-aurora-controls-compact-movement-help = Вкладку Рух вікна Керування буде відкрито у компактному вигляді: кнопки руху, а також кнопки ходьби, бігу і польоту. За допомогою кнопки заголовка можна перемикатися між компактним і повним виглядом, а так само встановити цей параметр.
-poser-face-position-drag = Перетягніть суглоб, щоб змістити його на 0,1 мм за кожен піксель, або клацніть, щоб ввести положення.
-build-layout-clicks = Клацання на об'єктах
-build-ui-floaters-shift-click = Shift + клацання
-build-ui-floaters-ctrl-click = Ctrl + клацання
-build-ui-floaters-click-object = Додати або вилучити об'єкт
-build-ui-floaters-click-face = Вибрати обличчя
-build-ui-floaters-clicks-hint = За допомогою інструменту Редагування, поза діапазоном Вирівняти. Натискання комбінації клавіш Ctrl + Shift + клацання додає або вилучає об'єкт, який було клацнуто.
-build-ui-floaters-ctrl-right-click = Ctrl + клацання правою кнопкою
-build-ui-floaters-right-click-menu = Відкрити меню
-build-ui-floaters-right-click-edit = Редагувати об'єкт
-build-ui-floaters-double-click-linked = Подвійне клацання на примі перемикає режим «Редагувати зв'язані частини»
-blender-live-tab-place = Розташування
-blender-live-tab-avatar = Аватар
-blender-live-more = Більше
-blender-live-place = Розташування
-blender-live-linked-prims = Показати або приховати зв'язані прими
-blender-live-tag-rigged = Зі скелетом
-blender-live-card-rigged = { $triangles ->
-    [one] { $triangles } трикутник
-    [few] { $triangles } трикутники
-    [many] { $triangles } трикутників
-   *[other] { $triangles } трикутника
-    }
-blender-live-card-static = Статичний · { $triangles ->
-    [one] { $triangles } трикутник
-    [few] { $triangles } трикутники
-    [many] { $triangles } трикутників
-   *[other] { $triangles } трикутника
-    }
-blender-live-card-linkset = Статичний · { $prims ->
-    [one] { $prims } прим
-    [few] { $prims } прими
-    [many] { $prims } примів
-   *[other] { $prims } прима
-    } · { $triangles ->
-    [one] { $triangles } трикутник
-    [few] { $triangles } трикутники
-    [many] { $triangles } трикутників
-   *[other] { $triangles } трикутника
-    }
-blender-live-triangles = { $triangles ->
-    [one] { $triangles } трикутник
-    [few] { $triangles } трикутники
-    [many] { $triangles } трикутників
-   *[other] { $triangles } трикутника
-    }
-blender-live-place-help = Місце розташування вибраної статичної сітки. Змінені сіточки завжди будуть слідувати за вашим аватаром.
-blender-live-place-none = Виберіть статичний об'єкт, щоб розташувати його.
-blender-live-where = Де
-blender-live-transform = Розташування, обертання і розмір
-blender-live-from = З
-blender-live-plugins-help = Aurora встановить відповідний додаток у кожному Blender, зберігає резервну копію попереднього і ніколи не встановлює стару версію.
-blender-live-ago-seconds = { $count } s
-blender-live-ago-minutes = { $count } хв
-blender-live-ago-hours = { $count } h
-blender-live-show-all = Показати все
-blender-live-hide-all = Сховати всі
-blender-live-bend-section = Перевірити ваги
-blender-live-elbows = Локті
-blender-live-knees = Коліна
-blender-live-bend-hold = Тримайте цю позу замість моїх анімацій
-blender-live-bend-note = Тільки ви бачите кривину на вашому аватарі. Ваша анімація, вигляд інших мешканців і імпорт залишаються незмінними.
-blender-live-levels = Рівні деталізації
-blender-live-quick-look-tip = Швидкий погляд: переглянути цей об'єкт у більшому розмірі
-blender-live-quick-look-drag = Перетягніть, щоб перевернути його, двічі клацніть на ньому, щоб знову повернути його.
-blender-live-quick-look-bend = Нахилені, як на вкладці «Аватар»: лікті { $elbows }°, коліна { $knees }°.
-blender-live-undo = Скасувати
-blender-live-undo-drop = Упав { $name } на землю.
-blender-live-undo-attach = { $name } переміщено до точки { $point }
-parcel-environment-apply-save = Застосувати тільки до себе, для цієї посилки
-parcel-environment-save = Зберегти це середовище для цього пакета: воно повернеться кожного разу, коли ви будете тут
-parcel-environment-forget = Забути середовище, збережене для цього пакета
-parcel-environment-not-saved = Цей пакет ще не відомий, тому його середовище не було збережено. Спробуйте ще раз за хвилину.
-parcel-environment-left = Ви покинули пакет до того, як його середовище вдалося зберегти, тому він не був збережений.
-parcel-environment-title = Середовище, збережене для пакетів
-parcel-environment-help = Ваше власне середовище для пакета: воно замінює ваше локальне середовищі, коли ви перебуваєте у цьому середовищі, і те, яке було раніше, повертається після того, як ви вийдете з цього середовища. Ви бачите його тільки ви. Зберегти його можна за допомогою вікна Середовище або пункту меню Середовища у вашому інвентарі.
-parcel-environment-empty = Середовище не збережено
-parcel-environment-remove-all = Вилучити всі
-parcel-environment-remove-all-title = Вилучити всі середовища, збережені для пакета?
-parcel-environment-remove-all-text = Збережені вами середовища для ділянок у цій мережі буде видалено. Середовища в інших мережах залишаться. Цю дію не можна скасувати.
-
-### Updated release translations
-
-anim-edit-shortcut-play = Відтворити або призупинити
-area-search-scope-heading = Де
-area-search-scope-parcel = Ділянка
-area-search-scope-region = Регіон
-area-search-scope-neighbours = Сусіди
-area-search-objects-heading = Які об'єкти
-inventory-copy-selection-count = { $count ->
-    [one] Копіювати { $count } предмет
-    [few] Копіювати { $count } предмети
-    [many] Копіювати { $count } предметів
-   *[other] Копіювати { $count } предмета
-    }
-inventory-link-selection-count = { $count ->
-    [one] Створити посилання на { $count } предмет
-    [few] Створити посилання на { $count } предмети
-    [many] Створити посилання на { $count } предметів
-   *[other] Створити посилання на { $count } предмета
-    }
-inventory-drop-move-here = Пересунути сюди
-inventory-drop-copy-here = Скопіювати сюди
-inventory-drop-link-here = Створити посилання тут
-inventory-sort-description = Опис
-inventory-sort-reversed = { $order } (зворотне)
-inventory-column-creator = Автор
-inventory-column-count = Елементи
-inventory-columns-fit = Змінити розмір всіх стовпчиків, щоб вмістити
-inventory-columns-reset-widths = Скинути ширину стовпчиків
-inventory-back = Назад
-inventory-forward = Уперед
-inventory-up = Вгору на один рівень
-keybinds-inventory-root = Перейти до початку
-keybinds-inventory-search = Шукати в інвентарі
-keybinds-inventory-filter = Фільтрувати папку
-keybinds-inventory-preview = Показати панель попереднього перегляду
-keybinds-inventory-view-large = Великі мініатюри
-keybinds-inventory-view-medium = Середні мініатюри
-keybinds-inventory-view-small = Малі мініатюри
-keybinds-inventory-view-compact = Компактний вигляд
-keybinds-inventory-view-details = Перегляд подробиць
-keybinds-inventory-view-tiles = Перегляд плитками
-keybinds-inventory-toggle = Вибрати або скасувати вибір рядка у фокусі
-keybinds-inventory-menu = Відкрити меню вибраних предметів
-keybinds-inventory-purge = Остаточно видалити з Кошика
-keybinds-inventory-refused = Сполучення { $keys } зарезервовано для списку інвентарю. Виберіть інше.
-inventory-path-edit = Введіть шлях
-inventory-path-subfolders = Підтеки
-inventory-copy-path = Копіювати контур
-inventory-show-in-folder = Показати в папці
-inventory-pin = Прикріпити до швидкого доступу
-inventory-unpin = Відштовхнути від швидкого доступу
-inventory-quick-access = Швидкий доступ
-inventory-quick-access-drop = Перетягніть сюди папку, щоб закріпити її
-inventory-invert-selection = Інвертувати вибране
-inventory-undo = Скасувати
-inventory-redo = Повторити
-inventory-undo-step = Скасувати { $what }
-inventory-redo-step = Повторити { $what }
-inventory-history-move = { $count ->
-    [one] переміщення { $count } предмета
-    [few] переміщення { $count } предметів
-    [many] переміщення { $count } предметів
-   *[other] переміщення { $count } предмета
-    }
-inventory-history-delete = { $count ->
-    [one] видалення { $count } предмета
-    [few] видалення { $count } предметів
-    [many] видалення { $count } предметів
-   *[other] видалення { $count } предмета
-    }
-inventory-history-rename = перейменування
-inventory-history-new-folder = створення папки
-inventory-history-copy = { $count ->
-    [one] копіювання { $count } предмета
-    [few] копіювання { $count } предметів
-    [many] копіювання { $count } предметів
-   *[other] копіювання { $count } предмета
-    }
-inventory-history-link = { $count ->
-    [one] посилання на { $count } предмет
-    [few] посилання на { $count } предмети
-    [many] посилання на { $count } предметів
-   *[other] посилання на { $count } предмета
-    }
-inventory-undo-nothing = Немає дій для скасування. Відповідні предмети переміщено або вони зникли.
-inventory-redo-nothing = Немає дій для повторення. Відповідні предмети переміщено або вони зникли.
-inventory-undo-empty = Немає дій для скасування.
-inventory-redo-empty = Немає дій для повторення.
-inventory-undo-dropped = Останній крок пропущено, бо відповідні предмети переміщено або вони зникли. Знову виберіть «Скасувати», щоб скасувати попередній крок.
-inventory-redo-dropped = Наступний крок пропущено, бо відповідні предмети переміщено або вони зникли. Знову виберіть «Повторити», щоб повторити подальший крок.
-inventory-undo-folder-not-empty = До цієї нової папки вже додано предмети. Спершу перемістіть їх до іншої папки або видаліть папку самостійно.
-inventory-undo-kept-out = Ці предмети тепер у поточному комплекті або в оголошеннях Marketplace. Змінюйте їх там.
-inventory-restore-to = Відновити до «{ $folder }»
-inventory-restore-to-origins = Відновити до їх тек
-inventory-purge-no-undo = Ці предмети неможливо відновити скасуванням дії.
-inventory-new-tab = Нова вкладка
-inventory-close-tab = Закрити вкладку
-inventory-next-tab = Наступна вкладка
-inventory-previous-tab = Попередня вкладка
-inventory-open-in-new-tab = Відкрити у новій вкладці
-inventory-tabs-limit = Найбільше { $count } таблеток.
-inventory-copy-to-other-pane = Копіювати на іншу панель
-inventory-move-to-other-pane = Перемістити на іншу панель
-inventory-resize-columns = Перетягніть, щоб змінити розмір стовпчиків. Двічі клацніть лівою кнопкою миші, щоб встановити стовпчик ліворуч відповідно до його вмісту.
-inventory-resize-columns-first = Перетягніть, щоб змінити розмір стовпчиків. Двічі клацніть лівою кнопкою миші, щоб надати першому стовпчику звичну ширину.
-inventory-sort-by-column = Упорядкувати за цим стовпцем. Клацніть ще раз, щоб змінити порядок на протилежний. Перетягніть стовпець, щоб перемістити його.
-inventory-filter-hint = Фільтрувати цю папку…
-inventory-filter-close = Закрити фільтр (Esc)
-inventory-filter-nothing = Тут немає збігів за цим фільтром
-inventory-view-compact = Компактний вигляд
-inventory-view-tiles = Перегляд плитками
-inventory-view-per-folder = Запам'ятовувати вигляд кожної папки
-inventory-group-by = Групувати за
-inventory-group-none = Немає
-inventory-group-folders = Папки
-inventory-group-unknown-creator = Творець ще невідомий
-inventory-group-today = Сьогодні
-inventory-group-yesterday = Учора
-inventory-group-this-week = За останні 7 днів
-inventory-group-this-month = За останні 30 днів
-inventory-group-this-year = Раніше цього року
-inventory-group-earlier = Давненько.
-inventory-group-no-date = Без дати
-cmdline-mod-zoffset-usage = Встановити висоту вашого аватара під час наведення вказівника миші (використання: / zoffset value або +delta).
-dev-toolbox-n4 = Завантаження інвентарю
-dev-toolbox-what-n4 = Теки прочитано, помилка і вихід, завантажувач читає в польоті і повторює спроби; без назв
-ui-context-inspect-avatar = Перевірити аватар
-inspect-window = Перевірити
-inspect-tab-objects = Об'єкти
-inspect-objects-title = { $count ->
-    [one] { $count } об'єкт
-    [few] { $count } об'єкти
-    [many] { $count } об'єктів
-   *[other] { $count } об'єкта
-    }
-inspect-summary-items = { $count ->
-    [one] { $count } предмет
-    [few] { $count } предмети
-    [many] { $count } предметів
-   *[other] { $count } предмета
-    }
-inspect-open-profile = Відкрити профіль
-inspect-over-limit = За межами дозволеного
-inspect-limit-tip = Ваша межа складності: { $limit }
-inspect-search = Пошук елементів або творців
-inspect-outlined = { $name } описано у світі
-inspect-area-head = Голова
-inspect-area-body = Тіло
-inspect-area-arms = Руки і ноги
-inspect-area-legs = Ноги і ступні
-inspect-area-hud = ХУД
-inspect-area-other = Інше
-inspect-area-world = Об'єкти
-inspect-own-eyes = Системні очі
-inspect-own-body = Тіло системи
-inspect-own-description = Частина самого аватара, а не долучення
-inspect-own-maker = Аватар · Second Life
-inspect-own-place = Аватар
-inspect-thousands = { $n }k
-inspect-megabytes = { $n } МБ
-inspect-section-complexity = Складність { $value }
-inspect-no-match = Нічого не відповідає «{ $query }».
-inspect-spoken-worn = { $name }, носять на { $point }, складність { $complexity }, створено { $creator }
-inspect-spoken-object = { $name }, власник { $owner }, складність { $complexity }, створено { $creator }
-inspect-look-at-tip = Пересунути фотоапарат до нього
-inspect-profile-tip = Відкрити профіль творця
-inspect-made-by = Створено
-inspect-owned-by = Власник
-inspect-worn-on = Де вдягнено
-inspect-prims-count = { $count ->
-    [one] { $count } прим
-    [few] { $count } прими
-    [many] { $count } примів
-   *[other] { $count } прима
-    }
-inspect-percent = { $percent }%
-inspect-tile-tmem = Пам'ять текстур
-inspect-tile-vram = ОЗУ
-inspect-tile-prims = Прими
-board-close = Закрити { $title }
-board-grow = Збільшити { $title }
-board-remove = Вилучити { $name }
-board-more = і ще { $count }
-board-more-short = +{ $count }
-board-some-of = { $shown } з { $all }
-board-of-all = з { $all }
-stage-turn-left = Повернути ліворуч
-stage-turn-right = Повернути праворуч
-stage-higher = Погляньте вище.
-stage-lower = Погляд з нижньої частини
-stage-nearer = Ближче
-stage-further = Дальше.
-stage-reset = На початок
-stage-hint = Перетягніть, щоб повернути, перетягніться правою кнопкою миші, щоб пересунути
-stage-light = Світле тло
-stage-dark = Темне тло
-stage-playing = AO
-stage-paused = Призупинено
-stage-pause-tip = Призупинити їх анімацію
-stage-play-tip = Відтворити їх анімацію
-stage-loading = Підготовка тривимірного перегляду…
-stage-nothing = Поки що немає нічого, що можна було б показати у 3D.
-stage-refused = Тривимірний перегляд вимкнено, а RLVa обмежує те, що ви можете бачити.
-inspect-your-limit = Ваше обмеження: { $limit }
-inspect-without-it = { $value } без цього
-inspect-you = Ви
-inspect-person = Людина
-inspect-difference = Різниця
-inspect-drawn-in-full = Намальовано повністю
-inspect-nobody = Складність ніхто ще не знає.
-inspect-aside-count = { $count } відкладено
-inspect-is-aside = відкласти
-inspect-set-aside = Відкласти
-inspect-set-aside-tip = Переглянути складність без цього елемента. Тільки у цьому вікні: нічого не змінюється у світі.
-inspect-put-back = Поклади назад
-inspect-put-back-tip = Перерахувати цей елемент
-inspect-complexity-spoken = Складність { $value }, номер { $rank } з { $count } люди тут
-inspect-stage-outfit = Одежда.
-inspect-stage-objects = Об'єкти
-inspect-stage-back = Повернутися до всього
-inspect-place-made-by = { $place } · створено { $name }
-inspect-owned-by-name = Власник { $name }
-inspect-tile-items = Елементи
-inspect-tile-figures = Діаграми
-inspect-col-item = Назва
-inspect-point = Точка
-inspect-look-at = Подивитися
-inspect-selected-count = { $count } вибрано
-inspect-worn-count = { $count } зношений
-inspect-creators-word = творці
-inspect-areas-word = ділянки тіла
-inspect-owners-word = власники
-inspect-triangles-word = трикутники
-inspect-made-of = { $count } з { $all } елементи
-inspect-kilobytes = { $n } КБ
-inspect-linkset-order = { $count }, у лівій частині
-inspect-reset-columns = Скинути стовпці
-inspect-by-creators = { $count ->
-    [one] { $items } від { $count } автора
-    [few] { $items } від { $count } авторів
-    [many] { $items } від { $count } авторів
-   *[other] { $items } від { $count } автора
-    }
-inspect-owner-button = Профіль власника
-inspect-group-button = Профіль групи
-inspect-creator-button = Профіль творця
-inspect-land-others = Інші { $n }
-inspect-land-these = Ці { $n }
-inspect-land-free = Безкоштовний { $n }
-inspect-land-unknown = Вільну місткість ділянки буде показано, коли всі об'єкти перебуватимуть на тій самій ділянці, що й ви.
-ui-login-unencrypted = Вхід без шифрування
-ui-login-unencrypted-body = Адреса входу на { $server } починається з http:// замість https://, тому вхід не буде зашифровано. Хто бачить ваш трафік, наприклад у загальнодоступній мережі Wi-Fi, спільній мережі чи на шляху до гріда, може прочитати пароль і скористатися обліковим записом. Нічого ще не надіслано. Можна попросити оператора гріда надати адресу https://. Вибір зберігається для цього сервера.
-ui-login-unencrypted-accept = Увійти без шифрування
-world-appearance-clothing-layers-full = Використовуються всі 60 шарів одягу. Вилучити шар перед тим, як надягати цей елемент.
-ui-options-ray-tracing = Відстеження променів
-ui-options-ray-traced-shadows = Сонячні тіні з відстеженням променів
-ui-options-ray-traced-shadows-help = Сонячні і місячні тіні відслідковуються по променях замість читання з карти тіней: точно визначено, де предмети торкаються один одного і на будь- якій відстані. Потрібно мати тінь і графічну карту з функцією відстеження променів, а також більшу вартість графічної карти
-ui-options-ray-traced-lights = Локальні світлі тіні
-ui-options-ray-traced-lights-help = Тінь від точкових світильників навколо (ламп, свічок), які не відкидають ніяких тіней, а також від проекторів, якщо увімкнено параметр Проекторні тіні, замість їхніх карт тіней. Найдорожчий з варіантів відстеження променів: найкраще залишити без змін на інтегрованих графіках
-ui-options-rt-quality = Якість відстеження променів
-ui-options-rt-quality-help = Усі ефекти трасування залишаються ввімкненими. На нижчих рівнях використовується менше вибірок, а непряме освітлення обчислюється на грубішій сітці. Це підвищує частоту кадрів на менш потужних відеокартах. Високий рівень забезпечує повну якість зображення Deluxe (RT). Вибір рівня також визначає, які джерела світла відкидають тіні.
-ui-options-rt-sun-softness = М'якість тіней від сонця
-ui-options-rt-sun-softness-help = М'якість країв тіней від сонця за трасування променів. Значення 1 відповідає справжньому Сонцю, 0 дає різкі краї, а більші значення імітують сонце за серпанком.
-ui-options-rt-lamp-softness = М'якість тіней від локальних джерел світла
-ui-options-rt-lamp-softness-help = М'якість країв тіней від ламп за трасування променів. За значення 1 враховується розмір кожної лампи, а 0 дає різкі краї.
-ui-options-rt-shadow-lamps = Світла, що відкидають тіні
-ui-options-rt-shadow-lamps-help = Скільки найближчих світильників відкидають сліди тіні; інші все ще світяться, без тіні. Менше коштує менше на графічній карті
-ui-options-ray-traced-indirect = Непряме світло з відстеженням променів
-ui-options-ray-traced-indirect-help = Світло, що відбивається від поверхні навколо, відслідковується за межами того, що показано на екрані, замість непрямого світла GTAO
-ui-options-gi-probes = Глобальні зонди освітлення
-ui-options-gi-probes-help = Сонди розкидані по сцені, що утримують світло від декількох відбивань і небо, яке вони бачать: закриті кімнати залишаються темними, світло проходить через кути. Близько 0, 8 мсек на графічній карті
-ui-options-ray-traced-reflections = Відбиття з просвітленням
-ui-options-ray-traced-reflections-help = Відбиття того, що не показано на екрані, замість відбиття простору екрана, яке має бути ввімкнено
-ui-options-ray-tracing-unsupported = Ця графічна карта або її драйвер не має відстеження променів
-ui-options-ray-tracing-vr = Недоступний у сеансі, запущеному для VR
-ui-options-tab-ray-tracing = Відстеження променів
-ui-options-deluxe-rt-warning-title = Ввімкнути Deluxe (RT)?
-ui-options-deluxe-rt-warning-text = Режим Deluxe (RT) — Висока, у якому тінь і непряме світло відслідковуються графічною карткою. Для цього режиму потрібна карта з апаратним відстеженням променів (NVIDIA RTX, AMD Radeon RX 6000 або пізніше, Intel Arc) та найновіший драйвер, а вартість цього параметра значно перевищує вартість режиму Високий: на картках середнього класу частота кадрів може значно впасти у заповнених місцях. Відстеження променів ще перевіряється: якщо зображення виглядає неправильно або переглядач сповільнюється, поверніться до режиму Високий. На вкладці Відстежування променів зберігаються параметри.
-ui-options-deluxe-rt-warning-turn-on = Ввімкнути
-ui-options-ray-tracing-needs-shadows = Потрібні тіні
-ui-options-ray-tracing-needs-ssr = Потрібні відбиття на екрані
-ui-options-preset-deluxe = Делюкс (RT)
-ui-options-normal-precision = Точність відбиття
-ui-options-normal-precision-help = Наскільки чітко зберігається напрямок кожної поверхні для відбиття. Стандартне може показувати кроки у відображенні гладких, кривих поверхонь, таких як фарба автомобіля; Високе вилучає їх і використовує більше пам'яті відеокарти. Автоматично використано значення Високе для відбивання за допомогою слідування променям, де кроки показано найбільше, а Стандартний — у інших випадках
-ui-options-normal-precision-automatic = Автоматично
-ui-options-normal-precision-standard = Стандартна
-ui-options-normal-precision-high = Високий
-ui-options-private-point-at-help = Приховувати від інших, який об'єкт ви редагуєте, не піднімати руку аватара й не показувати промінь редагування.
-common-window-outside = Пересунути за межі вікна переглядача
-common-window-inside = Повернути до вікна переглядача
-common-window-rename-name = Двічі клацніть, щоб перейменувати
-common-carry-hint = Клацніть, щоб пересунути його сюди, клацніть Esc, щоб відпустити
-common-window-paused-photo = Призупинено, коли відкрито режим фото
-common-window-paused-director = Призупинено під час відтворення директором
-common-window-paused-interface = Призупинено, коли інтерфейс вимкнено
-ui-options-warn-live-preview = Попереджати, якщо текстуру або матеріал неможливо переглянути
-ui-options-warn-live-preview-help = У інструменті вибору вікна збирання, якщо ви натиснете пункт не копіювати, програма нічого не застосує до тих пір, поки ви не натиснете кнопку Гаразд: скажіть так.
-ui-texture-picker-live-preview-texture = Неможливо показати перегляд цієї текстури, оскільки вона не є копією.
-ui-texture-picker-live-preview-material = Неможливо показати попередній перегляд цього матеріалу, оскільки він не є копією.
-fetch-invalid-url = Некоректна адреса URL
-ui-chat-close-all-ims = Закрити всі IM розмов
-ui-chat-close-all-ims-question = Закрити всі IM розмов і завершити активний виклик?
-ui-chat-confirm-close-all-ims = Підтверджувати перед закриттям всіх IM розмов
-ui-chat-confirm-close-all-ims-help = Запитувати перед закриттям всіх IM розмов, якщо в одній з них активний голосовий дзвінок.
-ui-options-aurora-controls-compact-help = Вікно «Керування» відкривається в компактному режимі на вкладці «Камера» з джойстиками, керуванням масштабом і креном. Кнопка в рядку заголовка перемикає компактний і повний режими та оновлює цей параметр. Якщо вибрано класичні вікна, камера відкривається в невеликому вікні, як у класичному переглядачі.
-rlva-restart-hint = RLVa запускається під час входу до системи. Після запуску програми її вмикання або вимикання набере чинності при наступному запускі переглядача: обмеження, які встановлено для об'єктів, залишаться чинними до цього часу.
-rlva-toggle-title = RLVa
-rlva-toggle-enabled-restart = RLVa буде ввімкнено після перезапуску.
-rlva-toggle-disabled-restart = RLVa буде вимкнено після перезапуску.
-livemesh-import-connect = З'єднайте Blender з додатком версії 0. 11. 0 або пізнішою, або Maya з додатками версій 0, 2 і пізніше, щоб підготувати імпорт LOD.
-livemesh-import-preparing = Підготовка об'єкта і його LOD у Blender або Maya…
-livemesh-import-ready = Отримано LOD. Готові до імпорту.
-livemesh-import-failed = Помилка підготовки імпорту: { $error }
-livemesh-import-timeout = Blender або Maya не завершили підготовку імпорту. Перевірте з'єднання (в Blender використовуйте режим об'єкта) і спробуйте ще раз.
-livemesh-shape-apply-tooltip = Позначте пункт Змінити права доступу, а потім змініть скелет, вибраний у Blender або Maya, і його зв'язані мережі (за допомогою MayaStar для обладнання MayaStar). Виберіть локальну модель скелета, сумісну з Second Life.
-livemesh-shape-update-apply = Оновіть додаток Blender до версії 0.10.0 або пізнішої, або додаток Maya до вершини 04.0 чи пізніше, а потім знову під'єднайте його.
-livemesh-shape-applied = Форма, застосована до вибраного скелета.
-livemesh-shape-tooltip = Позначте пункт Змінити права доступу до зношеної форми і створіть нове підроблене тіло посилання у Blender або Maya.
-livemesh-shape-connect = Спочатку з'єднайте додаток Aurora у Blender або Maya.
-livemesh-shape-update-plugin = Оновіть додаток Blender до версії 0.9.0 або пізнішої, або додаток Maya до 0,3.0 чи пізніше, а потім знову під'єднайте його.
-livemesh-shape-timeout = Blender або Maya не підтвердили імпортування. Спробуйте знову (у Blender, перемкніться на режим об'єкта).
-livemesh-shape-success = Форму імпортовано як нове оброблене тіло посилання.
-blender-live-maya-version = Aurora LiveMesh для Maya { $version }
-blender-live-maya-instructions = Зберегти файл ZIP і розпакувати його, а потім перетягнути install. mel до вікна перегляду Maya. Відкрити LiveMesh з полиці Aurora, додати ваші мережі і натиснути кнопку З'єднати.
-blender-live-save-maya = Зберегти додаток Maya…
-blender-live-maya-saved = Додаток збережено. Розпакуйте файл ZIP і перетягніть install. mel до вікна Maya.
-livemesh-plugin-connected = Додаток з'єднано
-livemesh-token-refused = Програма спробувала з'єднатися без цього ключа перегляду. З'єднати можна лише додаток Aurora у Blender або Maya.
-livemesh-waiting-plugin = Очікування на Blender або Maya...
-blender-live-objects-help = Сітки, які надсилають Blender або Maya. Виберіть одну з них, щоб розмістити її, або імпортуйте її з меню.
-blender-live-size-note = Розмір множить те, що надсилає додаток, отже, при подальшому редагуванні у Blender або Maya цей розмір буде збережено.
-blender-live-avatar-help = Для сіток з неправильними розмірами: надішліть вашу форму до Blender або Maya, щоб створити модель на її основі.
-livemesh-shape-section = Ваша форма в Blender або Maya
-blender-live-import-help = Заморожує знімок об'єкта для звичайного імпорту: перегляд, ціна, потім підтвердження. Пізніші редагування у Blender або Maya не змінять його.
-blender-live-changed-tip = Час з моменту останньої зміни цього об'єкта в Blender або Maya
-fit-lab-section = Встановити лабораторію
-fit-lab-help = Манекени, одягнені у те, що ви носите, кожен з яких має інше тіло, стоять перед вами, щоб показати вам, як одяг підходить до кількох форм. Ви бачите їх тільки ви: нічого не надсилається і не зберігається.
-fit-lab-body-me = Я
-fit-lab-body-slim = Смарт
-fit-lab-body-curvy = Криві
-fit-lab-body-full = Повна фігура
-fit-lab-body-athletic = Спортивний
-fit-lab-body-tall = Високий
-fit-lab-body-petite = Малий
-fit-lab-motion = Рух
-fit-lab-motion-stand = Встати
-fit-lab-motion-walk = Ходьба
-fit-lab-motion-sit = Сісти
-fit-lab-motion-range = Діапазон руху
-fit-lab-pose = Поза
-fit-lab-pose-all = Всі, по черзі
-fit-lab-pose-arms-up = Руки вверх.
-fit-lab-pose-reach = Дотягнутися вперед
-fit-lab-pose-hug = Руки перехрещені.
-fit-lab-pose-squat = Присядь
-fit-lab-pose-kneel = На коліна.
-fit-lab-pose-knee-up = Коліна підняті.
-fit-lab-pose-twist = Скручування
-fit-lab-pose-bend = Нахилитися вперед
-fit-lab-motion-like-me = Як і я.
-fit-lab-show = Показати манекени
-fit-lab-place = Приведи їх сюди.
-fit-lab-remove = Вилучити манекени
-fit-lab-choose = Виберіть принаймні одне тіло.
-fit-lab-clip = Показувати, де проходить тіло
-fit-lab-clip-note = Червоний: тіло виходить з одягу. Бурштиновий: тіла і одяг зустрічаються. На вашому аватарі і манекенах, як це видно з камери. Все інше, що ви носите, вважається тілом: зніміть куртку або волосся, яке ви носили над одягом.
-blender-live-levels-pending = Після натискання кнопки Імпортувати Blender або Maya підготують рівні деталізації.
-blender-live-levels-note = Підготовано в Blender або Maya з параметрів LiveMesh кожного об'єкта.
-blender-live-quick-look-changed = Змінено в Blender або Maya { $ago } років тому.
-blender-live-warning-textures = Текстури пропущено, показано простий колір
-blender-live-warning-not-sent = Не в перегляді
-blender-live-undo-derez = Derezzed { $name } · все ще в списку додатків
-blender-live-undo-detach = Відокремлений { $name } · все ще у списку додатків
-inventory-open-current = Відкрити
-inventory-folder-back = Назад
-inventory-folder-forward = Уперед
-inventory-folder-up = Перейти на один рівень вгору
-area-search-metres = { $n } m
-area-search-band-reach = В межах досяжності
-area-search-band-close = Поблизу
-area-search-band-around = Навколо тебе
-area-search-band-further = Далі
-area-search-band-far = Далеко
-area-search-band = Площа
-area-search-within = В межах { $distance }
-area-search-within-across = В межах { $distance } поперечно
-area-search-between = { $from }–{ $to }
-area-search-any-distance = Показувати кожну відстань
-area-search-from = Відстань від
-area-search-to = Відстань до
-area-search-bar-tip = { $count ->
-    [one] { $count } об'єкт, від { $from } до { $to }
-    [few] { $count } об'єкти, від { $from } до { $to }
-    [many] { $count } об'єктів, від { $from } до { $to }
-   *[other] { $count } об'єкта, від { $from } до { $to }
-    }
-area-search-of-objects = з { $total } об'єктів
-area-search-li = { $value } Лі
-area-search-li-count = { $value } удар землі
-area-search-owner-count = { $count ->
-    [one] { $count } власник
-    [few] { $count } власники
-    [many] { $count } власників
-   *[other] { $count } власника
-    }
-area-search-object-count = { $count ->
-    [one] { $count } об'єкт
-    [few] { $count } об'єкти
-    [many] { $count } об'єктів
-   *[other] { $count } об'єкта
-    }
-area-search-objects-word = об'єкти
-area-search-in-reach = тут
-area-search-tab-objects = Об'єкти
-area-search-tab-owners = Власники
-area-search-hint-wide = Об'єкти, власники, творці або UUID
-area-search-kind-heading = Тип об'єкта
-area-search-kind-tip = Клацніть: тільки ці. Знову: приховані.
-area-search-kind-any = будь- яка
-area-search-kind-only = тільки ці
-area-search-kind-hidden = Приховано
-area-search-kind-attached = Прирослі
-area-search-kind-probes = Пробування
-area-search-click-all = Усе
-area-search-click-any-short = Будь- яка
-area-search-permissions = Дозволи
-area-search-price-heading = Ціна продажу для об'єктів, виставлених на продаж
-area-search-price-to = до
-area-search-price-tip = Спочатку виберіть «На продаж».
-area-search-linked = Поєднані прості
-area-search-one-field = Пошук у одному полі
-area-search-regex-switch = Формальні вирази
-area-search-regex-invalid = Некоректний формальний вираз
-area-search-reset-filters-tip = Відновити всі фільтри; текст пошуку залишиться
-area-search-save-defaults-tip = Відкривати з цими фільтрами відтепер
-area-search-reset-search = Скинути тексти пошуку
-area-search-reset-filters = Скинути параметри фільтра
-area-search-reset-ranges = Скинути відстань і ціну
-area-search-reset-all = Скинути все
-area-search-more = Більше
-area-search-several = Вибрати кілька
-area-search-several-tip = Клацання додають до вибраного (також Ctrl або Shift + клацання, Ctrl+A)
-area-search-actions = Дії
-area-search-nothing = Об'єктів ще не отримано.
-area-search-nothing-for-sale = Тут нічого не продається.
-area-search-not-for-sale = Не продається
-area-search-from-price = від { $price }
-area-search-nearest = Найближчий перший
-area-search-heaviest = Спочатку найважчі
-area-search-order-tip = Змінити порядок: спочатку найближче або найважче
-area-search-rank = #{ $rank } з { $all }
-area-search-rank-here = #{ $rank } тут
-area-search-card-more = Показати всі фігури
-area-search-card-less = Згорнути
-area-search-open-group = Відкрити групу
-area-search-spoken = { $name }, { $distance }, удар землі { $li }, власник { $owner }
-area-search-owner-spoken = { $name }, об'єктів: { $count }, навантаження на ділянку: { $li }
-area-search-stage-line = { $distance } відсутній · { $li } вплив на землю · { $owner }
-area-search-tile-3d = Тривимірний перегляд
-area-search-on = { $count } на
-area-search-on-word = ввімкнено
-area-search-more-on = { $count ->
-    [one] Увімкнено ще { $count } фільтр
-    [few] Увімкнено ще { $count } фільтри
-    [many] Увімкнено ще { $count } фільтрів
-   *[other] Увімкнено ще { $count } фільтра
-    }
-ui-options-legacy-lists = Імпортувати списки з старого переглядача
-ui-options-legacy-lists-help = Додає історію телепортацій, чорний список ресурсів, список фільтрів медіа й набори контактів цього облікового запису. Файли класичного переглядача відкриваються лише для читання.
-ui-options-legacy-lists-button = Імпортувати з класичного переглядача…
-ui-options-legacy-lists-no-account = Увійдіть, щоб імпортувати списки цього облікового запису.
-ui-options-legacy-lists-title = Імпорт із класичного переглядача
-ui-options-legacy-lists-searching = Пошук папок класичного переглядача…
-ui-options-legacy-lists-none = Для цього облікового запису не знайдено папки класичного переглядача зі списками.
-ui-options-legacy-lists-teleports = Історія телепортацій ({ $count })
-ui-options-legacy-lists-derender = Чорний список ресурсів ({ $count })
-ui-options-legacy-lists-media = Список фільтрів медіа ({ $count })
-ui-options-legacy-lists-contact-set-entries = Записи наборів контактів ({ $count })
-ui-options-legacy-lists-confirm = Імпортувати
-ui-options-legacy-lists-added = Додано або оновлено записів в історії телепортацій: { $teleports }, у чорному списку ресурсів: { $derender }, у фільтрі медіа: { $media }, у наборах контактів: { $sets }.
-ui-options-legacy-lists-nothing = Нових даних немає. Цей обліковий запис уже має ці списки.
-ui-options-legacy-lists-failed = Не вдалося прочитати такі файли: { $files }.
-ui-options-legacy-lists-unsaved = Не вдалося зберегти зміни в цих файлах, тому залишено попередні версії: { $files }.
-ui-options-legacy-lists-other-grid = Папка з такою самою назвою може належати іншому гріду. Перевірте, чи правильно вибрано папку.
-ui-options-build-show-beams-hint = Показувати ваші промені вибору і промені інших аватарів під час редагування, захоплення або передачі. Цей параметр керує лише показом; скористайтеся пунктом меню Приватність > Сховати промені редагувань, щоб зупинити локальний та мережевий промінь редагувальних променів.
-teleport-failed-title = Помилка телепортації.
-teleport-error-invalid-tport = Кількість спроб телепортації обмежена 6 за хвилину. Якщо ви зіткнулися з проблемами, зачекайте хвилину і спробуйте знову. Якщо проблеми не зникнуть, вийдіть і знову увійдіть до системи.
-teleport-error-invalid-region-handoff = Сталася проблема під час обробки вашого переходу до іншої регіональної системи. Вам, можливо, слід знову увійти до системи, щоб перейти до іншого регіону. Якщо ви продовжуєте отримувати це повідомлення, будь ласка, зверніться до підтримки.
-teleport-error-blocked-tport = Вибачте, телепортація зараз заблокована. Спробуйте ще раз за хвилину. Якщо ви все ще не можете телепортуватися, будь ласка, вийдіть і знову увійдіть до системи, щоб розв'язати проблему.
-teleport-error-nolandmark-tport = Вибачте, але системі не вдалося знайти місце призначення.
-teleport-error-timeout-tport = Вибачте, але системі не вдалося завершити з'єднання телепортації. Будь ласка, спробуйте ще раз за хвилину.
-teleport-error-no-help-island = Ти не можеш телепортуватися назад на Острови Привітання.
-teleport-error-noaccess-tport = Вибачте, у вас немає доступу до цього місця призначення телепортації.
-teleport-error-missing-attach-tport = Ваші долучення ще не надійшли. Спробуйте зачекати декілька секунд або вийти і знову увійти до системи перед спробою телепортації.
-teleport-error-too-many-uploads-tport = Черга ресурсів у цій області зараз переповнена, отже ваш запит на телепортацію не буде виконано вчасно. Будь ласка, спробуйте ще раз через декілька хвилин або перейдіть до менш завантаженої області.
-teleport-error-expired-tport = Вибачте, але система не змогла виконати ваш запит на телепортацію вчасно. Будь ласка, спробуйте ще раз через декілька хвилин.
-teleport-error-expired-region-handoff = Вибачте, але системі не вдалося завершити перенесення вашого регіону вчасно. Будь ласка, спробуйте ще раз за декілька хвилин.
-teleport-error-preexisting-tport = Вибачте, але системі не вдалося запустити ваш телепорт. Будь ласка, спробуйте ще раз через кілька хвилин.
-teleport-error-no-host = Не вдалося знайти призначення телепортації. Призначення, можливо, тимчасово недоступне або його більше не існує. Будь ласка, спробуйте знову за кілька хвилин.
-teleport-error-no-inventory-host = Система інвентаризації зараз недоступна.
-teleport-error-must-get-age-region = Для входу в цей регіон вам має бути не менше 18 років.
-teleport-error-special-usage-blocked = Неможливо ввести регіон. '{ $region }«є регіоном для гри на майстерність, і ви повинні задовольняти певним критеріям, щоб брати участь. Щоб дізнатися більше, будь ласка, прочитайте Часті запитання щодо гри на магію: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
-teleport-error-special-usage-blocked-unnamed = Не вдалося ввести регіон. Це регіони для гри на майстерність, і ви повинні відповідати певним критеріям, щоб увійти до них. Щоб дізнатися більше, зверніться до Частих запитань щодо гри на магію: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ
-teleport-hint-hypergrid-home-refused = Ваша домашня мережа відмовила у поверненні. Зазвичай, це означає, що параметр адреси гіпермережі не збігається з адресою, яку використовують інші мережі. Зв'язайтеся з операторами вашої домашньої мережі; знову ввійшовши до системи, ви потрапите додому.
-teleport-hint-hypergrid-unreachable = Не вдалося отримати доступ до іншої ґратки. Можливо, вона не працює або посилання вказує на стару адресу.
-teleport-hint-hypergrid-visitors-refused = Ця сітка пропускає тільки жителів деяких решток.
-teleport-hint-hypergrid-destination-gone = Ділянку призначення більше не існує або її було пересунуто. Позначки та посилання на інші ґратки можуть бути застарілими.
-toolbar-edit = Налаштування кнопок і меню...
-toolbar-title = Кнопки і меню
-
-toolbar-help = Перетягніть кнопки або пункти меню на верхню, нижню або бічну панелі. Перемістіть кнопку сюди, щоб вилучити її. Клацніть правою кнопкою миші на будь- якій з кнопок, щоб змінити її вигляд.
-toolbar-help-classic = Перетягніть кнопки або пункти меню на верхню, нижню або бічну панелі. Перемістіть кнопку сюди, щоб вилучити її. Клацніть правою кнопкою миші на будь- якій з кнопок, щоб змінити її вигляд.
-toolbar-help-modes = Виберіть піктограми, мітки, обидва варіанти або типову панель для кожної кнопки. Перетягніть пункти меню Aurora, щоб змінити порядок їх розташування.
-import-menu-textures = Текстури
-import-menu-animations = Анімації
-import-menu-sounds = Звуки
-import-menu-materials = Матеріали
-import-menu-meshes = Меші
-import-menu-options = Параметри імпорту
-import-upload-payment-title = Вивантажити
-import-upload-payment = Ти заплатив { $cost } L$ за завантаження.
-import-quick-textures = { $count ->
-    [one] Імпортувати { $count } текстуру за L${ $cost }?
-    [few] Імпортувати { $count } текстури за L${ $cost }?
-    [many] Імпортувати { $count } текстур за L${ $cost }?
-   *[other] Імпортувати { $count } текстури за L${ $cost }?
-    }
-import-quick-materials = { $count ->
-    [one] Імпортувати { $count } матеріал за L${ $cost }?
-    [few] Імпортувати { $count } матеріали за L${ $cost }?
-    [many] Імпортувати { $count } матеріалів за L${ $cost }?
-   *[other] Імпортувати { $count } матеріалу за L${ $cost }?
-    }
-import-quick-sounds = { $count ->
-    [one] Імпортувати { $count } звук за L${ $cost }?
-    [few] Імпортувати { $count } звуки за L${ $cost }?
-    [many] Імпортувати { $count } звуків за L${ $cost }?
-   *[other] Імпортувати { $count } звуку за L${ $cost }?
-    }
-import-quick-textures-size = { $count ->
-    [one] Вибрано { $count } текстуру. Для сумісних текстур доступне завантаження в розмірі 2048 × 2048. Виберіть розмір:
-    [few] Вибрано { $count } текстури. Для сумісних текстур доступне завантаження в розмірі 2048 × 2048. Виберіть розмір:
-    [many] Вибрано { $count } текстур. Для сумісних текстур доступне завантаження в розмірі 2048 × 2048. Виберіть розмір:
-   *[other] Вибрано { $count } текстури. Для сумісних текстур доступне завантаження в розмірі 2048 × 2048. Виберіть розмір:
-    }
-import-quick-materials-size = { $count ->
-    [one] Вибрано { $count } матеріал із зображеннями, які можна завантажити в розмірі 2048 × 2048. Виберіть розмір:
-    [few] Вибрано { $count } матеріали із зображеннями, які можна завантажити в розмірі 2048 × 2048. Виберіть розмір:
-    [many] Вибрано { $count } матеріалів із зображеннями, які можна завантажити в розмірі 2048 × 2048. Виберіть розмір:
-   *[other] Вибрано { $count } матеріалу із зображеннями, які можна завантажити в розмірі 2048 × 2048. Виберіть розмір:
-    }
-import-quick-size-choice = { $size } px · L${ $cost }
-import-quick-free-full-size = Завантажувати безкоштовні зображення розміром 2048 × 2048 без запиту
-import-quick-free-full-size-help = «Імпорт текстур» і «Інформація про матеріали» запитують 1024 або 2048 тільки тоді, коли завантаження коштує L$.
-ui-bars-customize-bars = Налаштування інтерфейсу
-build-tool-in-use = Використовується
-build-create-options-toggle = Показати / сховати параметри
-build-create-keep-creating = Продовжити створення
-build-create-center-on-prim = Центрувати на первинному
-build-create-copy-prim-rotation = Скопіювати поворот
-build-create-align-to-surface = Вирівняти за поверхнею
-build-capture-shape-button = Скопіювати форму примара: натисніть на це, а потім на примара у світі
-build-capture-shape-armed = Клацніть на елементі, щоб скопіювати його форму (клавіша Escape скасує дію)
-build-capture-shape-full = Зберігаються 20 форм. Вилучити одну, щоб копіювати іншу
-build-capture-shape-remove = Вилучити цю форму
-build-capture-shape-tooltip = Скопійована форма ({ $kind })
-build-capture-shape-not-a-prim = Можна скопіювати тільки форму прим
-build-capture-shape-mesh-or-sculpt = Неможливо скопіювати форму сітки або скульптурного елемента
-build-capture-shape-no-modify = Вам потрібні права для зміни цього прим, щоб копіювати його форму
-import-other-options = Інші параметри
-toolbar-button-icons = Тільки піктограма
-toolbar-button-text = Тільки мітка
-toolbar-button-icons-text = Піктограма і мітка
-toolbar-icon-default = Відновити типову піктограму
-toolbar-icon-choose = Виберіть піктограму
-toolbar-icon-change = Змінити піктограму
-toolbar-presets = Набори
-toolbar-interfaces = Інтерфейси
-toolbar-interfaces-shown = Показано у блоку Інтерфейси
-toolbar-interfaces-hidden = Приховано від блоку інтерфейсів
-toolbar-preset-light = Aurora
-toolbar-preset-old-school = Aurora Стара школа
-toolbar-preset-photographer = Aurora Фотограф
-toolbar-preset-legacy = Класичне
-toolbar-import-textures = Імпорт текстур
-toolbar-import-sounds = Імпортувати звуки
-toolbar-import-animations = Імпорт анімації
-toolbar-import-materials = Імпортувати матеріали
-toolbar-import-meshes = Імпортувати сітку
-toolbar-import-local = Локальні файли
-toolbar-import-advanced = Додатковий імпорт
-toolbar-import-settings = Налаштування імпорту
-toolbar-import-bar = Панель імпорту
-toolbar-icon-search = Знайти піктограму…
-toolbar-in-top = У верхній панелі інструментів
-toolbar-bar-top = Верхня панель
-toolbar-drop-here = Перетягніть сюди
-toolbar-separator = Роздільник
-toolbar-interface-edit = Налаштування інтерфейсу
-toolbar-edit-done = Готово
-toolbar-edit-top = Угорі
-toolbar-edit-bottom = Унизу
-toolbar-edit-left = Ліворуч
-toolbar-edit-right = Праворуч
-toolbar-edit-help = Клацніть лівою кнопкою миші на елементі, щоб його вибрати, перетягніть його, щоб пересунути, або клацніть правою кнопкою для зміни параметрів. Закрийте це вікно, щоб завершити роботу.
-
-toolbar-edit-move = Перемістити в
-toolbar-edit-split-before = Розділити перед
-toolbar-edit-split-after = Розділити після
-toolbar-edit-merge-before = Об'єднати з попереднім блоком
-toolbar-edit-merge-after = Об'єднати з наступним блоком
-toolbar-edit-merge-groups = Об'єднати ці блоки
-toolbar-drawer = Лоток
-toolbar-drawer-default-mode = Типовий спосіб показу кнопок
-toolbar-drawer-closes = Закрити після натискання кнопки
-toolbar-block-shortcut = Скорочення:
-toolbar-drawer-hides-needs-shortcut = Вимагає скорочення
-toolbar-floating-close-button = Додати кнопку закриття
-toolbar-block-name = Назва блоку:
-toolbar-block-button-mode = Показ кнопок блокування
-toolbar-button-inherited = Успадковане
-toolbar-drawer-hides-button = Сховати кнопку під час плавання
-toolbar-floating-new = Плаваючий блок
-toolbar-floating-orientation = Орієнтація
-toolbar-floating-horizontal = Горизонтально
-toolbar-floating-vertical = Вертикально
-toolbar-floating-empty = Пересунути сюди кнопки
-toolbar-shortcut-title = Комбінація клавіш
-toolbar-shortcut-block-name = Блок: { $name }
-toolbar-shortcut-none = Без скорочень
-toolbar-shortcut-press-key = Натисніть клавішу
-toolbar-shortcut-esc = Esc, щоб скасувати
-toolbar-shortcut-clear = Вилучити
-toolbar-shortcut-overrides = Забирає більше { $name }: це скорочення запускає панель інструментів замість її типового використання.
-toolbar-shortcut-used = Вже скорочення { $names }.
-toolbar-shortcut-replace = Замінити
-toolbar-shortcut-add = Додати
-toolbar-shortcut-save = Зберегти
-toolbar-shortcut-choose-key = Виберіть ключ
-toolbar-shortcut-help = Увімкніть або вимкніть клавіші Ctrl, Alt і Shift, а потім клацніть на кнопці, щоб змінити її. Потрібно натискати клавішами Ctrl або Alt, за винятком F1 до F24.
-toolbar-shortcut-inactive = Ця кнопка не знаходиться на панелі інструментів: її скорочення працюватиме після того, як ви знову розташуєте цю кнопку.
-toolbar-shortcut-refused-keyboard = Скороченнями можуть бути лише клавіші клавіатури.
-toolbar-shortcut-refused-modifier = Клавіша- модифікатор сама по собі не може бути скороченням.
-toolbar-shortcut-refused-needs-modifier = Додати Ctrl або Alt: клавішу самостійно або з клавішею Shift, введення тексту у текстові поля.
-toolbar-shortcut-refused-altgr = Ctrl+Alt з цією клавішею є AltGr, який вводить символи на багатьох клавіатурах.
-toolbar-shortcut-refused-editing = Текстові поля використовують це скорочення (вибрати все, копіювати, вирізати, вставити, скасувати, повторити).
-toolbar-shortcut-refused-navigation = Текстові поля можна пересувати і вилучати за допомогою цієї клавіші.
-toolbar-shortcut-refused-typing = Цю клавішу використовують чат і діалогові вікна.
-toolbar-shortcut-refused-system = Система зберігає це скорочення.
-toolbar-shortcut-refused-window = Це скорочення закриває або перемикає вікна.
-toolbar-shortcut-refused-zoom = Це скорочення змінює масштаб інтерфейсу.
-toolbar-spacer = Інтервал між блоками
-toolbar-add-spacer = Додати проміжок між блоками
-toolbar-button-settings = Параметри кнопок
-toolbar-button-edit = Кнопка «Редагувати»...
-toolbar-button-edit-title = Кнопка редагування
-toolbar-button-name = Назва кнопки:
-toolbar-button-display = Показувати кнопки
-toolbar-shortcut-fixed-block-help = Скорочення до фіксованого блоку показує і ховає його; під час редагування інтерфейсу, скорочення залишається показаним.
-toolbar-block-settings = Параметри блоку
-toolbar-parent-block-settings = Параметри батьківського блоку
-toolbar-block-edit = Редагувати блок…
-toolbar-block-edit-title = Редагувати блок
-toolbar-block-alignment = Вирівнювання
-toolbar-block-sizing = Розмір кнопки
-toolbar-block-fixed-options = Параметри фіксованого режиму
-toolbar-block-floating-options = Параметри плаваючого режиму
-toolbar-block-kind-fixed = Фіксований блок
-toolbar-block-kind-drawer = Лоток
-toolbar-block-kind-floating = Плаваючий блок
-toolbar-block-remove = Вилучити блок
-toolbar-move-block = Перетягніть, щоб пересунути весь блок
-toolbar-remove-block = Вилучити блок
-toolbar-drawer-empty = Цей ящик порожній.
-toolbar-drawer-drop = Перетягніть сюди кнопки, щоб додати їх або змінити порядок.
-toolbar-separator-settings = Параметри блокових інтервалів
-toolbar-separator-size = Розмір / мінімум (пкс)
-toolbar-separator-stretch = Заповнити вільний простір
-toolbar-separator-help = Гнучкі проміжки розділяють простір, залишений блоками. Розмір — це їх мінімальна ширина або висота на бічній панелі.
-toolbar-block-navigation = Навігація та SLURL
-toolbar-block-account = Рахунок і баланс
-toolbar-block-system = Годинник, індикатори й звук
-toolbar-block-status = Стан доступності
-toolbar-block-balance = Баланс
-toolbar-block-clock = Годинник
-toolbar-block-ping = Затримка регіону
-toolbar-block-fps = Частота кадрів (К/ с)
-toolbar-block-network = Мережевий трафік
-toolbar-block-media = Медіа ділянки
-toolbar-block-music = Музика ділянки
-toolbar-block-volume = Гучність
-toolbar-block-notifications = Сповіщення
-toolbar-block-conversations = Піктограми розмов
-toolbar-block-chat = Поле введення чату поблизу
-toolbar-category-all = Усі категорії
-toolbar-section-main = Основне
-toolbar-section-advanced = Розширений
-toolbar-search-all = Пошук включає додаткові команди.
-toolbar-category-avatar = Аватар і рух
-toolbar-category-communication = Спілкування
-toolbar-category-world = Світ і подорожі
-toolbar-category-creation = Створення і вміст
-toolbar-category-interface = Інтерфейс і камера
-toolbar-category-advanced = Додаткові засоби
-toolbar-category-help = Довідка
-toolbar-category-custom = Нетипові команди
-toolbar-bar-settings = Параметри панелі інструментів
-toolbar-menu-group = Menu: { $name }
-toolbar-location-bar = Панель адреси SLURL
-toolbar-command-build-tool-focus = Будівництво — камера
-toolbar-command-build-tool-grab = Збудувати — Пересунути
-toolbar-command-build-tool-edit = Збудувати — Редагувати
-toolbar-command-build-tool-create = Збудувати — Створити
-toolbar-command-build-tool-land = Будівництво — земля
-bug-copy-version = Копіювати версію переглядача
-toolbar-notecard-save = Зберегти в нотатку…
-toolbar-notecard-load = Завантажити з нотатки…
-toolbar-notecard-name = Інтерфейс Aurora
-toolbar-notecard-help = Розташування й вигляд панелей інструментів, кнопок, висувних панелей і меню.
-toolbar-notecard-saved = Макет інтерфейсу збережено в інвентарі.
-toolbar-notecard-invalid = Ця нотатка не містить сумісного макета інтерфейсу.
-toolbar-notecard-unavailable = Ця нотатка більше не доступна або її не можна копіювати.
-
-toolbar-notecard-demo-valid = Інтерфейс фотографа
-toolbar-notecard-demo-invalid = Інша нотатка
-toolbar-notecard-too-large = Ця конфігурація інтерфейсу завелика для нотатки.
-toolbar-saved-interfaces = Збережені інтерфейси
-toolbar-saved-interfaces-empty = Інтерфейсів ще не збережено.
-toolbar-notecard-destination = Папка: { $path }
-toolbar-notecard-folder-error = Не вдалося завантажити чи створити папку інтерфейсів. Спробуйте ще раз.
-toolbar-current-preset = Вибраний інтерфейс: { $name }
-toolbar-preset-custom = Нетиповий інтерфейс
-toolbar-preset-unsaved = Незбережені зміни
-toolbar-preset-save-title = Зберегти інтерфейс
-toolbar-preset-save-name = Назва інтерфейсу
-toolbar-preset-save-new = Новий власний макет інтерфейсу
-toolbar-preset-save-replace = Замінити цей особистий інтерфейс
-toolbar-preset-save-unavailable = Цей інтерфейс не можна зберегти тут. Будь ласка, виберіть іншу назву або доступний особистий інтерфес, який можна редагувати.
-
-
-### Weather, graphics, chat and contacts refresh
-
-director-motion-blur = Розмивання руху
-director-motion-blur-hint = Фотоапарат Director має власний затвор. Рухливі об'єкти і обертання камери створюють розмивання руху, коли відкрито це вікно, включаючи зйомки у реальному часі. Відтворення вибірково відтворює декілька миттєвостей на кадр для імітації справжнього затвора, отже, процес відтворення займає пропорційно більше часу.
-director-shutter = Замикач фотоапарата
-director-shutter-tip = Кут затвора з частотою кадрів фільму. 180° — стандартний кут для кіно. Менший кут робить рухомі об'єкти більш чіткими. При куті більше 360°, сліди руху триватимуть довше за один кадр.
-ui-options-sun-rays = Промені сонця і місяця
-ui-options-sun-rays-help = Коли ви дивитеся на сонце, а вночі — на місяць, зображення пронизують смуги світла. Дерева, будівлі та хмари на шляху світла переривають їх. Видимого серпанку немає. Ефект відрізняється від класичного переглядача.
-ui-options-sun-rays-strength = Сила
-ui-options-sun-rays-strength-help = Налаштуйте яскравість променів.
-ui-options-show-recent-emojis-legacy-places-hint = У класичному стилі чату показувати останні використані емодзі під полем введення у вікні «Розмови» й над полем введення на панелі чату. Типово вимкнено, як і в класичному переглядачі, де цей рядок приховано.
-ui-options-chat-lines-direction = Розташування рядків чату поблизу
-ui-options-chat-lines-direction-hint = Показувати рядки чату поблизу над зображенням світу біля панелі чату. У режимі «Автоматично» рядки розташовуються над панеллю або під нею, якщо там більше місця.
-ui-options-chat-lines-direction-auto = Автоматично
-ui-options-chat-lines-direction-up = Над панеллю чату
-ui-options-chat-lines-direction-down = Під панеллю чату
-ui-chat-recent-emojis-show = Показувати недавні емодзі
-ui-chat-recent-emojis-hide = Сховати останні емоджи
-ui-options-motion-blur = Розмивання руху
-ui-options-motion-blur-enable = Розмивання руху
-ui-options-motion-blur-enable-help = Розмиває рухливі об'єкти і весь екран, коли камера обертається, як затвор камери; типово вимкнено у Aurora.
-ui-options-motion-blur-strength = Сила
-ui-options-motion-blur-strength-help = Час, протягом якого затвор відкритий, у частках однієї шістдесятої секунди за будь-якої частоти кадрів. Типове значення — 50 %, що відповідає куту затвора 180°.
-common-window-reset = Скинути позицію і розмір
-people-contact-sheet-collapse = Згорнути дані контакту
-people-contact-sheet-expand = Розгорнути подробиці контакту
-people-contact-sheet-no-room = Панель занадто вузька, щоб показувати дані контакту поруч зі списком
-people-group-sheet-collapse = Згорнути подробиці групи
-people-group-sheet-expand = Розгорнути подробиці групи
-people-group-sheet-no-room = Панель занадто вузька, щоб показувати подробиці групи поруч зі списком
-ui-weather-fog = Туман
-ui-weather-fog-on-tip = Туман, що збирається у низьких місцях, дрейфує з вітром і світиться навколо світильників. Намальовано лише для вашого перегляду
-ui-weather-fog-look = Режим відтворення туману
-ui-weather-fog-look-tip = Туман на висоті має дуже низьку витрату продуктивності. Об'ємний туман показує сонячне світло і тінь у тумані. У режимі з освітленням також буде показано світлові прилади та неонові знаки, що світяться крізь туман.
-ui-weather-fog-look-height = Туман на висоті
-ui-weather-fog-look-volume = Об'ємний туман
-ui-weather-fog-look-lights = Об'ємний туман з освітленням
-ui-weather-fog-density = Густота туману
-ui-weather-fog-density-tip = Наскільки товстим є туман: легкий туман ліворуч, туман праворуч, через який не можна бачити
-ui-weather-fog-mist = Туман
-ui-weather-fog-light = Легкий туман
-ui-weather-fog-thick = Густий туман
-ui-weather-fog-dense = Дуже густий туман
-ui-weather-fog-height = Висота
-ui-weather-fog-height-tip = Наскільки високо туман досягає над землею, на якій він лежить, перш ніж розріджується
-ui-weather-fog-low = Низько до землі
-ui-weather-fog-high = Досягає вище
-ui-weather-fog-drift = Рух з вітром
-ui-weather-fog-drift-tip = Встановлює, якою мірою туман буде відповідати швидкості вітру. Якщо буде позначено цей пункт, буде використано швидкість вітру Aurora Weather wind, у іншому випадку — швидкість повітря в регіоні.
-ui-weather-fog-still = Нерухомий туман
-ui-weather-fog-windblown = Рухається з вітром
-ui-weather-fog-glow = Світло навколо світильників
-ui-weather-fog-glow-tip = Керує розсіянням світла у тумані. Лівий кінець розсіює світло рівномірно. Правий кінець концентрує світіння навколо Сонця і кожного з світильників.
-ui-weather-fog-glow-soft = Рівномірне розсіювання світла
-ui-weather-fog-glow-tight = Концентроване світіння
-ui-weather-fog-from-sky = Щільніше під туманним небом
-ui-weather-fog-from-sky-tip = Туманність неба у певній області впливає на щільність туману. Туманне небо робить туман щільнішим, а ясне — розріджує його.
-ui-weather-fog-follow-sky = Використовувати світлий колір неба
-ui-weather-fog-follow-sky-tip = Якщо буде позначено цей пункт, туман отримає свій колір від світла неба, так само як і туман. Якщо цей параметр вимкнено, туман використовуватиме власний колір.
-ui-weather-fog-colour-tip = Власний колір туману
-
-### Current interface and animation override updates
-
-toolbar-undo = Скасувати (Ctrl+Z)
-toolbar-redo = Повторити (Ctrl+Y)
-toolbar-confirm-restore-undoable = Відновити типові кнопки і панелі інструментів? Скасування поверне інтерфейс, який ви маєте зараз.
-toolbar-confirm-clear-undoable = Повернути всі кнопки до цього вікна і залишити ваші панелі інструментів порожніми? Скасування поверне інтерфейс, який ви маєте зараз.
-import-sound-seek = Пересунути головку перегляду відтворення
-import-wav-file-size-limit = Файл WAV занадто великий. Максимальний розмір файла — { $limit } МБ.
-build-default-object-permissions-failed = Не вдалося зберегти типові дозволи об'єкта: { $reason }. Спробуйте встановити типові дозволи пізніше.
-import-confirm-sound-pieces = { $count ->
-    [one] На сервер буде завантажено { $count } аудіокліп.
-    [few] На сервер буде завантажено { $count } аудіокліпи.
-    [many] На сервер буде завантажено { $count } аудіокліпів.
-   *[other] На сервер буде завантажено { $count } аудіокліпу.
-    }
-import-sound-mp3-info = MP3 · { $duration } s · { $channels } канал( и)
-ao-saved = Набір збережено.
-rez-marketplace-listed-stock = У папці Marketplace Listings зберігаються товари для продажу. Щоб розмістити предмет у світі або додати його до вмісту об'єкта, скористайтеся предметом зі звичайного інвентарю.
-build-ui-texture-align-current-layer = Вирівняти поточний шар текстури по вибраних поверхнях
-ui-options-dlss-note = Для підвищення частоти кадрів NVIDIA DLSS відтворює світ зі зменшеною роздільною здатністю, а потім відновлює чітке зображення до розміру вікна. Працює лише на відеокартах NVIDIA зі встановленими файлами DLSS.
-ui-options-dlss-quality = Режим DLSS
-ui-options-dlss-quality-help = Виберіть, наскільки меншою за розмір вікна має бути роздільна здатність відтворення світу. DLAA зберігає роздільну здатність вікна й лише згладжує краї.
-ui-options-dlss-dlaa = DLAA (100%)
-ui-options-dlss-fallback = DLSS не може бути запущено, тому FSR намальовує: { $why }
-ui-options-dlss-no-device = Файли DLSS встановлено, але ця відеокарта або її драйвер не відкрили DXS. У журналі вказано причину цього.
-ui-options-dlss-failed = Під час роботи переглядача не вдалося запустити DLSS на цій відеокарті. Бібліотека NVIDIA відхилила запит. Причину наведено в журналі.
-ui-options-dlss-off = На час цього запуску DLSS вимкнено (AURORA_DLSS=0).
-ui-options-dlss-model = Модель DLSS
-ui-options-dlss-model-help = Виберіть нейромережу для відтворення зображення за допомогою DLSS. У режимі «Автоматично» NVIDIA вибирає мережу для кожного режиму. Після оновлення драйвера вибір може змінитися. Модель K найменш вимоглива. Моделі L і M забезпечують чіткіше й стабільніше зображення, але потребують більше ресурсів. Найкраще вони працюють на відеокартах серії RTX 40 і новіших.
-ui-options-dlss-model-auto = Автоматично (вибір NVIDIA)
-ui-options-dlss-model-k = K (світліше)
-ui-options-dlss-model-l = L (найрізкіший)
-ui-options-dlss-model-m = M (різкий, світліший за L)
-ui-options-dlss = NVIDIA DLSS
-ui-options-dlss-vr = Файли DLSS встановлено, але пристрій гарнітури VR запущено без потрібних для DLSS функцій. Поки гарнітура використовується, зображення відтворює FSR. Причину наведено в журналі.
-ui-options-dlss-busy = Під час роботи бібліотеки NVIDIA відбулося скидання відеокарти. DLSS вимкнено до перезапуску переглядача. Причину наведено в журналі.
-ui-options-dlss-retry = Спробувати DLSS знову
-ui-options-dlss-retry-help = Запитує у бібліотеки NVIDIA про повторне запуску DLSS, наприклад, після оновлення драйвера або після звільнення відеопам'яті. FSR продовжує малювати, якщо він знову відмовляється.
-ui-options-dlss-retry-button = Спробувати ще раз
-ui-options-dlss-rr = Ray Reconstruction
-ui-options-dlss-rr-help = Увімкніть Ray Reconstruction, щоб під час трасування променів DLSS додатково до фільтрів Aurora усувала шум у тінях, прямому й непрямому освітленні та відбиттях. Освітлення стане стабільнішим, а деталі — чіткішими, проте зросте навантаження. Якщо трасування променів або тіні вимкнено, DLSS працює у звичайному режимі. Експериментальну функцію типово вимкнено.
-ui-options-dlss-rr-unavailable = Ця відеокарта або її драйвер не підтримує DLSS Ray Reconstruction.
-ui-options-dlss-rr-refused = Під час роботи переглядача бібліотека NVIDIA відхилила запит на використання Ray Reconstruction. DLSS працює без цієї функції.
-ui-options-dlss-rr-idle = Наразі не використовується. Ray Reconstruction усуває шум у результатах трасування променів, тому працює лише тоді, коли ввімкнено трасування променів і тіні. Тим часом DLSS діє у звичайному режимі.
-ui-options-dlss-rr-snapshot-refused = Не вдалося застосувати Ray Reconstruction до фото або відео. До наступної спроби для фото й відео використовуватиметься DLSS без цієї функції. Для зображення у вікні переглядача вона залишається активною.
-ui-options-dlss-rr-model = Модель Ray Reconstruction
-ui-options-dlss-rr-model-help = Виберіть нейромережу, яку Ray Reconstruction використовує для усунення шуму й масштабування. У режимі «Автоматично» вибір робить NVIDIA, і він може змінитися після оновлення драйвера. Модель F — це Ray Reconstruction 2, яку зараз вибирає NVIDIA. D і E — перші моделі на основі трансформерів.
-ui-options-dlss-rr-model-d = D (перший трансформер)
-ui-options-dlss-rr-model-e = E (трансформер)
-ui-options-dlss-rr-model-f = F (Ray Reconstruction 2)
-ui-options-dlss-fg = Генерування кадрів
-ui-options-dlss-fg-help = DLSS створює й показує додатковий кадр між кожними двома кадрами переглядача. Рух стає плавнішим без додаткових витрат на промальовування сцени. Темп задає екран. Переглядач промальовує кадри з половинною частотою оновлення екрана, а показує їх під час кожного оновлення. Вертикальна синхронізація ввімкнена, а обмеження частоти кадрів тимчасово не діє. Затримка введення трохи збільшується. Експериментальну функцію типово вимкнено.
-ui-options-dlss-fg-help-windows = DLSS створює й показує додатковий кадр між кожними двома кадрами переглядача. Рух стає плавнішим без додаткових витрат на промальовування сцени. Бібліотека NVIDIA сама виводить кадри й використовує Reflex для зменшення затримки введення. Вертикальна синхронізація в цей час не діє. Функція вмикається після перезапуску, а вимикається одразу. Бібліотека NVIDIA припиняє керувати вікном під час наступного перезапуску. Потрібна Windows 10 (20H1) або новіша версія з увімкненим плануванням роботи GPU з апаратним прискоренням. Експериментальну функцію типово вимкнено.
-ui-options-dlss-fg-restart = Перезапустіть переглядач, щоб застосувати цю зміну.
-ui-options-dlss-fg-unavailable = Генерування кадрів DLSS недоступне. Потрібні відеокарта NVIDIA й бібліотека DLSS із підтримкою генерування кадрів.
-ui-options-dlss-fg-unavailable-gpu-scheduling = Для генерування кадрів DLSS потрібне планування роботи GPU з апаратним прискоренням, яке у Windows зараз вимкнено. Увімкніть його в розділі «Параметри › Система › Дисплей › Графіка» й перезавантажте комп'ютер.
-ui-options-dlss-fg-unavailable-windows = Для генерації кадрів DLSS потрібна Windows 10 (20H1) або пізніше.
-ui-options-dlss-fg-unavailable-driver = Для створення кадрів DLSS потрібен новіший драйвер NVIDIA.
-ui-options-dlss-fg-unavailable-files = Генерування кадрів DLSS недоступне. У папці DLSS немає бібліотеки генерування кадрів або її не вдалося завантажити. Повторно запустіть установлення DLSS.
-ui-options-dlss-fg-unavailable-other = Генерування кадрів DLSS недоступне. Відповідь бібліотеки NVIDIA: { $reason }.
-ui-options-dlss-fg-status-not-running = Генерування кадрів призупинено. Воно працює, коли вікно переглядача на передньому плані й DLSS відтворює світ.
-ui-options-dlss-fg-status-presenter = Генерування кадрів DLSS працює. Модуль виведення sl-ngx показує кадри через власний ланцюжок обміну.
-ui-options-dlss-fg-status-streamline = Генерування кадрів DLSS працює. Кадри виводить NVIDIA Streamline.
-ui-options-dlss-fg-status-streamline-off = Не працює. Streamline вимкнув генерування кадрів за поточного розміру вікна ({ $status }). Воно відновиться, коли ви зміните розмір вікна.
-ui-options-dlss-fg-status-fallback = Резервний режим. Переглядач сам показує обидва кадри, тому промальовує їх із половинною частотою оновлення екрана. Reflex вимкнено. Причина: { $why }
-ui-options-dlss-fg-why-old-sl-ngx = установлена версія sl-ngx застаріла й ще не містить модуля виведення.
-ui-options-dlss-fg-why-no-queue = відеокарта не надала другої черги для модуля виведення.
-ui-options-dlss-fg-why-second-camera = вікно зараз використовує друга камера. Модуль виведення запуститься, щойно ви її закриєте.
-ui-options-dlss-fg-why-stalled = модуль виведення перестав приймати кадри. Вимкніть і знову ввімкніть генерування кадрів, щоб повторити спробу.
-ui-options-dlss-fg-why-failed = не вдалося запустити модуль виведення ({ $detail }).
-ui-options-dlss-fg-why-none = у цій збірці немає модуля виведення.
-ui-options-dlss-fg-status-reflex-off = Reflex вимкнено, бо графічний драйвер не підтримує VK_NV_low_latency2. Затримка введення трохи більша.
-ui-options-dlss-fg-status-held-small = Генерування кадрів призупинено. Одна зі сторін вікна менша за потрібний мінімум у { $min } пікселів. Збільште вікно, щоб відновити генерування кадрів.
-ui-options-dlss-fg-status-held-memory = Генерування кадрів призупинено. У відеопам'яті забракло місця для копій даних про глибину й рух.
-ui-options-dlss-fg-status-held-no-copy = Генерування кадрів призупинено. Не вдалося скопіювати потрібні для нього дані про глибину або рух, які зчитує DLSS.
-ui-options-dlss-fg-status-present-mode = Резервний режим. Змінна AURORA_PRESENT_MODE задає режим виведення, відмінний від Fifo. Переглядач сам показує обидва кадри в цьому режимі, а Reflex вимкнено.
-ui-options-dlss-fg-status-reflex-failed = Reflex вимкнено через помилку одного з викликів. Подробиці наведено в журналі. Затримка введення трохи більша.
-ui-options-dlss-reflex = Reflex
-ui-options-dlss-reflex-help = Увімкніть NVIDIA Reflex, щоб скоротити час між вашою дією та її відображенням на екрані. Reflex не дає відеокарті накопичувати кадри в черзі. Режим «Увімкнено + Boost» також підтримує високі тактові частоти відеокарти, коли її стримує процесор, але споживає більше енергії. Під час генерування кадрів Reflex завжди принаймні ввімкнено, як того вимагає NVIDIA. У Windows після ввімкнення Reflex перезапустіть переглядач, якщо під час запуску генерування кадрів було вимкнено. У Linux модуль виведення sl-ngx запускає Reflex у власному ланцюжку обміну, копіює кожен кадр і застосовує вертикальну синхронізацію незалежно від її налаштування. Експериментальну функцію типово вимкнено.
-ui-options-dlss-reflex-off = Вимк.
-ui-options-dlss-reflex-on = Увімк.
-ui-options-dlss-reflex-boost = Увімкнено + Boost
-ui-options-dlss-reflex-kept-on = Під час генерування кадрів Reflex залишається ввімкненою на вимогу NVIDIA.
-ui-options-dlss-reflex-present-mode = Reflex вимкнено. Змінна AURORA_PRESENT_MODE задає режим виведення, відмінний від Fifo, який використовує модуль виведення sl-ngx для роботи Reflex у Linux.
-ui-options-dlss-reflex-refused = Reflex вимкнено. Не вдалося запустити модуль виведення sl-ngx, який забезпечує роботу Reflex у Linux. Причина: { $why }
-ui-options-dlss-reflex-unavailable = Reflex недоступна. Потрібна відеокарта NVIDIA з відповідним драйвером, що підтримує Reflex, а також бібліотеки NVIDIA sl.reflex.dll, sl.pcl.dll та NvLowLatencyVk.dll у папці DLSS. Повторно запустіть скрипт установлення DLSS, щоб додати їх.
-ui-options-dlss-reflex-unavailable-linux = Reflex недоступна. У Linux вона працює через модуль виведення sl-ngx. Потрібні збірка sl-ngx із цим модулем, друга черга на відеокарті та графічний драйвер із підтримкою VK_NV_low_latency2.
-ui-options-dlss-update-running = Фонове збирання sl-ngx для цієї версії переглядача… Оновлення діятиме з наступного запуску.
-ui-options-dlss-update-done = sl-ngx оновлено для цієї версії переглядача. Перезапустіть переглядач, щоб застосувати оновлення.
-ui-options-dlss-update-licence = sl-ngx не було оновлено: ліцензія NVIDIA DLSS змінилася з моменту встановлення. Запустіть { $script }, щоб прочитати її і оновити.
-ui-options-dlss-update-failed = Не вдалося оновити sl-ngx для цієї версії переглядача ({ $why }). Виконайте команду { $script } --update.
-ui-options-dlss-not-installed = Файли NVIDIA DLSS ще не встановлено. Кнопка «Встановити NVIDIA DLSS» нижче дає змогу завантажити їх із сайту NVIDIA після прийняття ліцензії NVIDIA. Для запуску DLSS перезапустіть переглядач. Файли буде збережено в папці { $folder }.
-ui-options-dlss-install = Встановити NVIDIA DLSS
-ui-options-dlss-install-help = Завантажити DLSS із сайту NVIDIA та налаштувати після прийняття ліцензії NVIDIA.
-ui-options-dlss-install-button = Встановити…
-ui-options-dlss-install-fetching = Отримання ліцензії NVIDIA…
-ui-options-dlss-install-intro-windows = DLSS розроблено компанією NVIDIA. Ця технологія не входить до складу Aurora. Переглядач завантажить DLSS із сайту NVIDIA (близько 58 МБ) і налаштує її. Спершу прочитайте та прийміть умови ліцензії NVIDIA:
-ui-options-dlss-install-intro-linux = DLSS розроблено компанією NVIDIA. Ця технологія не входить до складу Aurora. Переглядач завантажить DLSS із сайту NVIDIA (близько 118 МБ) і збере бібліотеку за допомогою g++. Спершу прочитайте та прийміть умови ліцензії NVIDIA:
-ui-options-dlss-install-accept = Прийняти і встановити
-ui-options-dlss-install-starting = Запуск…
-ui-options-dlss-install-downloading = Завантаження DLSS…
-ui-options-dlss-install-building = Збирання бібліотеки DLSS…
-ui-options-dlss-install-installing = Встановлення…
-ui-options-dlss-install-done = NVIDIA DLSS встановлено. Перезапустіть переглядач, щоб увімкнути його.
-ui-options-dlss-install-restart = Перезапустити зараз
-ui-options-dlss-install-later = Пізніше
-ui-options-dlss-install-failed = Не вдалося встановити DLSS: { $why }
-ui-options-dlss-install-needs-gxx = Для збирання бібліотеки DLSS потрібен g++, який не встановлено. Встановіть його і спробуйте ще раз (Debian, Ubuntu: sudo apt install g++; Fedora: sudo dnf install gcc- c++; Arch: sudo pacman - S gcc).
-dlss-update-title = Оновлено NVIDIA DLSS
-dlss-update-failed-title = NVIDIA DLSS не оновлюється
-dlss-update-logout = Перезапуск спочатку виведе вас з світу.
-dlss-update-restart = Перезапустити зараз
-dlss-update-later = Пізніше
-ui-options-fsr-fg = Створення кадрів FSR
-ui-options-fsr-fg-help = Інтерполяція кадрів AMD FidelityFX дає змогу показувати на екрані до вдвічі більшої кількості кадрів. З увімкненою вертикальною синхронізацією переглядач промальовує кадри з половинною частотою оновлення екрана. Затримка збільшується приблизно на пів кадру, а швидкий рух і нові частинки можуть залишати артефакти. Не застосовується у VR і для фотографій.
-ui-options-fsr-fg-needs = FSR Frame Generation потребує TAA або FSR 3. 1 у Anti- Aliasing.
-ui-options-commands-change-frame-rate-limit = Змінити обмеження частоти кадрів (+n або -n — відносна зміна, 0 — без обмежень)
-app-chat-commands-frame-rate-limit-set = Обмеження частоти кадрів встановлено на { $limit } кадрів/ с.
-app-chat-commands-frame-rate-limit-off = Обмеження частоти кадрів вимкнено.
-ui-options-pointer = Курсор
-ui-options-pointer-size = Розмір курсора
-ui-options-pointer-size-help = Розмір курсорів Aurora у фізичних пікселях. Якщо вибрано системний курсор, його розмір визначає операційна система.
-ui-options-pointer-look = Вигляд курсора
-ui-options-pointer-look-help = Форма, яку використовуватиметься, якщо курсор спеціальної дії не буде активним. Стрілка теми використає кольори активної теми.
-ui-options-pointer-original = Стрілка теми
-ui-options-pointer-arrow = Стрілка
-ui-options-pointer-crosshair = Вказівник у формі хрестика
-ui-options-pointer-ring = Кільцевий вказівник
-ui-options-pointer-system = Початковий системний курсор
-ui-options-touch-cursor = Курсор дотику
-ui-options-touch-size = Розмір курсора дотику
-ui-options-touch-size-help = Розмір курсора у вигляді руки, який з'являється, коли об'єкта можна торкнутися.
-ui-options-touch-look = Вигляд курсора дотику
-ui-options-touch-look-help = Виберіть вигляд курсора у формі руки для об'єктів, яких можна торкнутися.
-ui-options-touch-finger = Рука з вказівним пальцем
-ui-options-touch-click = Рука для клацання
-ui-options-touch-move = Рука для переміщення
-ui-options-touch-pointer = Звичайний курсор
-ui-bars-tip-fps-fg = { $shown } показано, { $drawn } намальовано
-ui-bars-fps-fg = Побудова кадрів: { $rates }
-world-status-auto-reply-rejects-friendship = Мешканець, якому ви написали, увімкнув автоматичне відхилення всіх запитів на дружбу. Він просить не турбувати його такими запитами, але ви й надалі можете надсилати йому особисті повідомлення.
-world-status-auto-reply-rejects-teleports = Мешканець, з яким ви повідомили, увімкнуло режим, який відкидає всі пропозиції та запити телепортації. Вони не хочуть, щоб їх турбували запити на телепортацію, але ви все одно можете надіслати їм повідомлення IM.
-world-status-auto-reply-mode = Мешканець, якому ви надіслали повідомлення, увімкнуло режим автоматичної відповіді і не бажає бути турбованим. Ваше повідомлення все одно з'явиться у його вікні IM для пізнішого читання.
-inventory-give-protected = Цей предмет міститься в захищеній папці інвентарю.
-inventory-give-take-off-first = Зніміть цей предмет, перш ніж передавати його.
-inventory-give-transfer-required = Цей предмет не можна подарувати без дозволу на передавання.
-inventory-give-trash = Відновіть цей предмет із Кошика, перш ніж передавати його.
-inventory-give-use-original = Передайте сам предмет або папку замість посилання.
-ui-pay-terminal-ready = Безконтактна
-ui-pay-terminal-ready-help = Щоб заплатити, натисніть і утримуйте свою картку.
-ui-pay-terminal-reading = Зчитування картки
-ui-pay-terminal-reading-help = Тримайте...
-ui-pay-terminal-playing-help = Скасувати повертає картку
-ui-pay-terminal-sending = Надіслати
-ui-pay-terminal-sending-help = Картка прочитана, очікування відповіді...
-ui-pay-terminal-accepted = Прийнято платіж
-ui-pay-terminal-accepted-help = { $name } отримано { $amount }
-ui-pay-terminal-cancelled = Оплату скасовано
-ui-pay-terminal-cancelled-help = Картку вилучено занадто рано: нічого не було заплачено
-ui-pay-terminal-amount = Сума
-ui-pay-terminal-amount-help = Введіть суму, яку слід заплатити
-ui-pay-terminal-price-help = Виберіть ціну, яку потрібно заплатити
-ui-pay-terminal-short = Баланс занижений
-demo-compact-wrap-shout = Всі на танцпол, наступний сет починається через п'ять хвилин, тому випий, знайди своїх друзів і повернися в середину кімнати до того, як світло згасне!
-demo-compact-wrap-paragraph = Вибачте за це! Підготовка деяких збірок займає більше часу, ніж інших. Поки що, коли буде показано повідомлення про оновлення, вам не потрібно відразу виходити з програми, і ми дякуємо вам за терпіння під час покращення переглядача.
-demo-compact-wrap-emote = він махає всім і сідає в велике крісло біля каміна з чашкою чаю і дуже товстою книжкою.
-demo-compact-wrap-link = Примітки до цього розкладу наведено тут:
-demo-compact-wrap-short = Дякую!
-demo-compact-wrap-object-name = Панель привітання довгого залу
-demo-compact-wrap-object-text = Вітаємо! Натисніть на цю дошку, щоб дізнатися правила залу, події тижня і місце розташування магазинів по іншу сторону мосту.
-photo-vf-keep-framing-tip = Режим фото знову відкривається у вигляді, в якому він був закритий (клацніть, щоб переключитися)
-ui-places-legacy-history-import = Імпортувати зі знайдених класичних переглядачів
-ui-places-legacy-history-folder = Вибрати папку класичного переглядача…
-ui-places-legacy-history-imported-at-login = { $count ->
-    [one] Під час входу з історії телепортацій класичних переглядачів імпортовано { $count } місце.
-    [few] Під час входу з історії телепортацій класичних переглядачів імпортовано { $count } місця.
-    [many] Під час входу з історії телепортацій класичних переглядачів імпортовано { $count } місць.
-   *[other] Під час входу з історії телепортацій класичних переглядачів імпортовано { $count } місця.
-    }
-ui-options-commands-cmd-fps = cmd кадрів на секунду
-ui-options-commands-frame-rate-limit = Обмеження частоти кадрів
-perf-drawn = { $drawn } набрано
-perf-drawn-ms = відображено { $ms } мсек
-monitor-fps-shown = { $fps } ФПЗ/{ $shown }
-fg-tag = Передній план
-fg-tag-tip = Створення кадрів показує ці кадри: DLSS створює один кадр між кожними двома кадрами, які буде намальовано переглядачем.
-fg-tag-tip-fsr = Створення кадрів показує ці кадри: FSR створює один кадр між кожними двома, які намальовує переглядач.
-update-notice-how = Як оновити…
-update-packaged = Оновлення Aurora встановлює менеджер пакунків вашої системи. Скористайтеся ним, щоб оновити Aurora.
-update-packaged-settings = Оновлення Aurora встановлює менеджер пакунків вашої системи. Aurora лише повідомляє, коли для входу потрібне оновлення.
-build-create-open-build-too = Відкрити також збірку
-build-create-close-with-build = Закрити зі збиранням
-people-recent-seconds = { $count ->
-    [one] { $count } секунда
-    [few] { $count } секунди
-    [many] { $count } секунд
-   *[other] { $count } секунди
-    }
-people-recent-minutes = { $count ->
-    [one] { $count } хвилина
-    [few] { $count } хвилини
-    [many] { $count } хвилин
-   *[other] { $count } хвилини
-    }
-people-recent-hours = { $count ->
-    [one] { $count } година
-    [few] { $count } години
-    [many] { $count } годин
-   *[other] { $count } години
-    }
-people-recent-last-interaction = Остання взаємодія: { $date } на { $time } { $zone }
-ui-options-display-recovery = Відновити розташування вікна при зміні екранів
-ui-options-display-recovery-help = Відновлює переглядач і відокремлені вікна на збережені дисплеї, змінюючи їх розташування відповідно до змін масштабу дисплея. Якщо дисплей від'єднано або смуга заголовка не з'являється на екрані, Aurora пересуває вікно на доступний дисплей.
-ui-options-aurora-pay-contactless = Безконтактна оплата
-ui-options-aurora-pay-contactless-help = У вікні Aurora, заплатіть за допомогою клацання і утримання кнопки на вашій картці до тих пір, поки не ввімкнеться чотири світлодіоди терміналу, або за допомогою кнопки «Оплатити», яка утримує картку за вас. Якщо ви відпустите її раніше, операція буде скасовано. Вимкнено: оплата здійснюється за допомогою натискання кнопки Оплати.
-ui-options-chat-logs-dated-shared = Якщо ввімкнено спільне використання, Aurora дописує повідомлення у файли, які читає класичний переглядач, незалежно від наявності дати. Параметр «Файли з датою» діє лише у власній папці Aurora.
-ui-options-chat-logs-legacy-sharing = Папка { $folder } використовується спільно з класичним переглядачем
-ui-options-chat-logs-legacy-append-only = Розпізнаються обидва варіанти назв — First Last.txt і first_last.txt. Aurora дописує нові рядки до наявних файлів, ніколи не перезаписуючи й не перейменовуючи їх.
-ui-options-chat-logs-legacy-found = { $count ->
-    [one] У папці { $folder } знайдено історію чату ({ $count } файл). Використовувати її спільно з класичним переглядачем?
-    [few] У папці { $folder } знайдено історію чату ({ $count } файли). Використовувати її спільно з класичним переглядачем?
-    [many] У папці { $folder } знайдено історію чату ({ $count } файлів). Використовувати її спільно з класичним переглядачем?
-   *[other] У папці { $folder } знайдено історію чату ({ $count } файлу). Використовувати її спільно з класичним переглядачем?
-    }
-ui-options-chat-logs-legacy-folder-found = Знайдено папку історії чату класичного переглядача ({ $folder }). Використовувати її спільно з класичним переглядачем?
-ui-options-chat-logs-other-account = Ця папка належить іншому обліковому запису ({ $folder }). Залишено поточну папку.
-ui-options-chat-logs-main-grid-folder = У цій папці ({ $folder }) зберігаються журнали основного гріду, а не Second Life Beta (Aditi). Залишено поточну папку.
-ui-options-chat-logs-switch-to = Перемкнути на { $folder }
-ui-options-chat-logs-change-failed = Не вдалося змінити папку. Збережено попередню папку.
-search-places-relevance = Важливість
-search-places-traffic-desc = Трафік: від високого до низького
-search-places-name-asc = Назва пакета: від А до Я
-search-places-name-desc = Назва пакета: від Я до А
-search-places-traffic-fallback = Відповідність недоступна; результати впорядковані за потоком.
-ui-group-profile-title-loading = Профіль групи — завантаження...
-ui-group-profile-title-named = Профіль групи — { $name }
-ui-group-notices-copy-tip = Скопіювати це повідомлення до інших груп, яким ви можете надіслати повідомлення: кожне з них відкриється у власному вікні, готове до надсилання
-ui-group-notices-copy-to = Скопіювати це повідомлення до
-ui-group-notices-copy-replaces = { $group } (замінює повідомлення, яке записується)
-ui-group-notices-copy-limit = До { $count } груп одночасно: копіюйте ще раз, щоб отримати більше.
-ui-group-notices-copy-tick-pinned = Позначити прикріплені групи
-ui-group-notices-copy-others = Інші групи
-ui-group-notices-copy-copied = { $group } (скопійовано)
-ui-group-notices-copy-clear = Зняти вибір
-ui-group-notices-copy-do = { $count ->
-    [0] Копіювати
-    [one] Копіювати до { $shown } групи
-    [few] Копіювати до { $shown } груп
-    [many] Копіювати до { $shown } груп
-   *[other] Копіювати до { $shown } групи
-    }
-poser-hint-position-only = метрів, осі avatar · тільки ця з'єднання
-poser-move-joint-only = Пересунути тільки цей зв'язок
-poser-move-joint-only-hint = Пересунути цей зв'язок безпосередньо, не згинаючи його ланцюга. Режим дзеркала також пересуває протилежний зв'язаний елемент.
-poser-ball-position-only = Перетягніть ручку тільки у світі · цій з'єднаній
-received-inbox-destination-blocked = Для цієї дії скористайтеся звичайною папкою інвентарю. Щоб вставити предмет до папки «Отримані предмети», скопіюйте його й виберіть у ній папку покупки.
-received-inbox-copy-only = Щоб вставити предмет у цю папку покупки, скопіюйте один предмет із дозволом на копіювання.
-received-inbox-edit-move-out = Щоб змінити властивості цього предмета, перемістіть його з папки «Отримані предмети» Marketplace до іншої папки.
-ui-appearance-folders-cannot-move = Папку комплектів можна перемістити, лише якщо вона містить виключно комплекти й папки. Загалом їх має бути не більше ніж 255, а глибина вкладення папок не може перевищувати чотирьох рівнів.
-ui-options-legacy-lists-policy = Вибрані списки буде додано до цього облікового запису. Історію телепортацій також можна один раз імпортувати автоматично під час першого входу в Second Life, за якого доступний імпорт. Видалені записи історії телепортацій не відновляться. Повторний імпорт інших списків може відновити вилучені записи. Об'єкти з імпортованого чорного списку ресурсів одразу зникнуть зі світу.
-toolbar-command-build-focus = Фокусування камери
-toolbar-command-build-grab = Пересунути об'єкти
-interface-notice-title = Інтерфейс тепер модульний
-interface-notice-intro = Тепер можна пересувати і змінювати розташування смуг, блоків і скриньок. Крім того, програма передбачає готові інтерфейси. Ваш інтерфейс не змінено.
-interface-notice-offer = Застосування { $interface } змінює ваші панелі інструментів і надає вікнам Aurora змінити зовнішній вигляд панелі інструментів. Ваші існуючі панелі буде збережено. Щоб відновити їх, натисніть «{ $previous }«під»{ $customize }”.
-interface-notice-later = Параметри інтерфейсу завжди доступні у «{ $customize }& у Aurora Меню.
-interface-notice-try = Спробувати інтерфейс { $interface }
-interface-notice-keep = Забери мою.
-toolbar-previous-interface = Попередній інтерфейс
-toolbar-previous-interface-tip = Відновити стовпчики, які ви мали до спробування інтерфейсу { $interface }
 ao-status-off = AO виключено
 ao-turn-on = Включи AO.
 ao-turn-off = Вимкни AO.
@@ -17308,717 +18586,6 @@ ao-cycle-off = Вимк.
 ao-switches-every = Перемикає кожні { $time }
 ao-tile-swimming = Плавання
 ao-tile-water-walk = Ходити по воді
-
-render-types-load-objects = Завантажувати об'єкти
-toolbar-interface-lock = Заблокувати інтерфейс
-login-news-all = Усі новини
-login-news-read = Прочитати статтю
-import-local-gpu-refused = У відеопам'яті бракує місця для цієї текстури. Спробуйте ще раз трохи згодом.
-import-quick-preview = Показувати зображення перед завантаженням через «Імпорт текстур»
-import-quick-preview-help = Після кожного вибору можна переглянути зображення, назви, описи й розмір для завантаження, а потім вибрати «Імпортувати» або «Скасувати», навіть якщо завантаження безкоштовне. Якщо вимкнено, безкоштовні зображення завантажуються одразу, а для платних потрібно лише підтвердити вартість.
-import-quick-preview-position = Зображення { $index } із { $count }
-import-quick-preview-upload = { $count ->
-    [one] Імпортувати { $count } зображення (L${ $cost })
-    [few] Імпортувати { $count } зображення (L${ $cost })
-    [many] Імпортувати { $count } зображень (L${ $cost })
-   *[other] Імпортувати { $count } зображення (L${ $cost })
-    }
-ui-profile-pick-saving = Збереження запису в добірці…
-ui-profile-pick-location-pending = Очікування даних про місце в добірці
-ui-profile-pick-unconfirmed = Місце в добірці не підтверджено. Можливо, його не збережено. Натисніть «Повторити», щоб надіслати запит ще раз. Щойно місце буде визначено, ви зможете зберегти зміни.
-cli-login-requires-two-values = Для --login потрібно вказати ім'я та прізвище
-cli-login-password-ignored = Параметр --login більше не приймає пароль. Вказаний пароль ігнорується. Aurora використовує пароль, збережений для цього облікового запису.
-ui-options-metalfx = Apple MetalFX
-ui-options-metalfx-fallback = Не вдалося відтворити зображення за допомогою MetalFX. Використовується FSR. Причина — { $why }
-ui-options-metalfx-no-device = Графічна система цього Mac або встановлена версія macOS не підтримує масштабування MetalFX.
-ui-options-metalfx-failed = MetalFX не вдалося масштабувати зображення за такого розміру вікна або в цьому режимі якості. Причину наведено в журналі.
-ui-options-dlss-fg-status-held-room = Генерування кадрів тимчасово призупинено через брак відеопам'яті. Воно відновиться автоматично, щойно звільниться достатньо місця. Зменште значення «Пам'ять текстур» або розмір вікна чи закрийте інші програми, що використовують відеокарту.
-ui-options-metalfx-reactive = Реактивна маска MetalFX
-ui-options-metalfx-reactive-help = MetalFX використовує скло, частинки й воду в тому вигляді, у якому їх відтворено в кожному кадрі, щоб за ними не залишався слід. Експериментальну функцію типово вимкнено. Вона забирає кілька відсотків часу відтворення кадру, а помітного поліпшення поки не виявлено.
-ui-options-metalfx-reactive-needs = Для реактивної маски MetalFX потрібна macOS 14.4 або новіша версія.
-ui-options-far-terrain = Віддалений рельєф
-ui-options-far-terrain-help = Показує за межами дальності промальовування узбережжя, пагорби й гори замість туману. Спочатку вся поверхня пласка. Коли ви відвідаєте регіон з увімкненою функцією, він набуде справжніх обрисів, і цей комп'ютер збереже їх на майбутнє. Невідвідані регіони відображаються як пласкі ділянки карти світу. На такій відстані аватари не відображаються, а об'єкти видно лише з увімкненою функцією «Об'єкти на віддаленому рельєфі». Клацати там нічого не можна. Працює інакше, ніж у Firestorm.
-ui-options-far-terrain-distance = Дальність показу віддаленого рельєфу
-ui-options-far-terrain-distance-help = Відстань у кілометрах, на якій видно віддалений рельєф. Значення 0,25 км охоплює приблизно один регіон навколо вас. Якщо враховується кривина планети, рельєф видно до горизонту.
-ui-options-far-objects = Об'єкти на віддаленому рельєфі
-ui-options-far-objects-help = Показує спрощені копії будівель та інших великих об'єктів у відвіданих регіонах на відстані до 2,5 км, але в межах дальності показу віддаленого рельєфу. Копії зберігаються на цьому комп'ютері під час відвідування, тому можуть застаріти. Клацати їх не можна. Працює інакше, ніж у Firestorm.
-ui-options-far-regions = Збережені регіони
-ui-options-far-regions-help = Регіони поточного гріду, рельєф та об'єкти яких збережено на цьому комп'ютері для показу вдалині. Видно час останнього відвідування й обсяг даних. Виберіть «Забути», щоб видалити їх. Під час наступного відвідування регіон збережеться знову.
-ui-options-far-regions-open = Показати
-far-regions-title = Збережені регіони
-far-regions-help = Регіони цього гріду, збережені на комп'ютері для показу віддаленого рельєфу. Нещодавно відвідані регіони показано першими. «Забути» видаляє збережені дані регіону, наприклад якщо він ще не встиг завантажитися повністю. Під час наступного відвідування дані збережуться знову.
-far-regions-offline = Увійдіть, щоб переглянути збережені регіони цього гріду.
-far-regions-reading = Читання збережених регіонів…
-far-regions-none = Для гріду { $grid } ще нічого не збережено. Регіони зберігаються під час відвідування, якщо ввімкнено віддалений рельєф.
-far-regions-summary = { $count ->
-    [one] { $count } регіон, { $size }
-    [few] { $count } регіони, { $size }
-    [many] { $count } регіонів, { $size }
-   *[other] { $count } регіону, { $size }
-    }
-far-regions-search = Пошук за назвою регіону
-far-regions-land = Земля
-far-regions-land-objects = Земля й об'єкти
-far-regions-forget = Забути
-far-regions-forget-sure = Видалити?
-app-gpu-stall-software-title = Aurora Viewer дуже повільно відтворює зображення
-app-gpu-stall-software = Зображення не оновлювалося вже { $seconds } с. Відеокарта не використовується, тож зображення відтворює центральний процесор (CPU). Для складної сцени це може тривати так довго. Aurora працює далі, події у світі, звук і чат тривають.
-
-    Що можна зробити:
-    • Трохи зачекайте. Зображення знову почне оновлюватися, хоча й повільно.
-    • Під час наступного запуску Aurora виберіть запропоновані безпечні налаштування графіки.
-    • Щоб повернутися до роботи з відеокартою, з'ясуйте, чому вона не використовується. Пояснення є на екрані входу та в розділі «Налаштування › Графіка › Відеокарта».
-
-    Чекати далі? Виберіть «Так», щоб зачекати, або «Ні», щоб коректно завершити сеанс і закрити Aurora.
-app-gpu-stall-software-chosen = Зображення не оновлювалося вже { $seconds } с. Ви вибрали програмне відтворення, тож зображення відтворює центральний процесор (CPU). Для складної сцени це може тривати так довго. Aurora працює далі, події у світі, звук і чат тривають.
-
-    Що можна зробити:
-    • Трохи зачекайте. Зображення знову почне оновлюватися, хоча й повільно.
-    • Щоб із наступного запуску використовувати відеокарту, виберіть «Автоматично» в розділі «Налаштування › Графіка › Відеокарта» та вилучіть змінну AURORA_GPU, якщо її задано.
-
-    Чекати далі? Виберіть «Так», щоб зачекати, або «Ні», щоб коректно завершити сеанс і закрити Aurora.
-app-gpu-software-title = Зображення в переглядачі відтворює процесор замість відеокарти
-app-gpu-software-failed = Aurora не вдалося задіяти { $gpu }, тому кожен кадр відтворює центральний процесор (CPU). Переглядач працюватиме дуже повільно й може перестати відповідати. Причину наведено нижче. Якщо відеокарта сумісна з Aurora, може допомогти оновлення графічного драйвера.
-app-gpu-software-cannot-present = Відеокарта { $gpu } не може вивести зображення у вікно переглядача, тому кожен кадр відтворює центральний процесор (CPU). Переглядач працюватиме дуже повільно й може перестати відповідати. Під'єднайте монітор до відеокарти, а не до материнської плати.
-app-gpu-software-no-gpu = Vulkan не виявив відеокарти, тому кожен кадр відтворює центральний процесор (CPU). Переглядач працюватиме дуже повільно й може перестати відповідати. Можливо, графічний драйвер відсутній або не завантажився. Перевстановіть його й перезавантажте комп'ютер.
-app-gpu-software-asked-gone = Відеокарту { $gpu }, вибрану в налаштуваннях або за допомогою AURORA_GPU, не знайдено. Vulkan не виявив інших відеокарт, тому кожен кадр відтворює центральний процесор (CPU). Переглядач працюватиме дуже повільно й може перестати відповідати. Можливо, драйвер відсутній або не завантажився. Перевстановіть його й перезавантажте комп'ютер.
-app-gpu-software-chosen = Ви вибрали програмне відтворення тут або за допомогою AURORA_GPU, тому кожен кадр відтворює центральний процесор (CPU) і переглядач працює дуже повільно. Щоб із наступного запуску використовувати відеокарту, виберіть тут «Автоматично» та вилучіть змінну AURORA_GPU, якщо її задано.
-app-gpu-software-reason = Причина: { $why }
-app-gpu-software-lacks-descriptor-indexing = графічний драйвер не підтримує потрібне Aurora індексування дескрипторів (масиви прив'язок текстур).
-app-gpu-software-lacks-first-instance = графічний драйвер не може почати непряме малювання із заданого екземпляра (indirect first instance), а Aurora потребує цієї функції.
-app-gpu-software-lacks-storage-buffers = графічний драйвер дозволяє використовувати стільки буферів зберігання на етап шейдера: { $found }. Для Aurora потрібно { $needed }.
-app-gpu-software-dismiss = Зрозуміло
-ui-options-chat-usernames = Показувати імена користувачів у чаті
-ui-options-chat-usernames-hint = Показує ім'я користувача біля відображуваного імені в кожному повідомленні чату поблизу та всіх розмов. На іменних табличках і у верхній панелі розмови воно залишається. Потрібно ввімкнути «Аватари › Імена › … з іменем користувача».
-ui-options-recent-emojis-toggle = Показувати й приховувати нещодавні емодзі за допомогою
-ui-options-recent-emojis-toggle-hint = Виберіть, як показувати й приховувати рядок нещодавніх емодзі на панелі чату й у вікні «Розмови». Якщо вибрано «Лише в налаштуваннях», видимість рядка визначає перемикач вище.
-ui-options-recent-emojis-toggle-arrow = Стрілка перед кнопкою емодзі
-ui-options-recent-emojis-toggle-right-click = Клацання правою кнопкою миші на кнопці емодзі
-ui-options-recent-emojis-toggle-off = Лише в налаштуваннях
-ui-options-chat-people-look = Вигляд повідомлень від людей
-ui-options-chat-people-look-hint = Повідомлення від людей відображаються в стилі, вибраному в розділі «Налаштування › Aurora › Вікна › Розмови». Два параметри компактного показу на цій сторінці на них не впливають. У режимі «Компактно» в чаті поблизу й усіх розмовах кожне повідомлення займає один рядок без зображень.
-ui-options-unread-mark = Непрочитані розмови в списку
-ui-options-unread-mark-hint = Позначка розмови з непрочитаними повідомленнями в списку «Розмови» — риска ліворуч, сіре мерехтіння тла або сіре сяйво навколо зображення. Коли надходить повідомлення, мерехтіння й сяйво анімуються, а потім тьмяніють, доки ви не прочитаєте розмову.
-ui-options-unread-mark-tick = Риска
-ui-options-unread-mark-pulse = Пульсація
-ui-options-unread-mark-glow = Сяйво
-ui-options-chat-thumbnails-scroll = Гортати мініатюри стрілками
-ui-options-chat-thumbnails-scroll-hint = Якщо мініатюри відкритих розмов не вміщаються, їх можна гортати двома стрілками. Кнопки посередині нижньої панелі залишаються на місці. Якщо вимкнено, решта розмов доступна через квадрат «+N», а мініатюри зсувають кнопки вбік.
-ui-contacts-message-optional-hint = Повідомлення (необов'язково)
-ui-contacts-enter-confirms-tip = Клавіша Enter підтверджує дію так само, як кнопка нижче.
-ui-options-object-chat-bubbles = Репліки чату в бульбашках над об'єктами
-ui-options-object-chat-bubbles-hint = Показує репліки об'єктів поблизу над ними протягом 24 секунд. Використовується колір «Об'єкти» з розділу «Вигляд › Повідомлення». Лише в Aurora.
-dev-toolbox-kind-action = Дія
-dev-toolbox-t2 = Перезавантажити шейдери
-dev-toolbox-shader-reload-started = Перезавантаження шейдерів із локальної копії вихідного коду…
-dev-toolbox-shader-reload-done = Шейдери перезавантажено за { $ms } мс. Змінено файлів: { $files }
-dev-toolbox-shader-reload-failed = Не вдалося перезавантажити шейдери. Залишено поточні шейдери. Помилка: { $error }
-monitor-gpu-by-pass = Час виміряно окремо для кожного проходу на цій відеокарті. Рельєф і небо враховано в категорії «Об'єкти й аватари», а поверхню води, сяйво й мокру землю — у категорії «Прозорі об'єкти й частинки».
-ui-chat-recent-emojis-right-click-show = Клацніть правою кнопкою миші, щоб показати нещодавні емодзі
-ui-chat-recent-emojis-right-click-hide = Клацніть правою кнопкою миші, щоб приховати нещодавні емодзі
-ui-appearance-portrait-wait = Пауза перед автоматичним знімком у серії
-ui-appearance-portrait-wait-help = Додатковий час після завантаження кожного комплекту, щоб налаштувати прозорість і положення стоп перед знімком. Для зміни положення стоп виберіть «Моя поточна поза».
-ui-appearance-batch-adjusting = Налаштуйте прозорість або позу…
-build-copy-no-permission = Не вдалося скопіювати об'єкт «{ $name }». Ви не маєте дозволу на його копіювання.
-build-copy-no-permission-unnamed = Не вдалося скопіювати об'єкт. Ви не маєте дозволу на його копіювання.
-world-inventory-actions-the-selection-contains-a-protected-item = Серед вибраного є захищений предмет.
-shader-notice-compiling = Компіляція шейдера
-shader-notice-loading = Завантаження шейдера
-ui-options-low-power-limit = Обмежувати частоту кадрів у режимі енергозбереження
-ui-options-low-power-limit-tip = Коли в системних налаштуваннях увімкнено режим енергозбереження, Aurora відтворює менше кадрів на секунду, щоб заощадити енергію. Якість зображення не змінюється. Типово ввімкнено.
-ui-options-low-power-limit-value = Обмеження в режимі енергозбереження
-ui-options-heat-limit = Обмежувати частоту кадрів у разі перегрівання комп'ютера
-ui-options-heat-limit-tip = Коли macOS повідомляє про високу температуру комп'ютера, Aurora знижує частоту кадрів, щоб комп'ютер устиг охолонути до того, як macOS уповільнить його роботу. Поки комп'ютер залишається теплим, обмеження діє ще дві хвилини. За критичної температури частота не перевищує { $critical } кадрів/с. Якість зображення не змінюється. Експериментальну функцію типово вимкнено.
-ui-options-heat-limit-value = Обмеження в разі перегрівання
-ui-options-power-saving-low-power = Увімкнено режим енергозбереження. Частоту кадрів обмежено до { $fps } кадрів/с.
-ui-options-power-saving-heat = Комп'ютер нагрівся. Частоту кадрів обмежено до { $fps } кадрів/с.
-power-saving-title = Частоту кадрів обмежено
-power-saving-low-power = Увімкнено режим енергозбереження. Щоб заощадити енергію, Aurora відтворює щонайбільше { $fps } кадрів/с. Якість зображення не змінюється. Див. «Налаштування › Графіка › Плавність › Обмежувати частоту кадрів у режимі енергозбереження».
-power-saving-heat = Комп'ютер нагрівся. Поки він охолоджується, Aurora відтворює щонайбільше { $fps } кадрів/с. Якість зображення не змінюється. Див. «Налаштування › Графіка › Плавність › Обмежувати частоту кадрів у разі перегрівання комп'ютера».
-ui-options-mute-when-minimized-or-hidden-help = Вимикає весь звук, коли переглядач згорнуто. Самої втрати фокуса недостатньо. У Wayland звук також вимикається, якщо вікно не видно, наприклад воно на іншому робочому просторі або, у деяких середовищах, повністю закрите іншим вікном. У цей час мікрофон вимкнено.
-ui-options-mesh-optimization = Оптимізація сіток
-ui-options-lod-test-bar = Показувати панель перевірки оптимізацій
-ui-options-lod-test-bar-hint = На панелі внизу екрана можна одним клацанням увімкнути або вимкнути кожну оптимізацію, підсвітити змінені нею об'єкти й оцінити вплив кожної комбінації на швидкодію за частотою кадрів, часом роботи відеокарти та кількістю трикутників.
-ui-inventory-controls-clear-filters = Очистити фільтри
-ui-minimap-scale-m = { $d }{ " м" }
-ui-minimap-height-above = { $d }{ " м вище" }
-ui-minimap-height-below = { $d }{ " м нижче" }
-ui-options-with-username-hint = Під іменем на іменних табличках і поряд з іменем у чаті, якщо ввімкнено «Чат › Показувати імена користувачів у чаті»
-ui-options-fun-classic-pay = Термінал є у вікні оплати Aurora. Якщо на сторінці Aurora вибрано класичне вікно, оплата відбувається одразу після клацання.
-ui-options-ground-sit = Сидіння на землі
-login-vr-start-off-title = Запущено без VR
-login-vr-start-off = Минулого разу Aurora несподівано закрилася, коли програма VR (наприклад, SteamVR) намагалася задіяти відеокарту. Тому цього разу Aurora запущено без VR. Параметр «Налаштовувати VR під час запуску» вимкнено в розділі «Налаштування › Камера › VR», а кнопка VR пропонує перезапустити переглядач у режимі VR. Коли захочете знову спробувати запуск із VR, увімкніть цей параметр.
-login-vr-start-off-ok = ОК
-login-vr-start-off-back-on = Налаштовувати VR під час запуску
-hover-height-crouching = Навприсядки
-hover-height-separate-crouching = Окрема висота навприсядки
-hover-height-separate-crouching-tip = Висота надсилається регіону щоразу, коли ви присідаєте або підводитеся, стоячи на місці чи рухаючись навприсядки. Якщо вимкнено, використовується висота для положення стоячи.
-hover-height-crouch-glide = Тривалість плавного переходу (с)
-hover-height-crouch-glide-tip = Час переходу між висотою стоячи та навприсядки в цьому переглядачі. Значення 0 змінює висоту миттєво. Інші мешканці бачать перехід так, як його відтворюють їхні переглядачі.
-hover-height-ground-automatic = Автоматична висота сидіння на землі
-hover-height-ground-automatic-tip = Лише в Aurora. Щоразу, коли ви сідаєте на землю, зокрема на схил чи підлогу з примів, коригує висоту, яку переглядач надсилає регіону, щоб тіло торкалося поверхні, а не зависало над нею чи провалювалося. Це видно в усіх переглядачах. Межу задає «Максимальне коригування» в розділі «Налаштування › Аватари › Анімації › Сидіння на землі» (типово 0,25 м). Поки функцію ввімкнено, вона утримує тіло на землі, тому вказану вище висоту сидіння буде скориговано знову, щойно ви сядете або зміниться анімація.
-hover-height-ground-automatic-now = Поточне автоматичне коригування: { $value } м
-photo-quality-capped = Якість фото обмежено, щоб залишити запас відеопам'яті
-ui-worldmap-globe = Глобус
-ui-worldmap-globe-hint = Показувати карту як глобус за будь-якого масштабу
-ui-worldmap-keep-place-on-teleport = Зберігати місце на карті після телепортації
-ui-worldmap-keep-place-on-teleport-help = Після телепортації на карті залишається попереднє місце. Карта не переміщується до вашого нового розташування.
-login-timed-out = Сервер входу не відповів протягом { $seconds } с. Перевірте з'єднання з мережею (наприклад, чи не ввімкнули або вимкнули VPN чи проксі під час входу) і спробуйте ще раз. Якщо проблема повторюється, перевірте на сторінці стану гріду, чи відомо про цей збій.
-ui-options-window-scale = Масштаб вікон
-ui-options-window-scale-help = Перетягніть повзунок, щоб одразу змінити розмір вікон, діалогів і сповіщень. Середнє положення відповідає типовому розміру (100%). Також можна ввести значення у відсотках і натиснути Enter.
-ui-options-bar-scale = Масштаб панелей
-ui-options-bar-scale-help = Перетягніть повзунок, щоб одразу змінити розмір верхньої панелі, панелей інструментів, панелі чату та їхніх меню. Середнє положення відповідає типовому розміру (100%). Також можна ввести значення у відсотках і натиснути Enter.
-cli-usage = { "Aurora Viewer\u000A\u000AВикористання: aurora-viewer [--title <text>] [--fps-limit <fps>] [--vr] [--language <code>] [--grid <name>]\u000A                            [--login <first> <last>] [--version] [--uninstall] [<slurl>]\u000A\u000A  --title <text>   Задати назву цього вікна (\"Aurora Viewer <version> - <text>\") і його файлу журналу\u000A                   (aurora-<text>.log або aurora-demo-<text>.log у деморежимі)\u000A  --fps-limit <fps>  Обмежити частоту кадрів цього процесу до 1..500 FPS без збереження налаштувань\u000A  --language <code>  Задати мову інтерфейсу для цього процесу (" }{ $languages }{ ")\u000A  --grid <name>    Вибрати для запуску agni, aditi, назву збереженого гріду або URI входу (також --loginuri <uri>)\u000A  --login <first> <last>  Одразу ввійти зі збереженим паролем цього облікового запису\u000A  <slurl>, --url <slurl>  Почати в цьому місці. Подальші аргументи ігноруються. Якщо переглядач\u000A                   уже запущено, адресу буде передано йому\u000A  --vr             Перейти в режим VR після появи світу (якщо гарнітуру під'єднано)\u000A  -V, --version    Показати версію збірки переглядача без запуску\u000A  --uninstall      Вилучити зареєстровані Aurora компоненти поза її папками (обробник посилань,\u000A                   сховище облікових даних, додаток Blender), вивести їх і решту папок та завершити роботу\u000A  -h, --help       Показати цю довідку\u000A\u000AПараметри тестування задаються змінними середовища (AURORA_DEMO=1, AURORA_CAPTURE=...):\u000Aдив. README.md." }
-monitor-info-textures-given-back = { $place ->
-    [gaming] Ігровий режим. Відеопам'ять, яку займали текстури, звільнено для інших програм. Текстури завантажаться знову після виходу з ігрового режиму.
-    [minimized] Вікно згорнуто. Відеопам'ять, яку займали текстури, звільнено для інших програм. Текстури завантажаться знову, коли ви повернетеся.
-   *[behind] Вікно у фоновому режимі. Відеопам'ять, яку займали текстури, звільнено для інших програм. Текстури завантажаться знову, коли ви повернетеся.
-    }
-monitor-textures-given-back = звільнено
-monitor-folder-terrain = Віддалений рельєф
-update-installed-version = Встановлено версію { $version }
-update-released-installed = Випущено { $date } · у вас версія { $version }
-update-notes-breaking = Несумісні зміни
-update-notes-features = Нові функції
-update-notes-fixes = Виправлення
-update-notes-performance = Швидкодія
-update-notes-maintenance = Технічне обслуговування
-update-notes-docs = Документація
-update-notes-other = Інші зміни
-script-recompile = Перекомпілювати
-script-recompile-hint = Скомпілювати скрипт повторно, навіть якщо він не змінився
-script-error-in-include = (у файлі { $file }, рядок { $line })
-build-show-detailed-selection = Показувати виділення докладно
-build-occlude-selection = Приховувати перекриті лінії виділення
-build-show-detailed-selection-tip = Показувати ребра сітки кожного вибраного прима. Вимкніть докладне виділення, щоб бачити лише контури примів.
-build-occlude-selection-tip = Приховувати лінії виділення за непрозорими об'єктами, зокрема за іншими вибраними примами.
-build-selection-wireframe-unavailable = Цей графічний пристрій підтримує лише контури виділення.
-ui-title-buttons-collapse = Згорнути або перейти до компактного вигляду
-ui-title-buttons-expand = Розгорнути або перейти до повного вигляду
-ui-title-buttons-help = Довідка
-ui-title-buttons-menu = Кнопки рядка заголовка
-ui-title-buttons-sync = Синхронізувати з усіма вікнами
-ui-title-buttons-preferences = Налаштування рядка заголовка…
-ui-title-buttons-sample-title = Вікно
-ui-options-title-bars = Рядки заголовків вікон
-ui-options-title-bars-note = Кнопка закриття та власні кнопки вікна завжди залишаються. Дія прихованої кнопки доступна в контекстному меню рядка заголовка. У цьому меню також можна вибрати кнопки окремо для кожного типу вікон.
-ui-options-title-bars-sample = Усі вікна
-ui-options-title-bars-sample-hint = Так виглядає рядок заголовка в усіх вікнах, для яких не вибрано власних кнопок.
-ui-options-title-bars-sync-hint = Коли синхронізацію ввімкнено, зміна в рядку заголовка будь-якого вікна застосовується до всіх вікон і всі вони показують однакові кнопки. Якщо ввімкнути синхронізацію з рядка заголовка, кнопки цього вікна з'являться в усіх вікнах. Власні налаштування кожного типу вікон зберігаються й відновлюються після вимкнення синхронізації.
-ui-options-title-bars-button-hint = Показувати в рядку заголовка кожного вікна, де є ця кнопка, якщо для вікон цього типу не вибрано інше.
-ui-options-title-bars-windows-like = { $title } та подібні вікна
-ui-options-title-bars-window-hint = Власні налаштування цього типу вікон мають перевагу над загальними. Щоб їх змінити, клацніть правою кнопкою миші рядок заголовка. Щоб повернутися до загальних налаштувань, скиньте цей рядок.
-ui-options-title-bars-hidden = Приховано: { $buttons }
-ui-options-title-bars-shown = Показано: { $buttons }
-ui-options-title-bars-none = Жоден тип вікон не має власного набору кнопок. Клацніть рядок заголовка правою кнопкою миші, щоб вибрати кнопки для вікон цього типу.
-ui-options-title-bars-synced = Усі вікна синхронізовано. Ці налаштування збережено. Вони відновляться, коли ви вимкнете «Синхронізувати з усіма вікнами».
-ui-options-title-bars-reset = Усі кнопки в усіх вікнах
-ui-options-title-bars-reset-hint = Знову показати всі кнопки в усіх вікнах і скинути власні налаштування кожного типу вікон.
-ui-options-title-bars-reset-button = Показати всі
-ui-options-windows-tear-off = Дозволити перетягувати вікна за межі вікна переглядача
-ui-options-windows-tear-off-help = Якщо ввімкнено, перетягніть вікно за рядок заголовка за межі переглядача, щоб відокремити його й перенести, наприклад, на інший екран. Якщо вимкнено, вікно зсувається за край екрана, як у Firestorm. Кнопка «Винести за межі вікна переглядача» в рядку заголовка працює в обох випадках.
-ui-options-aurora-ground-sit = Динамічне сидіння на землі
-ui-options-aurora-ground-sit-help = Лише в Aurora. Користувацькі анімації сидіння створюють для певного розміру тіла й рівної поверхні, тому аватари можуть зависати над землею або провалюватися в неї. На кожному етапі анімації тіло опускається, доки сідниці, коліно чи стопа не торкнуться землі. Якщо нога над схилом усе ще зависає або провалюється, вона згинається за рельєфом. У присіді або навприсядки зберігається положення стоп, якщо відповідну функцію ввімкнено. Застосовується до вашого аватара та найближчих аватарів (параметр «Максимум інших аватарів» у розділі «Ноги»). Зміни видно лише користувачам Aurora. Щоб вашу висоту сидіння бачили всі, увімкніть «Автоматична висота сидіння на землі» у вікні «Висота зависання». Типово вимкнено.
-ui-options-aurora-ground-sit-experimental = Пристосовувати положення рук, колін і спини до поверхні (експериментально)
-ui-options-aurora-ground-sit-experimental-help = Експериментальна функція лише для Aurora. Доповнює «Динамічне сидіння на землі». Руки, що спираються на землю, торкаються її, підняте коліно розгинається, щоб опустити стопу, а в положенні лежачи на спині тіло повторює нахил поверхні. Коригуються лише пози з вертикальним положенням тулуба й лежачи на спині. Деякі пози все ще можуть виглядати неприродно. Типово вимкнено.
-ui-options-aurora-ground-sit-height = Максимальне коригування
-ui-options-aurora-ground-sit-height-help = Найбільша зміна висоти сидіння на землі вгору чи вниз для функцій «Динамічне сидіння на землі» та «Автоматична висота сидіння на землі». Типове значення — 0,25 м, максимальне — 0,5 м.
-chat-service-teleport-request-sent = { "Запит на телепортацію надіслано мешканцю " }{ $name }
-chat-service-inventory-offer-sent = { "Предмет інвентарю «" }{ $item }{ "» запропоновано мешканцю " }{ $name }
-chat-service-friendship-offer-sent = { "Ви запропонували дружбу мешканцю " }{ $name }
-ui-land-state-on = Увімкнено
-ui-land-state-off = Вимкнено
-ui-land-head-rename-tip = Перейменувати ділянку
-ui-land-head-region-tip = Відкрити «Регіон / землеволодіння»
-ui-land-head-previewing-visitor = Перегляд від імені відвідувача. Зміни недоступні.
-ui-land-head-previewing-officer = Перегляд від імені офіцера групи «{ $group }». Зміни недоступні.
-ui-land-manage-lock-preview-officer = Ви переглядаєте ділянку як офіцер групи «{ $group }». Зміни недоступні. Щоб змінити налаштування, поверніть попереднє значення параметра «Переглянути як».
-ui-land-manage-officers-can-all = Офіцери можуть змінювати всі налаштування на цій сторінці.
-ui-land-manage-officers-cannot = Офіцери не можуть змінювати такі налаштування: { $powers }.
-ui-land-who-can = Хто може
-ui-land-on-this-land = На цій землі
-ui-land-who-everyone = Усі
-ui-land-who-group = Група
-ui-land-who-owner-only = Лише власник
-ui-land-who-nobody = Ніхто
-ui-land-who-bring-objects = Вносити об'єкти
-ui-land-who-run-scripts = Запускати скрипти
-ui-land-who-edit-terrain = Змінювати рельєф
-ui-land-who-terrain-everyone-tip = Змінювати рельєф цієї ділянки може будь-хто.
-ui-land-who-terrain-owner-tip = Змінювати рельєф можуть лише власник та учасники групи з відповідними повноваженнями.
-ui-land-who-terrain-region-tip = Правила регіону забороняють змінювати рельєф усім.
-ui-land-who-comes-anyone = Усі
-ui-land-who-comes-group-and-list = Група й мешканці зі списку дозволених
-ui-land-who-comes-list-only = Лише мешканці зі списку дозволених
-ui-land-covenant-updated = Оновлено { $date }
-ui-land-covenant-none = Це землеволодіння не має угоди.
-ui-land-covenant-read = Прочитати угоду
-ui-land-covenant-resale-allowed = Перепродаж дозволено
-ui-land-covenant-resale-not-allowed = Перепродаж заборонено
-ui-land-covenant-join-allowed = Об'єднання та поділ дозволено
-ui-land-covenant-join-not-allowed = Об'єднання та поділ заборонено
-ui-land-facts-owner = Власник
-ui-land-facts-passes = Перепустки: L$ { $price } за { $hours } год
-ui-land-facts-area = Площа
-ui-land-facts-whole-region = Увесь регіон
-ui-land-facts-region-fraction = 1/{ $parts } площі регіону
-ui-land-facts-region-percent = { $percent }% площі регіону
-ui-land-facts-land-impact = Навантаження на ділянку
-ui-land-facts-of = із { $max }
-ui-land-facts-for-sale = Продається
-ui-land-facts-rating = Рейтинг
-ui-land-facts-type = Тип
-ui-land-facts-claimed = У власності з
-ui-land-facts-category = Категорія
-ui-land-foot-show-on-map = Показати на карті
-ui-land-foot-create-landmark = Додати закладку
-ui-land-foot-home-here = Станьте на цю ділянку, щоб зробити її своєю домівкою.
-ui-land-foot-buy-pass = Купити перепустку
-ui-land-foot-buy-land = Купити землю
-ui-land-overview-read-more = Докладніше
-ui-land-covenant-view = Переглянути
-ui-land-facts-traffic-daily = Оновлюється щодня
-ui-land-details = Подробиці
-ui-land-details-access = Доступ
-ui-land-details-you = { $name } (ви)
-ui-land-foot-set-home = Зробити домівкою
-ui-land-read-description = Опис
-ui-land-m-a-picture = Зображення задано
-ui-land-m-no-picture = Немає зображення
-ui-land-m-access-all-sub = Увійти можуть усі, крім мешканців, яким заборонено доступ.
-ui-land-m-access-group-sub = { $n ->
-    [one] А також { $n } мешканець зі списку дозволених
-    [few] А також { $n } мешканці зі списку дозволених
-    [many] А також { $n } мешканців зі списку дозволених
-   *[other] А також { $n } мешканця зі списку дозволених
-    }
-ui-land-m-people = { $n ->
-    [one] { $n } людина
-    [few] { $n } люди
-    [many] { $n } людей
-   *[other] { $n } людини
-    }
-ui-land-m-av-sounds-all = Тут можуть звучати жести й приєднані об'єкти всіх мешканців.
-ui-land-m-av-sounds-group = Тут можуть звучати жести й приєднані об'єкти лише учасників групи.
-ui-land-m-av-sounds-none = Жести й приєднані об'єкти тут не відтворюють звуків.
-ui-land-m-available = Доступно: { $n }
-ui-land-m-build-all = Тут будь-хто може розміщувати об'єкти.
-ui-land-m-build-group = Тут можуть розміщувати об'єкти лише учасники групи.
-ui-land-m-build-you = Тут лише ви можете розміщувати об'єкти.
-ui-land-m-entry-all = Об'єкти з інших ділянок можуть потрапляти сюди.
-ui-land-m-entry-group = З інших ділянок сюди можуть потрапляти лише об'єкти учасників групи.
-ui-land-m-entry-you = Об'єкти з інших ділянок не можуть потрапляти сюди.
-ui-land-m-scripts-all = Тут можуть виконуватися скрипти всіх мешканців.
-ui-land-m-scripts-group = Тут можуть виконуватися лише скрипти учасників групи.
-ui-land-m-scripts-here = Скрипти на цій землі
-ui-land-m-scripts-here-says = Перегляньте, які скрипти споживають найбільше пам'яті й процесорного часу.
-ui-land-m-scripts-you = Тут можуть виконуватися лише ваші скрипти.
-ui-land-m-buy-group-says = Купити цю ділянку для однієї з ваших груп.
-ui-land-m-cap-allow = Хто може
-ui-land-m-cap-auto-return = Автоповернення
-ui-land-m-cap-cannot-undo = Дію неможливо скасувати
-ui-land-m-cap-damage = Безпека
-ui-land-m-cap-day = Добовий цикл
-ui-land-m-cap-impact = Навантаження на ділянку
-ui-land-m-cap-media = Медіа
-ui-land-m-cap-music = Музика
-ui-land-m-cap-on-land = На цій землі
-ui-land-m-cap-owner = Власник · { $owner } · з { $date }
-ui-land-m-cap-owner-only = Власник · { $owner }
-ui-land-m-cap-owners = Власники об'єктів
-ui-land-m-cap-search = Пошук
-ui-land-m-cap-sell = Продаж
-ui-land-m-cap-xp-allowed = Дозволені пригоди
-ui-land-m-cap-xp-blocked = Заблоковані пригоди
-ui-land-m-category = Категорія
-ui-land-m-category-says = Категорія, у якій ділянка відображається в пошуку.
-ui-land-m-count-of = Символів: { $n } із { $max }
-ui-land-m-day-cycle = Добовий цикл
-ui-land-m-day-words = Тривалість доби — { $length } год, зміщення — { $offset } год
-ui-land-m-days = { $n ->
-    [one] { $n } день
-    [few] { $n } дні
-    [many] { $n } днів
-   *[other] { $n } дня
-    }
-ui-land-m-hours = { $n ->
-    [one] { $n } година
-    [few] { $n } години
-    [many] { $n } годин
-   *[other] { $n } години
-    }
-ui-land-m-minutes = { $n ->
-    [one] { $n } хвилина
-    [few] { $n } хвилини
-    [many] { $n } хвилин
-   *[other] { $n } хвилини
-    }
-ui-land-m-deed-abandon = Передати групі або відмовитися
-ui-land-m-deed-abandon-says = Передати ділянку її групі або повернути регіону. Жодну з цих дій не можна скасувати.
-ui-land-m-discard = Відкинути
-ui-land-m-discard-close = Відкинути й закрити
-ui-land-m-edit-sale = Змінити умови продажу
-ui-land-m-empty = Порожньо
-ui-land-m-env-custom-sub = Власний добовий цикл, який можна змінити тут.
-ui-land-m-env-info = Зміни середовища надсилаються під час збереження.
-ui-land-m-env-inventory-sub = Добовий цикл із вашого інвентарю.
-ui-land-m-env-region-sub = Небо й вода регіону.
-ui-land-m-fix-auto-return = Повернути через { $time }
-ui-land-m-fix-terrain = Лише ви
-ui-land-m-fly-on = Тут усі можуть літати.
-ui-land-m-fly-off = Тут літати можете лише ви.
-ui-land-m-foot-changes = { $n ->
-    [one] { $n } незбережена зміна
-    [few] { $n } незбережені зміни
-    [many] { $n } незбережених змін
-   *[other] { $n } незбереженої зміни
-    }
-ui-land-m-foot-locked = Тут нічого не можна змінити.
-ui-land-m-foot-quiet = Зміни набудуть чинності після збереження.
-ui-land-m-foot-saved = Збережено
-ui-land-m-foot-waiting = Очікування відповіді регіону…
-ui-land-m-for-sale = Продається
-ui-land-m-forget-stream = Забути
-ui-land-m-group-says = На учасників цієї групи поширюються наведені нижче групові налаштування.
-ui-land-m-impact-n = Навантаження на ділянку: { $n }
-ui-land-m-in-search = Показувати в пошуку
-ui-land-m-keep-old = Відновити попереднє
-ui-land-m-media-desc = Опис медіа
-ui-land-m-media-none = Медіа не задано.
-ui-land-m-media-url = URL-адреса медіа
-ui-land-m-music-says = Музику чують усі, хто перебуває на ділянці.
-ui-land-m-music-url = Музичний потік
-ui-land-m-name = Назва
-ui-land-m-no-group-choice = Цей параметр не передбачає окремого варіанта для групи.
-ui-land-m-no-group-set = Ділянці не призначено групу.
-ui-land-m-no-one = Ніхто
-ui-land-m-only-you = Лише ви
-ui-land-m-out-of = із { $max }
-ui-land-m-owned-by-owner = Власник
-ui-land-m-set-to-group = Група
-ui-land-m-owned-by-others = Інші
-ui-land-m-selected = Вибрано
-ui-land-m-parcel-only = Лише на ділянці
-ui-land-m-pass-price = Ціна
-ui-land-m-pass-to = Кому продаються
-ui-land-m-pass-words = L${ $price } за { $hours } год
-ui-land-m-passes-on = Відвідувачі, яких немає в списку, можуть купити перепустку для входу.
-ui-land-m-passes-off = Відвідувачі, яких немає в списку, не можуть купити перепустку.
-ui-land-m-payment-says = Увійти можуть лише мешканці, які надали платіжні дані.
-ui-land-m-put-back = Повернути на місце
-ui-land-m-rating = Рейтинг
-ui-land-m-rating-says = Позначити ділянку в пошуку рейтингом «Помірний».
-ui-land-m-rating-region = Визначається рейтингом регіону.
-ui-land-m-reclaim-says = Повернути ділянку власникові регіону.
-ui-land-m-recommended = { $value } (рекомендовано)
-ui-land-m-remove = Вилучити
-ui-land-m-return = Повернути
-ui-land-m-return-after = Повернути через
-ui-land-m-return-on = Об'єкти інших мешканців повернуться власникам через { $time }.
-ui-land-m-return-off = Об'єкти інших мешканців залишаться тут, доки ви їх не повернете.
-ui-land-m-risk-access = Тепер увійти можуть усі, кому не заборонено доступ.
-ui-land-m-risk-auto-return = Якщо вказати менше ніж 15 хвилин, об'єкти відвідувачів можуть повернутися до них, поки вони ще ними користуються.
-ui-land-m-risk-build = Тепер тут будь-хто може розміщувати об'єкти.
-ui-land-m-risk-damage = Тепер тут можна завдати шкоди аватарам.
-ui-land-m-risk-sale-anyone = Будь-хто може купити цю ділянку за L${ $price }.
-ui-land-m-risk-sale-buyer = { $who } може купити цю ділянку за L${ $price }.
-ui-land-m-risk-sale-objects = Об'єкти на ділянці продаються разом із нею.
-ui-land-m-risk-scripts = Тепер тут можуть виконуватися скрипти всіх мешканців.
-ui-land-m-risk-search = Розміщення в пошуку коштує L${ $fee } на тиждень.
-ui-land-m-risk-terrain = Тепер будь-хто може змінювати рельєф.
-ui-land-m-routing-point = Відвідувачі завжди прибувають до точки приземлення.
-ui-land-m-routing-anywhere = Відвідувачі прибувають туди, куди телепортуються.
-ui-land-m-routing-blocked = Відвідувачі не можуть сюди телепортуватися.
-ui-land-m-safe-on = Тут нікому не можна завдати шкоди.
-ui-land-m-safe-off = Тут можна завдати шкоди аватарам.
-ui-land-m-sale-words = L${ $price } · покупець: { $who }
-ui-land-m-save-stream = Зберегти потік
-ui-land-m-saved-streams = Збережені потоки:
-ui-land-m-sec-rules = Правила
-ui-land-m-holds-general = Назва, опис і пошук.
-ui-land-m-holds-access = Хто може ввійти й куди прибуває.
-ui-land-m-holds-rules = Що тут можуть робити відвідувачі.
-ui-land-m-holds-objects = Місткість і автоповернення.
-ui-land-m-holds-media = Голос, музика й медіа.
-ui-land-m-holds-experiences = Скрипти, що можуть впливати на відвідувачів.
-ui-land-m-holds-environment = Небо й вода.
-ui-land-m-holds-ownership = Продаж, передавання групі або відмова від ділянки.
-ui-land-m-save-first = Спершу збережіть або відкиньте зміни.
-ui-land-m-day-elsewhere = Зміни не збережено. Добовий цикл можна змінювати лише для землі в регіоні, де ви перебуваєте.
-ui-land-m-undo-elsewhere = Запит на скасування не надіслано. Добовий цикл можна змінювати лише для землі в регіоні, де ви перебуваєте.
-ui-land-env-other-region = Змінити середовище ділянки в іншому регіоні неможливо. Спершу перейдіть до цього регіону.
-ui-land-m-review-save = { $n ->
-    [one] Зберегти { $n } зміну?
-    [few] Зберегти { $n } зміни?
-    [many] Зберегти { $n } змін?
-   *[other] Зберегти { $n } зміни?
-    }
-ui-land-m-access-allowed-only = Лише мешканці зі списку дозволених
-ui-land-m-cap-visitors = Відвідувачі
-ui-land-m-cap-arrival = Прибуття
-ui-land-m-people-row = Люди
-ui-land-m-people-counts = Дозволено доступ: { $allowed } · заборонено: { $banned }
-ui-land-m-pass-hours = Тривалість (год)
-ui-land-m-env-source = Використовувати
-ui-land-m-sec-general = Загальні
-ui-land-m-sec-access = Доступ
-ui-land-m-sec-objects = Об'єкти
-ui-land-m-sec-media = Звук і медіа
-ui-land-m-sec-environment = Середовище
-ui-land-m-sec-ownership = Право власності
-ui-land-m-see-says = Аватари з інших ділянок можуть бачити місцевих аватарів і спілкуватися з ними в чаті.
-ui-land-m-sell-passes = Продавати перепустки
-ui-land-m-set = Задати
-ui-land-m-sound-local-on = Звуки жестів та об'єктів чути лише на цій ділянці.
-ui-land-m-sound-local-off = Звуки жестів та об'єктів чути й за межами ділянки.
-ui-land-m-teleport = Перейти туди
-ui-land-m-terrain-on = Будь-хто може змінювати рельєф.
-ui-land-m-terrain-off = Лише ви можете змінювати рельєф.
-ui-land-m-type-name = Введіть «{ $name }» для підтвердження.
-ui-land-m-undo = Скасувати дію
-ui-land-m-unit-minutes = хвилин
-ui-land-m-unit-hours = годин
-ui-land-m-voice = Голос
-ui-land-m-voice-on = Тут аватари можуть спілкуватися голосом.
-ui-land-m-voice-parcel = Голос чути лише на цій ділянці.
-ui-land-m-voice-off = Голосовий чат тут вимкнено.
-ui-land-m-was = Було: { $value }
-ui-land-m-who-comes-in = Хто може ввійти
-ui-land-m-worth-a-look = Варто перевірити
-ui-land-m-worth-build = Будувати може будь-хто, а об'єкти не повертаються, тому тут може накопичуватися сміття.
-ui-land-m-worth-terrain = Будь-хто може змінювати рельєф.
-ui-land-m-xp-allow = Дозволити
-ui-land-m-xp-block = Заблокувати
-ui-land-m-xp-info = Зміни дозволів для пригод надсилаються під час збереження.
-ui-land-manage-impact-region = Регіон: { $used } із { $max }
-ui-land-p-of-max = із { $max }
-ui-land-p-for = На
-ui-land-p-nearby = Поблизу
-ui-land-p-nearby-tip = Заборонити їм доступ зараз на вибраний вище строк.
-ui-land-p-permanent = Безстроково
-ui-land-p-sent = Заборони доступу та зміни списків надсилаються одразу. Кожну дію можна скасувати.
-ui-land-people-tab = Люди
-ui-land-p-undo-full = Після скасування кількість мешканців у списку перевищила б { $max }, тому нічого не змінено.
-ui-land-p-did-ban = Мешканцю { $name } заборонено доступ.
-ui-land-p-did-allow = Мешканцю { $name } завжди дозволено доступ.
-ui-land-p-did-remove = { $count ->
-    [one] Зі списку вилучено { $count } мешканця.
-    [few] Зі списку вилучено { $count } мешканців.
-    [many] Зі списку вилучено { $count } мешканців.
-   *[other] Зі списку вилучено { $count } мешканця.
-    }
-ui-land-p-ban-hint = Введіть ім'я для заборони доступу й натисніть Enter
-ui-land-p-allow-hint = Введіть ім'я для надання доступу й натисніть Enter
-ui-land-p-dur-hour = 1 година
-ui-land-p-dur-day = 1 день
-ui-land-p-dur-week = 1 тиждень
-ui-land-p-change-duration = Змінити тривалість
-ui-land-p-remove-tip = Вилучити зі списку
-ui-land-p-duration-tip = Змінити строк заборони доступу
-ui-land-p-searching = Пошук…
-ui-land-p-type-more = Для пошуку за іменем введіть принаймні 3 літери.
-ui-land-p-nobody = Мешканця з таким іменем не знайдено.
-ui-group-admin-bans-filter = Фільтрувати мешканців, яким заборонено доступ…
-ui-group-admin-bans-col-resident = Мешканець
-ui-group-admin-bans-col-date = Дата заборони
-ui-group-admin-bans-none-found = Не знайдено мешканців, яким заборонено доступ.
-gesture-demo-voice-level = Рівень голосу { $level }
-water-effects-quality-detail-help = Визначає відстань взаємодії, деталізацію моделювання та кількість крапель і бульбашок. За низької якості форма хвиль також зберігається лише в межах 500 м, піна зблизька виглядає простіше, без найдрібніших брижів, а на пляжі замість кожної хвилі, що набігає на пісок, видно нерухому мокру смугу. Окремі налаштування зберігаються.
-water-effects-wet-avatars = Мокрі аватари
-water-effects-wet-avatars-help = Ділянки тіла й одягу аватарів, які були у воді, залишаються мокрими — темнішими й блискучими. Вони висихають приблизно за хвилину.
-poser-scale-change = Показувати на повзунках лише мої зміни (1 — без змін)
-poser-saved-with-bvh = Позу збережено в { $path }, а файл .bvh — у { $bvh }.
-poser-export-shown = Для змінених суглобів тепер показано результат експорту — ваші зміни без анімації, яка відтворювалася.
-poser-lock-needs-export = Увімкнено «Також .bvh». Зафіксувати суглоб можна, коли для всіх суглобів, які згинаються під час фіксації, показано результат експорту. Спершу поверніть ці суглоби: { $joints }.
-poser-tip-values-total-scale = Кожен повзунок показує повний розмір суглоба з урахуванням його початкового розміру.
-poser-tip-values-change-scale = Кожен повзунок показує лише ваші зміни від початку налаштування пози. Значення 1 означає, що змін не було.
-wearable-texture-not-material = Файл матеріалу не підходить для поля текстури. Виберіть текстуру.
-about-window-scale = Масштабування вікон
-about-bar-scale = Масштабування панелей
-vr-restart-crashed-title = Перезапустити в режимі VR?
-vr-restart-crashed-body = Цього разу Aurora запущено без VR, бо минулого разу вона несподівано закрилася, коли програма VR намагалася задіяти відеокарту. Перезапустіть Aurora, щоб знову спробувати VR. Параметр «Налаштовувати VR під час запуску» знову ввімкнеться, і Aurora автоматично перейде в режим VR, щойно ви повернетеся у світ. Якщо Aurora знову несподівано закриється, наступний запуск знову відбудеться без VR.
-ui-weather-northern-lights-colours-choice-tip = Зелене сяйво, зелене під фіолетовим, зелене під червоним, як під час сильної магнітної бурі, або фірмове бірюзове сяйво Aurora під фіолетовим.
-ui-weather-northern-lights-aurora = Aurora
-ui-sea = Море
-ui-sea-tab-weather = Погода
-ui-sea-source = Джерело хвиль
-ui-sea-source-tip = Що створює хвилі в режимі поліпшеної води: вітер з налаштувань погоди, поки він дме, а решту часу — вітер регіону, завжди вітер регіону, завжди вітер з налаштувань погоди або заданий тут стан моря
-ui-sea-source-auto = Автоматично
-ui-sea-source-region = Вітер регіону
-ui-sea-source-weather = Вітер з налаштувань погоди
-ui-sea-source-mine = Задати тут
-ui-sea-state = Стан моря
-ui-sea-state-tip = Сила хвилювання від дзеркального штилю до шторму, виражена швидкістю вітру, який здійняв би такі хвилі (у режимі «Задати тут»)
-ui-sea-state-value = { $speed } м/с · за шкалою Бофорта — { $force }
-ui-sea-from-tip = Звідки дме вітер, що здіймає хвилі, за компасом (у режимі «Задати тут»)
-ui-sea-preset = Набір
-ui-sea-preset-tip = Готовий або збережений вами набір параметрів моря. Визначає стан моря й усі додаткові налаштування.
-ui-sea-preset-calm = Тихе озеро
-ui-sea-preset-breeze = Бриз
-ui-sea-preset-swell = Довгі хвилі у відкритому морі
-ui-sea-preset-storm = Шторм
-ui-sea-preset-stylized = Стилізоване море
-ui-sea-preset-custom = Власний
-ui-sea-forget-tip = Видалити цей збережений набір
-ui-sea-style = Стиль
-ui-sea-style-tip = Як відображаються вітрові хвилі: хвилювання, що ще наростає, усталене хвилювання відкритого океану або кілька чітких хвиль, що перетинаються
-ui-sea-style-natural = Природний
-ui-sea-style-ocean = Океан
-ui-sea-style-stylized = Стилізований
-ui-sea-swell = Довгі хвилі
-ui-sea-swell-tip = Висота довгих хвиль, що накочуються й розбиваються об берег
-ui-sea-chop = Короткі хвилі
-ui-sea-chop-tip = Висота коротких хвиль, які здіймає вітер
-ui-sea-fetch = Довжина розгону
-ui-sea-fetch-tip = Відстань, яку вітер долає над відкритою водою. За короткого розгону хвилі залишаються низькими й короткими, за довгого — можуть вирости.
-ui-sea-sharpness = Гребені
-ui-sea-sharpness-tip = Гострота гребенів — від округлих до крутих, що загортаються
-ui-sea-foam = Піна
-ui-sea-foam-tip = Скільки піни утворюється на гребенях хвиль
-ui-sea-spray = Бризки
-ui-sea-spray-tip = Скільки води хвилі підкидають у повітря. Що вище значення, то більше бризок і то за слабшого хвилювання вони з'являються. 100 % відповідає справжньому морю.
-ui-sea-save = Зберегти як
-ui-sea-save-tip = Зберегти поточні налаштування моря як набір. Набір із такою самою назвою буде замінено.
-ui-sea-save-hint = Назва набору
-ui-sea-limit = Обмеження висоти
-ui-sea-limit-tip = Найбільша допустима висота хвилі від западини до гребеня незалежно від вітру й положення повзунків. У крайньому верхньому положенні повзунка обмеження немає.
-ui-sea-limit-none = Без обмежень
-ui-sea-extreme = Екстремальні хвилі
-ui-sea-extreme-tip = Дає змогу вийти далеко за межі реальних морських умов — збільшити довгі й короткі хвилі до шести разів, задати ураганний вітер і хвилі заввишки в десятки метрів. Човни й плавці також рухаються на цих хвилях.
-ui-sea-now = Море зараз
-ui-sea-now-tip = Вигляд моря збоку в режимі поліпшеної води. Довгі хвилі й короткі вітрові хвилі показано в масштабі. Бурштинова штрихова лінія позначає обмеження висоти.
-ui-sea-now-summary = За шкалою Бофорта — { $force } · { $speed } м/с · довгі хвилі заввишки { $swell } м і завдовжки { $length } м · короткі хвилі заввишки { $chop } м
-ui-sea-shape = Форма
-ui-sea-foam-spray = Піна й бризки
-ui-sea-limits = Обмеження
-ui-sea-water-on = Власна система відтворення води Aurora показує море за налаштуваннями цієї сторінки. Цей самий перемикач є в розділі «Налаштування › Графіка».
-ui-sea-water-off = Якщо вимкнено, використовується вода Second Life. Увімкніть, щоб застосувати налаштування моря на цій сторінці й показувати мокрих аватарів.
-ui-sea-wet-darken = Затемнення
-ui-sea-wet-darken-tip = Наскільки темнішають мокра шкіра й одяг. 100 % — звичайне відтворення, ліворуч — світліше, праворуч — темніше.
-ui-sea-wet-shine = Блиск
-ui-sea-wet-shine-tip = Наскільки блищать мокра шкіра й водонепроникні поверхні завдяки полиску й відблискам плівки води. 100 % дає половину ефекту намокання в Radiance Viewer, 200 % — повний ефект Radiance Viewer, зокрема й на тканині.
-ui-sea-wet-drying = Висихання
-ui-sea-wet-drying-tip = Як довго аватари залишаються мокрими після виходу з води. У режимі «Швидко» вони висихають удвічі швидше, ніж у режимі «Звичайно», а в режимі «Повільно» — удвічі довше.
-ui-sea-wet-drying-quick = Швидко
-ui-sea-wet-drying-normal = Звичайно
-ui-sea-wet-drying-slow = Повільно
-ui-sea-wet-beads = Краплі
-ui-sea-wet-beads-tip = Краплі води, які збираються й стікають по шкірі, шкіряних виробах та інших водонепроникних поверхнях
-ui-sea-wet-drips = Стікання води
-ui-sea-wet-drips-tip = Вода скапує з мокрих аватарів і ллється з промоклих рук. Потрібно ввімкнути «Бризки й водяний пил» у розділі «Налаштування › Графіка».
-ui-sea-wet-line = Лінія води
-ui-sea-wet-line-tip = Тонка світла лінія на межі води з аватарами й об'єктами, що стоять у ній. Рухається разом із хвилями.
-ui-sea-wet-others = Інші аватари також намокають
-ui-sea-wet-others-tip = Якщо вимкнено, намокає лише ваш аватар
-ui-weather-tint = Колір
-ui-weather-rain-colour = Колір дощу
-ui-weather-snow-colour = Колір снігу
-ui-weather-fall-colour-tip = Колір опадів і слідів, які вони залишають на землі й аватарах. Білий відповідає звичайному дощу або снігу.
-ui-weather-presets = Набори
-ui-weather-presets-tip = Задає одночасно колір і характер опадів, калюжі, туман, силу вітру й частинки в повітрі. Набір «Звичайна погода» відновлює початкові значення всіх цих параметрів.
-ui-weather-preset-saved-tip = Збережений вами набір задає всю погоду, включно з напрямком вітру й зображеннями. Дальність і якість відтворення не змінюються.
-ui-weather-preset-forget-tip = Видалити цей збережений набір
-ui-weather-preset-save = Зберегти як
-ui-weather-preset-save-tip = Зберегти поточні налаштування погоди як набір. Набір із такою самою назвою буде замінено.
-ui-weather-preset-save-hint = Назва набору
-ui-weather-fall-opacity = Непрозорість
-ui-weather-fall-opacity-tip = Наскільки помітні опади. 100 % — як раніше. За меншого значення вони блідіші, за більшого — до двох разів виразніші.
-ui-weather-thickness = Густина
-ui-weather-thickness-tip = Наскільки густа рідина, що падає з неба. Крізь чисту воду видно поверхню, а у воді відбивається небо. Густа рідина (кров або фарба) непрозора, а калюжі мають її колір, темніший і тьмяніший.
-ui-weather-thickness-clear = Чиста вода
-ui-weather-thickness-thick = Густа рідина
-ui-weather-fall-speed = Швидкість падіння
-ui-weather-fall-speed-tip = Як швидко падають пластівці. Попіл осідає повільніше за сніг.
-ui-weather-flutter = Коливання
-ui-weather-flutter-tip = Наскільки сильно пластівці відхиляються з боку в бік під час падіння
-ui-weather-fall-melts = Тане
-ui-weather-fall-melts-tip = Коли опади припиняються, шар на землі тане. Якщо вимкнено, він залишається, як попіл, але дощ усе одно його змиває.
-ui-weather-fog-follows-fall = Туман набуває цього кольору
-ui-weather-fog-follows-fall-tip = Під час опадів туман набуває кольору дощу чи снігу, якщо цей колір не білий
-ui-weather-debris = Частинки на вітрі
-ui-weather-debris-on-tip = Вітер, заданий на панелі «Вітер», розносить листя, пісок, папір або жарини. Пісок і папір рухаються лише за вітру. Це видно тільки вам.
-ui-weather-debris-leaves = Листя
-ui-weather-debris-sand = Пісок
-ui-weather-debris-paper = Папір
-ui-weather-debris-embers = Жарини
-ui-weather-debris-motes = Пил
-ui-weather-debris-pictures = Зображення
-ui-weather-debris-pictures-tip = До 8 власних зображень. Для кожної частинки зображення вибирається навмання, а форму визначає прозорість. На зображенні листка черешок має бути внизу. Якщо нічого не вибрано, переглядач сам малює листя й папір. Файли залишаються на цьому комп'ютері.
-ui-weather-debris-pictures-add = Додати…
-ui-weather-debris-pictures-type = Зображення
-ui-weather-debris-pictures-remove = Вилучити це зображення
-ui-weather-debris-density = Кількість
-ui-weather-debris-density-tip = Скільки частинок несе вітер. За сильного вітру й під час поривів їх більше.
-ui-weather-debris-few = Мало
-ui-weather-debris-many = Багато
-ui-weather-debris-stream = Листя на вітрі
-ui-weather-debris-stream-tip = Навіть якщо поблизу немає дерев, вітер приносить трохи листя з навітряного боку. Якщо вимкнено, листя падає лише з дерев поблизу.
-ui-weather-tumbleweeds = Перекотиполе
-ui-weather-tumbleweeds-tip = Вітер котить перекотиполе відкритою місцевістю, доки воно не зупиниться біля стіни.
-weather-preset-clear = Звичайна погода
-weather-preset-blood-rain = Кривавий дощ
-weather-preset-ash = Попіл
-weather-preset-acid-rain = Кислотний дощ
-weather-preset-dust-storm = Пилова буря
-weather-preset-autumn = Осінь
-toolbar-edit-lock-paused = Інтерфейс заблоковано. Поки це вікно відкрите, інтерфейс можна редагувати. Після закриття вікна його буде знову заблоковано.
-toolbar-shortcut-overrides-gesture = Цю клавішу призначено жесту «{ $names }». Тепер сполучення виконує дію панелі інструментів, і клавіша більше не відтворює жест.
-ui-options-smooth-lod = Плавна зміна деталізації
-ui-options-smooth-lod-hint = Коли змінюється рівень деталізації об'єкта, перехід між двома рівнями відбувається поступово протягом чверті секунди. На межі відстані об'єкт більше не перемикається між рівнями туди й назад.
-ui-options-object-fade = Плавна поява та зникнення об'єктів
-ui-options-object-fade-help = Об'єкти, які потрапляють у межі дальності промальовування, виходять за них або завантажуються перед вами, з'являються й зникають поступово. На аватарів і вдягнуті ними речі ефект не поширюється. Найплавніше працює з TAA або FSR. Відрізняється від Firestorm.
-ui-options-lod-repair = Виправляти неякісні рівні деталізації
-ui-options-lod-repair-hint = Якщо віддалені версії сітки майже порожні (об'єкт спотворюється або зникає за кілька метрів), мають іншу форму, ніж зблизька, або настільки ж складні, Aurora створює їм заміну з відхиленням від оригіналу приблизно в межах одного пікселя. Коли сітка вперше потрапляє в поле зору, процесор обчислює ці версії у фоновому режимі, а потім вони зберігаються в кеші. Тому в нових місцях навантаження на процесор зростає.
-lod-repair-bar-show = { $count ->
-    [0] У полі зору немає виправлених об'єктів
-    [one] Показати { $count } виправлений об'єкт
-    [few] Показати { $count } виправлені об'єкти
-    [many] Показати { $count } виправлених об'єктів
-   *[other] Показати { $count } виправленого об'єкта
-    }
-lod-repair-bar-show-hint = Об'єкти, що відображаються з виправленим рівнем деталізації, ненадовго заблимають.
-lod-repair-bar-repaired = Виправлено, коефіцієнт LOD { $factor }: { $fps } кадрів/с · трикутників: { $triangles }
-lod-repair-bar-uploaded = Як завантажено, коефіцієнт LOD { $factor }: { $fps } кадрів/с · трикутників: { $triangles }
-ui-options-lod-lighten = Спрощувати щільні сітки на відстані
-ui-options-lod-lighten-hint = Для сіток із великою кількістю трикутників, які не займають увесь екран, а також для речей на аватарах на відстані кількох метрів Aurora створює спрощені версії з відхиленням від оригіналу приблизно в межах одного пікселя. Зблизька відображається оригінал. Коли сітка вперше потрапляє в поле зору, процесор обчислює ці версії у фоновому режимі, а потім вони зберігаються в кеші. Тому в нових місцях навантаження на процесор зростає.
-lod-repair-bar-show-light = { $count ->
-    [0] У полі зору немає спрощених об'єктів
-    [one] Показати { $count } спрощений об'єкт
-    [few] Показати { $count } спрощені об'єкти
-    [many] Показати { $count } спрощених об'єктів
-   *[other] Показати { $count } спрощеного об'єкта
-    }
-lod-repair-bar-show-light-hint = Об'єкти, для яких відображається спрощена версія високого рівня деталізації, ненадовго заблимають.
-lod-repair-bar-both = Виправлено й спрощено, коефіцієнт LOD { $factor }: { $fps } кадрів/с · трикутників: { $triangles }
-lod-repair-bar-lightened = Спрощено, коефіцієнт LOD { $factor }: { $fps } кадрів/с · трикутників: { $triangles }
-lod-repair-bar-gpu = GPU: { $ms } мс
-lod-repair-bar-jobs = За останні { $seconds } с обробка сіток зайняла { $ms } мс процесорного часу ({ $levels ->
-    [one] { $levels } рівень
-    [few] { $levels } рівні
-    [many] { $levels } рівнів
-   *[other] { $levels } рівня
-    }) · кадрів довше за { $slow } мс: { $count }, найдовший — { $worst } мс
-ui-options-lod-worn-original = Зблизька показувати речі на аватарах в оригінальній якості
-ui-options-lod-worn-original-hint = Якщо ввімкнено «Спрощувати щільні сітки на відстані», для аватарів ближче за вказану нижче відстань використовуються оригінальні сітки. Якщо вимкнено, спрощені версії відображаються на будь-якій відстані.
-ui-options-lod-worn-distance = Відстань показу аватарів зблизька
-ui-options-lod-worn-distance-hint = На меншій відстані речі на аватарі відображаються в оригінальній якості (типово 2,5 м). Збільшення масштабу також вважається наближенням.
-lod-repair-bar-worn-original = Оригінальні сітки аватарів ближче ніж
-lod-repair-bar-worn-original-hint = Якщо вимкнено, речі на аватарах відображаються у спрощеному вигляді на будь-якій відстані.
-toolbar-saved-missing = Цього макета інтерфейсу більше немає в списку.
-toolbar-saved-delete-confirm = Видалити макет інтерфейсу «{ $name }»? Його буде видалено для всіх облікових записів на цьому комп'ютері. Нотатки у вашому інвентарі залишаться без змін.
-toolbar-import-notecard = Імпортувати з нотатки
-toolbar-import-notecard-short = Імпорт
-toolbar-import-notecard-tip = Додати інтерфейс із нотатки у вашому інвентарі до списку макетів інтерфейсу.
-toolbar-import-notecard-confirm = Імпортувати
-toolbar-imported = Інтерфейс «{ $name }» додано до списку макетів інтерфейсу.
-toolbar-import-existing = Інтерфейс «{ $name }» уже є в списку макетів інтерфейсу.
-toolbar-export-notecard = Експортувати в нотатку
-toolbar-export-notecard-short = Експорт
-toolbar-export-notecard-tip = Записати вибраний макет інтерфейсу в нотатку в папці «{ $folder }», щоб поділитися ним або перенести його на інший комп'ютер.
-toolbar-export-notecard-select = Виберіть макет інтерфейсу для експорту. Набір або незбережені зміни буде спершу збережено.
-toolbar-exported = Інтерфейс «{ $name }» експортовано в нотатку в папці «{ $folder }».
-toolbar-export-failed = Не вдалося експортувати інтерфейс у нотатку.
-toolbar-export-unavailable = Не вдалося експортувати «{ $name }». У папці «{ $folder }» є однойменна нотатка, яку не можна замінити. Перейменуйте інтерфейс або цю нотатку.
 toolbar-item-source = Предмет інвентарю: { $name }
 toolbar-item-place = Пошук за назвою в інвентарі цього облікового запису, у папці «{ $folder }»
 toolbar-item-missing = В інвентарі цього облікового запису в папці «{ $folder }» немає «{ $name }».
@@ -18075,3 +18642,701 @@ world-ban-wall-banned = Доступ заборонено
 world-ban-wall-group = Лише для учасників групи
 world-ban-wall-list = Лише для мешканців зі списку доступу
 world-ban-wall-pass = Можна придбати перепустку
+import-defaults-open = Типові параметри вивантаження: дозволи наступного власника за типом
+import-defaults-title = Типові параметри вивантаження
+import-defaults-back = Назад до списку
+import-options = Параметри
+import-settings-rights-title = Дозволи наступного власника
+import-settings-rights-help = Що наступний власник може робити з кожним типом, який ви вивантажуєте. Зберігається одразу.
+import-settings-next-owner = Наступний власник
+import-settings-layout-title = Компонування вікна
+import-settings-layout-help = Сховайте стовпець попереднього перегляду, щоб вікно стало компактнішим
+import-settings-with-preview = З попереднім переглядом
+import-settings-compact = Компактне
+import-settings-layout-default = Типове
+import-settings-layout-narrower = Вужче вікно
+import-settings-layout-queue = Черга
+import-settings-layout-settings = Налаштування
+import-settings-layout-preview = Попередній перегляд
+import-settings-images-title = Зображення
+import-settings-images-help = Текстури та зображення матеріалів і сіток
+import-settings-image-size-help = Більші зображення зменшуються перед вивантаженням
+import-settings-free-images-help = Про 1024 чи 2048 запитують, лише коли вивантаження коштує L$
+import-settings-quick-preview-help = Перевіряти кожне зображення перед вивантаженням, безкоштовні теж
+import-settings-payments-title = Оплата
+import-settings-payments-help = Скільки вам коштують вивантаження
+import-settings-show-payment-help = Сповіщення про суму L$, витрачену на кожне вивантаження
+import-group-live = Наживо з Blender
+import-group-kit-count = { $count ->
+    [one] набір · { $count } предмет
+    [few] набір · { $count } предмети
+    [many] набір · { $count } предметів
+   *[other] набір · { $count } предмета
+    }
+import-group-single = Окремі файли
+import-add-files = Додати файли
+import-add-folder = Папка
+import-add-folder-help = Додати папку: її вкладені папки стануть папками інвентарю
+import-category-all = Усе
+import-row-rigged = Сітка з ригом
+import-row-static = Статична сітка
+import-row-mesh = { $kind } · трикутників: { $triangles }
+import-row-texture = { $width } × { $height }
+import-row-texture-resized = { $from_w } × { $from_h } → { $width } × { $height }
+import-row-material = { $count ->
+    [one] Матеріал · { $count } карта
+    [few] Матеріал · { $count } карти
+    [many] Матеріал · { $count } карт
+   *[other] Матеріал · { $count } карти
+    }
+import-row-sound = Звук · { $seconds } с
+import-row-animation = { $kind } · { $seconds } с
+import-free = Безкоштовно
+import-include-in-upload = Включити у вивантаження
+import-group-local = Лише у вашому переглядачі
+import-local-add-to-upload = Додати до вивантаження
+import-try-on = Приміряти
+import-try-create-preview = Попередній перегляд
+import-try-selection = На виділеному
+import-try-remove-preview = Прибрати перегляд
+import-try-refresh = Оновлювати автоматично: показується знову щоразу, коли файл зберігається
+import-try-look-full = Матеріали
+import-try-look-full-tip = Повні матеріали файлу: нормалі, металевість і шорсткість, світіння. Вивантаження сітки зберігає лише кольори та текстури: матеріали вивантажуються й застосовуються окремо.
+import-try-look-upload = Вивантаження
+import-try-look-upload-tip = Що зберігає вивантаження сітки: кольори граней, а з параметром «Включити текстури» також їхні текстури.
+import-try-placing-short = Клацніть у світі, щоб розмістити
+import-try-live = Створити перегляд предмета у світі
+import-try-shown-count = { $count ->
+    [one] { $count } об'єкт
+    [few] { $count } об'єкти
+    [many] { $count } об'єктів
+   *[other] { $count } об'єкта
+    }
+import-try-worn-needed = Вдягніть коробку (або будь-який прим) і виділіть її, щоб приміряти це.
+import-try-object-needed = Розмістіть куб, щоб показати це на ньому, або виділіть об'єкт, на який це накласти.
+import-pay-unknown = Плату неможливо порахувати: позначений предмет ще не готовий до вивантаження.
+import-try-anchor-wait = Об'єкт, який ви створили, скопіювали чи розмістили, ще в дорозі: розмістіть перегляд знову за мить.
+import-try-anchor-preparing = Перегляд ще готується: клацніть знову за мить.
+import-try-anchor-overlap = Перегляд у світі скасовано: поки його куб був у дорозі, розмістили інший об'єкт. Там, де ви клацнули, ще може з'явитися звичайний куб. Розмістіть перегляд знову.
+import-try-anchor-unsure = Об'єкт, який ви створили, скопіювали чи розмістили понад хвилину тому, так і не з'явився й ще може прибути. Клацніть знову, щоб усе одно розмістити перегляд.
+import-try-anchor-failed = Не вдалося створити тут перегляд у світі: можливо, на цій ділянці заборонено будувати.
+import-try-faces-needed = Виділіть об'єкт або кілька граней, щоб накласти це на них.
+import-try-ready = Це бачите лише ви, і нічого не сплачується.
+import-live-add = Додати
+import-live-add-help = Додати цей об'єкт до вивантаження. Він оновлюється за Blender, доки ви не підтвердите ціну.
+import-live-note-live = Наживо
+import-live-note-changed = Змінено
+import-live-note-unverified = Не підтверджено
+import-live-note-updating = Оновлення
+import-live-note-snapshot = Знімок
+import-live-note-gone = Немає в Blender
+import-live-note-paused = Призупинено
+import-live-note-failed = Не оновлено
+import-live-up-to-date = Відповідає стану в Blender. Зміни, які ви там робите, з'являться тут, щойно ви зробите паузу.
+import-live-waiting = Змінено в Blender: оновиться, щойно ви зробите паузу.
+import-live-updating = Отримання нової версії з Blender…
+import-live-held = Знімок зроблено для вивантаження: подальші зміни в Blender до нього не потраплять.
+import-live-gone = Blender більше не надсилає цей об'єкт: зберігається його остання версія.
+import-live-unverified = Blender не повідомив, яку версію об'єкта надіслав: вона може бути не найновішою. Оновиться, коли об'єкт зміниться, або натисніть «Спробувати знову».
+import-live-paused = Оновлення з Blender вимкнено: зроблені там зміни не потраплять у це вивантаження.
+import-live-failed = Blender не зміг підготувати нову версію: { $error }
+import-live-follow = Отримувати оновлення з Blender
+import-live-follow-help = Брати кожну нову версію об'єкта з Blender, зберігаючи вибрані тут налаштування. Тоді ціна обчислюється заново.
+import-live-retry = Спробувати знову
+import-live-level = Підготовлено в Blender
+import-confirm-live-snapshot = Зроблено знімок LiveMesh: подальші зміни в Blender не потраплять у це вивантаження.
+import-pay-question = { $count ->
+    [one] Сплатити L$ { $cost } за { $count } вивантаження?
+    [few] Сплатити L$ { $cost } за { $count } вивантаження?
+    [many] Сплатити L$ { $cost } за { $count } вивантажень?
+   *[other] Сплатити L$ { $cost } за { $count } вивантаження?
+    }
+import-pay-and-upload = Сплатити L$ { $cost } і вивантажити
+import-not-now = Не зараз
+import-uploading-count = Вивантаження: { $done } з { $all }
+import-done-line = Вивантажено й перевірено у вашому інвентарі · сплачено L$ { $cost }
+import-calculate-price = Обчислити ціну
+import-calculating = Обчислення…
+import-calculate-help = Запитує в сервера ціну сіток. Нічого не сплачується й не вивантажується.
+import-upload-all = Вивантажити все
+import-not-calculated = Ще не обчислено
+import-not-calculated-help = натисніть «Обчислити ціну», щоб побачити ціну
+import-advanced = Додатково
+import-lod-card-hint = перетягніть смужку або клацніть її число, щоб увести його
+import-lod-from-file = Завантажити з файлу
+import-lod-gen-auto = Створити: авто
+import-lod-gen-precise = Створити: точно
+import-lod-gen-sloppy = Створити: грубо
+import-lod-gen-reliable = Створити: надійно
+import-lod-use-above = Узяти LOD вище
+import-lod-short-file = Файл
+import-lod-short-auto = Авто
+import-lod-short-precise = Точно
+import-lod-short-sloppy = Грубо
+import-lod-short-reliable = Надійно
+import-lod-short-above = Вище
+import-lod-same-as = та сама сітка, що й { $level }
+import-lod-file-floor = Файл { $file } має трикутників: { $has }. Це менше, ніж потрібно рівню { $level }, щоб зберегти всі матеріали ({ $needed }). Використайте для { $level } рівень вище або завантажте інший файл для { $file }.
+import-model-card = Модель
+import-tile-drag-help = Перетягніть убік, щоб змінити; клацніть двічі, щоб повернути значення з файлу
+import-tile-textures-on = { $count ->
+    [one] разом із нею надсилається { $count } текстура
+    [few] разом із нею надсилаються { $count } текстури
+    [many] разом із нею надсилаються { $count } текстур
+   *[other] разом із нею надсилається { $count } текстури
+    }
+import-tile-textures-off = лише суцільні кольори
+import-tile-weights-off = вивантажується як статична сітка
+import-tile-needs-weights = потрібні ваги шкіри
+import-tile-needs-joints = потрібні положення суглобів
+import-tile-joints-warning = деякі суглоби невідомі або їх забагато
+import-tile-pelvis-file = як у файлі
+import-tile-pelvis-moved = піднімає або опускає тіло
+import-figure-fee = Плата за вивантаження
+import-figure-triangles = Трикутники
+import-figure-uploads-as = Вивантажується як
+import-figure-alpha = Альфа
+import-figure-alpha-none = Немає
+import-figure-alpha-opaque = Майже непрозоре
+import-figure-alpha-used = Використовується
+import-figure-maps = Карти
+import-figure-transparency = Прозорість
+import-figure-length = Тривалість
+import-figure-mono = Моно
+import-figure-priority = Пріоритет
+import-name-help = Назва у вашому інвентарі
+import-description-hint = Опис (необов'язково)
+import-view-shaded = Із затіненням
+import-view-wireframe = Каркас
+import-view-physics = Фізика
+import-view-weights = Ваги
+import-view-as-uploaded = Як після вивантаження
+import-view-tiled = Плиткою
+import-view-alpha = Альфа
+import-view-alpha-none = У цього зображення немає прозорості, яку можна показати
+import-view-shown-on = Показати лише зображення або вдягнене на пробне тіло
+import-view-weights-unrigged = Ваги є лише в сітки, вивантаженої з вагами шкіри
+import-card-size = Розмір
+import-card-size-note = файл має { $width } × { $height }
+import-card-transparency = Прозорість
+import-alpha-note-empty = майже непрозоре
+import-alpha-remove = Прибрати
+import-alpha-keep = Залишити
+import-card-maps = Карти
+import-card-maps-note = виберіть файл або перетягніть текстуру з інвентарю на карту
+import-card-surface = Поверхня
+import-card-pieces = Розрізати на частини
+import-pieces-off = вимкнено, відтворюється як один звук
+import-pieces-on = { $count ->
+    [1] { $count } частина: { $first }
+    [one] { $count } частина: від { $first } до { $last }
+    [few] { $count } частини: від { $first } до { $last }
+    [many] { $count } частин: від { $first } до { $last }
+   *[other] { $count } частини: від { $first } до { $last }
+}
+import-pieces-must = Довше за { $limit } с, тому вивантажується частинами: Second Life відтворює щонайбільше { $limit } с на один звук.
+import-pieces-equal = Рівні частини
+import-pieces-set-length = Задана тривалість
+import-pieces-more = Більше
+import-pieces-less = Менше
+import-pieces-count = { $count ->
+    [one] { $count } частина
+    [few] { $count } частини
+    [many] { $count } частин
+   *[other] { $count } частини
+}
+import-pieces-type-help = Клацніть, щоб увести кількість частин або тривалість у секундах.
+import-pieces-fits = Увесь звук уміщується в одну частину
+import-pieces-each = по { $length }
+import-pieces-each-last = по { $length }, остання { $last }
+import-pieces-footer = { $count ->
+    [1] { $count } звук потрапить до вашого інвентарю
+    [one] { $count } звук потрапить до вашого інвентарю, по одному на частину
+    [few] { $count } звуки потраплять до вашого інвентарю, по одному на частину
+    [many] { $count } звуків потраплять до вашого інвентарю, по одному на частину
+   *[other] { $count } звуку потраплять до вашого інвентарю, по одному на частину
+}
+import-sound-volume-label = Гучність
+import-sound-volume-help = Перетягніть смужку або клацніть число, щоб увести гучність у %.
+import-sound-volume-note = ніколи не гучніше за файл
+import-piece-row-help = Клацніть, щоб прослухати цю частину
+import-sound-view-wave = Хвиля
+import-sound-view-spectrum = Спектр
+import-sound-spectrum-high = 16 кГц
+import-sound-spectrum-low = 40 Гц
+import-figure-in-second-life = У Second Life
+import-sound-whole = Увесь
+import-sound-stage-hint = Клацніть хвилю, щоб слухати з цього місця
+import-sound-stage-help = Клацніть, щоб слухати з цього місця. Перетягуйте фіолетові маркери, щоб обрізати. Стрілки ліворуч і праворуч переміщують позицію відтворення.
+import-sound-pause = Пауза
+import-sound-back = На початок
+import-sound-loop = Відтворювати по колу
+import-sound-handle-help = Перетягніть, щоб обрізати звук
+import-sound-trim-start = Обрізати початок
+import-sound-trim-end = Обрізати кінець
+import-card-playback = Відтворення
+import-priority-help = Вищий пріоритет переважає нижчі, як-от у вашому AO
+import-loop-once = відтворюється один раз
+import-animation-info-fps = { $info } · { $rate } кадр/с
+import-loop-repeats = Повторюється від { $start } с до { $end } с, доки не зупинити
+import-priority-value = Пріоритет { $value }
+import-loop-point-frame = кадр { $frame } · { $percent } %
+import-loop-point-percent = { $percent } %
+import-playback-drag-hint = Перетягуйте цикл і плавні переходи на програвачі попереднього перегляду, де ви їх бачите.
+import-handle-at = { $name } { $at } с
+import-handle-at-frame = { $name } { $at } с · кадр { $frame }
+import-checks = Перевірено за вас
+import-checks-all-good = усе гаразд
+import-checks-open = { $count ->
+    [one] { $count } пункт для перегляду
+    [few] { $count } пункти для перегляду
+    [many] { $count } пунктів для перегляду
+   *[other] { $count } пункту для перегляду
+    }
+import-checks-nothing = Нічого виправляти. Можна вивантажувати як є.
+import-checks-nothing-unsure = У файлі нічого виправляти, але, можливо, він уже є у вашому інвентарі.
+import-checks-unsure = спершу перевірте інвентар
+import-check-leave = Ігнорувати
+import-check-undo = Скасувати
+import-check-left = Проігноровано: { $head }
+import-check-physics = Немає фізичної форми
+import-check-physics-detail = Тоді Second Life побудує просту оболонку навколо всієї моделі, тож у її порожнини нічого не потрапить.
+import-check-physics-fix = Узяти найнижчий рівень
+import-check-physics-done = Фізична форма — найнижчий рівень
+import-check-bad-collision = Погані трикутники у формі зіткнень
+import-check-bad-collision-detail = { $count ->
+    [one] { $count } трикутник замалий, завузький або сплющений для зіткнень, тому ціну обчислити неможливо.
+    [few] { $count } трикутники замалі, завузькі або сплющені для зіткнень, тому ціну обчислити неможливо.
+    [many] { $count } трикутників замалі, завузькі або сплющені для зіткнень, тому ціну обчислити неможливо.
+   *[other] { $count } трикутника замалі, завузькі або сплющені для зіткнень, тому ціну обчислити неможливо.
+    }
+import-check-bad-collision-fix = Узяти точне прилягання
+import-check-bad-collision-done = Форма зіткнень використовує точне прилягання
+import-check-bad-collision-done-detail = Перевірте попередній перегляд фізики, а тоді натисніть «Обчислити ціну».
+import-checks-checking = перевірка форми…
+import-check-analyzing = Перевірка форми зіткнень
+import-check-analyzing-detail = Ціну можна буде обчислити, коли перевірка завершиться.
+import-check-large = Більше за 1024 × 1024
+import-check-large-detail = Плата за неї вища. За 1024 вона коштує на L$ { $saved } менше й усе одно виглядає чітко з кількох метрів.
+import-check-large-fix = Вивантажити в 1024
+import-check-large-done = Вивантажується щонайбільше в 1024
+import-check-blend = Змішування, хоча крізь неї нічого не видно
+import-check-blend-detail = У ній немає нічого прозорого. Змішування все одно може намалювати її в неправильному порядку з іншими прозорими об'єктами.
+import-check-blend-fix = Зробити непрозорою
+import-check-blend-done = Непрозора, бо не має прозорості
+import-check-silence-start = Тиша на початку
+import-check-silence-start-detail = Перші { $seconds } с беззвучні, тож звук лунатиме із запізненням.
+import-check-silence-end = Тиша в кінці
+import-check-silence-end-detail = Після { $seconds } с звуку немає.
+import-check-silence-fix = Обрізати тишу
+import-check-silence-start-done = Тишу на початку обрізано
+import-check-silence-end-done = Тишу в кінці обрізано
+import-check-silence-done-detail = Файл на диску не змінено.
+import-check-too-long = Задовгий для одного звуку
+import-check-too-long-detail = Second Life відтворює до { $limit } с на один звук. Розрізаний на частини, він вивантажиться як кілька звуків.
+import-check-too-long-fix = Розрізати на частини
+import-check-too-long-done = Розрізано на частини
+import-check-loop = Схоже на цикл
+import-check-loop-detail = Остання поза збігається з першою.
+import-check-loop-fix = Зациклити
+import-check-loop-done = Повторюється на всій тривалості
+import-check-loop-done-detail = Плавний початок і плавне завершення все одно діють на початку та в кінці.
+import-set-help = Налаштовано за вас. Змінити можна в картках нижче.
+import-set-from-blender = З Blender
+import-set-rigged = Ваги шкіри ввімкнено, модель має ригінг
+import-set-level-files = { $count ->
+    [one] { $count } рівень із власного файлу
+    [few] { $count } рівні з власних файлів
+    [many] { $count } рівнів із власних файлів
+   *[other] { $count } рівня з власних файлів
+    }
+import-set-resized = Вивантажується як { $width } × { $height }
+import-set-alpha-removed = Порожній альфа-канал вилучено
+import-set-lossless = Без втрат, бо вона мала
+import-set-textures-first = { $count ->
+    [1] Спершу вивантажується її текстура
+    [one] Спершу вивантажується { $count } її текстура
+    [few] Спершу вивантажуються { $count } її текстури
+    [many] Спершу вивантажуються { $count } її текстур
+   *[other] Спершу вивантажуються { $count } її текстури
+    }
+import-set-mono = Зведено в моно
+import-set-from-bvh = Перетворено з BVH
+import-set-maps-by-name = Карти знайдено за назвами файлів
+import-advanced-note = нормалі, назви рівнів, суглоби, журнал
+import-dest-default = Ваша типова папка для цього типу
+import-dest-new = { $count ->
+    [1] Папку з позначкою НОВА буде створено під час вивантаження
+    [one] Папки з позначкою НОВА буде створено під час вивантаження
+    [few] Папки з позначкою НОВА буде створено під час вивантаження
+    [many] Папки з позначкою НОВА буде створено під час вивантаження
+   *[other] Папки з позначкою НОВА буде створено під час вивантаження
+    }
+import-dest-new-tag = НОВА
+import-description = Опис
+import-next-owner = Наступний власник може
+import-transfer-forced = Без права копіювання наступний власник завжди може передати предмет
+import-rights-texture = для кожної текстури, яку ви вивантажуєте
+import-rights-sound = для кожного звуку, який ви вивантажуєте
+import-rights-animation = для кожної анімації, яку ви вивантажуєте
+import-rights-mesh = для кожної сітки, яку ви вивантажуєте
+import-rights-material = для кожного матеріалу, який ви вивантажуєте
+import-dest-back-default = Типова папка
+import-dest-in = У { $folder }
+import-dest-inside = Усередині { $folder }
+import-dest-into = До папки
+import-dest-new-folder = Нова папка
+import-dest-new-folder-here = Нова папка тут
+import-dest-new-folder-name = Нова папка
+import-dest-new-folder-heading = Створюється під час вивантаження
+import-dest-new-folder-drop = Не створювати
+import-description-add = Додати опис
+import-right-modify-means = Змінювати
+import-right-copy-means = Зберігати копії
+import-right-transfer-means = Дарувати чи продавати
+import-their-inventory = У їхньому інвентарі
+import-rights-sentence-all = Вони можуть робити з ним усе, як і ви.
+import-rights-sentence-copy-modify = Вони можуть змінювати його й зберігати копії, але не дарувати чи продавати.
+import-rights-sentence-copy = Вони можуть зберігати копії, але не змінювати, дарувати чи продавати його.
+import-rights-sentence-copy-transfer = Вони можуть зберігати копії та дарувати чи продавати його, але не змінювати.
+import-rights-sentence-modify-transfer = Вони можуть змінювати його та дарувати чи продавати, але не зберігати копії.
+import-rights-sentence-transfer = Вони можуть дарувати чи продавати його, але не змінювати й не зберігати копії.
+import-queue-heading = Черга
+import-add-type = Додати файли одного типу
+import-queue-clear-ask = Очистити всі ({ $count })?
+import-in-inventory = У вашому інвентарі
+import-dest-folder = Папка
+import-collision = Зіткнення
+import-collision-note = як аватари й об'єкти стикаються з нею
+import-shape = Форма
+import-shape-hull = Оболонка
+import-shape-tris = Трикутників: { $count }
+import-shape-more = Інше
+import-shape-file = Її файл фізики
+import-shape-preset = Мій набір
+import-shape-choose = Вибрати файл
+import-physics-file-needed = Спершу виберіть файл фізики або іншу форму зіткнень.
+import-preset-none = У «Мій набір» ще нічого не збережено: виберіть файл фізики, а тоді «Зберегти як набір».
+import-retain-short = Залишено трикутників
+import-retain-help = менше — легше, більше — точніше повторює форму
+import-exact = Точне прилягання
+import-exact-help = розбиває на опуклі частини, щоб аватари могли сидіти чи ходити всередині
+import-exact-needs-shape = спершу виберіть рівень або форму
+import-quality-fast = Швидко
+import-quality-balanced = Збалансовано
+import-quality-precise = Точно
+import-quality-custom = Власні
+import-quality-fast-note = мало частин, швидко, легше
+import-quality-balanced-note = налаштування класичного переглядача
+import-quality-precise-note = більше частин, ближче до форми
+import-quality-custom-note = усі налаштування, як у класичному переглядачі
+import-stat-triangles = трикутники
+import-stat-vertices = вершини
+import-stat-hulls = оболонки
+import-size-axes = ширина × глибина × висота, як буде вивантажено
+import-adv-shading = Затінення
+import-adv-loading = Під час завантаження файлу
+import-adv-names = Назви файлів
+import-adv-not-looked-for = Не шукати
+import-adv-no-joints = У цій моделі немає суглобів аватара
+import-reset-settings-help = Повертає налаштування цієї сітки до тих, що були під час її завантаження
+import-alpha-says-empty = Її альфа-канал майже повністю непрозорий: він нічого не приховує.
+import-alpha-remove-detail = легша, ніколи не мерехтить
+import-alpha-keep-detail = як у файлі
+import-lossless-help = зберігає кожен піксель точно, для текстур розміром 128 × 128 або менше
+import-adv-shading-about = Як світло падає на її поверхні.
+import-adv-normals = Згладити затінення заново
+import-adv-normals-help = Для файлу, поверхні якого виглядають гранованими
+import-adv-crease-help = Краї, гостріші за це значення, залишаються гострими
+import-adv-loading-about = Початкові налаштування наступної моделі, яку ви завантажите.
+import-adv-auto-weights = Вмикати ваги шкіри
+import-adv-auto-weights-help = Для моделі з ригінгом, щоб вона згиналася разом з аватаром
+import-adv-show-weights = Показувати ваги
+import-adv-show-weights-help = Забарвлює модель із ригінгом за кістками, що її рухають
+import-adv-reliable = Створювати рівні способом «Надійно»
+import-adv-reliable-help = Повільніше, але найкраще зберігає форму
+import-adv-pieces = Додаткові частини під час поділу
+import-adv-pieces-help = Модель із завеликою кількістю частин ділиться; щонайбільше на стільки
+import-adv-timeout = Чекати на вивантаження до
+import-adv-timeout-help = Через скільки секунд зупиняти вивантаження, що не відповідає
+import-adv-names-about = Рівень або файл фізики шукається поруч із моделлю за закінченням назви.
+import-adv-no-ending = без закінчення
+import-adv-preset-help = Файл, з якого завантажується «Мій набір» у розділі «Зіткнення»
+import-adv-avatar-about = Суглоби скелета, який рухає ця модель.
+import-adv-log-about = Що відбувалося під час завантаження, крок за кроком.
+import-li-card = Навантаження на ділянку
+import-li-not-yet = Натисніть «Обчислити ціну»: Second Life зважує модель трьома способами, і найбільше значення — це її навантаження на ділянку. Нічого не сплачується.
+import-li-exactly = точно { $value }
+import-lod-limit-by = Обмежити за
+import-lod-limit-triangles = Трикутники
+import-lod-limit-error = Похибка
+import-lod-hot = { $percent } % обсягу завантаження
+import-lod-type-help = Клацніть, щоб увести обмеження
+import-shape-hull-line = Second Life обгортає всю модель однією оболонкою: легко, але всередину нічого не потрапить.
+import-shape-bounds-line = паралелепіпед навколо всієї моделі
+import-shape-cube-line = куб за розміром моделі
+import-shape-hex-line = шестигранна призма за розміром моделі
+import-collision-builtin = Рахувати нічого: її будує Second Life.
+import-collision-ready = Готово
+import-collision-bad = { $count ->
+    [one] { $count } поганий трикутник
+    [few] { $count } погані трикутники
+    [many] { $count } поганих трикутників
+   *[other] { $count } поганого трикутника
+    }
+import-collision-repair = Виправити
+import-size-cm = { $x } × { $y } × { $z } см
+import-size-m = { $x } × { $y } × { $z } м
+import-chip-textures = Текстури
+import-chip-lock = Зафіксувати масштаб
+import-pelvis-value = { $value } м
+import-li-stale = Дані до ваших змін. Натисніть «Обчислити ціну» ще раз, щоб отримати нові значення.
+import-li-failed = Не вдалося обчислити нові значення: { $error }
+import-li-failed-fix = Не вдалося обчислити нові значення: { $error }. Скасуйте виправлення або змініть налаштування.
+import-li-download = Завантаження
+import-li-download-help = Скільки даних переглядачі отримують, щоб показати її, на всіх відстанях
+import-li-physics = Фізика
+import-li-physics-help = Наскільки складно симулювати її форму зіткнень
+import-li-server = Сервер
+import-li-server-help = Скільки об'єкт коштує серверу; для сітки щонайменше 0,5
+import-li-range = { $from }–{ $to } м
+import-li-range-never = ніколи не видно
+import-li-fix-level = Полегшити рівень { $level }
+import-li-fix-level-detail = Створити його з чвертю його трикутників: з такої відстані мало хто помітить різницю.
+import-li-fix-level-action = Узяти 25 %
+import-li-fix-level-collision = Ваша форма зіткнень побудована з рівня { $level }: вона теж спроститься.
+import-li-fix-physics = Зіткнення з простішою формою
+import-li-fix-physics-detail = Для більшості об'єктів досить найнижчого рівня.
+import-li-fix-physics-action = Узяти найнижчий
+import-li-fix-done = Готово. Натисніть «Обчислити ціну» ще раз, щоб побачити значення Second Life.
+import-li-about = приблизно { $delta }
+import-collision-note-worn = вдягнені предмети ніколи не стикаються: використовується, лише коли розміщено
+import-li-worn-note = коли розміщено; вдягнене не враховується
+import-li-figures = Навантаження на ділянку — це найбільше з трьох значень, округлене на ділянці. Виграш біля виправлення — це оцінка переглядача; коли ви його застосуєте, у Second Life буде запитано власні значення.
+import-rig-card = Ригінг
+import-rig-card-note = як вона слідує за аватаром
+import-rig-pill = { $bones ->
+    [one] { $bones } кістка
+    [few] { $bones } кістки
+    [many] { $bones } кісток
+   *[other] { $bones } кістки
+}
+import-rig-pill-fitted = { $bones ->
+    [one] { $bones } кістка
+    [few] { $bones } кістки
+    [many] { $bones } кісток
+   *[other] { $bones } кістки
+} · { $fitted } Fitted Mesh
+import-rig-weights = Ваги шкіри
+import-rig-weights-on = потрібні: вона з ригом
+import-rig-joints = Положення суглобів
+import-rig-joints-moved = { $count ->
+    [one] файл переміщує { $count } кістку
+    [few] файл переміщує { $count } кістки
+    [many] файл переміщує { $count } кісток
+   *[other] файл переміщує { $count } кістки
+}
+import-rig-joints-none = файл не переміщує жодної кістки
+import-rig-lock-state = зберігає масштаб суглобів, як вивантажено
+import-rig-pelvis = Зсув таза
+import-rig-pelvis-drag = перетягніть убік
+import-check-joints = { $count ->
+    [one] Положення суглобів переміщує { $count } кістку
+    [few] Положення суглобів переміщує { $count } кістки
+    [many] Положення суглобів переміщує { $count } кісток
+   *[other] Положення суглобів переміщує { $count } кістки
+}
+import-check-joints-detail = Хто вдягне її, отримає для цих кісток скелет із файлу: голови та плечі можуть зміститися.
+import-check-joints-fix = Вимкнути
+import-check-joints-done = Положення суглобів вимкнено: вона слідує за власним скелетом кожного, хто її носить
+import-check-joints-left = Положення суглобів переміщує кістки
+import-li-asking = Запит нових значень у Second Life…
+import-li-asking-after-shape = Нові значення буде запитано в Second Life, щойно форма буде готова.
+import-li-fix-less = на { $delta } менше, ніж до виправлення
+import-li-fix-more = на { $delta } більше, ніж до виправлення
+import-li-fix-same = Так само, як до виправлення
+import-li-reason-pieces = Визначає сервер: частин — { $count }, по 0,5 кожна. Якби об'єднати їх у менше об'єктів у вашій 3D-програмі, значення було б меншим.
+import-li-reason-server = Визначає сервер: легше сітка вже не буває.
+import-li-reason-level = Визначає завантаження: переважно рівень { $level }, видимий з відстані від { $from } до { $to } м.
+import-li-reason-near = Визначає завантаження: переважно рівень { $level }, видимий з відстані до { $to } м.
+import-li-reason-download = Визначає завантаження: дані, які переглядачі отримують, щоб показати її.
+import-li-reason-physics = Визначає фізика: її форму зіткнень важко симулювати.
+import-li-levels-head = З чого складається вага завантаження
+command-search-title = Швидкий пошук
+command-search-former-name = Пошук команд
+command-search-enable = Увімкнути швидкий пошук
+command-search-enable-hint = Його клавіатурне скорочення відкриває швидкий пошук. Кнопка швидкого пошуку, розміщена на панелі інструментів, відкриває його, навіть коли цей параметр вимкнено.
+command-search-menus = Показувати меню, поки нічого не введено
+ui-options-opacity-command-search-override = Окрема непрозорість швидкого пошуку
+ui-options-opacity-command-search-override-hint = Вимкнено: швидкий пошук слідує повзунку «Меню». Увімкнено: повзунок нижче задає лише його непрозорість.
+menu-keywords-world-property-lines = межі ділянок, кордони ділянок, лінії ділянок, межі землі, межі власності, parcel lines
+menu-keywords-world-land-owners = кольори власників землі, накладка власної землі, чия це земля
+menu-keywords-ui-bars-ban-lines = лінії бану, лінії доступу, стіни бану, червоні лінії, вхід заборонено, banlines
+menu-keywords-beacons-title = підсвітити об'єкти зі скриптами, показати скрипти, фізичні об'єкти, джерела звуку, джерела частинок, маркер, beacon
+menu-keywords-common-show-transparency = підсвітити прозоре, невидимі примітиви, альфа, бачити невидиме
+menu-keywords-world-hide-particles = вимкнути частинки, без частинок
+menu-keywords-common-about-land = інформація про ділянку, налаштування ділянки, налаштування землі, медіа ділянки, музика ділянки, про землю
+menu-keywords-region-title = інформація про регіон, інструменти землеволодіння, інформація про сім, симулятор, налаштування регіону
+menu-keywords-owned-land-title = моя земля, мої ділянки, власні ділянки
+menu-keywords-world-set-home-here = місце дому, встановити дім
+menu-keywords-common-go-home = додому, телепорт додому, tp home
+menu-keywords-common-teleport-history = історія телепортів, нещодавні місця, відвідані місця, tp history
+menu-keywords-landmark-create-here = закладка на це місце, зберегти місце, bookmark
+menu-keywords-common-places = закладки, вибране, улюблене, landmarks
+menu-keywords-common-mini-map = мінікарта, карта радара, мала карта
+menu-keywords-common-world-map = велика карта, карта гріда
+menu-keywords-search-title = знайти, пошук людей, пошук місць, події, оголошення, пошук груп
+menu-keywords-toolbar-command-area-search = знайти об'єкти, сканування об'єктів, об'єкти поблизу, пошук об'єктів, сканування
+menu-keywords-ui-bars-appearance = комплект, одяг, вдягнути, фігура, шкіра, редагувати вигляд
+menu-keywords-ui-bars-pose-stand = t-поза, манекен, поза для редагування
+menu-keywords-avatar-health-menu = застряглий аватар, зігнутий аватар, зламаний аватар, виправити аватар, хмара, ruth, сірий аватар
+menu-keywords-ui-context-rebake = перепікання, запекти текстури, розмитий аватар, сірий аватар, хмара, rebake
+menu-keywords-ui-context-reset-skeleton = деформований аватар, зігнуті кінцівки, розтягнутий аватар
+menu-keywords-ui-bars-sit-on-ground = сидіти на землі, сісти
+menu-keywords-movelock-title = заблокувати положення, заморозити аватар, якір, залишатися на місці
+menu-keywords-ao = заміна анімацій, анімації ходьби, анімації стояння, animation overrider
+menu-keywords-avatar-render-title = желейні ляльки, jelly dolls, прибрати аватари з показу, імпостори, складність
+menu-keywords-toolbar-command-friends-only = лише друзі, сховати незнайомців, сховати інші аватари
+menu-keywords-blacklist-title = derender, список прихованого з показу, заблоковані ресурси
+menu-keywords-common-environment = windlight, eep, налаштування неба, час доби, денне світло
+menu-keywords-common-personal-lighting = редактор windlight, положення сонця, локальне освітлення, редагувати небо
+menu-keywords-ui-bars-environment-picker = набори windlight, набори неба, набори середовища
+menu-keywords-ui-bars-use-shared-environments = windlight регіону, середовище ділянки, небо регіону
+menu-keywords-ui-bars-aurora-weather = дощ, сніг, буря, хмари, туман
+menu-keywords-photo-title = знімок, знімок екрана, фото
+menu-keywords-snapshot_to_disk = зберегти знімок екрана, скриншот на комп'ютер, зберегти фото
+menu-keywords-toolbar-command-phototools = інструменти фотографії, глибина різкості, dof
+menu-keywords-controls-camera-title = масштаб, обертання, панорамування, положення камери
+menu-keywords-common-mouselook-m = від першої особи, вигляд fps, mouselook
+menu-keywords-ui-bars-reset-camera-esc = камера застрягла, відцентрувати камеру, камера за аватаром
+menu-keywords-ui-bars-preferences = налаштування, параметри, конфігурація
+menu-keywords-perf = лаг, fps, частота кадрів, повільно, покращити продуктивність, складність
+menu-keywords-graphics = налаштування графіки, якість, дальність промальовування, тіні, налаштування відео
+menu-keywords-ui-bars-show-huds = сховати hud, видимість hud
+menu-keywords-ui-bars-immersive-hide-tags = іменні таблички, сховати імена
+menu-keywords-ui-options-hover-tips = підказки, текст при наведенні, hovertips
+menu-keywords-ui-bars-stream-title = зараз грає, назва пісні, музика, радіо
+menu-keywords-common-conversations = особисті повідомлення, im, приватний чат
+menu-keywords-defaultchatbar = локальний чат, чат поблизу, поле чату
+menu-keywords-ui-bars-conversation-log = історія чату, стенограми, журнали чату, журнали im
+menu-keywords-common-contacts = список друзів, люди
+menu-keywords-ui-bars-online-status = зайнятий, відійшов, не турбувати, dnd, здаватися не в мережі, afk
+menu-keywords-voice = голосовий чат, мікрофон, динаміки
+menu-keywords-common-inventory = предмети, мої речі
+menu-keywords-ui-bars-script-library = lsl, скриптинг, приклади скриптів
+menu-keywords-report-abuse-title = гріфер, гріферство, скарга на порушення
+menu-keywords-bug-title = звіт про помилку, збій, проблема
+menu-keywords-ui-bars-log-out = вийти з облікового запису, вихід, logoff
+menu-keywords-ui-bars-quit-aurora-viewer = вихід, закрити переглядач
+menu-keywords-toolbar-command-resync-animations = синхронізація танців, синхронізувати танці, розсинхронізація, анімації не синхронні
+menu-keywords-ui-bars-release-keys = звільнити керування, застрягле керування, take controls, застряглі клавіші
+menu-keywords-render-types-menu = сховати аватари, сховати рельєф, сховати ландшафт, типи відображення, типи рендерингу
+prefs-keywords-common-draw-distance = дальність огляду, дальність промальовування, як далеко я бачу, бачити далі, дальність видимості
+prefs-keywords-ui-options-maximum-avatar-complexity = желейні ляльки, jelly dolls, arc, вартість рендерингу аватара, ліміт складності, сірі аватари
+prefs-keywords-ui-options-fully-rendered-avatars = максимум аватарів, імпостори аватарів, скільки аватарів
+prefs-keywords-ui-options-level-of-detail-lod = коефіцієнт lod, деталізація об'єктів, деталізація сіток, зламані сітки, сітки, що складаються
+prefs-keywords-ui-options-preset-level = якість графіки, набір якості, ультра, повзунок якості
+prefs-keywords-ui-options-shadow-quality = тіні від сонця, роздільність тіней
+prefs-keywords-ui-options-texture-memory = vram, відеопам'ять, розмиті текстури, текстури не завантажуються
+prefs-keywords-ui-options-auto-texture-memory = vram, відеопам'ять
+prefs-keywords-ui-options-maximum-texture-resolution = якість текстур, текстури 2k, чіткі текстури
+prefs-keywords-ui-options-anti-aliasing = драбинка, зубчасті краї, гладкі краї, згладжування, fxaa, smaa, taa, msaa
+prefs-keywords-ui-options-vertical-synchronization = vsync, вертикальна синхронізація, розриви екрана
+prefs-keywords-ui-options-borderless-fullscreen = на весь екран, без рамки, віконний режим
+prefs-keywords-extra-limit-frame-rate = обмеження fps, обмежувач кадрів, максимум fps, ліміт частоти кадрів
+prefs-keywords-ui-options-frame-limit = обмеження fps, максимум fps
+prefs-keywords-ui-options-frame-limit-unfocused = фоновий fps, fps у фоні, економія енергії
+prefs-keywords-ui-options-render-scale = масштаб роздільності, роздільність рендерингу, суперсемплінг
+prefs-keywords-common-particles = кількість частинок, максимум частинок
+prefs-keywords-ui-options-water-reflections = якість води, дзеркальна вода
+prefs-keywords-ui-options-screen-space-reflections-ssr = блискучі підлоги, глянцеві відбиття
+prefs-keywords-common-reflection-probes = карти середовища, блискучі поверхні
+prefs-keywords-ui-options-ao-method = навколишнє затінення, ambient occlusion, ssao
+prefs-keywords-common-time-of-day = положення сонця, фіксований час, завжди полудень
+prefs-keywords-ui-options-camera-viewing-angle = поле зору, fov, рівень масштабу
+prefs-keywords-ui-options-camera-walk-through-objects = зіткнення камери, камера крізь стіни, відсікання камери
+prefs-keywords-ui-options-camera-unrestricted-camera = обмеження камери, ліміт масштабу, максимальна відстань віддалення, необмежена камера
+prefs-keywords-ui-options-camera-no-mouse-wheel-zoom = масштаб коліщатком, коліщатко миші
+prefs-keywords-ui-options-camera-enable-first-person-view = від першої особи, mouselook
+prefs-keywords-ui-options-camera-return-when-moving = камера повертається назад, камера скидається під час ходьби
+prefs-keywords-ui-options-crosshair-show = приціл, прицілювання, курсор mouselook
+prefs-keywords-ui-options-camera-smoothing = затримка камери, плавна камера
+prefs-keywords-ui-options-camera-preset = вигляди камери, вигляд ззаду, вигляд спереду, з-за плеча
+prefs-keywords-ui-options-show-own-tag = моє ім'я, сховати моє ім'я, власна іменна табличка, nametag
+prefs-keywords-ui-options-show-other-tags = імена над головами, іменні таблички, сховати імена
+prefs-keywords-ui-options-display-names = імена користувачів, старі імена
+prefs-keywords-ui-options-play-typing-anim = друкування руками, жест друкування
+prefs-keywords-ui-options-name-distance = дальність іменних табличок, як далеко видно імена
+prefs-keywords-ui-options-show-look-at-targets = lookat, перехрестя погляду, куди дивляться люди
+prefs-keywords-voice-lip-sync = lipsync, синхронізація губ, рух рота, анімація мовлення
+prefs-keywords-ui-options-aurora-ground-sit = висота сидіння, зависання під час сидіння
+prefs-keywords-ui-options-show-time = позначки часу, час повідомлення, timestamps
+prefs-keywords-ui-options-away-after = авто «відійшов», таймер afk, час бездіяльності, таймер відсутності
+prefs-keywords-ui-options-reply-when-away = автовідповідь, повідомлення про відсутність
+prefs-keywords-ui-options-chat-bubbles = мовні бульбашки, чат над головами, чат у бульбашках
+prefs-keywords-ui-options-send-typing = індикатор друкування, статус друкування
+prefs-keywords-ui-options-chat-logs-im = журнали чату, журнали im, стенограми, історія im
+prefs-keywords-ui-options-chat-logs-nearby = журнали локального чату, зберігати локальний чат, стенограми
+prefs-keywords-ui-options-spelling-on = перевірка правопису, орфографія, помилки правопису, словник
+prefs-keywords-ui-options-chat-usernames = старі імена, імена користувачів у чаті
+prefs-keywords-ui-options-toast-friends-online = сповіщення про друзів у мережі, повідомлення про вхід, вхід друзів
+prefs-keywords-ui-options-mark-unnamed-objects = підробка, фальшиві імена
+prefs-keywords-ui-options-script-errors-in-chat = вікно помилок скриптів, канал налагодження
+prefs-keywords-ui-options-auto-replace-on = автовиправлення, заміна тексту, autocorrect
+prefs-keywords-ui-options-push-to-talk-key = ptt, клавіша голосу, кнопка розмови
+prefs-keywords-ui-options-enable-voice = голосовий чат, вимкнути голос, відключити голос
+prefs-keywords-ui-options-microphone = мікрофон, пристрій введення, гарнітура
+prefs-keywords-ui-options-audio-output = динаміки, навушники, пристрій виведення
+prefs-keywords-voice-noise-suppression = фоновий шум, шумозаглушення
+prefs-keywords-voice-echo-cancellation = відлуння, зворотний зв'язок
+prefs-keywords-ui-options-auto-music = музика ділянки, автоматичне відтворення музики, автозапуск потоку
+prefs-keywords-ui-options-collision-sounds = звуки поштовхів, шум зіткнень
+prefs-keywords-ui-options-gesture-sounds = шум жестів, гучні жести
+prefs-keywords-ui-options-mute-when-minimized = вимкнути звук, коли приховано, звук у згорнутому вікні
+prefs-keywords-ui-options-interface-sounds = звуки інтерфейсу, звуки клацання, звуки кнопок
+prefs-keywords-ui-options-enable-media = медіа на примітиві, moap, веб на примітивах, youtube
+prefs-keywords-ui-options-auto-media = автовідтворення медіа, відтворювати медіа автоматично
+prefs-keywords-ui-options-prim-media = медіа на примітиві, moap
+prefs-keywords-ui-options-media-filter = білий список медіа, блокувати url медіа, ip медіа
+prefs-keywords-ui-options-maximum-bandwidth = швидкість з'єднання, швидкість інтернету, втрата пакетів, kbps
+prefs-keywords-ui-options-maximum-size = розмір кешу
+prefs-keywords-ui-options-clear-cache = видалити кеш, скинути кеш, текстури не завантажуються, сірі текстури
+prefs-keywords-ui-options-cache-folder = розташування кешу, шлях до кешу
+prefs-keywords-ui-options-browser-behavior = веббраузер, зовнішній браузер, внутрішній браузер, відкривати посилання
+prefs-keywords-ui-options-private-look-at = lookat, приховати, куди я дивлюся, перехрестя погляду
+prefs-keywords-ui-options-calls-friends-only = блокувати виклики, писати мені можуть лише друзі, повідомлення від незнайомців
+prefs-keywords-ui-options-private-edit-beam = промінь виділення, промінь редагування, сховати промінь
+prefs-keywords-photo-quiet-snapshots = звук затвора, звук камери, звук знімка, тихе фото
+prefs-keywords-ui-options-crash-reports-send = журнали збоїв, звіти про помилки
+prefs-keywords-anti-spam-enable = спам, антиспам, флуд, гріфер
+prefs-keywords-large-surface-enable = мегапримітиви, величезні об'єкти, гігантські примітиви
+prefs-keywords-rlva-enable = rlv, restrained love, restrained life
+prefs-keywords-ui-options-window-scale = розмір інтерфейсу, масштаб інтерфейсу, більші вікна, менші вікна, збільшити інтерфейс
+prefs-keywords-ui-options-bar-scale = розмір панелі інструментів, розмір кнопок
+prefs-keywords-ui-options-clock-format = 24-годинний формат, 12-годинний формат, am pm
+prefs-keywords-ui-options-show-balance = гроші, лінден-долари, баланс l$
+prefs-keywords-ui-options-hover-tips-show = підказки, hovertips, текст при наведенні
+prefs-keywords-ui-options-snap-windows = прилипання вікон, магнітні вікна
+prefs-keywords-ui-options-text-size = розмір шрифту, більший текст, дрібний текст, більший шрифт, масштаб тексту
+prefs-keywords-ui-options-bundled-fonts = гарнітура шрифту, сімейство шрифтів
+prefs-keywords-ui-options-accent-color = тема, колір інтерфейсу, колірна тема
+prefs-keywords-ui-options-opacity-active = прозорість вікон, наскрізні вікна, непрозорість вікна
+prefs-keywords-ui-options-high-contrast = слабкий зір, легше читати
+prefs-keywords-ui-options-color-vision = дальтонізм, порушення кольорового зору, дейтеранопія, протанопія, тританопія
+prefs-keywords-ui-options-reduce-motion = заколисування, менше анімації, зменшити рух
+prefs-keywords-ui-options-pointer-size = розмір вказівника миші, великий курсор
+prefs-keywords-ui-options-letter-keys-move = wasd
+prefs-keywords-ui-options-double-click-ground = телепорт подвійним клацанням, ходьба подвійним клацанням, клацнути, щоб іти
+prefs-keywords-ui-options-mmo-mouse-buttons = керування mmo, кермувати мишею
+prefs-keywords-ui-options-automatic-fly = утримувати стрибок, щоб летіти, політ стрибком
+prefs-keywords-ui-options-quickjump = pre-jump, prejump, затримка стрибка
+prefs-keywords-ui-options-block-click-sit = запобігти сідання, випадкове сідання
+prefs-keywords-ui-options-invert-vertical-axis = інвертувати мишу, інвертована вісь y
+prefs-keywords-ui-options-sensitivity = чутливість миші, швидкість миші
+prefs-keywords-ui-options-crouch-toggle = перемикати присідання, утримувати присідання
+prefs-keywords-joystick-enabled = геймпад, контролер, space mouse, 3d-миша
+prefs-keywords-language-choice = мова інтерфейсу, перекласти інтерфейс, ui language
+prefs-keywords-update-interval = автоматичне оновлення, перевіряти оновлення
+prefs-keywords-ui-options-backup-save = експортувати налаштування, зберегти налаштування
+prefs-keywords-received-auto-accept = автоматичне прийняття, автоматично приймати інвентар
+prefs-keywords-ui-options-confirm-delete-items = підтвердження видалення, запитувати перед видаленням
