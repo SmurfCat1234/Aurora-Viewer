@@ -10,6 +10,11 @@
 //   newview/llworldmapview.h
 //     Copyright (C) 2001-2013, Linden Research, Inc.
 //     originally LGPL 2.1 only
+//     with changes by Liny Odell (FS:LO, minimap chat range rings), Ansariel
+//     Hiller (FS:Ansariel, mini-map dragging, avatar markers, mini-map opacity,
+//     pick radius and double-click action), Kitty Barnett (SL:KB, mini-map
+//     avatar menus), Cinder Roxley (FS:CR, contact set dot colours) and
+//     Hecklezz (FIRE-35147, map tiles of regions over 256 m)
 //   [Firestorm] newview/fspanelradar.cpp, newview/fspanelradar.h
 //     Copyright (c) 2013 Ansariel Hiller @ Second Life
 //     originally LGPL 2.1 only
@@ -231,6 +236,11 @@ pub struct MiniMap {
     /// per region. The wheel and the buttons change it; the saved zoom,
     /// which every viewer of the PC shares, is left alone.
     pub demo_zoom: Option<f32>,
+    /// AURORA_DEMO_MAP's `show-menu` (true) or `show-menu:no-objects`
+    /// (false): the rows of the menu's Show sub-menu kept open beside the
+    /// map for a capture, drawn from a copy of the options with "Objects"
+    /// that way: nothing of it is saved.
+    pub demo_show: Option<bool>,
 }
 
 /// Where the mark of the collision parcel goes (global metres), and its
@@ -471,6 +481,39 @@ fn names_allowed(world: &World, id: &Uuid) -> bool {
 /// pointer and leaves it out of the entries `@shownames` greys.
 pub(super) fn can_mark(world: &World, id: &Uuid) -> bool {
     on_map(world, id)
+}
+
+/// The avatars under the pointer, the nearest to it first: the rows of the
+/// menu for one avatar are about that one (mClosestAgentRightClick).
+fn nearest_first(mut avs: Vec<Uuid>, nearest: Option<Uuid>) -> Vec<Uuid> {
+    if let Some(at) = nearest.and_then(|nearest| avs.iter().position(|id| *id == nearest)) {
+        avs[..=at].rotate_right(1);
+    }
+    avs
+}
+
+/// The menu's rows on the avatars under the pointer, the nearest first,
+/// after their profiles: "Add to contact set", Zoom and "Look toward avatar".
+fn avatar_rows(ui: &mut egui::Ui, p: &Palette, world: &World, avs: &[Uuid], can_show_names: bool) {
+    let Some(&nearest) = avs.first() else {
+        return;
+    };
+    // LLNetMap::handleAddToContactSet: all of them, greyed under
+    // `@shownames`. The Legacy Viewer has this row for several avatars and
+    // leaves the one of a single avatar to "More Options"; it is here for
+    // one too, a click closer.
+    let named = if can_show_names { avs } else { &[] };
+    context::contact_set_submenu(ui, p, world, named, aurora_i18n::tr!("common-add-to-contact-set"));
+    if menu::item(ui, p, "zoom-in-filled", aurora_i18n::tr!("common-zoom-2")) {
+        context::request(ui.ctx(), CtxAction::ZoomAvatar(nearest));
+    }
+    // the same row as in the avatar's own menu in the world: the camera
+    // turns to them from where it is, so they must be drawn around us (the
+    // Legacy Viewer's "Face towards avatar" turns our avatar instead)
+    let drawn = crate::autopilot::avatar_position(world, nearest).is_some();
+    if menu::item_if(ui, p, "eye-filled", aurora_i18n::tr!("common-look-toward-avatar"), drawn) {
+        context::request(ui.ctx(), CtxAction::LookAtAvatar(nearest));
+    }
 }
 
 /// `id` has a dot: a loaded avatar or a coarse location (LLWorld::getAvatars).
@@ -810,10 +853,11 @@ mod name_format_tests {
 /// LLWorldMapView::drawAvatar: a dot, or a chevron pointing up / down when
 /// the avatar is more than 7 m higher / lower than the camera (the Second
 /// Life viewer's map_avatar_above_32 / map_avatar_below_32 images, the same
-/// in Firestorm and Alchemy). Aurora draws the chevron as the V of drawDot,
-/// without a dot under it: at the smallest dot size the former dot with a
-/// cap read as a blob. Every mark has a light ring and a dark rim
-/// (`MARK_RING`).
+/// in Firestorm and Alchemy), drawn in the dot's own square. Aurora draws
+/// the chevron as the V of drawDot, without a dot under it: at the smallest
+/// dot size the former dot with a cap read as a blob. It spans a little more
+/// than the dot's width (`CHEVRON_SCALE`). Every mark has a light ring and a
+/// dark rim (`MARK_RING`).
 pub fn draw_avatar(painter: &egui::Painter, c: Pos2, r: f32, color: Color32, dz: Option<f32>) {
     match dz {
         Some(d) if d > HEIGHT_THRESHOLD => draw_chevron(painter, c, r, color, true),
@@ -831,12 +875,26 @@ fn draw_dot(painter: &egui::Painter, c: Pos2, r: f32, fill: Color32, ring: Color
     painter.circle(c, r + RING_WIDTH * 0.5, fill, Stroke::new(RING_WIDTH, ring));
 }
 
+/// The ring and the rim of a chevron, thinner than a dot's: the V is a thin
+/// stroke, and inside the dot's outlines too little of its colour would
+/// show. The human chose it between two mock-ups on 2026-12-15.
+const CHEVRON_RING: f32 = 1.0;
+const CHEVRON_RIM: f32 = 0.7;
+
+/// How much wider than a dot a chevron is, outlines included. Deliberate
+/// difference: the reference viewers' above / below images fill the dot's
+/// square with a thick arrowhead. A thin V of the dot's own width read
+/// smaller than the dot beside it, a thick one as a diamond, and the former
+/// 1.7 times as too large: the human chose this size with a real-size
+/// mock-up on 2026-12-15.
+const CHEVRON_SCALE: f32 = 1.3;
+
 /// The V of an avatar above (`up`) or below the camera, in three strokes:
 /// the rim, the ring and the colour. The two under it run past its ends, so
 /// that they outline them too.
 fn draw_chevron(painter: &egui::Painter, c: Pos2, r: f32, color: Color32, up: bool) {
-    let width = (r * 0.8).max(2.6);
-    for (extra, col) in [(RING_WIDTH + RIM_WIDTH, MARK_RIM), (RING_WIDTH, MARK_RING), (0.0, color)] {
+    let width = chevron_width(r);
+    for (extra, col) in [(CHEVRON_RING + CHEVRON_RIM, MARK_RIM), (CHEVRON_RING, MARK_RING), (0.0, color)] {
         painter.add(egui::Shape::line(
             chevron(c, r, up, extra).to_vec(),
             Stroke::new(width + extra * 2.0, col),
@@ -844,13 +902,33 @@ fn draw_chevron(painter: &egui::Painter, c: Pos2, r: f32, color: Color32, up: bo
     }
 }
 
-/// The points of the V around `c` for a dot of radius `r`: its tip towards
-/// the top of the map when `up`, its arms `extend` longer.
+/// The width of a chevron's coloured stroke for a dot of radius `r`.
+fn chevron_width(r: f32) -> f32 {
+    (r * 0.6).max(2.2)
+}
+
+/// How far a chevron's outlines reach on either side of its centre, for a
+/// dot of radius `r`.
+fn chevron_reach(r: f32) -> f32 {
+    (r + RING_WIDTH + RIM_WIDTH) * CHEVRON_SCALE
+}
+
+/// The points of the V around `c` for a dot of radius `r`: a right angle
+/// whose outlines reach `chevron_reach` to either side, centred on `c` from
+/// the tip of its rim to the end of its arms; its tip towards the top of the
+/// map when `up`, its arms `extend` longer.
 fn chevron(c: Pos2, r: f32, up: bool, extend: f32) -> [Pos2; 3] {
+    let reach = chevron_reach(r);
+    let outline = CHEVRON_RING + CHEVRON_RIM;
+    // half the width of the rim's stroke, and how far the arms spread
+    let half = chevron_width(r) * 0.5 + outline;
+    let spread = reach - (outline + half) / std::f32::consts::SQRT_2;
+    // the rim's miter rises half · √2 over the tip
+    let rise = (reach - half * std::f32::consts::SQRT_2) * 0.5;
     let s = if up { -1.0 } else { 1.0 };
-    let tip = pos2(c.x, c.y + s * r * 0.95);
+    let tip = pos2(c.x, c.y + s * rise);
     let arm = |side: f32| {
-        let end = pos2(c.x + side * r * 1.6, c.y - s * r * 0.75);
+        let end = pos2(c.x + side * spread, tip.y - s * spread);
         end + (end - tip).normalized() * extend
     };
     [arm(-1.0), tip, arm(1.0)]
@@ -954,14 +1032,21 @@ fn avatar_mark(frame: Rect, at: Pos2, r: f32, selected: bool) -> Option<Mark> {
 
 /// The halo of a selected avatar (LLWorldMapView::drawTrackingDot at
 /// relative z 0), in its own colour, drawn under its dot or its above /
-/// below chevron (`draw_avatar`). It grows with the dot: the Legacy Viewer's
-/// fixed-size ring vanishes into a dot of the same colour when the map is
-/// zoomed in.
+/// below chevron (`draw_avatar`). It grows with the dot: the Legacy
+/// Viewer's fixed-size ring vanishes into a dot of the same colour when the
+/// map is zoomed in.
 fn draw_selected(painter: &egui::Painter, c: Pos2, r: f32, color: Color32, dz: Option<f32>) {
-    let chevron = dz.is_some_and(|d| d.abs() > HEIGHT_THRESHOLD);
-    let radius = if chevron { r * 2.0 } else { r + RING_WIDTH + RIM_WIDTH } + 3.5;
+    let radius = selection_radius(r, dz);
     painter.circle_stroke(c, radius, Stroke::new(3.5, MARK_RIM));
     painter.circle(c, radius, color.gamma_multiply(0.22), Stroke::new(1.5, color));
+}
+
+/// The radius of the selection halo around the mark of a dot of radius `r`,
+/// `dz` metres over the camera: clear of the chevron, which is wider.
+fn selection_radius(r: f32, dz: Option<f32>) -> f32 {
+    let chevron = dz.is_some_and(|d| d.abs() > HEIGHT_THRESHOLD);
+    let reach = if chevron { chevron_reach(r) } else { r + RING_WIDTH + RIM_WIDTH };
+    reach + 3.5
 }
 
 /// The ring of an avatar that speaks in voice, around its mark of radius
@@ -1000,6 +1085,14 @@ pub(super) fn draw_directions_avoiding(painter: &egui::Painter, rect: Rect, rot:
     draw_directions_styled(painter, rect, rot, font_size, &Directions::PLAIN, blocked);
 }
 
+/// The four major letters alone, north up, clear of the map's overlays: the
+/// world map's full-frame layout. Its panels hold the corners, where the
+/// Second Life viewer puts the minor ones (LLWorldMapView::updateDirections);
+/// pushed inwards off them, NE or SW floated over the middle of the map.
+pub(super) fn draw_major_directions_avoiding(painter: &egui::Painter, rect: Rect, font_size: f32, blocked: impl Fn(Rect) -> bool) {
+    draw_directions_styled(painter, rect, 0.0, font_size, &Directions::MAJOR, blocked);
+}
+
 /// The look of the cardinal letters.
 struct Directions {
     /// North set apart: its colour, and the fill and radius of the chip
@@ -1023,6 +1116,12 @@ impl Directions {
         minor: LETTERS,
         shadow: false,
         minor_from: None,
+    };
+
+    /// The world map's letters without the minor directions.
+    const MAJOR: Directions = Directions {
+        minor_from: Some(f32::INFINITY),
+        ..Directions::PLAIN
     };
 }
 
@@ -1451,8 +1550,14 @@ impl MiniMap {
             }
         }
         self.dragging = interactive && resp.dragged();
-        if interactive && resp.hovered() && pan_drag {
+        // the hand shows on a press, or with Shift held; a locked map hovered
+        // keeps the plain pointer, as most of its use is hovering and
+        // clicking (human request, 2026-12-12)
+        if interactive && resp.hovered() && ui.input(|i| i.modifiers.shift) {
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grab);
+        }
+        if interactive && pan_drag && resp.is_pointer_button_down_on() {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
         }
         if self.dragging {
             self.pan += resp.drag_delta();
@@ -1525,11 +1630,27 @@ impl MiniMap {
             for (t, gx, gy) in ready {
                 textured_quad(&painter, t.id(), corners(gx as f64 * 256.0, gy as f64 * 256.0, 256.0, 256.0), tint);
             }
+            // the viewer's own pictures over them, where it surveyed
+            for ty in 0..h / 256 {
+                for tx in 0..w / 256 {
+                    let (gx, gy) = (ox / 256 + tx, oy / 256 + ty);
+                    if let Some(t) = tiles.surveys.get((gx, gy)) {
+                        textured_quad(&painter, t, corners(gx as f64 * 256.0, gy as f64 * 256.0, 256.0, 256.0), tint);
+                    }
+                }
+            }
         }
 
         // --- the prims, as the ground they cover ---
         if opts.mini_objects {
-            self.prims.draw(ui, rect, &view, world, opts, now);
+            // as see-through as asked for the map shown: the viewer's own
+            // pictures show the objects themselves (ui/map_surveys.rs)
+            let see_through = marks_see_through_forced().unwrap_or(if tiles.surveys.on() {
+                opts.mini_marks_see_through_pictures
+            } else {
+                opts.mini_marks_see_through
+            });
+            self.prims.draw(ui, rect, &view, world, opts, see_through, now);
         } else {
             self.prims = prims::Prims::default();
         }
@@ -1851,7 +1972,19 @@ impl MiniMap {
         if resp.secondary_clicked()
             && let Some(m) = resp.interact_pointer_pos()
         {
-            self.popup = Some((view.to_global(m), under.clone()));
+            let nearest = closest.map(|(_, id, _, _)| id);
+            self.popup = Some((view.to_global(m), nearest_first(under.clone(), nearest)));
+        }
+        // AURORA_DEMO_MAP's `show-menu`: the Show rows, kept open under the
+        // map's corner (a copy of the options: a capture saves nothing)
+        if let Some(objects) = self.demo_show {
+            let id = egui::Id::unique("minimap_demo_show");
+            egui::Popup::open_id(ui.ctx(), id);
+            let mut shown = MapSettings {
+                mini_objects: objects,
+                ..opts.clone()
+            };
+            menu::context_menu_at(ui, id, rect.left_bottom(), p, |ui| show_rows(ui, p, &mut shown));
         }
         menu::context_menu(&resp, p, |ui| {
             let Some(((px, py), mut avs)) = self.popup.clone() else {
@@ -1885,11 +2018,7 @@ impl MiniMap {
                         },
                     );
                 }
-                menu::todo(ui, p, "users-group", aurora_i18n::tr!("common-add-to-contact-set"));
-                if menu::item(ui, p, "zoom-in-filled", aurora_i18n::tr!("common-zoom-2")) {
-                    context::request(ui.ctx(), CtxAction::ZoomAvatar(first));
-                }
-                menu::todo(ui, p, "eye-filled", aurora_i18n::tr!("common-look-toward-avatar"));
+                avatar_rows(ui, p, world, &avs, can_show_names);
                 // Mark ▸ (Minimap.Mark): the avatars under the pointer
                 super::avatar_marks::submenu(ui, p, world, &avs, AvatarList::MiniMap);
                 // "More…": the radar menu of the nearest avatar
@@ -1929,50 +2058,7 @@ impl MiniMap {
                 }
             });
             menu::submenu(ui, p, "eye-filled", aurora_i18n::tr!("common-show"), true, |ui| {
-                menu::toggle(ui, p, "box", aurora_i18n::tr!("common-objects"), &mut opts.mini_objects);
-                menu::toggle(
-                    ui,
-                    p,
-                    "box",
-                    aurora_i18n::tr!("ui-minimap-physical-objects"),
-                    &mut opts.mini_physical,
-                );
-                menu::toggle(
-                    ui,
-                    p,
-                    "code",
-                    aurora_i18n::tr!("ui-minimap-scripted-objects"),
-                    &mut opts.mini_scripted,
-                );
-                menu::toggle(
-                    ui,
-                    p,
-                    "hourglass-filled",
-                    aurora_i18n::tr!("ui-minimap-temporary-objects"),
-                    &mut opts.mini_temp_on_rez,
-                );
-                menu::separator(ui, p);
-                menu::toggle(
-                    ui,
-                    p,
-                    "layout-grid-filled",
-                    aurora_i18n::tr!("ui-minimap-land-boundaries"),
-                    &mut opts.mini_property_lines,
-                );
-                menu::toggle(
-                    ui,
-                    p,
-                    "tag-filled",
-                    aurora_i18n::tr!("common-land-for-sale"),
-                    &mut opts.mini_for_sale,
-                );
-                menu::toggle(
-                    ui,
-                    p,
-                    "forbid-filled",
-                    aurora_i18n::tr!("ui-minimap-banned-parcels"),
-                    &mut opts.mini_collision,
-                );
+                show_rows(ui, p, opts)
             });
             menu::submenu(ui, p, "id-filled", aurora_i18n::tr!("radar-opt-name-format"), true, |ui| {
                 for (label, icon, choice) in [
@@ -2042,6 +2128,11 @@ impl MiniMap {
                 true,
             ) {
                 opts.mini_locked = !opts.mini_locked;
+            }
+            // Aurora: the windows' title-bar reset (#4756), here since the
+            // map has no title bar; greyed while its place is locked
+            if menu::item_if(ui, p, "restore", aurora_i18n::tr!("common-window-reset"), !opts.mini_locked) {
+                super::widgets::reset_window(ui.ctx(), "minimap");
             }
             menu::submenu(ui, p, "messages-filled", aurora_i18n::tr!("ui-minimap-chat-range"), true, |ui| {
                 let mut k = super::colors::get();
@@ -2883,6 +2974,70 @@ mod selection_tests {
 }
 
 #[cfg(test)]
+mod avatar_row_tests {
+    use super::*;
+    use crate::ui::widgets::elide_tests::{Frames, painted};
+
+    const NEAR: Uuid = Uuid::from_u128(7);
+    const FAR: Uuid = Uuid::from_u128(8);
+
+    #[test]
+    fn the_nearest_avatar_to_the_pointer_comes_first() {
+        let ids: Vec<Uuid> = (1..=4).map(Uuid::from_u128).collect();
+        let order = nearest_first(ids.clone(), Some(ids[2]));
+        assert_eq!(order, [ids[2], ids[0], ids[1], ids[3]]);
+        assert_eq!(nearest_first(ids.clone(), None), ids);
+        assert_eq!(nearest_first(ids.clone(), Some(Uuid::from_u128(9))), ids);
+        assert!(nearest_first(Vec::new(), Some(NEAR)).is_empty());
+    }
+
+    /// The camera turns to an avatar drawn around us, not to a dot alone.
+    #[test]
+    fn the_camera_turns_to_a_drawn_avatar_only() {
+        let world = context::world_with_avatar(NEAR);
+        let p = crate::theme::Theme::default().palette();
+        let click =
+            |avs: &[Uuid], key: &'static str| context::click_row(aurora_i18n::text(key), &mut |ui| avatar_rows(ui, &p, &world, avs, true));
+        let asked = click(&[NEAR, FAR], "common-look-toward-avatar");
+        assert!(matches!(&asked[..], [CtxAction::LookAtAvatar(i)] if *i == NEAR), "{asked:?}");
+        assert!(click(&[FAR, NEAR], "common-look-toward-avatar").is_empty());
+        let asked = click(&[FAR, NEAR], "common-zoom-2");
+        assert!(matches!(&asked[..], [CtxAction::ZoomAvatar(i)] if *i == FAR), "{asked:?}");
+    }
+
+    /// "New contact set…" of the submenu, once it opens on hover.
+    fn new_set(names: bool) -> Option<Vec<CtxAction>> {
+        let world = World::new(std::sync::Arc::new(crate::scene::avatar::AvatarLibrary::load()));
+        let p = crate::theme::Theme::default().palette();
+        let mut body = |ui: &mut egui::Ui| avatar_rows(ui, &p, &world, &[NEAR, FAR], names);
+        let mut f = Frames::new();
+        f.run(Vec::new(), &mut body);
+        let texts = f.run(Vec::new(), &mut body);
+        let heading = painted(&texts, aurora_i18n::text("common-add-to-contact-set")).rect.center();
+        let entry = aurora_i18n::text("ui-context-new-contact-set");
+        let at = (0..30).find_map(|_| {
+            let texts = f.run(vec![egui::Event::PointerMoved(heading)], &mut body);
+            texts.iter().find(|t| t.source == entry).map(|t| t.rect.center())
+        })?;
+        let _ = context::take_requests(&f.ctx);
+        f.click(at, &mut body);
+        Some(context::take_requests(&f.ctx))
+    }
+
+    /// LLNetMap::handleAddToContactSet: every avatar under the pointer,
+    /// greyed under `@shownames`.
+    #[test]
+    fn a_contact_set_takes_every_avatar_under_the_pointer() {
+        let asked = new_set(true).expect("the submenu opens on hover");
+        assert!(
+            matches!(&asked[..], [CtxAction::NewContactSet(ids)] if *ids == [NEAR, FAR]),
+            "{asked:?}"
+        );
+        assert!(new_set(false).is_none(), "greyed while names are hidden");
+    }
+}
+
+#[cfg(test)]
 mod mark_tests {
     use super::*;
 
@@ -2899,6 +3054,44 @@ mod mark_tests {
         let [long_left, long_tip, _] = chevron(c, 3.5, true, 2.0);
         assert_eq!(long_tip, tip);
         assert!((long_left.distance(tip) - left.distance(tip) - 2.0).abs() < 1e-3);
+    }
+
+    /// A chevron, outlines included, is `CHEVRON_SCALE` times as wide as a
+    /// dot and no taller, centred, at any zoom; the selection halo clears it.
+    #[test]
+    fn a_chevron_is_a_little_wider_than_a_dot() {
+        let c = pos2(50.0, 50.0);
+        let outline = CHEVRON_RING + CHEVRON_RIM;
+        for r in [MIN_DOT_RADIUS, 6.0, 12.0] {
+            let reach = (r + RING_WIDTH + RIM_WIDTH) * CHEVRON_SCALE;
+            for up in [true, false] {
+                // the rim, the widest stroke: its four corners on each arm
+                // and its miter over the tip
+                let [left, tip, right] = chevron(c, r, up, outline);
+                let half = chevron_width(r) * 0.5 + outline;
+                let mut corners = vec![tip + (tip - pos2(c.x, left.y)).normalized() * half * std::f32::consts::SQRT_2];
+                for end in [left, right] {
+                    let along = (end - tip).normalized();
+                    let across = vec2(-along.y, along.x) * half;
+                    corners.extend([tip + across, tip - across, end + across, end - across]);
+                }
+                let (lo, hi) = corners.iter().fold((c, c), |(lo, hi), p| (lo.min(*p), hi.max(*p)));
+                assert!((hi.x - lo.x - 2.0 * reach).abs() < 0.05, "r {r}: {lo:?} {hi:?}");
+                assert!(hi.y - lo.y <= 2.0 * reach, "r {r}: {lo:?} {hi:?}");
+                assert!(((hi.y + lo.y) * 0.5 - c.y).abs() < 0.05, "r {r}: centred");
+                // the halo's dark stroke (3.5 wide) passes outside every corner
+                let dz = Some(if up { 10.0 } else { -10.0 });
+                let far = corners.iter().map(|p| p.distance(c)).fold(0.0, f32::max);
+                assert!(far < selection_radius(r, dz) - 1.75, "r {r}: the halo crosses the chevron");
+                // the colour stays a V: the inner corner of its left arm's
+                // end stops short of the middle
+                let [end, tip, _] = chevron(c, r, up, 0.0);
+                let along = (end - tip).normalized();
+                let across = vec2(-along.y, along.x) * chevron_width(r) * 0.5;
+                let inner = (end + across).x.max((end - across).x);
+                assert!(inner < c.x - 0.5, "r {r}: the notch closed at {inner}");
+            }
+        }
     }
 
     /// The nose of our mark turns with the map like the points drawn on it.
@@ -3022,5 +3215,153 @@ mod mark_tests {
             map.draw(ui, &p, &world, &mut tiles, &cam, &mut options, vec2(200.0, 200.0), true);
         });
         assert_eq!((options.mini_scale, map.demo_zoom), (MAP_SCALE_MAX, None));
+    }
+}
+
+/// The rows of the menu's Show sub-menu: the map shown, the object marks
+/// and how see-through they are, then the land's.
+fn show_rows(ui: &mut egui::Ui, p: &Palette, opts: &mut MapSettings) {
+    // AURORA_MAP_SURVEYS set: the switch changes this launch only
+    let forced = super::map_surveys::forced();
+    let mut on = forced.unwrap_or(opts.mini_surveyed);
+    if menu::toggle_tip(
+        ui,
+        p,
+        "satellite-filled",
+        aurora_i18n::tr!("ui-minimap-own-pictures"),
+        &mut on,
+        aurora_i18n::tr!("ui-minimap-own-pictures-tip"),
+    ) {
+        match forced {
+            Some(_) => super::map_surveys::set_forced(on),
+            None => opts.mini_surveyed = on,
+        }
+    }
+    menu::separator(ui, p);
+    menu::toggle(ui, p, "box", aurora_i18n::tr!("common-objects"), &mut opts.mini_objects);
+    menu::toggle(
+        ui,
+        p,
+        "box",
+        aurora_i18n::tr!("ui-minimap-physical-objects"),
+        &mut opts.mini_physical,
+    );
+    menu::toggle(
+        ui,
+        p,
+        "code",
+        aurora_i18n::tr!("ui-minimap-scripted-objects"),
+        &mut opts.mini_scripted,
+    );
+    menu::toggle(
+        ui,
+        p,
+        "hourglass-filled",
+        aurora_i18n::tr!("ui-minimap-temporary-objects"),
+        &mut opts.mini_temp_on_rez,
+    );
+    // how see-through the object marks are, over the map shown, after
+    // the switches of what is marked (greyed out with Objects off);
+    // AURORA_MAP_MARKS_SEE_THROUGH set: this launch's value, the
+    // saved ones untouched
+    let mut launch = marks_see_through_forced();
+    let see_through = match launch.as_mut() {
+        Some(value) => value,
+        None if on => &mut opts.mini_marks_see_through_pictures,
+        None => &mut opts.mini_marks_see_through,
+    };
+    if menu::percent_slider(
+        ui,
+        p,
+        "contrast-filled",
+        // (two values, one slider: its tip says which map's)
+        if on {
+            aurora_i18n::tr!("ui-minimap-marks-see-through-pictures")
+        } else {
+            aurora_i18n::tr!("ui-minimap-marks-see-through-tiles")
+        },
+        see_through,
+        opts.mini_objects,
+    ) && let Some(value) = launch
+    {
+        set_marks_see_through_forced(value);
+    }
+    menu::separator(ui, p);
+    menu::toggle(
+        ui,
+        p,
+        "layout-grid-filled",
+        aurora_i18n::tr!("ui-minimap-land-boundaries"),
+        &mut opts.mini_property_lines,
+    );
+    menu::toggle(
+        ui,
+        p,
+        "tag-filled",
+        aurora_i18n::tr!("common-land-for-sale"),
+        &mut opts.mini_for_sale,
+    );
+    menu::toggle(
+        ui,
+        p,
+        "forbid-filled",
+        aurora_i18n::tr!("ui-minimap-banned-parcels"),
+        &mut opts.mini_collision,
+    );
+}
+
+/// `AURORA_MAP_MARKS_SEE_THROUGH=<0..100>`: how see-through the object marks
+/// are for this launch, over both maps, the saved values untouched (a test
+/// never leaves them changed for the next viewers); the menu's slider then
+/// moves this launch's value.
+fn marks_see_through_forced() -> Option<f32> {
+    *marks_see_through_slot().lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+/// The menu's slider while `AURORA_MAP_MARKS_SEE_THROUGH` is set.
+fn set_marks_see_through_forced(value: f32) {
+    *marks_see_through_slot().lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(value);
+}
+
+fn marks_see_through_slot() -> &'static std::sync::Mutex<Option<f32>> {
+    static FORCED: std::sync::OnceLock<std::sync::Mutex<Option<f32>>> = std::sync::OnceLock::new();
+    FORCED.get_or_init(|| {
+        let parsed = std::env::var("AURORA_MAP_MARKS_SEE_THROUGH").ok().and_then(|value| {
+            let parsed = parse_see_through(&value);
+            if parsed.is_none() {
+                log::warn!("AURORA_MAP_MARKS_SEE_THROUGH={value}: a percentage from 0 to 100, the menu's values kept");
+            }
+            parsed
+        });
+        std::sync::Mutex::new(parsed)
+    })
+}
+
+/// A percentage from 0 to 100 as a fraction.
+fn parse_see_through(value: &str) -> Option<f32> {
+    let percent: f32 = value.trim().trim_end_matches('%').trim().parse().ok()?;
+    (0.0..=100.0).contains(&percent).then_some(percent / 100.0)
+}
+
+#[cfg(test)]
+mod see_through_tests {
+    /// Who leaves the detailed map off keeps the marks as Firestorm draws
+    /// them: how solid one is tells what stands overhead already.
+    #[test]
+    fn the_marks_are_solid_until_the_detailed_map_is_on() {
+        let map = crate::settings::MapSettings::default();
+        assert!(!map.mini_surveyed);
+        assert_eq!(map.mini_marks_see_through, 0.0);
+        assert!(map.mini_marks_see_through_pictures > 0.0);
+    }
+
+    #[test]
+    fn the_marks_see_through_of_a_launch_is_a_percentage() {
+        assert_eq!(super::parse_see_through("0"), Some(0.0));
+        assert_eq!(super::parse_see_through(" 50 "), Some(0.5));
+        assert_eq!(super::parse_see_through("100%"), Some(1.0));
+        assert_eq!(super::parse_see_through("101"), None);
+        assert_eq!(super::parse_see_through("-1"), None);
+        assert_eq!(super::parse_see_through("half"), None);
     }
 }
