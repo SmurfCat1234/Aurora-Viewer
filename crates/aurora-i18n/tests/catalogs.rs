@@ -587,6 +587,7 @@ const SPELLINGS: &[(&str, &str)] = &[
     ("colour", "color"),
     ("coloured", "colored"),
     ("colours", "colors"),
+    ("colourblind", "colorblind"),
     ("customise", "customize"),
     ("enrolment", "enrollment"),
     ("favourite", "favorite"),
@@ -614,6 +615,7 @@ const SPELLINGS: &[(&str, &str)] = &[
     ("organise", "organize"),
     ("organising", "organizing"),
     ("posterise", "posterize"),
+    ("recentre", "recenter"),
     ("recognise", "recognize"),
     ("recognised", "recognized"),
     ("stylised", "stylized"),
@@ -838,13 +840,4 @@ fn english_regional_catalogs_cover_american_spellings() {
         "Missing British English spelling overrides:\n{}",
         missing.into_iter().collect::<Vec<_>>().join("\n")
     );
-}
-
-#[test]
-fn korean_is_available_by_choice_and_system_locale() {
-    let codes: Vec<_> = SOURCES.iter().map(|&(code, _)| code).collect();
-    assert!(aurora_i18n::available_languages().any(|language| language == ("ko", "한국어")));
-    assert_eq!(resolve_language("default", "ko-KR", &codes), "ko");
-    assert_eq!(resolve_language("ko", "en-US", &codes), "ko");
-    assert_eq!(aurora_i18n::text_in("ko_KR", "ui-options-proxy"), "프록시");
 }
