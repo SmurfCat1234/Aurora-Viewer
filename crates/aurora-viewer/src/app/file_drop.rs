@@ -7,7 +7,7 @@
 //! Director's playback, the full-frame photo) draw no window to open: a drop does nothing there, rather than wait
 //! unseen until the interface comes back. winit hands these events over on
 //! Windows, macOS and X11; Wayland sends none yet, so there the import
-//! window's buttons stay the way.
+//! window's buttons stay the way, or `AURORA_X11=1` (display_backend.rs).
 use super::*;
 
 impl App {

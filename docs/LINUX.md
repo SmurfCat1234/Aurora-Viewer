@@ -296,6 +296,21 @@ shows. Checked on sway without a screen, with a Radeon 610M and Mesa
 Under X11 the viewer reads the window manager's hidden state (X11 is not
 tested yet).
 
+## Dragging files onto the viewer
+
+Files dragged from the file manager open in the import window on X11. On
+Wayland the viewer does not receive them: use the import window's Add files
+and Add folder buttons, or start the viewer through XWayland:
+
+```bash
+AURORA_X11=1 ./aurora-viewer
+```
+
+The variable is ignored where no X server is available (`DISPLAY` unset).
+Under XWayland the viewer does without what it does on Wayland alone: a
+window brought in front by the viewer itself, and the detection of a main
+window that is not drawn. Text can look blurry with fractional scaling.
+
 ## Not on Linux yet
 
 - The crash window right after a crash: it opens at the next launch

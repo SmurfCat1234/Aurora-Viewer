@@ -64,6 +64,8 @@ mod director_thumbs;
 mod director_titles;
 mod disable_glass;
 mod disk_io;
+#[cfg(any(target_os = "linux", test))]
+mod display_backend;
 mod dof;
 mod editor_sync;
 mod external_url;
@@ -416,6 +418,9 @@ fn run_viewer() -> anyhow::Result<()> {
     // and their emoji typed as two halves were lost (wide_chars.rs)
     #[cfg(windows)]
     raw_mouse::install(&mut event_loop);
+    // XWayland when asked, for the files dragged in (display_backend.rs)
+    #[cfg(target_os = "linux")]
+    display_backend::install(&mut event_loop);
     let event_loop = event_loop.build()?;
     event_loop.set_control_flow(winit::event_loop::ControlFlow::Poll);
     // the cache clear an update could not do while the cache was held

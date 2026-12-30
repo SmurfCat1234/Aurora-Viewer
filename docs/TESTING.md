@@ -252,6 +252,7 @@ Actual grid login and teleporting are performed by the human.
 | `AURORA_DEMO_PORTALS=walk\|walk-chat` | Walk through our portal with the Forward key, with the scene or nearby chat focused |
 | `AURORA_PORTAL_CLIP=0` | Disable avatar portal clipping for before/after comparison |
 | `AURORA_DEMO_TOD=0..5` | Time of day (5: the legacy midday) |
+| `AURORA_X11=1` | Linux: the windows open through XWayland in a Wayland session |
 | `AURORA_DEMO_SUN=<azimuth>,<elevation>` | Sun direction for the lighting and the shadows, in degrees |
 | `AURORA_DEMO_ALTITUDE=<m>` | Puts the whole demo location at this altitude |
 | `AURORA_FPS_LIMIT=<n>` | Frames-per-second cap for tests (0: uncapped; 10–500) |
@@ -9957,7 +9958,8 @@ before (`amis`, `groupes`, `repere`, `historique`…) are still accepted.
   confirmation. A real drop from Explorer (Windows), Finder (macOS) or an X11
   file manager (Linux) takes the same way; native Wayland sends no drop events
   yet, so there files come in through the import window's Add files and Add
-  folder buttons.
+  folder buttons, or the viewer is started with `AURORA_X11=1` (XWayland;
+  docs/LINUX.md).
 - **`AURORA_DEMO_IMPORTS=icon-bar`** opens the import floating block without
   a disk dialog: a toolbar block of the import buttons, moved by a drag on it.
   Animation and mesh open the import window on their category, reusing

@@ -32,7 +32,8 @@ pub(super) fn detect() -> Option<Layouts> {
     // WAYLAND_SOCKET is a socket handed to one client: connecting through it
     // here would take winit's connection away.
     let handed_socket = std::env::var_os("WAYLAND_SOCKET").is_some();
-    let wayland = std::env::var_os("WAYLAND_DISPLAY").is_some() && !handed_socket;
+    // the windows' own server, which the watch follows (display_backend.rs)
+    let wayland = std::env::var_os("WAYLAND_DISPLAY").is_some() && !handed_socket && !crate::display_backend::forced_x11();
     let (keymap, active, guessed, source) = wayland
         .then(|| wayland::keymap(&context).map(|keymap| (keymap, 0, true, "Wayland compositor")))
         .flatten()
