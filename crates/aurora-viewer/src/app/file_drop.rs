@@ -33,7 +33,8 @@ impl App {
     /// Files dragged over or dropped on a Wayland window, main or outside.
     #[cfg(target_os = "linux")]
     pub(super) fn wayland_file_drops(&mut self) {
-        let windows = self.gfx.iter().map(|g| &g.window).chain(self.outside.native_windows());
+        let outside = self.outside.native_windows();
+        let windows = self.gfx.iter().map(|g| &g.window).chain(&outside);
         for event in self.wayland_drops.pump(windows) {
             self.file_drop_event(&event);
         }
