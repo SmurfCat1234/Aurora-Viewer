@@ -25,11 +25,12 @@ mod presets;
 mod quick_menu;
 pub(super) mod side_panel;
 pub(super) use controls::segmented;
+pub(crate) use controls::top_room;
 pub use controls::{CamMode, Pad, roll_text};
 pub use dock::DockTool;
 pub(crate) use dock::{DOCK_SIDE, dock_face, dock_frame, windows_room};
 use dock::{SHUTTER_SIDE, columns_on, dock_left, histogram_place};
-pub use isolate::{Isolate, IsolateRow};
+pub use isolate::{Isolate, IsolateRow, RowKind};
 pub use presets::{Preset, PresetForm, anchor_icon};
 #[cfg(test)]
 mod message_tests;

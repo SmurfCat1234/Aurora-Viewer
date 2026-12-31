@@ -176,6 +176,32 @@ fn gbuf_drawn(gbuf: Option<wgpu::TextureFormat>, rr: bool) -> Option<wgpu::Textu
     gbuf.or(rr.then_some(GBUF_STANDARD))
 }
 
+/// The steps of the metallic and of what the lights below zero leave of a
+/// surface they dim, which share the fourth channel of a G-buffer of `format`
+/// with the metallic of the others (common.wgsl `metal_and_left`): the
+/// reflections laid over the image later are dimmed by it, as the image was.
+/// While such a light shines (`takes`) and there are reflections (`ssr`) only:
+/// otherwise the metallic has the channel whole, as it always had. Twice their
+/// product is all the values of the channel.
+pub(crate) fn gbuf_steps(format: wgpu::TextureFormat, ssr: bool, takes: bool) -> [u32; 2] {
+    if !(ssr && takes) {
+        [0; 2]
+    } else if format == wgpu::TextureFormat::Rgba16Unorm {
+        [64, 512]
+    } else {
+        // (8 bits in all: a 16-bit float holds each of them exactly too. A
+        // metallic is seldom but 0 or 1)
+        [4, 32]
+    }
+}
+
+/// What a channel of these `steps` ([`gbuf_steps`]) holds of a face that is no
+/// metal and is not dimmed: what the G-buffer is cleared to.
+pub(crate) fn gbuf_matte([metal, left]: [u32; 2]) -> f64 {
+    let half = f64::from(metal * left);
+    if half > 0.0 { half / (2.0 * half - 1.0) } else { 0.0 }
+}
+
 /// The base colour beside the G-buffer, for DLSS Ray Reconstruction's guides.
 pub(crate) const ALBEDO_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
 
@@ -293,6 +319,7 @@ struct FrameU {
     /// Projector of light `i`, for the lights of `light_projectors`.
     projectors: [ProjectorU; MAX_LIGHTS],
     /// Bit `i` (low word, then high word): light `i` is a projector.
+    /// (z, w: `gbuf_steps`)
     light_projectors: [u32; 4],
     /// The share of its shadow each light casts in the traced share
     /// (lamp_casters.rs); read with `LOCAL_TRACED` only.
@@ -1772,7 +1799,12 @@ impl Coverage {
 // `fs_blend` with split 2 discards the half-covered texels. If even one
 // reserved full-alpha texel was lost, keep every fringe draw from then
 // on, including views which replay no writes of their own.
-const FRINGE_CONSTANTS: &[(&str, f64)] = &[("BLEND_EARLY_DISCARD", 1.0), ("BLEND_SPLIT", 2.0), ("WATER_CLIP", 1.0)];
+const FRINGE_CONSTANTS: &[(&str, f64)] = &[
+    ("BLEND_EARLY_DISCARD", 1.0),
+    ("BLEND_SPLIT", 2.0),
+    ("BLEND_WRITES_DEPTH", 0.0),
+    ("WATER_CLIP", 1.0),
+];
 
 fn fringe_after_uploads(lost_fixed_alpha: &AtomicBool, lost: &[u32]) -> Coverage {
     if lost.iter().copied().any(RiggedCoverage::fixed_alpha) {
@@ -3034,17 +3066,21 @@ const THIN_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba32Uint;
 /// The planes of the faces beside them (`ThinNormalOut::c`).
 const THIN_PLANE_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::R32Uint;
 
-/// The targets of the shade-once pass, and the group it reads them by.
+/// The targets of the shade-once pass, and the groups it reads them by.
 struct Thin {
     views: [wgpu::TextureView; 3],
+    /// Without deep snow in the prepass.
     group: wgpu::BindGroup,
+    /// With it: its mark beside them (`Targets::snow_mask`), once it is made.
+    snowy: Option<wgpu::BindGroup>,
     /// The third one has the window's size: the prepass writes the mesh
     /// normals too (one texel otherwise, nothing reads it).
     planes: bool,
 }
 
 impl Thin {
-    fn new(device: &wgpu::Device, size: wgpu::Extent3d, planes: bool) -> Self {
+    /// `bare`: the one black texel read where deep snow leaves no mark.
+    fn new(device: &wgpu::Device, size: wgpu::Extent3d, planes: bool, bare: &wgpu::TextureView) -> Self {
         let usage = wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING;
         let (w, h) = (size.width, size.height);
         let plane = if planes { (w, h) } else { (1, 1) };
@@ -3054,12 +3090,21 @@ impl Thin {
             ("thin planes", THIN_PLANE_FORMAT, plane),
         ]
         .map(|(label, format, (w, h))| make_view(device, label, w, h, format, 1, usage).1);
-        let group = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        let group = Self::group(device, &views, bare);
+        Self {
+            views,
+            group,
+            snowy: None,
+            planes,
+        }
+    }
+
+    fn group(device: &wgpu::Device, views: &[wgpu::TextureView; 3], snow: &wgpu::TextureView) -> wgpu::BindGroup {
+        device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("shade once"),
             layout: &thin_layout(device),
-            entries: &[tex(40, &views[0]), tex(41, &views[1]), tex(42, &views[2])],
-        });
-        Self { views, group, planes }
+            entries: &[tex(40, &views[0]), tex(41, &views[1]), tex(42, &views[2]), tex(43, snow)],
+        })
     }
 
     /// Whether a prepass that writes the mesh normals, or not, can use them:
@@ -3076,6 +3121,7 @@ fn thin_layout(device: &wgpu::Device) -> wgpu::BindGroupLayout {
             tex_entry(40, wgpu::TextureSampleType::Uint),
             tex_entry(41, wgpu::TextureSampleType::Uint),
             tex_entry(42, wgpu::TextureSampleType::Uint),
+            tex_entry(43, wgpu::TextureSampleType::Float { filterable: false }),
         ],
     })
 }
@@ -3554,6 +3600,9 @@ pub(crate) struct Backend {
     previews: crate::preview::Cache,
     selection: Option<crate::selection::Overlay>,
     hud_selection: Option<crate::selection::Overlay>,
+    /// The HUDs of the cut-out photo being drawn (hud_layer.rs), let go
+    /// with it.
+    hud_layer: Option<crate::hud_layer::HudLayer>,
     prim_outlines: Option<crate::selection::PrimOutlines>,
     hud_prim_outlines: Option<crate::selection::PrimOutlines>,
     prim_outlines_idle: u32,
@@ -6039,6 +6088,12 @@ fn make_pipeline_folded(
             write_mask,
         }));
     }
+    // (a fragment that leaves without `discard` would write its depth)
+    debug_assert!(
+        !(d.depth_write && d.constants.contains(&("BLEND_WRITES_DEPTH", 0.0))),
+        "{}: writes depth, and tells its shader that it does not",
+        d.label
+    );
     let options = wgpu::PipelineCompilationOptions {
         constants: d.constants,
         ..Default::default()
@@ -6907,7 +6962,9 @@ impl Impostors {
                 sample_count: 1,
                 dimension: wgpu::TextureDimension::D2,
                 format: DEPTH_FORMAT,
-                usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+                // Only cleared and discarded within the single capture pass:
+                // stays memoryless in tile memory on Apple Silicon TBDR.
+                usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TRANSIENT_ATTACHMENT,
                 view_formats: &[],
             })
             .create_view(&Default::default());
@@ -8574,6 +8631,7 @@ impl Backend {
             cube_keep: false,
             cube_step: None,
             hud_selection: None,
+            hud_layer: None,
             prim_outlines: None,
             hud_prim_outlines: None,
             prim_outlines_idle: 0,
@@ -9171,7 +9229,7 @@ impl Backend {
                         write_mask: wgpu::ColorWrites::ALL,
                         depth_write: false,
                         depth_compare: wgpu::CompareFunction::GreaterEqual,
-                        constants: &[("BLEND_EARLY_DISCARD", 1.0), ("WATER_CLIP", 1.0)],
+                        constants: &[("BLEND_EARLY_DISCARD", 1.0), ("BLEND_WRITES_DEPTH", 0.0), ("WATER_CLIP", 1.0)],
                         samples: pass_samples,
                         ..base("stochastic accumulation", "vs_main", "fs_blend")
                     },
@@ -9570,7 +9628,11 @@ impl Backend {
                 write_mask: wgpu::ColorWrites::ALL,
                 depth_write,
                 depth_compare,
-                constants: &[("BLEND_EARLY_DISCARD", if early { 1.0 } else { 0.0 }), ("WATER_CLIP", clip)],
+                constants: &[
+                    ("BLEND_EARLY_DISCARD", if early { 1.0 } else { 0.0 }),
+                    ("BLEND_WRITES_DEPTH", if depth_write { 1.0 } else { 0.0 }),
+                    ("WATER_CLIP", clip),
+                ],
                 ..base(label, "vs_main", "fs_blend")
             })
         };
@@ -9643,7 +9705,7 @@ impl Backend {
                 write_mask: wgpu::ColorWrites::ALL,
                 depth_write: false,
                 depth_compare: wgpu::CompareFunction::GreaterEqual,
-                constants: &[("BLEND_EARLY_DISCARD", 1.0), ("WATER_CLIP", 1.0)],
+                constants: &[("BLEND_EARLY_DISCARD", 1.0), ("BLEND_WRITES_DEPTH", 0.0), ("WATER_CLIP", 1.0)],
                 ..base("blend rigged colour", "vs_main", "fs_blend")
             },
         );
@@ -9659,7 +9721,12 @@ impl Backend {
                 write_mask: wgpu::ColorWrites::ALL,
                 depth_write: true,
                 depth_compare: wgpu::CompareFunction::GreaterEqual,
-                constants: &[("BLEND_EARLY_DISCARD", 1.0), ("BLEND_SPLIT", 1.0), ("WATER_CLIP", 1.0)],
+                constants: &[
+                    ("BLEND_EARLY_DISCARD", 1.0),
+                    ("BLEND_SPLIT", 1.0),
+                    ("BLEND_WRITES_DEPTH", 1.0),
+                    ("WATER_CLIP", 1.0),
+                ],
                 ..base("blend rigged solid", "vs_main", "fs_blend")
             },
         );
@@ -10562,7 +10629,9 @@ impl Backend {
             depth_write: false,
             depth_compare: wgpu::CompareFunction::Less,
             constants,
-            ..base(label, "vs_once", "fs_once")
+            gbuf,
+            albedo,
+            ..base(label, "vs_once", g("fs_once", "fs_once_g"))
         };
         const PLANES: &[(&str, f64)] = &[("ONCE_PLANES", 1.0)];
         fold.note(pipeline_fold::Slot::Once, &module, &once_pl, once_desc("shade once", &[]));
@@ -10819,6 +10888,11 @@ impl Backend {
             blend: Some(premultiplied()),
             depth_write,
             depth_compare,
+            constants: if depth_write {
+                &[("BLEND_WRITES_DEPTH", 1.0)]
+            } else {
+                &[("BLEND_WRITES_DEPTH", 0.0)]
+            },
             ..base(label, "vs_main", "fs_reflect_blend")
         };
         let refl_blend_rigged = pipe(refl_blend_desc("reflection blended rigged", true, wgpu::CompareFunction::Greater));
@@ -11245,6 +11319,10 @@ impl Backend {
     ) -> (Targets, bool) {
         let (w, h) = (width.max(1), height.max(1));
         let att = wgpu::TextureUsages::RENDER_ATTACHMENT;
+        // Attachments cleared and discarded within a single pass stay
+        // memoryless in tile memory on Apple Silicon TBDR (and lazily
+        // allocated on Vulkan TBDR).
+        let transient = att | wgpu::TextureUsages::TRANSIENT_ATTACHMENT;
         let sampled = wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING;
         // (AURORA_GPU_OOM_TARGETS)
         let hdr_usage = if refuse {
@@ -11294,7 +11372,7 @@ impl Backend {
         // (of the format the pipelines in use were compiled for)
         let gbuffer = |format: wgpu::TextureFormat| {
             (
-                (samples > 1).then(|| make_view(device, "gbuffer msaa", w, h, format, samples, att).1),
+                (samples > 1).then(|| make_view(device, "gbuffer msaa", w, h, format, samples, transient).1),
                 Some(make_view(device, "gbuffer", w, h, format, 1, sampled).1),
             )
         };
@@ -11325,7 +11403,7 @@ impl Backend {
                     };
                 (
                     gbuf.is_none().then(|| gbuffer(GBUF_STANDARD)),
-                    (samples > 1).then(|| make_view(device, "albedo msaa", w, h, ALBEDO_FORMAT, samples, att).1),
+                    (samples > 1).then(|| make_view(device, "albedo msaa", w, h, ALBEDO_FORMAT, samples, transient).1),
                     Some(make_view(device, "albedo", w, h, ALBEDO_FORMAT, 1, sampled).1),
                     Some(RrInputs {
                         depth: make_view(device, "dlss rr depth", w, h, DEPTH_FORMAT, 1, copied),
@@ -11372,7 +11450,16 @@ impl Backend {
                 let rh = ((h as f32 * scale.min(1.0)) as u32).max(16);
                 ReflTarget {
                     color: make_view(device, label, rw, rh, HDR_FORMAT, 1, sampled).1,
-                    depth: make_view(device, label, rw, rh, DEPTH_FORMAT, 1, if sample_depth { sampled } else { att }).1,
+                    depth: make_view(
+                        device,
+                        label,
+                        rw,
+                        rh,
+                        DEPTH_FORMAT,
+                        1,
+                        if sample_depth { sampled } else { transient },
+                    )
+                    .1,
                     width: rw,
                     height: rh,
                 }
@@ -12880,6 +12967,7 @@ impl Backend {
         self.rlva_scaled = None;
         self.selection = None;
         self.hud_selection = None;
+        self.hud_layer = None;
         self.prim_outlines = None;
         self.hud_prim_outlines = None;
         self.transparent_prim_outlines = None;
@@ -17548,6 +17636,17 @@ impl Backend {
                 }
             }
         }
+        if f.cutout && lists.hud_view.is_some() && snapshot.is_some_and(|s| s.huds) {
+            let (size, format) = ((self.config.width, self.config.height), self.config.format);
+            if self.hud_layer.as_ref().is_none_or(|layer| !layer.fits(size, format)) {
+                // (refused, the HUDs go straight into the photo)
+                self.hud_layer = extra(&mut self.oom, &self.device, self.lost.get(), "photo HUDs", |device| {
+                    crate::hud_layer::HudLayer::new(device, format, size)
+                });
+            }
+        } else {
+            self.hud_layer = None;
+        }
         if !lists.hud_select_faces.is_empty() {
             let size = [self.config.width, self.config.height];
             if self.hud_selection.as_ref().is_none_or(|selection| selection.size != size) {
@@ -17756,7 +17855,16 @@ impl Backend {
             let size = self.targets.depth_ss_tex.size();
             let planes = self.motion_now;
             let lost = self.lost.get();
-            self.targets.thin = extra(&mut self.oom, &self.device, lost, "shade once", |d| Thin::new(d, size, planes));
+            let bare = &self.dummies.black;
+            self.targets.thin = extra(&mut self.oom, &self.device, lost, "shade once", |d| {
+                Thin::new(d, size, planes, bare)
+            });
+        }
+        // (the mark is made anew with the other targets only, as `thin`)
+        if let (Some(thin), Some((_, mark))) = (&mut self.targets.thin, &self.targets.snow_mask)
+            && thin.snowy.is_none()
+        {
+            thin.snowy = Some(Thin::group(&self.device, &thin.views, mark));
         }
         let extent = self.water_effects.rain_wet_size as f32 / RAIN_WET_TEXELS_PER_M;
         self.follow_shelter(f.camera_pos);
@@ -17849,7 +17957,7 @@ impl Backend {
         if self.traces_lamps() {
             let most = crate::rt_shadows::traced_count(self.settings.rt_tuning);
             if (snapshot.is_some() || f.photo_tile != Mat4::IDENTITY) && f.film_job.is_none() {
-                self.lamp_casters.still(f.lights.len(), most);
+                self.lamp_casters.still(&f.lights, most);
             } else {
                 let planes = crate::gpu_cull::view_planes(fu.proj * fu.view);
                 self.lamp_casters.update(&f.lights, most, &planes, Instant::now());
@@ -18157,6 +18265,13 @@ impl Backend {
                 main.light_sets.mode[3] |= 0x40000;
             }
         }
+        // (common.wgsl `metal_and_left`. A light's brightness slides through
+        // 0: in a uniform the folded pipelines read, not in one of the mode
+        // words, each of whose values has pipelines made)
+        if let Some(gbuf) = &self.targets.gbuf {
+            let takes = f.lights.iter().take(MAX_LIGHTS).any(|l| l.takes_light());
+            main.light_projectors[2..].copy_from_slice(&gbuf_steps(gbuf.texture().format(), self.settings.ssr, takes));
+        }
         // AURORA_READ_SKIP=off|alt: the main view's faces read the normal,
         // specular and emissive maps they do not have, and work out the
         // sky's reflection they do not show (#5563), as before, or five
@@ -18406,7 +18521,8 @@ impl Backend {
             let mut hud = main;
             // (its group binds no soft shadow mask)
             hud.soft[0] = 0.0;
-            hud.view_proj = view.matrix().to_cols_array_2d();
+            // (a part of a photo: its share of the whole photo's HUDs)
+            hud.view_proj = (f.photo_tile * view.matrix()).to_cols_array_2d();
             // (HUD records are in screen space: nothing to take away)
             hud.eye_view_proj = hud.view_proj;
             hud.eye = [0.0; 4];
@@ -18647,17 +18763,13 @@ impl Backend {
             paths |= paths_used(&u);
             self.queue.write_buffer(&self.refl_buffers[3 + i], 0, bytemuck::bytes_of(&u));
         }
-        // the far terrain's survey: straight down, without light nor haze
-        let survey_now = f
-            .far_terrain
-            .as_ref()
-            .and_then(|far| far.survey.clone())
-            .filter(|_| f.photo_job.is_none())
-            .filter(|survey| {
-                self.far_survey
-                    .as_mut()
-                    .is_some_and(|s| s.ready(&self.device, [&self.frame_layout, &self.records_layout, &self.tex_layout], survey))
-            });
+        // a survey (the far terrain, the maps): straight down, without light
+        // nor haze
+        let survey_now = f.survey.clone().filter(|_| f.surveying && f.photo_job.is_none()).filter(|survey| {
+            self.far_survey
+                .as_mut()
+                .is_some_and(|s| s.ready(&self.device, [&self.frame_layout, &self.records_layout, &self.tex_layout], survey))
+        });
         if let Some(survey) = &survey_now {
             let half = survey.size * 0.5;
             let top = survey.range[1] + 2.0;
@@ -20389,9 +20501,9 @@ impl Backend {
         // each pixel lit once (`shade_once`): the prepass writes what the
         // full-screen pass of scene pass A lights
         let limits = crate::shade_once::Limits {
-            other_targets: self.targets.color_msaa.is_some() || self.targets.gbuf.is_some(),
+            multisampled: self.targets.color_msaa.is_some(),
             shadows_alone: normals.is_none() && main.params[2] >= 0.5,
-            other_prepass: draw_lists.portal_clipping || snow_in_prepass,
+            portal: draw_lists.portal_clipping,
             wet_avatars: scene.avatar_marks.any() && !(weather_apart && weather_vertices(&self.device.limits())),
             terrain_mask: rg.terrain_mask.1 != 0,
             mip_bias: main.tex_lod[0] != 0.0,
@@ -21054,6 +21166,7 @@ impl Backend {
                 sky_rows: fu_sky_rows,
                 indirect_strength: crate::gtao::intensity_override().unwrap_or(self.settings.screen_indirect_intensity),
                 larger_bounce: self.settings.rt_tuning.larger_bounce,
+                gbuf_steps: [main.light_projectors[2], main.light_projectors[3]],
                 traced_ambient: crate::rt_shadows::traced_ambient(self.settings.rt_tuning.sky_kept),
                 snow: fu_snow,
                 snow_memory: &self.water_effects.rain_wet_view,
@@ -21986,13 +22099,13 @@ impl Backend {
                         f.photo_job.is_some(),
                     );
             }
-            None => {
-                self.far_terrain = None;
-                self.far_survey = None;
-            }
+            None => self.far_terrain = None,
+        }
+        if !f.surveying {
+            self.far_survey = None;
         }
         // ---- a square of the land around, from above (not on a photo)
-        if f.far_terrain.is_some() && f.photo_job.is_none() {
+        if f.surveying && f.photo_job.is_none() {
             let surveyor = self
                 .far_survey
                 .get_or_insert_with(|| crate::far_survey::Surveyor::new(&self.device));
@@ -22054,7 +22167,7 @@ impl Backend {
                             r: 0.5,
                             g: 0.5,
                             b: 1.0,
-                            a: 0.0,
+                            a: gbuf_matte([main.light_projectors[2], main.light_projectors[3]]),
                         }),
                         store: if gr.is_some() {
                             wgpu::StoreOp::Discard
@@ -22142,14 +22255,14 @@ impl Backend {
                 (mask, rg.mask),
                 (mask_2s, rg.mask_2s),
             ];
-            if let Some(Thin { group, .. }) = once {
+            if let Some(Thin { group, snowy, .. }) = once {
                 let (generic, folded) = if normals.is_some() {
                     (&p.once_planes, folded.map(|s| &s.once_planes))
                 } else {
                     (&p.once, folded.map(|s| &s.once))
                 };
                 pass.set_pipeline(folded.unwrap_or(generic));
-                pass.set_bind_group(3, group, &[]);
+                pass.set_bind_group(3, snowy.as_ref().filter(|_| snow_in_prepass).unwrap_or(group), &[]);
                 pass.draw(0..3, 0..1);
             } else {
                 for (b, (pipe, r)) in scene_pipes.into_iter().enumerate() {
@@ -22461,6 +22574,7 @@ impl Backend {
                         sky_rows: fu_sky_rows,
                         indirect_strength: crate::gtao::intensity_override().unwrap_or(self.settings.screen_indirect_intensity),
                         larger_bounce: self.settings.rt_tuning.larger_bounce,
+                        gbuf_steps: [main.light_projectors[2], main.light_projectors[3]],
                         traced_ambient: crate::rt_shadows::traced_ambient(self.settings.rt_tuning.sky_kept),
                         snow: fu_snow,
                         snow_memory: &self.water_effects.rain_wet_view,
@@ -23466,6 +23580,7 @@ impl Backend {
                             near: f.near,
                             far: f.far,
                             fov_y: f.fov_y,
+                            gbuf_steps: [main.light_projectors[2], main.light_projectors[3]],
                         },
                     )
                 });
@@ -24753,17 +24868,30 @@ impl Backend {
         let draws_hud_solid = draw_huds && (hud_outline_root.1 > 0 || hud_outline_child.1 > 0) && self.hud_prim_outlines.is_some();
         let draws_hud_transparent = draw_huds && !hud_outline_layers.is_empty() && self.hud_transparent_prim_outlines.is_some();
         let draws_hud_outlines = draws_hud_solid || draws_hud_transparent;
+        // a cut-out photo's: over nothing first, then over the photo
+        let hud_layer = self.hud_layer.as_ref().filter(|_| draw_huds);
+        let hud_timestamps = match (&self.timer, timer_slot) {
+            (Some(t), Some(_)) if !draws_hud_selection && !draws_hud_outlines => Some(wgpu::RenderPassTimestampWrites {
+                query_set: &t.query_set,
+                beginning_of_pass_write_index: None,
+                end_of_pass_write_index: Some(1),
+            }),
+            _ => None,
+        };
         // HUDs retain their original texture colors and never inherit world
         // depth, fog, shadows, exposure or post effects (render_hud_attachments).
         if draw_huds && let Some((_, _, depth)) = &self.hud_depth {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("HUD attachments"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                    view: &surface_view,
+                    view: hud_layer.map_or(&surface_view, |layer| &layer.view),
                     depth_slice: None,
                     resolve_target: None,
                     ops: wgpu::Operations {
-                        load: wgpu::LoadOp::Load,
+                        load: match hud_layer {
+                            Some(_) => wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
+                            None => wgpu::LoadOp::Load,
+                        },
                         store: wgpu::StoreOp::Store,
                     },
                 })],
@@ -24775,14 +24903,7 @@ impl Backend {
                     }),
                     stencil_ops: None,
                 }),
-                timestamp_writes: match (&self.timer, timer_slot) {
-                    (Some(t), Some(_)) if !draws_hud_selection && !draws_hud_outlines => Some(wgpu::RenderPassTimestampWrites {
-                        query_set: &t.query_set,
-                        beginning_of_pass_write_index: None,
-                        end_of_pass_write_index: Some(1),
-                    }),
-                    _ => None,
-                },
+                timestamp_writes: if hud_layer.is_none() { hud_timestamps.clone() } else { None },
                 occlusion_query_set: None,
                 multiview_mask: None,
             });
@@ -24798,6 +24919,11 @@ impl Backend {
                 hud_wire_root,
                 [self.config.width, self.config.height],
             );
+        }
+        if let Some(layer) = hud_layer {
+            let photo = self.ui_blur.as_ref().map_or(surface_tex.texture(), |blur| &blur.source);
+            layer.encode(&mut encoder, photo, &surface_view, hud_timestamps);
+            calls.set(calls.get() + 1);
         }
         // the HUD faces' pattern, whatever "Show highlight" says (as the world's
         // in the scene pass); only when
@@ -28355,10 +28481,11 @@ fn check(@builtin(global_invocation_id) id: vec3<u32>) {
             "if (rec.tex.y != 1u && (rec.flags.x & FLAG_LEGACY_MAT) == 0u && traced_mode(TRACED_REFLECTIONS) && (frame_light_mode_w() & GRAIN_OWN_OFF) == 0u) {",
             "let texels = max(length(across * map_size), length(down * map_size));",
             "let share = smoothstep(GRAIN_TEXELS_FROM, GRAIN_TEXELS_ALL, texels);",
-            "let still = in.uv_n + across * frame_jitter().x + down * frame_jitter().y;",
+            "let still = uv + across * frame_jitter().x + down * frame_jitter().y;",
             "let wide = sample_tex_level(rec.tex.y, still, log2(max(texels, GRAIN_TEXELS_FROM)) + GRAIN_LOD).xyz * 2.0 - 1.0;",
             "let grain = toksvig_variance(length(wide)) * share;",
-            "m.own_roughness = max(m.roughness, min(specular_aa_roughness(m.roughness, grain), GRAIN_ROUGH_MAX));",
+            "return max(roughness, min(specular_aa_roughness(roughness, grain), GRAIN_ROUGH_MAX));",
+            "m.own_roughness = grain_roughness(rec, m.roughness, in.uv_n, dpdx(in.uv_n), dpdy(in.uv_n));",
         ] {
             assert!(object.contains(line), "object.wgsl lacks `{line}`");
         }
@@ -28367,7 +28494,7 @@ fn check(@builtin(global_invocation_id) id: vec3<u32>) {
         // (the reflections' roughness is set before the highlights' widens
         // the material's)
         let own = object
-            .find("m.own_roughness = max(m.roughness, min(specular_aa_roughness(m.roughness, grain), GRAIN_ROUGH_MAX));")
+            .find("m.own_roughness = grain_roughness(rec, m.roughness, in.uv_n, dpdx(in.uv_n), dpdy(in.uv_n));")
             .expect("the grain's line");
         let highlights = object
             .find("m.roughness = specular_aa_roughness(m.roughness, n_var);")
