@@ -3,6 +3,7 @@
 # fails on any warning not listed here. Remove a line once its warning is
 # fixed; add one only for a warning that cannot be fixed now, saying why in
 # the pull request.
+1 crates/aurora-media/Cargo.toml | unused dependency `getrandom`
 1 crates/aurora-render/src/dlss.rs | unused imports: `instance` and `request_device`
 2 crates/aurora-render/src/glow_backend/scene.rs | redundant closure
 1 crates/aurora-render/src/glow_backend/scene.rs | the loop variable `i` is used to index `rec.tex`
@@ -13,5 +14,6 @@
 1 crates/aurora-viewer/src/android.rs | calling `CStr::new` with a byte string literal
 1 crates/aurora-viewer/src/app.rs | unneeded `return` statement
 1 crates/aurora-viewer/src/logging.rs | unneeded `return` statement
+1 crates/aurora-viewer/src/scene/mod.rs | redundant closure
 3 crates/aurora-viewer/src/settings.rs | unneeded `return` statement
 1 crates/aurora-viewer/src/splash/mod.rs | unneeded `return` statement

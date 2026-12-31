@@ -22,8 +22,10 @@ set -u
 
 apk=$1
 out=$2
-pkg=org.auroraviewer.aurora
-activity=$pkg/.AuroraActivity
+# the application id (packaging/android/app/build.gradle.kts); the activity's
+# class keeps the Java namespace whatever the id
+pkg=${AURORA_SMOKE_PACKAGE:-com.oliveiralands.oliviewer}
+activity=$pkg/org.auroraviewer.aurora.AuroraActivity
 # seconds: an arm64 app under the x86_64 image's translation, drawn by the
 # software GPU, starts in about a minute on GitHub's runner
 ready_timeout=${AURORA_SMOKE_READY_TIMEOUT:-600}
