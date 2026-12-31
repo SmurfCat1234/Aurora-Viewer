@@ -970,13 +970,13 @@ omnifilter-new-set = Nuevo conjunto de reglas…
 omnifilter-new-set-tip = Crea un conjunto de reglas vacío.
 omnifilter-clone-set = Duplicar conjunto de reglas…
 omnifilter-clone-set-tip = Crea una copia del conjunto de reglas actual.
-omnifilter-remove-set = Eliminar conjunto
+omnifilter-remove-set = Eliminar conjunto de reglas…
 omnifilter-remove-set-tip = Elimina el conjunto de reglas actual.
 omnifilter-remove-default = El conjunto predeterminado no se puede eliminar.
 omnifilter-new-set-prompt = Nombre del nuevo conjunto de reglas
 omnifilter-clone-set-prompt = Nombre de la copia del conjunto de reglas
-omnifilter-new-set-name = NUEVO CONJUNTO DE REGLAS
-omnifilter-clone-set-name = COPIA DEL CONJUNTO DE REGLAS
+omnifilter-new-set-name = Nuevo conjunto de reglas
+omnifilter-clone-set-name = Copia del conjunto de reglas
 omnifilter-name-blank = No se permiten nombres vacíos. Inténtelo de nuevo con un nombre.
 omnifilter-name-duplicate = No se permiten nombres duplicados. Inténtelo de nuevo con otro nombre.
 omnifilter-remove-set-confirm = ¿Seguro que desea eliminar { $name }?
@@ -1050,11 +1050,11 @@ demo-omnifilter-rule-im = Descartar los MI de «L$ gratis»
 demo-omnifilter-rule-greeter = Responder al recepcionista
 demo-omnifilter-rule-off = Regla desactivada
 demo-omnifilter-ad-word = OFERTAS
-demo-omnifilter-ad = ¡Grandes { $word } en el centro comercial, venga ya!
+demo-omnifilter-ad = ¡Grandes { $word } en el centro comercial, ven ya!
 demo-omnifilter-ad-hidden = (publicidad oculta)
 demo-omnifilter-shout = EL OMNIFILTRO OCULTA ESTA LÍNEA
 demo-omnifilter-hello = ¡Hola! Esta línea pasa todas las reglas.
-demo-omnifilter-greeter = ¡Bienvenido! ¿Desea un hito?
+demo-omnifilter-greeter = ¡Bienvenido! ¿Quieres un hito?
 toolbar-command-avatar-align = Alineación del avatar
 toolbar-command-face-nearest = Mirar al avatar más cercano
 avatar-align-title = Brújula
@@ -1128,12 +1128,12 @@ import-local-mesh-selection = Seleccione un prim o una malla en el mundo antes d
 import-local-mesh-scale = Usar dimensiones importadas en la vista previa
 import-local-meters = Suponer que las unidades son metros
 import-voxel-resolution = Resolución
-import-physics-resolution-low = Bajo
+import-physics-resolution-low = Baja
 import-physics-resolution-normal = Normal
-import-physics-resolution-high = Alto
-import-physics-resolution-very-high = Muy alto
+import-physics-resolution-high = Alta
+import-physics-resolution-very-high = Muy alta
 import-physics-resolution-ultra = Ultra
-import-physics-resolution-maximum = Máximo
+import-physics-resolution-maximum = Máxima
 import-physics-resolution-custom = Personalizada
 import-physics-resolution-help = Precisión de la rejilla 3D usada para analizar las colisiones ({ $voxels } vóxeles). Los valores más altos pueden conservar detalles más finos, pero tardan más y usan más memoria.
 import-max-hulls = Número máximo de cascos
@@ -1272,7 +1272,7 @@ import-ready = Listo
 import-restore-draft = Reanudar este borrador
 import-preparing = Convertiendo…
 import-uploading = Subiendo y verificando…
-import-done = Importado
+import-done = Subido
 import-cancelled = Cancelado
 import-permissions = Permisos de subida
 inventory-default-permissions = Permisos predeterminados
@@ -1290,8 +1290,8 @@ import-upload = Subir
 import-cancel-remaining = Cancelar el resto
 import-confirm-sound-pieces =
     { $count ->
-        [one] Se cargará 1 clip de audio.
-       *[other] Se cargarán { $count } clips de audio.
+        [one] Se subirá 1 clip de audio.
+       *[other] Se subirán { $count } clips de audio.
     }
 import-confirm-shared-textures = Las texturas compartidas solo se subirán una vez.
 import-confirm-hidden = { $count ->
@@ -1305,28 +1305,28 @@ import-upload-payment-title = Subir
 import-upload-payment = Usted pagó L${ $cost } para subir.
 import-quick-textures =
     { $count ->
-        [one] Importar · Texturas: 1 · L${ $cost }?
-       *[other] Importar · Texturas: { $count } · L${ $cost }?
+        [one] ¿Importar 1 textura por L${ $cost }?
+       *[other] ¿Importar { $count } texturas por L${ $cost }?
     }
 import-quick-materials =
     { $count ->
-        [one] Importar · Materiales: 1 · L${ $cost }?
-       *[other] Importar · Materiales: { $count } · L${ $cost }?
+        [one] ¿Importar 1 material por L${ $cost }?
+       *[other] ¿Importar { $count } materiales por L${ $cost }?
     }
 import-quick-sounds =
     { $count ->
-        [one] Importar · Sonidos: 1 · L${ $cost }?
-       *[other] Importar · Sonidos: { $count } · L${ $cost }?
+        [one] ¿Importar 1 sonido por L${ $cost }?
+       *[other] ¿Importar { $count } sonidos por L${ $cost }?
     }
 import-quick-textures-size =
     { $count ->
-        [one] Elija el tamaño de importación. Las texturas compatibles se pueden importar a 2048 × 2048:
-       *[other] ({ $count }) Elija el tamaño de importación. Las texturas compatibles se pueden importar a 2048 × 2048:
+        [one] Esta textura se puede subir a 2048 × 2048. Elija su tamaño:
+       *[other] Algunas de estas { $count } texturas se pueden subir a 2048 × 2048. Elija su tamaño:
     }
 import-quick-materials-size =
     { $count ->
-        [one] Elija el tamaño de importación. Las imágenes compatibles de los materiales se pueden importar a 2048 × 2048:
-       *[other] ({ $count }) Elija el tamaño de importación. Las imágenes compatibles de los materiales se pueden importar a 2048 × 2048:
+        [one] Este material tiene imágenes que se pueden subir a 2048 × 2048. Elija su tamaño:
+       *[other] Estos { $count } materiales tienen imágenes que se pueden subir a 2048 × 2048. Elija su tamaño:
     }
 import-quick-size-choice = { $size } px · L${ $cost }
 import-quick-free-full-size = Subir imágenes gratuitas a 2048 × 2048 sin preguntar
@@ -1338,7 +1338,7 @@ import-quick-preview-upload = { $count ->
     }
 import-invalid-request = Compruebe el nombre del archivo, la carpeta y la configuración.
 import-service-unavailable = Esta región no ofrece el servicio de subida necesario.
-import-rejected = El servidor rechazó la importación. Su borrador se conserva.
+import-rejected = El servidor rechazó la subida. Su borrador se conserva.
 import-price-failed = No hay precio para «{ $name }». No se ha subido nada y su borrador se conserva.
 import-error-http = Respuesta HTTP { $status }
 import-error-code = Código: { $code }
@@ -1387,12 +1387,12 @@ import-image-size-single = Tamaño máximo de imagen
 import-image-size-inherit = Ajuste global ({ $size } px)
 import-image-size-pixels = { $size } px
 import-image-size-options-help = El ajuste global sigue el tamaño máximo de imagen de las Opciones de la ventana de importación. Su valor actual aparece entre paréntesis. Las imágenes más grandes se reducen automáticamente al límite seleccionado.
-import-image-size-global-help = Tamaño máximo de la imagen para importaciones. Las imágenes individuales y las opciones de material tienen prioridad, las imágenes grandes se reducen automáticamente.
+import-image-size-global-help = Tamaño máximo de imagen para las importaciones. Las opciones elegidas para cada imagen y material tienen prioridad. Las imágenes más grandes se reducen automáticamente.
 import-texture-size = Tamaño de subida: { $width } × { $height } px
 import-lossless = Compresión sin pérdidas
 import-strip-alpha = Eliminar el canal alfa casi opaco
 import-sound-info = { $duration } s · { $channels } canal(es) · { $bits } bits
-import-sound-mp3-info = MP3 · { $duration } s · { $channels } Canal(es) de TV
+import-sound-mp3-info = MP3 · { $duration } s · { $channels } canal(es)
 import-sound-conversion = Subir como Vorbis mono a 44.100 Hz.
 import-animation-info = { $duration } s · { $joints } { $joints ->
     [one] articulación
@@ -1436,15 +1436,15 @@ inventory-move-selection-name = Mover «{ $name }»
 inventory-move-selection-count = Mover { $count } ítems
 inventory-copy-selection-count =
     { $count ->
-        [one] Copiar 1 artículo
-       *[other] Copiar { $count } artículos
+        [one] Copiar 1 ítem
+       *[other] Copiar { $count } ítems
     }
 inventory-link-selection-count =
     { $count ->
-        [one] Enlace 1 artículo
-       *[other] Enlace { $count } artículos
+        [one] Enlazar 1 ítem
+       *[other] Enlazar { $count } ítems
     }
-inventory-drop-move-here = Muévete aquí
+inventory-drop-move-here = Mover aquí
 inventory-drop-copy-here = Copiar aquí
 inventory-drop-link-here = Crear enlaces aquí
 inventory-move-no-folders = No hay carpetas que coincidan con este filtro.
@@ -1503,7 +1503,7 @@ inventory-columns = Columnas
 inventory-column-permissions = Permisos
 inventory-columns-reset = Restablecer la disposición del inventario
 inventory-column-creator = Creador
-inventory-column-count = Artículos
+inventory-column-count = Ítems
 inventory-columns-fit = Ajustar el tamaño de todas las columnas
 inventory-columns-reset-widths = Restablecer los anchos de columna
 inventory-back = Atrás
@@ -1513,24 +1513,24 @@ keybinds-inventory-root = Ir a la parte superior
 keybinds-inventory-search = Buscar en el inventario
 keybinds-inventory-filter = Filtrar la carpeta
 keybinds-inventory-preview = Mostrar el panel de vista previa
-keybinds-inventory-view-large = Imágenes de gran tamaño
-keybinds-inventory-view-medium = Imágenes de tamaño medio
-keybinds-inventory-view-small = Pequeñas imágenes
+keybinds-inventory-view-large = Miniaturas grandes
+keybinds-inventory-view-medium = Miniaturas medianas
+keybinds-inventory-view-small = Miniaturas pequeñas
 keybinds-inventory-view-compact = Vista compacta
 keybinds-inventory-view-details = Vista de detalles
-keybinds-inventory-view-tiles = Vista de azulejos
+keybinds-inventory-view-tiles = Vista de mosaico
 keybinds-inventory-toggle = Seleccionar o anular la selección de la fila en foco
 keybinds-inventory-menu = Abrir el menú de la selección
 keybinds-inventory-purge = Eliminar definitivamente de la Papelera
-keybinds-inventory-refused = { $keys } sigue siendo la clave propia de la lista de inventario: elija otra.
+keybinds-inventory-refused = { $keys } está reservado para la lista del inventario. Elija otro atajo.
 inventory-path-edit = Escriba una ruta
 inventory-path-subfolders = Subcarpetas
 inventory-copy-path = Copiar ruta
 inventory-show-in-folder = Mostrar en la carpeta
-inventory-pin = Acceso rápido
-inventory-unpin = Acceso rápido
+inventory-pin = Anclar a Acceso rápido
+inventory-unpin = Desanclar de Acceso rápido
 inventory-quick-access = Acceso rápido
-inventory-quick-access-drop = Suelta una carpeta aquí para anclarla
+inventory-quick-access-drop = Suelte una carpeta aquí para anclarla
 inventory-invert-selection = Invertir la selección
 inventory-undo = Deshacer
 inventory-redo = Rehacer
@@ -1562,10 +1562,10 @@ inventory-undo-dropped = Se ha omitido el último paso porque los ítems se han 
 inventory-redo-dropped = Se ha omitido el paso siguiente porque los ítems se han movido o ya no existen. Vuelva a elegir «Rehacer» para rehacer el paso posterior.
 inventory-undo-folder-not-empty = Se han añadido ítems a la carpeta después de crearla. Sáquelos primero o elimine la carpeta manualmente.
 inventory-undo-kept-out = Esos ítems ahora forman parte de «Vestuario actual» o «Artículos del Mercado». Modifíquelos allí.
-inventory-restore-to = Restaurar a “{ $folder }”
+inventory-restore-to = Restaurar a «{ $folder }»
 inventory-restore-to-origins = Restaurar a sus carpetas
 inventory-purge-no-undo = No podrá recuperarlos con «Deshacer».
-inventory-new-tab = Una nueva pestaña
+inventory-new-tab = Nueva pestaña
 inventory-close-tab = Cerrar la pestaña
 inventory-next-tab = Siguiente pestaña
 inventory-previous-tab = Pestaña anterior
@@ -1573,7 +1573,7 @@ inventory-open-in-new-tab = Abrir en una nueva pestaña
 inventory-tabs-limit = Como mucho { $count } pestañas.
 inventory-copy-to-other-pane = Copiar al otro panel
 inventory-move-to-other-pane = Mover al otro panel
-inventory-resize-columns = Haga doble clic para ajustar la columna de la izquierda a su contenido y, a continuación, arrastre el cursor para cambiar el tamaño de la columna.
+inventory-resize-columns = Arrastre para cambiar el tamaño de las columnas. Haga doble clic para ajustar la columna de la izquierda a su contenido.
 inventory-resize-columns-first = Arrastre para cambiar el tamaño de las columnas. Haga doble clic para dar a la primera columna su anchura habitual.
 inventory-sort-by-column = Ordenar por esta columna. Vuelva a hacer clic para invertir el orden. Arrastre la columna para moverla.
 inventory-filter-hint = Filtrar esta carpeta…
@@ -1586,9 +1586,9 @@ inventory-view-list = Lista
 inventory-view-gallery = Galería
 inventory-view-combination = Vista combinada
 inventory-view-compact = Vista compacta
-inventory-view-tiles = Vista de azulejos
+inventory-view-tiles = Vista de mosaico
 inventory-view-per-folder = Recordar la vista de cada carpeta
-inventory-group-by = Grupo por
+inventory-group-by = Agrupar por
 inventory-group-none = Ninguna
 inventory-group-folders = Carpetas
 inventory-group-unknown-creator = Creador no conocido
@@ -1596,7 +1596,7 @@ inventory-group-today = Hoy
 inventory-group-yesterday = Ayer
 inventory-group-this-week = En los últimos 7 días
 inventory-group-this-month = En los últimos 30 días
-inventory-group-this-year = A principios de año
+inventory-group-this-year = Antes, este año
 inventory-group-earlier = Hace mucho tiempo
 inventory-group-no-date = Sin fecha
 inventory-tile-size = Tamaño de miniatura
@@ -1607,7 +1607,7 @@ inventory-folder-empty = La carpeta está vacía.
 inventory-pill-link = Enlace
 inventory-pill-protected = Bloqueado
 inventory-search-no-copy = sin copia
-inventory-search-no-modify = No se puede modificar
+inventory-search-no-modify = sin modificación
 inventory-search-no-transfer = sin transferencia
 inventory-take-off = Quitarme
 inventory-more-actions = Más acciones
@@ -1700,11 +1700,12 @@ inventory-smart-age-older = De hace más de
 inventory-smart-hours = { $hours } h
 inventory-smart-types-none = Elegir tipos
 inventory-smart-rights-none = Elegir permisos
-inventory-status-counts = { $count ->
-    [one] { $number } ítem
-   *[other] { $number } ítems
-} · { $selected } seleccionados
-inventory-status-hint = Arrastre un ítem sobre su avatar para ponérselo
+inventory-status-counts =
+    { $count ->
+        [one] { $number } ítem
+       *[other] { $number } ítems
+    } · Seleccionados: { $selected }
+inventory-status-hint = Arrastre un ítem sobre su avatar para ponérselo.
 inventory-details-none = No hay ningún ítem seleccionado. Seleccione uno para ver aquí sus detalles.
 inventory-details-many = { $count } ítems seleccionados
 inventory-details-picture = Cambiar la miniatura
@@ -1745,14 +1746,14 @@ ao-duplicate = Duplicar
 ao-loading = Cargando carpetas de animación…
 ao-saving = Actualizando el inventario…
 ao-saved = Conjunto guardado.
-ao-empty = Cree un conjunto o importe una nota para empezar.
+ao-empty = Todavía no hay conjuntos. Cree uno o importe una nota para empezar.
 ao-sits = Sustituir animaciones al sentarse
 ao-smart = Sentadas inteligentes
 ao-mouselook = Desactivar las animaciones de pie en vista subjetiva
 ao-current = Estado actual: { $state }
 ao-previous = Animación anterior
 ao-next = Animación siguiente
-ao-play-tip = Haga doble clic para elegir esta animación
+ao-play-tip = Haga doble clic para elegir esta animación.
 ao-up = Subir
 ao-down = Bajar
 ao-container-name = Nombre del grupo o de la pista
@@ -1777,7 +1778,7 @@ ao-fetch-failed = No se pudo cargar la carpeta de animación. Vuelva a cargar el
 ao-protected = Esta carpeta de inventario está protegida contra cambios.
 ao-command-on = AO activado.
 ao-command-off = AO desactivado.
-ao-command-help = Activar / desactivar el AO; sit alterna la sustitución de las animaciones al sentarse
+ao-command-help = Activar / desactivar el AO; sit alterna la sustitución de las animaciones al sentarse.
 ao-demo-folder = Animaciones de AO de demostración
 ao-standing = De pie
 ao-walking = Caminando
@@ -1785,7 +1786,7 @@ ao-running = Corriendo
 ao-sitting = Sentado
 ao-ground-sit = Sentado en el suelo
 ao-crouching = Agachado
-ao-crouch-walk = Caminar en cuclillas
+ao-crouch-walk = Caminando en cuclillas
 ao-landing = Aterrizaje duro
 ao-soft-landing = Aterrizaje suave
 ao-standing-up = Levantándose
@@ -1810,20 +1811,20 @@ ao-swim-required = Faltan animaciones de natación necesarias.
 ao-swim-required-missing = Necesaria para activar la natación: falta la animación.
 ao-swim-choose = Elija una animación…
 ao-swim-ready = Las animaciones de natación necesarias están asignadas.
-ao-swimming-forward = Nadar en la superficie
+ao-swimming-forward = Nadando en la superficie
 ao-swimming-crawl = Crol
 ao-swimming-backward = Espalda
 ao-water-dive-jump = Zambullida · salto
 ao-water-dive-entry = Zambullida · entrada en el agua
 ao-water-cannonball = Bola de cañón
 ao-swim-optional = Opcional. Sus animaciones de natación actuales siguen funcionando sin esta ranura.
-movement-water-jumps = Saltos y balas de cañón
-ao-swimming-up = Nadar hacia arriba
-ao-swimming-down = Nadar hacia abajo
+movement-water-jumps = Saltos de zambullida y bolas de cañón
+ao-swimming-up = Nadando hacia arriba
+ao-swimming-down = Nadando hacia abajo
 ao-always = Siempre
 rez-under-land-group = Rezzear con el grupo del terreno
 ui-sound-object-rezzed = Objeto rezzeado desde el inventario
-rez-marketplace-listed-stock = Usa un objeto de tu inventario habitual para reducirlo o añadirlo al contenido del objeto, y luego haz clic en el botón "Agregar a la cesta".
+rez-marketplace-listed-stock = Artículos del Mercado contiene existencias a la venta. Use un ítem de su inventario normal para rezzearlo o añadirlo al contenido de un objeto.
 rez-incomplete = El ítem o el avatar aún no se ha cargado.
 rez-object-only = Solo los objetos de inventario se pueden soltar en el mundo.
 rez-worn = Quite este objeto antes de soltarlo en el mundo.
@@ -1964,7 +1965,7 @@ script-recovery-failed = { $name } no se pudo recuperar: { $reason } Su copia se
 script-recovery-demo-name = Script de puerta de demostración
 exit-title = ¿Cerrar Aurora Viewer?
 exit-world-body = ¿Salir del visor o volver a la pantalla de inicio de sesión?
-exit-login-body = ¿Desea salir de Aurora Viewer?
+exit-login-body = Aurora Viewer se cerrará.
 exit-waiting = Cerrando sesión…
 exit-logout = Cerrar sesión
 exit-logout-hint = Finalice la sesión y regrese a la pantalla de inicio de sesión.
@@ -2054,7 +2055,7 @@ ui-options-place-bar-stretch-help = La sección del lugar llega hasta la de la c
 ui-options-place-bar-rights-text = Mostrar el nombre de los permisos de la parcela
 ui-options-place-bar-rights-text-help = Si hay espacio, la sección del lugar muestra el nombre de cada permiso junto a su icono, con las restricciones primero.
 ui-options-favorites-access = Acceso a favoritos
-ui-options-favorites-access-help = Dónde muestran las secciones sus favoritos: un botón de la sección del lugar y su menú, una fila bajo las secciones, o un botón del dock y su cuadrícula.
+ui-options-favorites-access-help = Elija dónde acceder a los favoritos: un botón con su menú en la sección del lugar, una fila de favoritos bajo la barra superior o un botón con su cuadrícula en el dock.
 ui-options-clock-zone = Reloj
 ui-options-clock-zone-help = La hora que muestra el reloj de las barras. Un clic en el reloj la cambia.
 ui-options-clock-zone-slt = SLT
@@ -2151,7 +2152,7 @@ ui-options-content-rated-help = Las regiones, los lugares y los resultados de b�
 ui-options-content-general = General
 language-help = Los cambios se aplican de inmediato. Los textos pendientes de traducción aparecen en inglés.
 language-file = Archivo de idioma
-language-file-help = Use un archivo de traducción Fluent (.ftl) en lugar de la lista, con el formato de los catálogos del propio visor. Se lee al iniciar el visor; los textos que le falten se muestran en inglés.
+language-file-help = Use un archivo de traducción Fluent (.ftl) en lugar del idioma seleccionado, con el formato de los catálogos del propio visor. Se lee al iniciar el visor; los textos que le falten se muestran en inglés.
 language-file-use = Usar un archivo de idioma (.ftl)
 language-file-instead = El archivo de idioma sustituye el idioma seleccionado.
 language-file-browse = Examinar…
@@ -2186,7 +2187,7 @@ cmdline-dice-penetrated = { "  ^-- Penetró" }
 cmdline-dice-success = { "  ^-- Éxito" }
 build-ui-contents-stopped = { " (detenido)" }
 build-ui-contents-script-lsl = LSL
-build-ui-contents-script-language = El idioma del nuevo script. Lua necesita una región con SLua.
+build-ui-contents-script-language = El lenguaje del nuevo script. Lua necesita una región con SLua.
 ui-land-access-set-by-the-estate = { " (fijado por la finca)" }
 build-ui-contents-no-copy = { " (no copiable)" }
 build-ui-contents-no-modify = { " (no modificable)" }
@@ -2199,7 +2200,7 @@ cmdline-mod-is-not-a-valid-rand-min-max-expression-max = «{ $r }» no es una ex
 build-ui-floaters-this-page-does-not-meet-the-whitelist-criteria = (Esta página no cumple con los criterios de la lista blanca)
 world-groups-saved-at = { "(Guardado a las " }{ $value0 }{ ") " }
 ui-land-access-the-estate-owner-may-have-restricted-these-choices = (Es posible que el propietario de la finca haya restringido estas opciones)
-ui-appearance-attaching = (anexando)
+ui-appearance-attaching = (anexando…)
 ui-profile-loading = (cargando…)
 world-land-region-environment = (entorno de la región)
 demo-history-from-a-blocked-resident = (historial de un residente bloqueado)
@@ -2227,7 +2228,7 @@ ui-options-0-hide-avatar-names = 0 = ocultar los nombres de los avatares
 ui-options-0-no-chat-bubbles-above-the-chat-bar = 0 = sin burbujas encima de la barra de chat
 demo-1-violet-wolf-0-2-spam-box-0-0 = { "1 " }{ $value0 }{ " Violet Wolf|0\u000A2 " }{ $value1 }{ " Spam box|0\u000A0 " }{ $value2 }{ " Advertising board|\u000A0 " }{ $value3 }{ " Group:" }{ $value4 }{ "|\u000A" }
 ui-land-dialogs-1-set-a-price = 1. Establezca un precio:
-build-ui-general-127-bytes-maximum = 127 bytes máximo.
+build-ui-general-127-bytes-maximum = 127 bytes como máximo.
 ui-land-dialogs-2-sell-the-land-to = 2. Vender el terreno a:
 ui-land-dialogs-3-sell-the-objects-with-the-land = 3. ¿Vender los objetos con el terreno?
 build-ui-general-63-characters-maximum-printable-ascii-excluding = 63 caracteres como máximo, ASCII imprimible, excepto «|».
@@ -2274,7 +2275,7 @@ ui-land-pass-own-land = Usted es propietario de esta parcela: no necesita un pas
 ui-land-pass-not-sold = Esta parcela no vende pases.
 ui-land-pass-banned = Tiene prohibido el acceso a esta parcela: no puede comprar un pase para ella.
 ui-object-actions-buy-a-copy = Comprar una copia
-ui-land-general-acquired = Adquirido:
+ui-land-general-acquired = Adquirido
 ui-inventory-properties-acquired-on = Fecha de adquisición:
 ui-inventory-properties-creator-unknown-multiple = (desconocido o varios)
 ui-inventory-properties-creator-unknown-multiple-hint = El servidor no indica quién creó este ítem. Un objeto cuyas partes han creado varios residentes carece de un creador único.
@@ -2342,7 +2343,7 @@ ui-options-chat-beyond-range-hint = Ajuste el brillo de los mensajes de resident
 ui-options-chat-keep-focus = Mantener activa la barra de chat después de enviar
 ui-options-chat-keep-focus-hint = Intro envía el mensaje y mantiene activa la barra de chat, incluso si se pulsa Intro cuando está vacía. Pulse Esc o haga clic en el mundo para volver a controlar el movimiento.
 ui-options-chat-enter-toggles = Intro alterna la escritura en las conversaciones
-ui-options-chat-enter-toggles-hint = Si pulsa Intro en un campo vacío de Conversaciones, volverá a controlar el movimiento. Esto se aplica al chat cercano, a los mensajes privados y a los chats de grupo. Pulse Intro desde el mundo para volver a escribir.
+ui-options-chat-enter-toggles-hint = Si pulsa Intro en un campo vacío de Conversaciones, volverá a controlar el movimiento. Esto se aplica al chat local, a los MI y a los chats de grupo. Pulse Intro desde el mundo para volver a escribir.
 ui-options-chat-enter-last-field = Volver al último campo de chat con Intro
 ui-options-chat-enter-last-field-hint = Cuando esté en el mundo, pulse Intro para volver al último campo de chat que haya usado, ya sea en el chat local, en un grupo o en un MI. Se tendrá en cuenta dónde hizo clic o escribió por última vez, siempre que la ventana siga abierta. Si desactiva esta opción o la ventana está cerrada, Intro activará la barra de chat.
 ui-options-gesture-autocomplete = Completar gestos en el chat local
@@ -2356,7 +2357,7 @@ ui-options-auto-close-ooc-hint = Una línea que abre «((» o «[[» sin cerrarl
 ui-options-mention-autocomplete = Sugerir residentes para mencionar después de @
 ui-options-mention-autocomplete-hint = Escriba @ en cualquier campo de chat para ver los residentes de la conversación. En el chat local verá a los que estén a su alcance. Pulse Intro o Tab para insertar el nombre elegido, que se enviará como mención.
 ui-options-chat-bar = Barra de chat
-ui-options-chat-bar-hint = Donde escribe en el chat local. «Al escribir»: la barra aparece, lista para escribir, al pulsar Intro y desaparece cuando termina. «Solo en Conversaciones»: no hay barra; Intro abre la ventana Conversaciones en el chat local, lista para escribir, y Esc vuelve al mundo.
+ui-options-chat-bar-hint = Elija dónde escribir en el chat local. «Al escribir»: la barra aparece, lista para escribir, al pulsar Intro y desaparece cuando termina. «Solo en Conversaciones»: no hay barra; Intro abre la ventana Conversaciones en el chat local, lista para escribir, y Esc vuelve al mundo.
 ui-options-chat-bar-always = Siempre visible
 ui-options-chat-bar-typing = Al escribir
 ui-options-chat-bar-window = Solo en Conversaciones
