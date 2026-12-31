@@ -283,6 +283,9 @@ simulator's physics.
 - **Light the shot**: a light button above the shutter opens personal
   lighting, and the sky, water and day cycle can change for the photo only,
   or stay after it.
+- **Studio lights of your own**: bulbs, spots and softboxes placed around your
+  subject, seen by you alone. A spot can project a picture, and a brightness
+  below 0 takes light away, to deepen a shadow or calm what is too bright.
 - **Freeze the world**: every avatar, animation and moving thing holds still
   while your camera stays free, to line up the perfect angle on a pose.
 - **Camera presets**: save a whole shot by name and bring it back in one
@@ -292,7 +295,8 @@ simulator's physics.
   and your avatar plays the snapshot animation; one switch keeps both quiet.
 - **Isolate your subject**: your avatar alone, or the avatars and objects you
   click, on a transparent background: a PNG ready for a poster or a profile,
-  with soft hair and glass kept partly transparent.
+  with soft hair and glass kept partly transparent. Your HUDs too: choose one
+  alone and it fills the frame, a clean picture for a shop or a guide.
 - **Filters and effects, live**: the Legacy Viewer's 30 photo filters, 36 of
   Aurora's own (film grain, teal and orange, instant photo, halation, chromatic
   aberration, cinema bars, VHS, glitch, oil paint, sketch…) and your own `.cube`
@@ -301,8 +305,11 @@ simulator's physics.
   drag. Some read the scene's depth: a haze that grows with distance, a true 3D
   miniature, a blurred background, the subject standing out. What you see in
   the viewfinder is what the photo gets, at full resolution.
-- **Photo quality**: a maximum-quality mode with 8× MSAA for the capture, a
-  keyboard free camera, and one Controls window for the camera and movement.
+- **Photo quality**: a maximum-quality mode, a keyboard free camera, and one
+  Controls window for the camera and movement.
+- **Hair, lace and glass in their true order**: transparent surfaces are drawn
+  in their Exact order in the photo mode, on every graphics level, with a
+  choice of Standard. A Mac cannot draw Exact and keeps Standard.
 
 [How to use the photo mode](PHOTO_MODE.md).
 

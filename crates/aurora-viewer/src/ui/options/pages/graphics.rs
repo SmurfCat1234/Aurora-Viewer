@@ -192,7 +192,7 @@ fn environment(cx: &mut Cx) {
         let p = cx.p;
         cx.link_as("graphics.saved_regions").row_with(
             tr!("ui-options-far-regions"),
-            tr!("ui-options-far-regions-help"),
+            tr!("ui-options-far-regions-maps-help"),
             &Nothing,
             |ui, _, _, r| {
                 use crate::ui::widgets::{ActionKind, action_button};
@@ -1248,7 +1248,7 @@ fn quality(cx: &mut Cx) {
     // the photo window's own switch, also here: a PC that crashes as soon
     // as the window opens with it on can still turn it off
     cx.group(tr!("photo-title"), |cx| {
-        cx.toggle(tr!("photo-quality"), tr!("photo-quality-hint"), &field!(snapshot.quality));
+        cx.toggle(tr!("photo-quality"), tr!("photo-quality-help"), &field!(snapshot.quality));
         cx.toggle(
             tr!("photo-quality-off-after-crash"),
             tr!("photo-quality-off-after-trouble-help"),

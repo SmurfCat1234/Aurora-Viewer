@@ -52,6 +52,8 @@ mod contact_shadows;
 pub mod curvature;
 mod cutout;
 #[cfg(test)]
+mod shade_light_tests;
+#[cfg(test)]
 mod shadow_plane_tests;
 #[cfg(test)]
 mod softbox_shadow_tests;
@@ -177,6 +179,7 @@ mod histogram;
 mod host_memory;
 mod host_pool;
 pub mod hud;
+mod hud_layer;
 mod label_depth;
 mod lamp_casters;
 #[cfg(test)]
@@ -1928,6 +1931,7 @@ fn probe(@builtin(global_invocation_id) id:vec3<u32>) {{
     #[test]
     fn cutout_shader_is_valid() {
         validate(include_str!("shaders/cutout.wgsl"));
+        validate(include_str!("shaders/hud_layer.wgsl"));
     }
 
     #[test]
