@@ -6,8 +6,7 @@
 //! upload into (nor a hint drawn), and the world-only views (UI off, the
 //! Director's playback, the full-frame photo) draw no window to open: a drop does nothing there, rather than wait
 //! unseen until the interface comes back. winit hands these events over on
-//! Windows, macOS and X11; Wayland sends none yet, so there the import
-//! window's buttons stay the way.
+//! Windows, macOS and X11; on Wayland they come from `wayland_drop.rs`.
 use super::*;
 
 impl App {
@@ -29,6 +28,15 @@ impl App {
         }
         self.egui_ctx.request_repaint();
         true
+    }
+
+    /// Files dragged over or dropped on a Wayland window, main or outside.
+    #[cfg(target_os = "linux")]
+    pub(super) fn wayland_file_drops(&mut self) {
+        let windows = self.gfx.iter().map(|g| &g.window).chain(self.outside.native_windows());
+        for event in self.wayland_drops.pump(windows) {
+            self.file_drop_event(&event);
+        }
     }
 
     /// The files dropped since the last frame into the import window, and

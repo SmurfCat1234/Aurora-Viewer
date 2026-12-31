@@ -1628,6 +1628,9 @@ pub struct App {
     library_demo_seeded: bool,
     gesture_state: gestures::State,
     imports: crate::imports::Imports,
+    /// Files dropped on a Wayland window (winit reports none there).
+    #[cfg(target_os = "linux")]
+    wayland_drops: crate::wayland_drop::WaylandDrops,
     blender_live: crate::blender_live::Live,
     /// The external script editor sync's server (editor_sync.rs).
     editor_sync: crate::editor_sync::EditorSync,
@@ -3163,6 +3166,8 @@ impl App {
             lod_repair_bar: Default::default(),
             gesture_state: Default::default(),
             imports: Default::default(),
+            #[cfg(target_os = "linux")]
+            wayland_drops: Default::default(),
             blender_live: Default::default(),
             editor_sync: Default::default(),
             task_transfer: Default::default(),
@@ -31007,6 +31012,8 @@ impl ApplicationHandler for App {
             self.resumed(event_loop);
             return;
         }
+        #[cfg(target_os = "linux")]
+        self.wayland_file_drops();
         if self.exit_windows_hidden {
             // A hidden window need not receive redraws. Finish the last scene
             // capture if requested, then only pump LogoutReply and the quit timer.

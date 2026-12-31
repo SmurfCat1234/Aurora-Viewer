@@ -149,7 +149,12 @@ type_complexity = "allow"
 # The whole family comes from it, so the crates keep sharing one
 # `wgpu-types` and one `naga`. Drop each commit with the release that
 # carries it, and this section once none is left.
+# smithay-clipboard (Linux only, under egui-winit) with file drops on Wayland,
+# which winit 0.30 does not report: Smithay/smithay-clipboard#68, plus a
+# hover state and one data device shared by the clipboards of a display. Drop
+# it once egui-winit and winit deliver Wayland drops.
 [patch.crates-io]
+smithay-clipboard = { git = "https://github.com/SmurfCat1234/smithay-clipboard", rev = "2b639733de3cc1a5335f3da25a5f58f3eafadcb6" }
 naga = { git = "https://github.com/Aurora-Viewer/wgpu", rev = "ce9908adca12cd13ceed2e7525de5e267c732b15" }
 naga-types = { git = "https://github.com/Aurora-Viewer/wgpu", rev = "ce9908adca12cd13ceed2e7525de5e267c732b15" }
 wgpu = { git = "https://github.com/Aurora-Viewer/wgpu", rev = "ce9908adca12cd13ceed2e7525de5e267c732b15" }

@@ -1055,6 +1055,12 @@ impl Outside {
         }
     }
 
+    /// The system's windows of those outside.
+    #[cfg(target_os = "linux")]
+    pub(crate) fn native_windows(&self) -> impl Iterator<Item = &Arc<Window>> {
+        self.windows.values().map(|native| &native.window)
+    }
+
     pub fn is_open(&self, id: egui::ViewportId) -> bool {
         self.shared.borrow().windows.contains_key(&id)
     }

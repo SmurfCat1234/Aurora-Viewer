@@ -168,6 +168,8 @@ mod url_scheme;
 mod vehicle_hud;
 mod voice;
 #[cfg(target_os = "linux")]
+mod wayland_drop;
+#[cfg(target_os = "linux")]
 mod wayland_queue;
 mod wearable_editor;
 mod weather;

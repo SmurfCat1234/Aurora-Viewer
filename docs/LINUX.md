@@ -199,6 +199,13 @@ without Git, set `AURORA_VERSION_TAG=vX.Y.Z` at build time. A build that
 identifies itself otherwise (`0.0.0+0.gunknown`, or a number with commits
 after the tag) checks nothing.
 
+## Dragging files onto the viewer
+
+Files dragged from a file manager onto a viewer window open in the import
+window, on X11 and on Wayland. On Wayland the hint shown during the drag does
+not know how many files are dragged, and only local files are taken: a
+picture dragged out of a web browser is not.
+
 ## Saved passwords
 
 "Remember password" and the 30-day two-factor choice keep what they save in

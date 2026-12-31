@@ -855,6 +855,7 @@ dependencies = [
  "serde_json",
  "serde_path_to_error",
  "sha2",
+ "smithay-clipboard",
  "softbuffer",
  "spellbook",
  "sysinfo",
@@ -6198,10 +6199,10 @@ dependencies = [
 [[package]]
 name = "smithay-clipboard"
 version = "0.7.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "71704c03f739f7745053bde45fa203a46c58d25bc5c4efba1d9a60e9dba81226"
+source = "git+https://github.com/SmurfCat1234/smithay-clipboard?rev=2b639733de3cc1a5335f3da25a5f58f3eafadcb6#2b639733de3cc1a5335f3da25a5f58f3eafadcb6"
 dependencies = [
  "libc",
+ "raw-window-handle",
  "smithay-client-toolkit 0.20.0",
  "wayland-backend",
 ]
