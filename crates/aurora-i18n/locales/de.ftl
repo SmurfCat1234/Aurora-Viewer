@@ -978,13 +978,13 @@ omnifilter-new-set = Neuer Regelsatz…
 omnifilter-new-set-tip = Erstellt einen leeren Omnifilter-Regelsatz.
 omnifilter-clone-set = Regelsatz kopieren…
 omnifilter-clone-set-tip = Erstellt eine Kopie des aktuellen Omnifilter-Regelsatzes.
-omnifilter-remove-set = Regelsatz entfernen
+omnifilter-remove-set = Regelsatz entfernen…
 omnifilter-remove-set-tip = Entfernt den aktuellen Omnifilter-Regelsatz.
 omnifilter-remove-default = Der Standardregelsatz kann nicht entfernt werden.
 omnifilter-new-set-prompt = Name des neuen Regelsatzes
 omnifilter-clone-set-prompt = Name der Kopie des Regelsatzes
-omnifilter-new-set-name = NEUER REGELSATZ
-omnifilter-clone-set-name = KOPIERTER REGELSATZ
+omnifilter-new-set-name = Neuer Regelsatz
+omnifilter-clone-set-name = Kopierter Regelsatz
 omnifilter-name-blank = Geben Sie einen Namen ein. Der Name darf nicht leer sein.
 omnifilter-name-duplicate = Dieser Name ist bereits vergeben. Geben Sie einen anderen Namen ein.
 omnifilter-remove-set-confirm = Möchten Sie „{ $name }“ entfernen?
@@ -992,9 +992,9 @@ omnifilter-enable = Omnifilter aktivieren
 omnifilter-rule = Regel
 omnifilter-new-rule = NEUE REGEL
 omnifilter-default-name = Standard
-omnifilter-up = Auf
+omnifilter-up = Nach oben
 omnifilter-up-tip = Verschiebt die ausgewählte Regel um eine Position nach oben.
-omnifilter-down = Runter
+omnifilter-down = Nach unten
 omnifilter-down-tip = Verschiebt die ausgewählte Regel um eine Position nach unten.
 omnifilter-log-time = Zeit (SLT)
 omnifilter-rule-name = Regelname
@@ -1093,7 +1093,7 @@ login-accounts-reorder = Ziehen Sie Konten, um ihre Reihenfolge auf dem Anmeldeb
 login-accounts-reorder-failed = Die Reihenfolge der Konten konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.
 login-accounts-search = Nach Konto, Grid oder Startort suchen
 login-accounts-no-results = Kein passendes Konto
-login-accounts-start-summary = Beginn: { $location }
+login-accounts-start-summary = Start: { $location }
 login-accounts-password-not-saved = Passwort nicht gespeichert
 login-accounts-mfa-saved = 2FA: 30 Tage lang merken
 login-accounts-mfa-not-saved = 2FA: Einmalcode
@@ -1132,7 +1132,7 @@ import-save-preset = Als Voreinstellung speichern
 import-gltf-resource-limit = Externe glTF-Ressource ist zu groß: { $bytes } Byte; höchstens { $limit } Byte pro Ressource.
 import-mesh-fee-required = Berechnen Sie die Gebühr vor dem Hochladen.
 import-hands-spread-right = Rechte Hand gespreizt
-import-local-mesh-selection = Wählen Sie ein Prim oder Mesh in der Welt aus, bevor Sie diese lokale Vorschau anwenden.
+import-local-mesh-selection = Kein Prim- oder Mesh-Objekt ausgewählt. Wählen Sie eines in der Welt aus, bevor Sie diese lokale Vorschau anwenden.
 import-local-mesh-scale = Importierte Abmessungen in der Vorschau verwenden
 import-local-meters = Einheiten als Meter annehmen
 import-voxel-resolution = Auflösung
@@ -1143,7 +1143,7 @@ import-physics-resolution-very-high = Sehr hoch
 import-physics-resolution-ultra = Ultra
 import-physics-resolution-maximum = Maximal
 import-physics-resolution-custom = Benutzerdefiniert
-import-physics-resolution-help = Präzision des 3D-Gitters zur Analyse von Kollisionen ({ $voxels } Voxel). Höhere Einstellungen können feinere Details bewahren, dauern aber länger und verbrauchen mehr Speicher.
+import-physics-resolution-help = Präzision des 3D-Gitters zur Analyse der Kollisionsform ({ $voxels } Voxel). Höhere Einstellungen können feinere Details bewahren, dauern aber länger und verbrauchen mehr Speicher.
 import-max-hulls = Maximale Hüllen
 import-hull-vertices = Vertices pro Hülle
 import-error-tolerance = Fehlertoleranz
@@ -1196,8 +1196,8 @@ import-animation-base = Basispose
 import-animation-base-help = Animation, die auf dem Vorschau-Mannequin neben der ausgewählten Datei abgespielt wird. Durch diese Auswahl wird die importierte Datei nicht geändert.
 import-lod-preview-help = Diese Stufe in der Vorschau anzeigen.
 import-no-source-file = Keine Datei ausgewählt
-import-physics-preview = Kollisionen
-import-preview-camera-help = Ziehen: umkreisen · Umschalt + Ziehen oder Mitteltaste: Schwenken · Rad: Zoomen · Doppelklicken: Zurücksetzen
+import-physics-preview = Kollisionsform
+import-preview-camera-help = Ziehen: Umkreisen · Umschalt + Ziehen oder Mitteltaste: Schwenken · Rad: Zoomen · Doppelklicken: Zurücksetzen
 import-preview-reset-view = Ansicht zurücksetzen
 import-preview-sphere = Kugel
 import-preview-cube = Würfel
@@ -1205,7 +1205,7 @@ import-no-map = Keine
 import-map-from-inventory = Aus Ihrem Inventar
 keybinds-import-files = Importfenster öffnen
 keybinds-hide-interface = Oberfläche ein-/ausblenden
-keybinds-ui-feature = Die gesamte Oberfläche ein- / ausblenden (Rendering Features › UI)
+keybinds-ui-feature = Die gesamte Oberfläche ein-/ausblenden (Funktionen zum Rendern › Oberfläche)
 keybinds-teleport-home = Nach Hause teleportieren
 keybinds-show-huds = HUDs ein-/ausblenden
 keybinds-reset-camera-angles = Kamerawinkel zurücksetzen
@@ -1225,7 +1225,7 @@ import-emote-big-smile = Großes Lächeln
 import-emote-bored = Gelangweilt
 import-emote-cry = Weinen
 import-emote-disdain = Verachtung
-import-emote-embarrassed = Peinlich
+import-emote-embarrassed = Verlegen
 import-emote-frown = Stirnrunzeln
 import-emote-kiss = Kuss
 import-emote-laugh = Lachen
@@ -1237,7 +1237,7 @@ import-emote-smile = Lächeln
 import-emote-surprise = Überraschung
 import-emote-wink = Zwinkern
 import-emote-worry = Sorge
-import-hands-spread = Hände ausbreiten
+import-hands-spread = Gespreizte Hände
 import-hands-relaxed = Entspannte Hände
 import-hands-point = Beide zeigen
 import-hands-fist = Fäuste
@@ -1262,7 +1262,7 @@ import-sound = Ton
 import-animation-seek = Abspielkopf der Animation verschieben
 import-sound-seek = Verschieben des Vorschau-Abspielkopfs
 import-sound-too-long = Limit: { $limit } s pro Import. Trimmen oder teilen Sie die Auswahl.
-import-wav-file-size-limit = Die WAV-Datei ist zu groß. Maximale Größe beträgt { $limit } MiB pro Datei.
+import-wav-file-size-limit = Die WAV-Datei ist zu groß. Die maximale Größe beträgt { $limit } MiB pro Datei.
 import-sound-edit-invalid = Wählen Sie ein gültiges, nicht leeres Tonintervall.
 import-animation-hands = Handpose
 import-animation-expression = Ausdruck
@@ -1280,7 +1280,7 @@ import-ready = Bereit
 import-restore-draft = Diesen Entwurf fortsetzen
 import-preparing = Konvertieren…
 import-uploading = Hochladen und Überprüfen…
-import-done = Importiert
+import-done = Hochgeladen
 import-cancelled = Abgebrochen
 import-permissions = Upload-Berechtigungen
 inventory-default-permissions = Standardberechtigungen
@@ -1294,7 +1294,7 @@ import-permissions-group = Gruppe
 import-permissions-everyone = Kopieren für alle
 import-everyone-copy = Jeder kann kopieren
 import-total = Gesamtkosten: L${ $cost }
-import-upload = Importieren
+import-upload = Hochladen
 import-cancel-remaining = Restliche abbrechen
 import-confirm-sound-pieces =
     { $count ->
@@ -1309,7 +1309,7 @@ import-confirm-hidden = { $count ->
 import-confirm-hidden-more = { $count } weitere
 import-price-unavailable = Preis nicht verfügbar; melden Sie sich vor dem Hochladen an.
 import-insufficient-balance = Ihr Guthaben reicht für diesen Import nicht aus.
-import-upload-payment-title = Importieren
+import-upload-payment-title = Upload
 import-upload-payment = Sie haben L${ $cost } bezahlt, um hochzuladen.
 import-quick-textures =
     { $count ->
@@ -1339,14 +1339,14 @@ import-quick-free-full-size = Kostenlose Bilder ohne Rückfrage mit 2048 × 2048
 import-quick-preview = Vor dem Hochladen über „Texturen importieren“ eine Bildvorschau anzeigen
 import-quick-preview-position = Bild { $index } von { $count }
 import-quick-preview-upload = { $count ->
-    [one] Importieren (L${ $cost })
-   *[other] { $count } Bilder importieren (L${ $cost })
+    [one] Hochladen (L${ $cost })
+   *[other] { $count } Bilder hochladen (L${ $cost })
     }
 import-invalid-request = Überprüfen Sie den Dateinamen, den Ordner und die Einstellungen.
 import-service-unavailable = Diese Region bietet nicht den erforderlichen Upload-Dienst.
 import-rejected = Der Server hat den Import abgelehnt. Ihr Entwurf bleibt erhalten.
 import-price-failed = Kein Preis für „{ $name }“. Es wurde nichts hochgeladen, und Ihr Entwurf bleibt erhalten.
-import-error-http = HTTP-Antwort { $status }
+import-error-http = HTTP-Antwort: { $status }
 import-error-code = Code: { $code }
 import-error-no-details = Der Server gab keinen weiteren Grund an.
 import-mesh-permission-denied = Sie haben mit diesem Konto keine Berechtigung zum Hochladen von Meshs. Prüfen Sie die Zahlungsinformationen Ihres Kontos und die Voraussetzungen für Mesh-Uploads.
@@ -1444,13 +1444,13 @@ inventory-move-selection-name = „{ $name }“ verschieben
 inventory-move-selection-count = { $count } Objekte verschieben
 inventory-copy-selection-count =
     { $count ->
-        [one] Kopieren 1 Artikel
-       *[other] Kopieren { $count } Artikel
+        [one] 1 Objekt kopieren
+       *[other] { $count } Objekte kopieren
     }
 inventory-link-selection-count =
     { $count ->
-        [one] Link 1 Artikel
-       *[other] Link { $count } Artikel
+        [one] 1 Objekt verknüpfen
+       *[other] { $count } Objekte verknüpfen
     }
 inventory-drop-move-here = Hierher verschieben
 inventory-drop-copy-here = Hierher kopieren
@@ -1519,20 +1519,20 @@ inventory-columns-reset-widths = Spaltenbreiten zurücksetzen
 inventory-back = Zurück
 inventory-forward = Vorwärts
 inventory-up = Eine Ebene nach oben
-keybinds-inventory-root = Zum Seitenanfang
-keybinds-inventory-search = Durchsuchen Sie das Inventar
-keybinds-inventory-filter = Filtern Sie den Ordner
-keybinds-inventory-preview = Vorschaufenster anzeigen
-keybinds-inventory-view-large = Die großen Bilder
-keybinds-inventory-view-medium = Medium Bilder
-keybinds-inventory-view-small = Die kleinen Bilder
+keybinds-inventory-root = Zur obersten Ebene
+keybinds-inventory-search = Inventar durchsuchen
+keybinds-inventory-filter = Ordner filtern
+keybinds-inventory-preview = Vorschaubereich anzeigen
+keybinds-inventory-view-large = Große Miniaturansichten
+keybinds-inventory-view-medium = Mittlere Miniaturansichten
+keybinds-inventory-view-small = Kleine Miniaturansichten
 keybinds-inventory-view-compact = Kompakte Inventaransicht
-keybinds-inventory-view-details = Details ansehen »
+keybinds-inventory-view-details = Detailansicht
 keybinds-inventory-view-tiles = Kachelansicht
 keybinds-inventory-toggle = Auswählen oder Aufheben der Auswahl der Zeile im Fokus
-keybinds-inventory-menu = Öffnen Sie das Menü der Auswahl
-keybinds-inventory-purge = Aus dem Papierkorb entfernen
-keybinds-inventory-refused = { $keys } bleibt der eigene Schlüssel der Inventarliste: Wählen Sie einen anderen.
+keybinds-inventory-menu = Menü der Auswahl öffnen
+keybinds-inventory-purge = Endgültig aus dem Papierkorb löschen
+keybinds-inventory-refused = { $keys } ist für die Inventarliste reserviert. Wählen Sie ein anderes Tastenkürzel.
 inventory-path-edit = Pfad eingeben
 inventory-path-subfolders = Unterordner
 inventory-copy-path = Pfad kopieren
@@ -1548,25 +1548,25 @@ inventory-undo-step = Rückgängig: { $what }
 inventory-redo-step = Wiederholen: { $what }
 inventory-history-move =
     { $count ->
-        [one] 1 - 1 von 1 Artikel
-       *[other] 1 - 8 von { $count } Artikeln
+        [one] Verschieben von 1 Objekt
+       *[other] Verschieben von { $count } Objekten
     }
 inventory-history-delete =
     { $count ->
-        [one] 1 - 1 von 1 Artikeln
-       *[other] Zeige 1 - 8 von { $count } Artikeln
+        [one] Löschen von 1 Objekt
+       *[other] Löschen von { $count } Objekten
     }
-inventory-history-rename = umbenennen
+inventory-history-rename = Umbenennen
 inventory-history-new-folder = Neuen Ordner erstellen
 inventory-history-copy =
     { $count ->
-        [one] Kopie von 1 Artikel
-       *[other] Kopie von { $count } Artikeln
+        [one] Kopie von 1 Objekt
+       *[other] Kopie von { $count } Objekten
     }
 inventory-history-link =
     { $count ->
-        [one] Link zu 1 Artikel
-       *[other] Links zu { $count } Artikeln
+        [one] Link zu 1 Objekt
+       *[other] Links zu { $count } Objekten
     }
 inventory-undo-nothing = Keine weiteren Aktionen zum Rückgängigmachen. Die betroffenen Objekte wurden verschoben oder sind nicht mehr vorhanden.
 inventory-redo-nothing = Keine weiteren Aktionen zum Wiederholen. Die betroffenen Objekte wurden verschoben oder sind nicht mehr vorhanden.
@@ -1574,11 +1574,11 @@ inventory-undo-empty = Keine Aktionen zum Rückgängigmachen.
 inventory-redo-empty = Keine Aktionen zum Wiederholen.
 inventory-undo-dropped = Der letzte Schritt wurde übersprungen, weil die betroffenen Objekte verschoben wurden oder nicht mehr vorhanden sind. Wählen Sie erneut „Rückgängig“, um den vorherigen Schritt rückgängig zu machen.
 inventory-redo-dropped = Der nächste Schritt wurde übersprungen, weil die betroffenen Objekte verschoben wurden oder nicht mehr vorhanden sind. Wählen Sie erneut „Wiederholen“, um den darauffolgenden Schritt zu wiederholen.
-inventory-undo-folder-not-empty = Der neue Ordner enthält Elemente, die später hinzugefügt wurden. Verschiebe sie zuerst aus dem Ordner oder lösche den Ordner selbst.
-inventory-undo-kept-out = Diese Elemente befinden sich jetzt im aktuellen Outfit oder in den Marketplace-Angeboten. Bearbeite sie dort.
+inventory-undo-folder-not-empty = Der neue Ordner enthält Elemente, die später hinzugefügt wurden. Verschieben Sie sie zuerst aus dem Ordner oder löschen Sie den Ordner selbst.
+inventory-undo-kept-out = Diese Elemente befinden sich jetzt im aktuellen Outfit oder in den Marketplace-Angeboten. Bearbeiten Sie sie dort.
 inventory-restore-to = In „{ $folder }“ wiederherstellen
 inventory-restore-to-origins = In den ursprünglichen Ordnern wiederherstellen
-inventory-purge-no-undo = Beim endgültigen Löschen lassen sich diese Elemente nicht wiederherstellen.
+inventory-purge-no-undo = Mit „Rückgängig“ lassen sie sich nicht zurückholen.
 inventory-new-tab = Neuer Tab
 inventory-close-tab = Tab schließen
 inventory-next-tab = Nächster Tab
@@ -1587,14 +1587,14 @@ inventory-open-in-new-tab = In neuem Tab öffnen
 inventory-tabs-limit = Höchstens { $count } Tabs.
 inventory-copy-to-other-pane = In den anderen Bereich kopieren
 inventory-move-to-other-pane = In den anderen Bereich verschieben
-inventory-resize-columns = Doppelklicken Sie auf die Spalte links, um sie an ihren Inhalt anzupassen, und ziehen Sie dann den Mauszeiger nach unten.
+inventory-resize-columns = Ziehen Sie, um die Größe der Spalten zu ändern. Doppelklicken Sie, um die Spalte links an ihren Inhalt anzupassen.
 inventory-resize-columns-first = Ziehen Sie, um die Größe der Spalten zu ändern. Doppelklicken Sie, damit die erste Spalte ihre übliche Breite erhält.
 inventory-sort-by-column = Nach dieser Spalte sortieren. Klicken Sie erneut, um die Reihenfolge umzukehren. Ziehen Sie die Spalte, um sie zu verschieben.
 inventory-filter-hint = Diesen Ordner filtern…
 inventory-filter-close = Filter schließen (Esc)
 inventory-filter-nothing = Keine Elemente entsprechen dem Filter.
 inventory-resize-sidebar = Ziehen Sie, um die Größe der Ordnerseitenleiste zu ändern. Doppelklicken Sie, um die Breite zurückzusetzen.
-inventory-resize-gallery = Ziehen Sie den Trenner zwischen Kacheln und Liste, um die Breite anzupassen. Ein Doppelklick setzt ihn zurück.
+inventory-resize-gallery = Ziehen Sie, um den Platz zwischen Kacheln und Liste aufzuteilen. Ein Doppelklick setzt die Aufteilung zurück.
 inventory-view-menu = Ansicht
 inventory-view-list = Liste
 inventory-view-gallery = Galerie
@@ -1602,7 +1602,7 @@ inventory-view-combination = Liste und Galerie
 inventory-view-compact = Kompakte Ansicht
 inventory-view-tiles = Kachelansicht
 inventory-view-per-folder = Ansicht für jeden Ordner speichern
-inventory-group-by = Gruppen nach Kategorie
+inventory-group-by = Gruppieren nach
 inventory-group-none = Keine
 inventory-group-folders = Ordner
 inventory-group-unknown-creator = Ersteller noch nicht bekannt
@@ -1610,7 +1610,7 @@ inventory-group-today = Heute
 inventory-group-yesterday = Gestern
 inventory-group-this-week = In den letzten 7 Tagen
 inventory-group-this-month = In den letzten 30 Tagen
-inventory-group-this-year = Anfang dieses Jahres
+inventory-group-this-year = Früher in diesem Jahr
 inventory-group-earlier = Vor langer Zeit
 inventory-group-no-date = Kein Datum
 inventory-tile-size = Kachelgröße
@@ -1621,7 +1621,7 @@ inventory-folder-empty = Der Ordner ist leer.
 inventory-pill-link = Link
 inventory-pill-protected = Gesperrt
 inventory-search-no-copy = kopiergeschützt
-inventory-search-no-modify = Kann nicht geändert werden
+inventory-search-no-modify = nicht bearbeitbar
 inventory-search-no-transfer = kein Transferieren
 inventory-take-off = Ausziehen
 inventory-more-actions = Weitere Aktionen
@@ -1695,7 +1695,7 @@ inventory-smart-field-link = Link
 inventory-smart-field-coalesced = Zusammengefasst
 inventory-smart-field-date = Datum
 inventory-smart-op-contains = enthält
-inventory-smart-op-is = hat das Wort
+inventory-smart-op-is = enthält das Wort
 inventory-smart-op-starts-with = beginnt mit
 inventory-smart-op-ends-with = endet mit
 inventory-smart-op-pattern = passt zum Muster
@@ -1760,7 +1760,7 @@ ao-duplicate = Duplizieren
 ao-loading = Animationsordner werden geladen…
 ao-saving = Inventar wird aktualisiert…
 ao-saved = Set gespeichert.
-ao-empty = Erstellen Sie zunächst ein Set oder importieren Sie eine Notizkarte.
+ao-empty = Noch keine Sets. Erstellen Sie ein Set oder importieren Sie eine Notizkarte, um zu beginnen.
 ao-sits = Sitzen überschreiben
 ao-smart = Intelligentes Sitzen
 ao-mouselook = Stehanimationen im Mouselook deaktivieren
@@ -1842,7 +1842,7 @@ rez-marketplace-listed-stock = „Marketplace Listings“ enthält zum Verkauf b
 rez-incomplete = Das Objekt oder der Avatar wurde noch nicht geladen.
 rez-object-only = Nur Inventarobjekte können in der Welt abgelegt werden.
 rez-worn = Nehmen Sie dieses Objekt ab, bevor Sie es in die Welt fallen lassen.
-rez-no-surface = Legen Sie das Objekt auf Land oder auf einem Objekt in der Welt ab.
+rez-no-surface = Legen Sie das Objekt auf dem Land oder auf einem Objekt in der Welt ab.
 rez-contents-denied = Sie können dieses Objekt nicht zum Inhalt des Ziels hinzufügen.
 rez-transfer-denied = Dieses Objekt kann nicht an den Eigentümer des Ziels transferiert werden.
 rez-worn-contents = Ziehen Sie getragene Objekte aus, bevor Sie sie in den Inhalt eines Objekts legen.
@@ -1979,7 +1979,7 @@ script-recovery-failed = { $name } konnte nicht wiederhergestellt werden: { $rea
 script-recovery-demo-name = Demo-Türskript
 exit-title = Aurora Viewer schließen?
 exit-world-body = Viewer beenden oder zum Anmeldebildschirm zurückkehren?
-exit-login-body = Möchten Sie Aurora Viewer beenden?
+exit-login-body = Aurora Viewer wird beendet.
 exit-waiting = Wird abgemeldet…
 exit-logout = Abmelden
 exit-logout-hint = Beenden Sie die Sitzung und kehren Sie zum Anmeldebildschirm zurück.
@@ -2020,7 +2020,7 @@ bug-description = Beschreibung
 bug-diagnostics = Daten
 bug-picture = Bild (optional)
 bug-summary = Kurztitel *
-bug-summary-hint = Was ist schief gelaufen?
+bug-summary-hint = Was ist schiefgelaufen?
 bug-steps = Was haben Sie gemacht?
 bug-expected = Was haben Sie erwartet?
 bug-actual = Was ist passiert? *
@@ -2069,15 +2069,15 @@ ui-options-place-bar-stretch-help = Die Ortsinsel reicht bis zur Kontoinsel; aus
 ui-options-place-bar-rights-text = Parzellenrechte als Text anzeigen
 ui-options-place-bar-rights-text-help = Wenn Platz vorhanden ist, schreibt die Ortsinsel jedes Recht neben sein Symbol (verbotene zuerst).
 ui-options-favorites-access = Zugriff auf Favoriten
-ui-options-favorites-access-help = Wo die Inseln Ihre Favoriten anzeigen: eine Schaltfläche der Ortsinsel mit ihrem Menü, eine Zeile unter den Inseln oder eine Schaltfläche des Docks mit seinem Raster.
+ui-options-favorites-access-help = Legen Sie fest, wie Sie auf Favoriten zugreifen: über eine Schaltfläche mit Menü in der Ortsinsel, über eine Favoritenzeile unter der oberen Leiste oder über eine Schaltfläche mit Raster im Dock.
 ui-options-clock-zone = Uhr
 ui-options-clock-zone-help = Legt fest, welche Zeit die Uhr in den Leisten anzeigt. Mit einem Klick auf die Uhr wechseln Sie die Anzeige.
 ui-options-clock-zone-slt = SLT
 ui-options-clock-zone-local = Ortszeit
 ui-options-clock-seconds = Uhrsekunden
 ui-options-clock-seconds-help = Sekunden auf der Uhr der Leisten anzeigen.
-ui-options-clock-format = Uhrstunden
-ui-options-clock-format-help = 12 Stunden mit AM/PM oder 24 Stunden. Auto folgt dem regionalen Format des Systems.
+ui-options-clock-format = Stundenformat
+ui-options-clock-format-help = 12 Stunden mit AM/PM oder 24 Stunden. „Automatisch“ folgt dem regionalen Format des Systems.
 ui-options-clock-format-auto = Automatisch
 ui-options-clock-format-12 = 12 h
 ui-options-clock-format-24 = 24 h
@@ -2090,7 +2090,7 @@ ui-options-balance-received-hint = Was Sie erhalten oder kaufen, wird einige Sek
 ui-options-balance-spent = Ausgegebene L$ unter dem Guthaben anzeigen
 ui-options-balance-spent-hint = Ihre Ausgaben werden einige Sekunden lang rot unter Ihrem Guthaben angezeigt und dann abgezogen. Auch im Rechtsklick-Menü des Guthabens.
 favorites-access-menu = Orts-Schaltfläche
-favorites-access-row = Zeile unterhalb der oberen Leiste
+favorites-access-row = Favoritenzeile unter der oberen Leiste
 favorites-access-dock = Dock-Schaltfläche
 favorites-click-teleports = Klick: teleportieren
 favorites-filter = Favoriten filtern
@@ -2113,7 +2113,7 @@ bug-demo-steps = Öffnen Sie die Offline-Demo und sehen Sie sich die Panels an.
 bug-demo-expected = Die Textur sollte vollständig geladen werden.
 bug-demo-actual = Ein Panel bleibt grau. Dies ist ein Beispielbericht, kein echter Fehler.
 attachment-point = Anhängepunkt { $point }
-font-sample = 0123456789 · éèàçù · ÆŒ · „Anführungszeichen“ · L$ 1 250
+font-sample = 0123456789 · éèàçù · ÆŒ · „Anführungszeichen“ · L$ 1.250
 number-decimal-separator = ,
 number-thousands-separator = .
 profile-date = { $day }.{ $month }.{ $year }
@@ -2123,9 +2123,9 @@ date-day-month-year = { $day }. { $month } { $year }
 land-claim-date = { $weekday }, { $day }. { $month } { $year }, { $time }
 land-covenant-date = { $weekday }, { $day }. { $month } { $year }, { $time }
 map-dir-n = N
-map-dir-ne = NE
-map-dir-e = E
-map-dir-se = SE
+map-dir-ne = NO
+map-dir-e = O
+map-dir-se = SO
 map-dir-s = S
 map-dir-sw = SW
 map-dir-w = W
@@ -2269,7 +2269,7 @@ ui-options-quit-after-away = Beenden nach einer Abwesenheit von
 ui-options-quit-after-away-help = Beendet den Viewer nach der angegebenen Abwesenheitsdauer. Bei 0 wird der Viewer nicht automatisch beendet.
 ui-notifications-accept = Akzeptieren
 ui-notifications-discard = Verwerfen
-ui-notifications-mute-owner = Eigentümer stumm schalten
+ui-notifications-mute-owner = Eigentümer blockieren
 world-inventory-offers-object = Ein Objekt namens „{ $object }“, dessen Eigentümer { $owner } ist, hat Ihnen dieses Objekt gegeben:
 world-inventory-offers-own-object = Ihr Objekt mit dem Namen „{ $object }“ hat Ihnen dieses Objekt gegeben:
 world-appearance-spare-attachment = Ersatz-Anhang
@@ -2293,13 +2293,13 @@ ui-land-pass-own-land = Diese Parzelle gehört Ihnen, Sie benötigen keinen Pass
 ui-land-pass-not-sold = Für diese Parzelle werden keine Pässe verkauft.
 ui-land-pass-banned = Der Zutritt zu dieser Parzelle ist Ihnen verboten, Sie können dafür keinen Pass kaufen.
 ui-object-actions-buy-a-copy = Kopie kaufen
-ui-land-general-acquired = Erworben:
+ui-land-general-acquired = Erworben
 ui-inventory-properties-acquired-on = Erworben am:
 ui-inventory-properties-creator-unknown-multiple = (unbekannt / mehrfach)
 ui-inventory-properties-creator-unknown-multiple-hint = Der Server gibt für dieses Objekt keinen Ersteller an. Ein Objekt, dessen Teile von mehreren Einwohnern erstellt wurden, hat keinen gemeinsamen Ersteller.
 world-groups-action-denied = Aktion abgelehnt
 world-groups-error-while-moderating = Fehler beim Moderieren.
-world-ban-all-title = Gruppen-Bannliste
+world-ban-all-title = Gruppenverbannungen
 world-ban-all-started =
     { $count ->
         [one] Die Gruppenverbannung von { $name } wird in { $count } Gruppe aktualisiert. Nach Abschluss folgt ein Bericht.
@@ -2356,7 +2356,7 @@ ui-inventory-context-show-in-a-new-window = In einem neuen Fenster anzeigen
 ui-places-show-the-corresponding-location-on-the-map = Entsprechenden Standort auf der Karte anzeigen
 ui-options-show-time = Zeit anzeigen
 ui-options-chat-text-size = Chat-Textgröße
-ui-options-chat-text-size-hint = Größe der Nachrichten im Chat in der Nähe und in den Unterhaltungen sowie der Chatfelder, abgesehen von Aussehen › Textgröße.
+ui-options-chat-text-size-hint = Größe der Nachrichten im Chat in der Nähe und in den Unterhaltungen sowie der Chatfelder, unabhängig von Aussehen › Textgröße.
 ui-options-chat-beyond-range = Helligkeit außerhalb der Chatreichweite
 ui-options-chat-beyond-range-hint = Nachrichten von Einwohnern und Objekten außerhalb der Chatreichweite (20 m), etwa Rufe, erscheinen mit dieser Helligkeit. Bei 1 bleiben sie so hell wie andere Nachrichten. Niedrigere Werte dimmen sie. Der Standardwert ist wie im Legacy Viewer 0,8.
 ui-options-chat-keep-focus = Chatfeld nach dem Senden aktiv lassen
@@ -2376,7 +2376,7 @@ ui-options-auto-close-ooc-hint = Öffnet eine Zeile im Chat in der Nähe oder in
 ui-options-mention-autocomplete = Einwohner zum Erwähnen nach @ auflisten
 ui-options-mention-autocomplete-hint = In jedem Chatfeld listet @ die Einwohner der Unterhaltung auf (in der Nähe: die in Chatreichweite); Enter oder Tab schreibt den gewählten Namen, der als Erwähnung gesendet wird.
 ui-options-chat-bar = Chatleiste
-ui-options-chat-bar-hint = Hier geben Sie Nachrichten für den Chat in der Nähe ein. Bei „Beim Tippen anzeigen“ öffnet Enter die Leiste und sie verschwindet wieder nach der Eingabe. Bei „Nur Unterhaltungsfenster“ gibt es keine Leiste. Enter öffnet den Chat in der Nähe im Unterhaltungsfenster und Esc kehrt zur Welt zurück.
+ui-options-chat-bar-hint = Legen Sie fest, wo Sie Nachrichten für den Chat in der Nähe eingeben. Bei „Beim Tippen anzeigen“ öffnet Enter die Leiste und sie verschwindet wieder nach der Eingabe. Bei „Nur Unterhaltungsfenster“ gibt es keine Leiste. Enter öffnet den Chat in der Nähe im Unterhaltungsfenster und Esc kehrt zur Welt zurück.
 ui-options-chat-bar-always = Immer anzeigen
 ui-options-chat-bar-typing = Beim Tippen anzeigen
 ui-options-chat-bar-window = Nur Unterhaltungsfenster
