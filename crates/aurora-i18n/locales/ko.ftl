@@ -2325,7 +2325,7 @@ ui-inventory-context-show-in-a-new-window = 새 창에서 보기
 ui-places-show-the-corresponding-location-on-the-map = 지도에서 해당 위치 표시
 ui-options-show-time = 시간 보이기
 ui-options-chat-text-size = 채팅 텍스트 크기
-ui-options-chat-text-size-hint = 외관 › 텍스트 크기와 별도로, 근처 채팅과 대화의 메시지 및 채팅 입력란 글자 크기를 조정합니다.
+ui-options-chat-text-size-hint = 모양 › 텍스트 크기와 별도로, 근처 채팅과 대화의 메시지 및 채팅 입력란 글자 크기를 조정합니다.
 ui-options-chat-beyond-range = 채팅 범위 밖 메시지의 밝기
 ui-options-chat-beyond-range-hint = 외치기 등으로 일반 채팅 범위(20m) 밖의 거주자나 개체가 보낸 메시지의 표시 밝기를 조정합니다. 1은 다른 메시지와 밝기가 같고, 값이 낮을수록 어둡게 표시됩니다. 기본값은 레거시 뷰어와 같은 0.8입니다.
 ui-options-chat-keep-focus = 보낸 후 채팅 바 활성 상태 유지
@@ -2339,7 +2339,7 @@ ui-options-gesture-autocomplete-hint = /와 글자 하나를 입력하면 활성
 ui-options-name-prediction = 주변 거주자 이름 자동 완성
 ui-options-name-prediction-hint = 근처 채팅에서 이름의 세 글자를 입력하면 162 m 이내 거주자의 이름(first name) 나머지 부분이 선택된 상태로 입력됩니다: 계속 입력하면 대체됩니다.
 ui-options-colon-emote = “/me” 대신 “:” 사용
-ui-options-colon-emote-hint = ":"로 시작하는 줄은 근처 채팅과 대화에서 이모트로 보내집니다. ":waves"는 "Your Name waves"로 표시됩니다. ":)"나 ":3" 같은 스마일리는 그대로 유지됩니다.
+ui-options-colon-emote-hint = ":"로 시작하는 줄은 근처 채팅과 대화에서 이모트로 보내집니다. ":waves"는 "내 이름 waves"로 표시됩니다. ":)"나 ":3" 같은 스마일리는 그대로 유지됩니다.
 ui-options-auto-close-ooc = ((OOC)) 괄호 자동으로 닫기
 ui-options-auto-close-ooc-hint = "((" 또는 "[["로 열고 닫지 않은 줄은 근처 채팅과 대화에서 "))" 또는 "]]"를 붙여 보냅니다: "(( brb"는 "(( brb ))"로 전송됩니다.
 ui-options-mention-autocomplete = @ 입력 시 언급할 거주자 목록 표시
@@ -2505,14 +2505,14 @@ ui-options-dlss-retry = DLSS 다시 시도
 ui-options-dlss-retry-help = 드라이버 업데이트 후 또는 비디오 메모리에 여유가 생긴 경우처럼, NVIDIA의 라이브러리에 DLSS를 다시 시작하도록 요청합니다. 다시 거부되면 FSR이 계속 그립니다.
 ui-options-dlss-retry-button = 다시 시도
 ui-options-dlss-rr = 레이 재구성
-ui-options-dlss-rr-help = Ray Reconstruction을 켜면 레이 트레이싱 사용 시 DLSS가 Aurora의 자체 필터링에 더해 추적된 그림자, 조명, 간접광, 반사까지 정리합니다. 빛이 더 안정되고 세부가 더 선명해지지만 비용이 더 듭니다. 레이 트레이싱이나 그림자를 끄면 DLSS는 평소처럼 그립니다. 실험 기능이며 기본적으로 꺼져 있습니다.
-ui-options-dlss-rr-unavailable = 이 그래픽 카드나 드라이버에서는 DLSS Ray Reconstruction을 사용할 수 없습니다.
-ui-options-dlss-rr-refused = 뷰어 실행 중에 NVIDIA의 라이브러리가 Ray Reconstruction을 거부했습니다. DLSS는 이 기능 없이 그립니다.
+ui-options-dlss-rr-help = 레이 재구성을 켜면 레이 트레이싱 사용 시 DLSS가 Aurora의 자체 필터링에 더해 추적된 그림자, 조명, 간접광, 반사까지 정리합니다. 빛이 더 안정되고 세부가 더 선명해지지만 비용이 더 듭니다. 레이 트레이싱이나 그림자를 끄면 DLSS는 평소처럼 그립니다. 실험 기능이며 기본적으로 꺼져 있습니다.
+ui-options-dlss-rr-unavailable = 이 그래픽 카드나 드라이버에서는 DLSS 레이 재구성을 사용할 수 없습니다.
+ui-options-dlss-rr-refused = 뷰어 실행 중에 NVIDIA의 라이브러리가 레이 재구성을 거부했습니다. DLSS는 이 기능 없이 그립니다.
 ui-options-dlss-rr-idle = 지금은 작동하지 않음: 레이 재구성은 레이 트레이싱 결과를 정리하므로 레이 트레이싱과 그림자가 켜져 있을 때 작동합니다. 그동안 DLSS는 평소처럼 그립니다.
 ui-options-dlss-rr-snapshot-refused = 사진 또는 영상에 레이 재구성을 사용할 수 없습니다: 다시 시도할 때까지 사진과 영상은 레이 재구성 없이 DLSS를 사용합니다. 화면 보기에서는 계속 사용합니다.
-ui-options-dlss-rr-snapshot-waits = 사진이나 영상에 Ray Reconstruction을 사용할 수 없었습니다. 비디오 메모리가 충분할 때 사진이나 영상을 한 번 찍으면 자동으로 다시 시도하며, 그때까지 사진과 영상은 Ray Reconstruction 없이 DLSS를 사용합니다. 화면 보기에는 계속 적용됩니다.
+ui-options-dlss-rr-snapshot-waits = 사진이나 영상에 레이 재구성을 사용할 수 없었습니다. 비디오 메모리가 충분할 때 사진이나 영상을 한 번 찍으면 자동으로 다시 시도하며, 그때까지 사진과 영상은 레이 재구성 없이 DLSS를 사용합니다. 화면 보기에는 계속 적용됩니다.
 ui-options-dlss-rr-model = 레이 재구성 모델
-ui-options-dlss-rr-model-help = Ray Reconstruction이 노이즈 제거와 업스케일링에 사용할 신경망을 선택합니다. ‘자동’은 NVIDIA가 선택하며 드라이버 업데이트로 바뀔 수 있습니다. F는 NVIDIA가 현재 선택하는 모델인 Ray Reconstruction 2이고, D와 E는 최초의 트랜스포머 모델입니다.
+ui-options-dlss-rr-model-help = 레이 재구성이 노이즈 제거와 업스케일링에 사용할 신경망을 선택합니다. ‘자동’은 NVIDIA가 선택하며 드라이버 업데이트로 바뀔 수 있습니다. F는 NVIDIA가 현재 선택하는 모델인 레이 재구성 2이고, D와 E는 최초의 트랜스포머 모델입니다.
 ui-options-dlss-rr-model-d = D (첫 번째 트랜스포머)
 ui-options-dlss-rr-model-e = E (트랜스포머)
 ui-options-dlss-rr-model-f = F (레이 재구성 2)
@@ -2547,7 +2547,7 @@ ui-options-dlss-fg-status-gave-up-again = 작동 안 함: 프레임 생성이 �
 ui-options-dlss-fg-status-present-mode = 대체 방식으로 실행 중: AURORA_PRESENT_MODE가 프레젠터의 Fifo가 아닌 다른 표시 모드를 강제하므로, 뷰어가 그 모드로 두 프레임을 직접 표시하며 Reflex는 꺼집니다.
 ui-options-dlss-fg-status-reflex-failed = Reflex: 꺼짐, Reflex 호출 중 하나가 실패했습니다(어느 것인지는 로그에 있습니다). 입력 지연 시간이 조금 더 높습니다.
 ui-options-dlss-reflex = Reflex
-ui-options-dlss-reflex-help = NVIDIA Reflex를 켜면 그래픽 카드가 프레임을 쌓아 두지 않게 해 입력과 화면 사이의 시간을 줄입니다. ‘켜짐 + 부스트’는 프로세서가 발목을 잡을 때도 카드의 클럭을 높게 유지하며 전력을 더 사용합니다. 프레임 생성은 NVIDIA의 요구에 따라 Reflex를 최소한 ‘켜짐’으로 유지합니다. Windows에서 ‘꺼짐’ 상태의 Reflex를 켜면, 시작할 때 프레임 생성이 켜져 있지 않았다면 뷰어를 다시 시작해야 적용됩니다. Linux에서는 sl-ngx의 프레젠터가 자체 스왑체인에서 실행하며, 이 설정과 관계없이 수직 동기화 상태로 각 프레임의 사본을 표시합니다. 실험 기능이며 기본적으로 꺼져 있습니다.
+ui-options-dlss-reflex-help = NVIDIA Reflex를 켜면 그래픽 카드가 프레임을 쌓아 두지 않게 해 입력과 화면 사이의 시간을 줄입니다. ‘켜짐 + 부스트’는 프로세서가 발목을 잡을 때도 카드의 클럭을 높게 유지하며 전력을 더 사용합니다. 프레임 생성은 NVIDIA의 요구에 따라 Reflex를 최소한 ‘켜짐’으로 유지합니다. Windows에서 ‘꺼짐’ 상태의 Reflex를 켜면, 시작할 때 프레임 생성이 켜져 있지 않았다면 뷰어를 다시 시작해야 적용됩니다. Linux에서는 sl-ngx의 프레젠터가 자체 스왑체인에서 실행하며, 이 스왑체인은 수직 동기화 설정과 관계없이 수직 동기화 상태로 각 프레임의 사본을 표시합니다. 실험 기능이며 기본적으로 꺼져 있습니다.
 ui-options-dlss-reflex-off = 꺼짐
 ui-options-dlss-reflex-on = 켜짐
 ui-options-dlss-reflex-boost = 켜짐 + 부스트
@@ -2715,7 +2715,7 @@ ui-options-offline-im-email-open = 이메일 알림 설정 열기
 ui-options-calls-and-messages = 통화 및 메시지
 ui-options-calls-friends-only = 친구와 그룹만 전화 또는 IM을 할 수 있습니다.
 ui-options-calls-friends-only-hint = 친구가 아닌 사람은 통화와 IM을 거절하도록 설정했다는 사실을 알 수 없습니다.
-ui-options-block-distant-object-messages = 다른 곳에서 개체 메시지 차단
+ui-options-block-distant-object-messages = 다른 곳의 개체 메시지 차단
 ui-options-block-distant-object-messages-hint = 다른 지역(또는 아래 설정에 따라 내 토지 구획 밖)에 있는 개체의 인스턴트 메시지와, 내 토지 구획 밖의 개체가 나에게만 하는 말을 버립니다. 내 개체의 메시지는 항상 전달됩니다. 멀리서 메시지를 보내는 상점, 대여점, 그룹 서버도 차단됩니다.
 ui-options-object-messages-from = 개체 메시지 허용 범위
 ui-options-object-messages-from-hint = 개체의 메시지가 나에게 도달하려면 개체가 얼마나 가까이 있어야 하는지 선택합니다.
@@ -2953,14 +2953,6 @@ app-gpu-stall = 그래픽 카드가 { $seconds }초 동안 이미지를 완성�
     • 다음에 시작할 때 Aurora가 제안하는 안전 그래픽을 선택하세요.
 
     계속 기다리시겠습니까? ‘예’를 선택하면 계속 기다리고, ‘아니요’를 선택하면 Aurora를 닫습니다(정상적으로 로그아웃됩니다).
-
-    다음 방법을 시도해 보세요.
-    • 잠시 기다리세요: 그래픽 드라이버가 스스로 재설정하는 데 몇 초가 걸릴 수 있습니다.
-    • 그래픽 카드 드라이버를 업데이트하세요.
-    • 다른 프로그램(Discord, Steam, MSI Afterburner…)의 오버레이를 끄세요.
-    • 다음에 시작할 때 Aurora가 제안하는 안전 그래픽을 선택하세요.
-
-    계속 기다리시겠습니까? ‘예’를 선택하면 계속 기다리고, ‘아니요’를 선택하면 Aurora를 닫습니다(정상적으로 로그아웃됩니다).
 app-gpu-stall-software-title = Aurora Viewer의 렌더링이 매우 느립니다
 app-gpu-stall-software = { $seconds }초 동안 새 화면이 그려지지 않았습니다. 그래픽 카드 대신 프로세서(CPU)가 화면을 그리고 있어 복잡한 장면에서는 이 정도 시간이 걸릴 수 있습니다. Aurora는 계속 실행 중이며 월드, 소리, 채팅은 정상적으로 작동합니다.
 
@@ -2970,24 +2962,11 @@ app-gpu-stall-software = { $seconds }초 동안 새 화면이 그려지지 않�
     • 그래픽 카드를 다시 사용하려면 로그인 화면이나 환경 설정 › 그래픽 › 그래픽 카드에서 카드가 사용되지 않는 이유를 확인하세요.
 
     계속 기다리시겠습니까? ‘예’를 선택하면 계속 기다리고, ‘아니요’를 선택하면 정상적으로 로그아웃한 뒤 Aurora를 닫습니다.
-
-    다음 방법을 시도해 보세요.
-    • 조금 더 기다리면 화면이 서서히 돌아옵니다.
-    • 다음에 Aurora를 시작할 때 제안되는 안전 그래픽 설정을 선택하세요.
-    • 그래픽 카드를 다시 사용하려면 로그인 화면이나 환경설정 › 그래픽 › 그래픽 카드에서 카드가 사용되지 않는 이유를 확인하세요.
-
-    계속 기다리시겠습니까? ‘예’를 선택하면 계속 기다리고, ‘아니요’를 선택하면 정상적으로 로그아웃한 뒤 Aurora를 닫습니다.
 app-gpu-stall-software-chosen = { $seconds }초 동안 새 화면이 그려지지 않았습니다. 소프트웨어 렌더러를 선택하여 프로세서(CPU)가 화면을 그리고 있으므로 복잡한 장면에서는 이 정도 시간이 걸릴 수 있습니다. Aurora는 계속 실행 중이며 월드, 소리, 채팅은 정상적으로 작동합니다.
 
     할 수 있는 조치:
     • 조금 더 기다리면 화면이 서서히 돌아옵니다.
     • 다음 실행부터 그래픽 카드를 사용하려면 환경 설정 › 그래픽 › 그래픽 카드에서 ‘자동’을 선택하세요. AURORA_GPU가 설정되어 있으면 해제하세요.
-
-    계속 기다리시겠습니까? ‘예’를 선택하면 계속 기다리고, ‘아니요’를 선택하면 정상적으로 로그아웃한 뒤 Aurora를 닫습니다.
-
-    다음 방법을 시도해 보세요.
-    • 조금 더 기다리면 화면이 서서히 돌아옵니다.
-    • 다음 실행부터 그래픽 카드를 사용하려면 환경설정 › 그래픽 › 그래픽 카드에서 ‘자동’을 선택하세요. AURORA_GPU가 설정되어 있으면 해제하세요.
 
     계속 기다리시겠습니까? ‘예’를 선택하면 계속 기다리고, ‘아니요’를 선택하면 정상적으로 로그아웃한 뒤 Aurora를 닫습니다.
 app-gpu-software-title = 그래픽 카드 대신 CPU로 뷰어를 렌더링하고 있습니다
@@ -3012,12 +2991,6 @@ app-gpu-lost-title = Aurora Viewer: 그래픽 카드 연결이 끊어졌습니�
 app-gpu-lost = 그래픽 카드가 Aurora에서 작동을 멈췄습니다: 드라이버가 재설정되었거나(이미지를 그리는 데 너무 오래 걸렸거나 비디오 메모리가 가득 참), 카드가 제거되었거나 다른 프로그램이 가져갔습니다. 더 이상 아무것도 그릴 수 없습니다: ‘확인’을 누르면 Aurora가 닫힙니다(정상적으로 로그아웃됩니다).
 
     해결 방법:
-    • 그래픽 카드 드라이버를 업데이트하세요.
-    • 매우 큰 사진의 크기나 그래픽 품질을 낮추세요.
-    • 그래픽 카드를 많이 사용하는 다른 프로그램을 닫으세요.
-    • 다음에 시작할 때 Aurora가 제안하는 안전 그래픽을 선택하세요.
-
-    다음 방법을 시도해 보세요.
     • 그래픽 카드 드라이버를 업데이트하세요.
     • 매우 큰 사진의 크기나 그래픽 품질을 낮추세요.
     • 그래픽 카드를 많이 사용하는 다른 프로그램을 닫으세요.
@@ -3400,7 +3373,7 @@ world-appearance-this-outfit-folder-cannot-be-modified = 이 의상 폴더는 �
 world-inventory-actions-this-folder-cannot-receive-the-selection = 이 폴더는 선택한 항목을 받을 수 없습니다.
 ui-context-this-link-leads-to-a-site-that-is-not = 이 링크는 Aurora의 신뢰할 수 있는 사이트 목록에 없는 사이트로 연결됩니다. 가짜 로그인 페이지와 믿기 어려울 만큼 좋은 제안에 주의하세요. 비밀번호나 결제 정보를 절대 제공하지 마세요.
 ui-options-what-shiny-surfaces-reflect-as-in-firestorm = 반짝이는 표면이 반사하는 것(레거시 뷰어와 같음)
-world-status-this-resident-has-enabled-do-not-disturb-and-will = 이 거주자는 ‘방해하지 마세요’를 켜 두어 메시지를 나중에 확인합니다.
+world-status-this-resident-has-enabled-do-not-disturb-and-will = 이 거주자는 ‘방해하지 않기’를 켜 두어 메시지를 나중에 확인합니다.
 link-trust-this-site-imitates-the-name-of-an-official-site = 이 사이트는 공식 사이트의 이름을 모방합니다.
 ui-land-general-this-land-is-not-for-sale-to-you = 이 토지 구획은 나에게 판매되지 않습니다.
 world-inventory-actions-this-item-type-cannot-be-linked = 이 항목 유형은 링크를 만들 수 없습니다.
@@ -3415,7 +3388,7 @@ ui-contacts-contact-sets = 연락처 세트
 contacts-import = 연락처 세트 가져오기...
 contacts-import-hint = 레거시 뷰어 계정 폴더의 settings_friends_groups.xml 또는 내보낸 연락처 세트를 선택하세요. 구성원은 병합되고 기존 색상과 닉네임은 유지됩니다.
 contacts-import-file-type = 연락처 세트 (XML)
-contacts-import-success = 연락처 세트를 가져왔습니다({ $count }). 기존 구성원, 색상, 별명은 유지되었습니다.
+contacts-import-success = 연락처 세트를 가져왔습니다({ $count }). 기존 구성원, 색상, 닉네임은 유지되었습니다.
 contacts-import-failed = 연락처 세트를 가져올 수 없습니다. 올바른 연락처 세트 XML 파일(최대 16 MiB)을 선택하고 계정 설정 폴더에 쓰기가 가능한지 확인하세요. 연락처는 유지되었습니다.
 common-stop-ignoring = 무시 해제
 world-inventory-preview-this-asset-is-not-a-text-document = 이 자산은 텍스트 문서가 아닙니다.
@@ -3565,7 +3538,7 @@ ui-options-camera-still-while-posing-tip = 포즈를 취하는 동안 카메라�
 ui-login-second-life-client-rust-vulkan = Second Life 클라이언트 · Rust · Vulkan
 ui-login-second-life-client-rust-metal = Second Life 클라이언트 · Rust · Metal
 build-ui-general-click-to = 클릭 시:
-ui-options-camera-clicking-your-avatar-does-not-return-the-camera-behind = 터치 동작이 없는 아바타나 착용물을 클릭해도 현재 시점을 유지합니다. Alt+클릭은 여전히 카메라 초점을 변경합니다.
+ui-options-camera-clicking-your-avatar-does-not-return-the-camera-behind = 내 아바타나 터치 동작이 없는 부착물을 클릭해도 현재 시점을 유지합니다. Alt+클릭은 여전히 카메라 초점을 변경합니다.
 build-ui-tools-click-in-the-world-to-build = 건축하려면 월드를 클릭하세요.
 build-ui-tools-click-and-drag-to-move-the-camera = 드래그하여 카메라를 이동하세요.
 build-ui-tools-click-and-drag-to-select-land = 토지를 선택하려면 클릭하고 드래그하세요.
@@ -3639,7 +3612,7 @@ ui-login-authentication-code-2fa = 인증 코드(2FA)
 ui-land-general-auction-id = { "경매 ID: " }{ $value0 }
 build-ui-features-paste-attributes = 속성 붙여넣기
 build-ui-object-paste-object-settings-from-the-clipboard = 클립보드에서 개체 설정 붙여넣기
-build-ui-object-paste = { "붙여넣기 " }{ $n }
+build-ui-object-paste = { $n }{ " 붙여넣기" }
 world-inventory-demo-demo-collection-jeans-substance-materials-textures-and-attachments = 데모 컬렉션 — JEANS_SUBSTANCE (재질, 텍스처 및 부착물)
 common-paste = 붙여넣기
 ui-inventory-context-paste-as-link = 링크로 붙여넣기
@@ -3720,10 +3693,10 @@ ui-options-show-chat-channel = 채널 선택기 보이기
 ui-options-show-chat-channel-hint = 채널 선택기(/0)를 근처 채팅 입력란과 하단 채팅 바에 표시합니다. 숨겨져 있어도 텍스트 앞의 /n은 여전히 채널 n으로 보냅니다.
 ui-options-chat-usernames = 채팅에 사용자 이름 표시
 ui-options-chat-usernames-hint = 근처 채팅 및 모든 대화에서 각 메시지의 표시 이름 옆에 사용자 이름을 표시합니다. 이름표와 대화 상단 표시줄에는 사용자 이름이 계속 표시됩니다. 아바타 › 이름에서 사용자 이름이 포함된 옵션을 선택해야 합니다.
-ui-options-show-recent-emojis = 최근 이모티콘 보기
-ui-options-show-recent-emojis-hint = 이모티콘을 한 번 보내면 마지막으로 사용한 이모티콘이 채팅 입력란 위의 줄에 표시됩니다. 하나를 클릭하여 메시지에 추가합니다.
-ui-options-show-recent-emojis-legacy = 최근 이모티콘 보기(레거시 스타일)
-ui-options-show-recent-emojis-legacy-places-hint = 레거시 채팅 스타일에서 마지막으로 사용한 이모티콘을 대화 입력란 아래와 채팅 바 입력란 위에 표시합니다. 레거시 뷰어가 이 줄을 닫아 두는 것처럼 기본적으로 꺼져 있습니다.
+ui-options-show-recent-emojis = 최근 이모지 보기
+ui-options-show-recent-emojis-hint = 이모지를 한 번 보내면 마지막으로 사용한 이모지가 채팅 입력란 위의 줄에 표시됩니다. 하나를 클릭하여 메시지에 추가합니다.
+ui-options-show-recent-emojis-legacy = 최근 이모지 보기(레거시 스타일)
+ui-options-show-recent-emojis-legacy-places-hint = 레거시 채팅 스타일에서 마지막으로 사용한 이모지를 대화 입력란 아래와 채팅 바 입력란 위에 표시합니다. 레거시 뷰어가 이 줄을 닫아 두는 것처럼 기본적으로 꺼져 있습니다.
 ui-options-recent-emojis-toggle = 최근 이모지 표시 전환 방법
 ui-options-recent-emojis-toggle-hint = 채팅 입력줄과 대화 창에서 최근 이모지 줄을 켜고 끄는 방법입니다. ‘환경설정에서만’을 선택하면 위 스위치에 따라 표시됩니다.
 ui-options-recent-emojis-toggle-arrow = 이모지 버튼 왼쪽의 화살표
@@ -3750,7 +3723,7 @@ ui-options-blocked-chat-hint = 차단한 거주자가 말할 때 근처 채팅�
 ui-options-blocked-chat-hidden = 숨김
 ui-options-blocked-chat-collapsed = 접힘
 ui-options-blocked-chat-greyed = 회색 표시
-ui-options-mark-unnamed-objects = 스푸핑을 방지하기 위해 말할 때 개체를 (이름 없음)으로 표시합니다
+ui-options-mark-unnamed-objects = 사칭을 방지하기 위해 이름 없는 개체가 말할 때 (이름 없음)으로 표시
 ui-options-mark-unnamed-objects-hint = 이름이 비어 있는 개체가 근처 채팅에서 말할 때 “(이름 없음)”으로 표시하여, 그 줄이 거주자의 말로 오인되지 않게 합니다.
 ui-options-show-contacts-tab = 연락처 탭 보기
 ui-options-show-contacts-tab-hint = 대화 창에 연락처를 표시합니다.
@@ -3854,7 +3827,7 @@ ui-options-plain-text-chat-hint = 근처 채팅과 모든 대화에서 각 메�
 common-copy = 복사
 build-ui-features-copy-attributes = 속성 복사
 build-ui-object-copy-object-settings-to-clipboard = 개체 설정을 클립보드로 복사
-build-ui-object-copy = { "복사 " }{ $n }
+build-ui-object-copy = { $n }{ " 복사" }
 common-copy-2 = 복사
 build-ui-contents-copy-to-inventory = 인벤토리로 복사
 ui-inventory-thumbnail-copy-to-clipboard = 축소판 복사
@@ -4169,7 +4142,7 @@ common-home = 집
 ui-profile-give = 주기:
 ui-context-give-my-calling-card = 명함 주기
 ui-chat-give-object-coming-soon = 개체 주기(곧 출시)
-ui-contacts-give-this-resident-a-nickname = 이 거주자에게 별명을 지어주세요
+ui-contacts-give-this-resident-a-nickname = 이 거주자에게 닉네임을 지어주세요
 ui-land-objects-deeded-to-group = 그룹에 양도됨:
 ui-options-folder-containing-llplugin-blank-aurora-s-own-plugins = llplugin\ 및 SLPlugin이 들어 있는 폴더를 선택하세요. 예를 들어 설치된 다른 뷰어의 폴더를 고를 수 있습니다. 비워 두면 Aurora의 자체 플러그인을 사용합니다.
 ui-options-plugins-folder-automatic = 자동
@@ -4191,7 +4164,7 @@ build-ui-floaters-content-permissions = 내용 권한
 content-perms-body-parts = 신체 부위
 content-perms-gestures = 제스처
 content-perms-environment = 환경 설정
-content-perms-adjust = 콘텐츠 권한 조정
+content-perms-adjust = 내용 권한 조정
 content-perms-anyone = 누구든지:
 content-perms-next-owner = 다음 소유자:
 content-perms-starting = 권한 변경 요청 시작 중...
@@ -4254,7 +4227,7 @@ content-perms-demo-sealed = 봉인된 상자
 content-perms-demo-linked = 연결된 상자
 content-perms-demo-pebble = 조약돌 상자
 content-perms-demo-stack = 상자 더미
-build-ui-floaters-content-permissions-sent = 콘텐츠 권한 전송됨.
+build-ui-floaters-content-permissions-sent = 내용 권한 전송됨.
 ui-inventory-dialogs-duration-s = { "기간: " }{ $value0 } s
 ui-land-dialogs-ban-duration = 금지 기간
 ui-land-dialogs-ban-duration-2 = 금지 기간:
